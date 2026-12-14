@@ -1,6 +1,6 @@
 # BAZWORLD — Project Conversation History
 
-_Last updated: 14 December 2026 — eight-world, 32-level adventure structure_
+_Last updated: 14 December 2026 — start-button touch input hardening_
 
 This file is the persistent handover for future development chats. Read it at the start of a new chat before making changes.
 
@@ -60,6 +60,15 @@ GitHub Pages publishes the repository root on pushes to \`main\` using \`.github
 https://bazzarn123-coder.github.io/Bazz-world/
 
 Check the latest GitHub Actions run after changes. Do not claim a new version is live until its deployment has succeeded.
+
+
+## Latest start-button fix — 14 December 2026
+
+- User reported that the World Map button opened its menu but **START WORLD 1-1** did nothing on their phone.
+- Replaced delegated document-level start-button handling with a direct listener on the actual start button.
+- Added a touch-pointer activation path and a short duplicate-click guard, plus visible error reporting if level initialization throws.
+- Commit: `72646e53b0e0c74f6c8b5c0b288663fb78c87f79`.
+- Verify the GitHub Pages deployment before asking the user to retest.
 
 ## Current testing priorities
 

@@ -72,3 +72,12 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   :fullscreen #game-shell .topbar,
   :fullscreen #game-shell footer{visibility:hidden;}
 }
+
+
+/* Large transparent horizontal joystick zone on the left side of touch screens. */
+.touch-controls{height:clamp(110px,27vh,190px);align-items:stretch;}
+.touch-controls .move-joystick{display:block;flex:0 0 48%;width:48%;height:100%;min-width:0;position:relative;background:transparent;border:0;border-radius:0;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;}
+.touch-controls .action-buttons{height:100%;align-items:flex-end;pointer-events:auto;}
+@media (orientation:landscape) and (max-height:600px){
+  .touch-controls{height:clamp(90px,24vh,140px);}
+}

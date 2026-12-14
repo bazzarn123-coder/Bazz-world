@@ -37,3 +37,20 @@ footer{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:15px 
 .hud-label{color:#ffe28a}
 .message{border:2px solid #fff0a8;border-radius:8px;background:#183c5ddd;font-weight:700}
 @media(max-width:700px){#stage{border-width:3px}}
+
+
+/* Mobile immersive mode: give the game canvas the full phone viewport. */
+html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){width:100%;height:100%;min-height:100%;margin:0;padding:0;overflow:hidden;}
+#game-shell.phone-fullscreen{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;display:block;overflow:hidden;background:#10172b;z-index:99999;}
+#game-shell.phone-fullscreen #stage{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;aspect-ratio:auto;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;}
+#game-shell.phone-fullscreen #stage canvas{display:block;width:100%;height:100%;object-fit:fill;}
+#game-shell.phone-fullscreen .topbar{position:absolute;top:env(safe-area-inset-top,0);left:env(safe-area-inset-left,0);right:env(safe-area-inset-right,0);z-index:4;margin:0;padding:6px 8px;display:flex;align-items:flex-start;pointer-events:none;background:linear-gradient(#10172bbd,transparent);}
+#game-shell.phone-fullscreen .brand{display:none;}
+#game-shell.phone-fullscreen .hud{gap:4px;pointer-events:none;}
+#game-shell.phone-fullscreen .hud-item{min-width:0;padding:4px 6px;border-radius:5px;}
+#game-shell.phone-fullscreen .hud-label{font-size:7px;margin-bottom:1px;}
+#game-shell.phone-fullscreen .hud-item strong{font-size:9px;}
+#game-shell.phone-fullscreen footer{display:none;}
+#game-shell.phone-fullscreen .message{top:58px;max-width:80%;white-space:normal;text-align:center;}
+#game-shell.phone-fullscreen .touch-controls{bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));}
+#game-shell:fullscreen{width:100vw;height:100vh;height:100dvh;max-width:none;}

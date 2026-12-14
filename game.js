@@ -227,7 +227,7 @@ function update(dt){
  if((keys.Space||keys.ArrowUp||keys.KeyW)&&player.onGround){player.vy=-610;player.onGround=false;keys.Space=keys.ArrowUp=keys.KeyW=false}
  player.vy=Math.min(950,player.vy+1550*dt);const oldY=player.y;player.y+=player.vy*dt;player.onGround=false;
  if(player.vy>=0){for(const [x,y,w] of platforms){if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=y+9&&player.y+player.h>=y){player.y=y-player.h;player.vy=0;player.onGround=true}}}
- if(level===0&&player.onGround){const surface=meadowSurfaceAt(player.x+player.w/2);if(Math.abs(player.y+player.h-surface)<34){player.y=surface-player.h;player.vy=0;}}
+ if(level===0&&player.vy>=0){const surface=meadowSurfaceAt(player.x+player.w/2);if(Math.abs(player.y+player.h-surface)<60){player.y=surface-player.h;player.vy=0;player.onGround=true;}}
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  enemies.forEach(e=>{if(!e.alive)return;e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1;const hit=player.x<e.x+22&&player.x+player.w>e.x-22&&player.y<e.y+4&&player.y+player.h>e.y-21;if(hit&&player.vy>80&&oldY+player.h<e.y-7){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt()});
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<25&&Math.abs(b.y-(e.y-8))<25){e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}

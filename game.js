@@ -254,15 +254,19 @@ function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
 const shell=document.querySelector('#game-shell');
 async function enterFullscreen(){
- if(document.fullscreenElement===shell||shell.classList.contains('phone-fullscreen'))return;
- if(shell.requestFullscreen){
-  try{
-   await shell.requestFullscreen();
-   if(screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});
-   return;
-  }catch(error){}
- }
+ // Apply the full-viewport layout immediately. This works even on mobile
+ // browsers that do not permit the Fullscreen API for ordinary page elements.
  shell.classList.add('phone-fullscreen');
+ if(document.fullscreenElement)return;
+ const fullscreenTarget=document.documentElement;
+ if(fullscreenTarget.requestFullscreen){
+  try{
+   await fullscreenTarget.requestFullscreen();
+   if(screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});
+  }catch(error){
+   // Keep the CSS full-viewport fallback active when native fullscreen is denied.
+  }
+ }
 }
 const startButton=document.querySelector('#start-button');
 let lastTouchStart=0;

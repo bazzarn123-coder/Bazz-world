@@ -70,6 +70,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commit: `72646e53b0e0c74f6c8b5c0b288663fb78c87f79`.
 - Verify the GitHub Pages deployment before asking the user to retest.
 
+
+## Visual identity and biome pass — 14 December 2026
+
+- Added four distinct route-height patterns so levels have different platform rhythms.
+- Reworked scenery silhouettes and foreground props for all eight biomes, with matching platform surface details.
+- Added a custom BAZ explorer look, gold BAZ tokens, and eight themed enemy designs.
+- Updated menus, HUD, and stage framing with brighter arcade-style colours and chunky borders. All art is procedural and original.
+- Main game visual commit: `9709872fc753286b53e0e3401d60bf53c062e366`; themed tokens/enemies: `739cc1c882d6fe5d7a1fb99e8a088b65a41ef2d9`; UI: `b020d182ee8d569965f6de3a7b90af730e21c935`.
+
 ## Current testing priorities
 
 - Test all four levels in each world for progression and finish triggers.

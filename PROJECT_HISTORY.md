@@ -159,3 +159,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - World 1-1 now starts with its grounded state set so the first movement frame follows the terrain contour immediately.
 - JavaScript syntax check passed with `new Function(gameJs)`. This corrects the collision logic, but the profile's exact match to every painted slope still needs user playtesting and possible point-by-point tuning.
 - Game commit: `907f7d19c2487ff7c2f75f9b81ead93d3d828dbe`.
+
+
+## World 1-1 terrain and stair platform collision pass — 14 December 2026
+
+- User asked to revise the World 1-1 platform-terrain collision so BAZ follows the visible route and can land reliably on the flat tops of the painted steps.
+- Corrected a mismatch in the existing implementation: World 1-1 generated invisible collision-platform samples, but its collision branch bypassed the platform list entirely. The new setup creates dedicated invisible colliders across the broad flat ledges in the panorama and uses them when BAZ descends onto a step.
+- Kept the continuous interpolated meadow profile for grounded movement and sloped terrain, so BAZ still follows hills and dips rather than being forced onto a flat baseline. Airborne movement is not snapped to the ground; landing only occurs while descending across the terrain or a step collider.
+- The panorama remains unchanged, and no duplicate visible platform art is drawn over it. Other 31 levels retain their existing platform generation and collision behavior.
+- JavaScript syntax validation passed with `new Function(gameJs)`. Requires live playtesting to confirm exact alignment against the painted route and stair edges.
+- Game code commit: `78955e4c38e8d2b3d99e727af97dc28e53aa2a6c`.

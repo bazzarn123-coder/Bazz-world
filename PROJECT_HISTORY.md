@@ -169,3 +169,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - The panorama remains unchanged, and no duplicate visible platform art is drawn over it. Other 31 levels retain their existing platform generation and collision behavior.
 - JavaScript syntax validation passed with `new Function(gameJs)`. Requires live playtesting to confirm exact alignment against the painted route and stair edges.
 - Game code commit: `78955e4c38e8d2b3d99e727af97dc28e53aa2a6c`.
+
+
+## World 1-1 terrain collision revision (2026-12-14)
+- World 1-1 background is still the original 2048×256 panorama, rendered as four adjacent 512px source-rectangle sprite sections. The artwork is not resized or modified.
+- Replaced the guessed terrain profile and guessed flat ledge colliders with a pixel-derived surface map. On image load, the game scans each panorama column for the grass edge with earth pixels beneath it, fills isolated missed columns from nearby samples, and applies a small median filter to suppress pixel noise.
+- World 1-1 player grounding now reads this image-derived map; other levels retain their existing collision handling.
+- The collision map is initialized both on image load and immediately if the browser has already completed loading the image. JavaScript syntax was checked before commit.
+- This is a code-level implementation; live gameplay still requires player testing after Pages deployment.

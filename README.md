@@ -46,3 +46,8 @@ Then open http://localhost:8000.
 - CSS
 
 All characters, names, level designs, art, audio, and story elements should remain original. BAZWORLD is an original project inspired by the broad side-scrolling platform genre, not a recreation of an existing game.
+
+## Project links
+
+- [Play guide](PLAY.md) — quick local launch and instructions for enabling the public game shortcut.
+- [Project conversation history](PROJECT_HISTORY.md) — persistent handover for future development chats.

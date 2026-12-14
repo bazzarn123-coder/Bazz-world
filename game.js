@@ -24,7 +24,7 @@ const bazSprite=new Image();bazSprite.src='Bazz.png';
 const meadowBackground=new Image();meadowBackground.src=encodeURI('world 1.1.jpg');
 // Walkable surface profile follows the grass ledges and steps painted into the World 1-1 panorama.
 const meadowProfile=[[0,390],[110,390],[190,420],[285,465],[620,465],[690,425],[735,390],[815,390],[875,465],[960,465],[1010,430],[1065,430],[1115,450],[1170,465],[1315,465],[1380,390],[1465,390],[1535,465],[1650,465],[1705,430],[1790,430],[1850,465],[2048,465]];
-function meadowSurfaceAt(x){const tile=Math.floor(x/2048),local=x-tile*2048;for(let i=1;i<meadowProfile.length;i++){const a=meadowProfile[i-1],b=meadowProfile[i];if(local<=b[0]){const t=(local-a[0])/Math.max(1,b[0]-a[0]);return a[1]+(b[1]-a[1])*t+260}}return 725;}
+function meadowSurfaceAt(x){const tile=Math.floor(x/2048),local=x-tile*2048;for(let i=1;i<meadowProfile.length;i++){const a=meadowProfile[i-1],b=meadowProfile[i];if(local<=b[0]){const t=(local-a[0])/Math.max(1,b[0]-a[0]);return a[1]+(b[1]-a[1])*t}}return 465;}
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],goal={x:6000,y:180},decor=[];
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
@@ -101,7 +101,7 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
 }function drawBackground(){
- if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight;const first=Math.floor(camera/iw);for(let t=first;t<=Math.ceil((camera+VIEW_W)/iw)+1;t++)ctx.drawImage(meadowBackground,t*iw-camera,260,iw,ih);return;}
+ if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight;const first=Math.floor(camera/iw);ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let t=first;t<=Math.ceil((camera+VIEW_W)/iw)+1;t++)ctx.drawImage(meadowBackground,t*iw-camera,0,iw,ih);return;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,world.sky[0]);g.addColorStop(.72,world.sky[1]);g.addColorStop(1,world.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const theme=level>>2;
  if(theme===0||theme===1||theme===5){ctx.fillStyle=world.accent;ctx.beginPath();ctx.arc(790,100,theme===5?30:38,0,Math.PI*2);ctx.fill()}
@@ -236,7 +236,7 @@ function update(dt){
  if(player.x+player.w>goal.x-12&&player.x<goal.x+38&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;player.x=goal.x-27;player.y=goal.y+58;player.vx=player.vy=0;player.face=1;message.textContent='You grabbed the flag!'}
  camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level===0?0:Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
 }
-function startLevel(index){buildLevel(index);lives=3;running=true;won=dead=grabbed=false;grabTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;player.x=70;player.y=390;player.vx=player.vy=0;player.onGround=false;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
+function startLevel(index){buildLevel(index);lives=3;running=true;won=dead=grabbed=false;grabTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;player.x=70;player.y=index===0?meadowSurfaceAt(70)-player.h:390;player.vx=player.vy=0;player.onGround=false;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=n>unlocked;btn.className=n===level?'current':'';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}
 function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}

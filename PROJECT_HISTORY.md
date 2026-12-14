@@ -309,3 +309,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - GitHub Pages deployment status: pending Actions verification.
 - Outstanding: verify actual sprite frame layout, relative sprite scale, patrol spacing, wasp flight heights, and collision fairness in World 1-1 on desktop and phone. Adjust only from playtest feedback.
 - Reversibility: the wildlife setup, update paths, and sprite rendering are isolated to World 1-1; revert the game code commit to remove the new wildlife without changing other levels. The older obsolete World 1-1 image-terrain collision approaches remain obsolete.
+
+
+## GitHub Pages duplicate-artifact recovery — 14 December 2026
+
+- Investigated failed Pages workflow run 94 (ID `49366175588`). The upload step succeeded and created a `github-pages` artifact, but repeated retries of the same run created duplicate artifacts. On attempt 4, the deploy action reported four artifacts with the expected name and failed because it requires exactly one.
+- Confirmed run 94 is completed with failure. Re-running the failed deployment job is not a valid recovery because it creates another artifact under the same workflow run.
+- Recovery action: create a new commit containing this operational history entry to trigger a completely fresh push workflow run. No game source, image assets, or workflow configuration are changed.
+- Individual jobs cannot be deleted using the available GitHub connection. The old failed run is left as historical evidence; the new run has its own clean artifact scope.
+- Verification remains pending: check the new run's upload step and ensure Deploy site succeeds before treating the wildlife update as live. If a fresh run also fails, inspect its new deploy log before changing workflow configuration.

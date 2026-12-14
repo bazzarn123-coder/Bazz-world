@@ -28,7 +28,7 @@
           <h1>BAZ<span>WORLD</span></h1>
           <p>Run, leap, explore. The Lost Meadows are waiting.</p>
           <button id="start-button">START ADVENTURE</button>
-          <small>MOVE: A / D OR ← → &nbsp; JUMP: SPACE / W / ↑</small>
+          <small>MOVE: A / D OR ← → &nbsp; JUMP: SPACE / W / ↑ &nbsp; FIRE: F / X</small>
         </div>
       </div>
       <div id="win-screen" class="overlay hidden">
@@ -39,10 +39,10 @@
       </div>
       <div class="touch-controls" aria-label="Touch controls">
         <div><button data-key="ArrowLeft" aria-label="Move left">◀</button><button data-key="ArrowRight" aria-label="Move right">▶</button></div>
-        <button class="jump" data-key="Space" aria-label="Jump">JUMP</button>
+        <div class="action-buttons"><button class="jump" data-key="Space" aria-label="Jump">JUMP</button><button class="fire" data-key="KeyF" aria-label="Fire">FIRE</button></div>
       </div>
     </section>
-    <footer><span><i>MOVE</i> A / D · ← →</span><span><i>JUMP</i> SPACE · W · ↑</span><span><i>RESTART</i> R</span><span>COLLECT 12 GEMS · REACH THE FLAG</span></footer>
+    <footer><span><i>MOVE</i> A / D · ← →</span><span><i>JUMP</i> SPACE · W · ↑</span><span><i>FIRE</i> F · X</span><span><i>RESTART</i> R</span><span>GEMS ARE OPTIONAL · GRAB THE FLAG</span></footer>
   </main>
   <script src="./game.js"></script>
 </body>

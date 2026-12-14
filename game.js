@@ -322,7 +322,7 @@ function drawEnemy(e){
   ctx.save();ctx.translate(x,y);ctx.rotate(e.tilt||0);ctx.globalAlpha=.48;ctx.fillStyle='#f5f4dc';ctx.beginPath();ctx.ellipse(-27,-26,34,17,-.5,0,Math.PI*2);ctx.ellipse(27,-26,34,17,.5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
   if(!drawSheetSprite(waspSprite,99,frame,0,0,116,100,e.facing||1)){ctx.fillStyle='#d79c20';ctx.beginPath();ctx.ellipse(0,0,48,34,0,0,Math.PI*2);ctx.fill();}ctx.restore();
   rounded(x-58,y-69,116,10,4,'#24243a');rect(x-56,y-67,112*(e.hp/e.maxHp),6,'#e34b46');
-  if(e.attackState==='telegraph'){ctx.strokeStyle='#fff2a0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y+55);ctx.lineTo(e.targetX-camera,y+92);ctx.stroke();}return;
+  if(e.attackState==='telegraph'){const markerX=e.targetX-camera;ctx.save();ctx.strokeStyle='#fff2a0';ctx.fillStyle='#fff2a044';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(markerX,GROUND-8,25,7,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(markerX,GROUND-28);ctx.lineTo(markerX-8,GROUND-16);ctx.lineTo(markerX+8,GROUND-16);ctx.closePath();ctx.stroke();ctx.restore();}return;
  }
  if(e.type==='wasp'){
   const count=Math.max(1,Math.round((waspSprite.naturalWidth||1)/(waspSprite.naturalHeight||1)));
@@ -380,7 +380,18 @@ function update(dt){
   const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:22;
   const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.y-21;
   const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.y+4;
-  const hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
+  let hit;
+  if(e.type==='bossWasp'){
+   // The Queen's sprite is oval, not a full rectangular hazard. Only its
+   // patrol and committed dive can hurt BAZ; telegraph/rise/recovery are safe.
+   const canDamage=e.attackState==='patrol'||e.attackState==='dive';
+   const nearX=Math.max(player.x,Math.min(e.x,player.x+player.w));
+   const nearY=Math.max(player.y,Math.min(e.y,player.y+player.h));
+   const nx=(nearX-e.x)/58,ny=(nearY-e.y)/44;
+   hit=canDamage&&nx*nx+ny*ny<1;
+  }else{
+   hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
+  }
   if(hit&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&player.vy>80&&oldY+player.h<top+9){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt();
  });
  if(level===3){const boss=enemies.find(e=>e.type==='bossWasp'&&e.alive);if(boss&&player.x>boss.cx-155){player.x=boss.cx-155;player.vx=0;}}

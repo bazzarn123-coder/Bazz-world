@@ -90,16 +90,22 @@ function buildLevel(index){
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,world.sky[0]);g.addColorStop(.72,world.sky[1]);g.addColorStop(1,world.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const theme=level>>2;
  if(theme===0||theme===1||theme===5){ctx.fillStyle=world.accent;ctx.beginPath();ctx.arc(790,100,theme===5?30:38,0,Math.PI*2);ctx.fill()}
- if(theme===0){for(let i=0;i<7;i++){let x=i*175-camera*.18;ctx.fillStyle=i%2?'#69ad83':'#86c99a';ctx.beginPath();ctx.ellipse(x+100,GROUND+15,145,75,0,Math.PI,Math.PI*2);ctx.fill()}}
- if(theme===1){for(let i=0;i<5;i++){let x=i*250-camera*.2;ctx.fillStyle='#c98c4d';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+115,220+(i%2)*50);ctx.lineTo(x+245,GROUND);ctx.closePath();ctx.fill();ctx.fillStyle='#f5d18b';ctx.beginPath();ctx.moveTo(x+115,220+(i%2)*50);ctx.lineTo(x+145,GROUND);ctx.lineTo(x+245,GROUND);ctx.closePath();ctx.fill()}}
- if(theme===2){for(let i=0;i<6;i++){let x=i*210-camera*.2;ctx.fillStyle='#e9f8ff';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+100,210+(i%3)*35);ctx.lineTo(x+205,GROUND);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(x+100,210+(i%3)*35);ctx.lineTo(x+72,275+(i%3)*35);ctx.lineTo(x+126,260+(i%3)*35);ctx.closePath();ctx.fill()}}
- if(theme===3){for(let i=0;i<8;i++){let x=i*145-camera*.22;ctx.fillStyle=i%2?'#315e50':'#3c7257';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+70,205+(i%3)*25);ctx.lineTo(x+140,GROUND);ctx.fill()}}
- if(theme===4){for(let i=0;i<7;i++){let x=i*160-camera*.2;ctx.fillStyle='#313b78';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+80,190+(i%2)*45);ctx.lineTo(x+160,GROUND);ctx.fill();ctx.fillStyle='#70e8db';ctx.fillRect(x+74,275+(i%2)*45,10,60)}}
- if(theme===5){for(let i=0;i<8;i++){let x=i*155-camera*.2;ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.ellipse(x+80,330+(i%3)*35,100,28,0,0,Math.PI*2);ctx.fill()}}
- if(theme===6){for(let i=0;i<7;i++){let x=i*180-camera*.2;ctx.fillStyle='#704657';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+90,215+(i%2)*55);ctx.lineTo(x+180,GROUND);ctx.fill();ctx.fillStyle='#ffbd70';ctx.fillRect(x+80,285+(i%2)*55,18,55)}}
- if(theme===7){for(let i=0;i<6;i++){let x=i*210-camera*.2;ctx.fillStyle='#242f53';ctx.fillRect(x+20,260,150,210);ctx.fillStyle='#475475';ctx.fillRect(x+40,220,110,250);ctx.fillStyle='#ff777c';ctx.fillRect(x+88,320,18,70)}}
- for(let i=0;i<7;i++){let x=((i*230-camera*.15)%(W+300)+W+300)%(W+300)-100;ctx.fillStyle=theme===4?'#8be9dc':'#ffffffaa';ctx.beginPath();ctx.ellipse(x,65+(i*43)%120,38,13,0,0,Math.PI*2);ctx.fill()}
-}function drawPlatforms(){
+ // Distant silhouettes are specific to each biome, with a slow parallax drift.
+ if(theme===0){for(let i=0;i<8;i++){let x=i*175-camera*.16;ctx.fillStyle=i%2?'#69ad83':'#86c99a';ctx.beginPath();ctx.ellipse(x+100,GROUND+15,145,75,0,Math.PI,Math.PI*2);ctx.fill()}}
+ else if(theme===1){
+  for(let i=0;i<6;i++){let x=i*245-camera*.16,peak=205+(i%3)*32;ctx.fillStyle=i%2?'#d9a05e':'#c4874e';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+120,peak);ctx.lineTo(x+245,GROUND);ctx.closePath();ctx.fill();ctx.fillStyle='#f3d39a';ctx.beginPath();ctx.moveTo(x+120,peak);ctx.lineTo(x+151,GROUND);ctx.lineTo(x+245,GROUND);ctx.closePath();ctx.fill()}
+  // Distant saguaro silhouettes instead of woodland trees.
+  for(let i=0;i<9;i++){let x=i*190+45-camera*.23,y=GROUND-42-(i%3)*13;rect(x-5,y-45,10,48,'#8d9b56');rect(x-19,y-34,14,7,'#8d9b56');rect(x-19,y-43,7,16,'#8d9b56');rect(x+5,y-25,14,7,'#8d9b56');rect(x+12,y-36,7,18,'#8d9b56')}
+ }
+ else if(theme===2){for(let i=0;i<7;i++){let x=i*210-camera*.18,peak=205+(i%3)*35;ctx.fillStyle='#a9cbd8';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+100,peak);ctx.lineTo(x+205,GROUND);ctx.closePath();ctx.fill();ctx.fillStyle='#f4fcff';ctx.beginPath();ctx.moveTo(x+100,peak);ctx.lineTo(x+72,peak+65);ctx.lineTo(x+126,peak+53);ctx.closePath();ctx.fill()}}
+ else if(theme===3){for(let i=0;i<12;i++){let x=i*125-camera*.19,h=185+(i*37%90);ctx.fillStyle=i%2?'#315e50':'#3c7257';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+62,GROUND-h);ctx.lineTo(x+124,GROUND);ctx.closePath();ctx.fill();ctx.fillStyle='#527f5a';ctx.beginPath();ctx.arc(x+62,GROUND-h+12,35,0,Math.PI*2);ctx.fill()}}
+ else if(theme===4){for(let i=0;i<9;i++){let x=i*160-camera*.18;ctx.fillStyle='#313b78';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+80,190+(i%2)*45);ctx.lineTo(x+160,GROUND);ctx.fill();ctx.fillStyle='#70e8db';ctx.beginPath();ctx.moveTo(x+80,225);ctx.lineTo(x+65,GROUND);ctx.lineTo(x+95,GROUND);ctx.closePath();ctx.fill()}}
+ else if(theme===5){for(let i=0;i<10;i++){let x=i*150-camera*.18;ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.ellipse(x+75,320+(i%3)*35,105,29,0,0,Math.PI*2);ctx.ellipse(x+35,335+(i%3)*35,50,20,0,0,Math.PI*2);ctx.fill()}}
+ else if(theme===6){for(let i=0;i<8;i++){let x=i*180-camera*.18,peak=205+(i%2)*55;ctx.fillStyle='#704657';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+90,peak);ctx.lineTo(x+180,GROUND);ctx.fill();ctx.fillStyle='#ffbd70';ctx.beginPath();ctx.moveTo(x+90,peak);ctx.lineTo(x+78,peak+43);ctx.lineTo(x+105,peak+35);ctx.closePath();ctx.fill()}}
+ else{for(let i=0;i<8;i++){let x=i*210-camera*.18;ctx.fillStyle='#242f53';ctx.fillRect(x+20,260,150,210);ctx.fillStyle='#475475';ctx.fillRect(x+40,220,110,250);ctx.fillStyle='#202a49';ctx.fillRect(x+65,285,60,185);ctx.fillStyle='#ff777c';ctx.fillRect(x+88,320,18,70)}}
+ if(theme!==1){for(let i=0;i<7;i++){let x=((i*230-camera*.13)%(W+300)+W+300)%(W+300)-100;ctx.fillStyle=theme===4?'#8be9dc':'#ffffffaa';ctx.beginPath();ctx.ellipse(x,65+(i*43)%120,38,13,0,0,Math.PI*2);ctx.fill()}}
+}
+function drawPlatforms(){
  const theme=level>>2;
  platforms.forEach(([x,y,w,h])=>{let sx=x-camera;if(sx+w< -20||sx>W+20)return;
  const base=world.soil,top=world.ground;
@@ -118,18 +124,60 @@ function buildLevel(index){
  });
 }function drawScenery(){
  const theme=level>>2;
- for(let i=0;i<28;i++){
-  let wx=i*255+80,sx=wx-camera*.72;if(sx< -70||sx>W+70)continue;
-  if(theme===0||theme===3){rect(sx-5,GROUND-58,10,58,'#80533a');ctx.fillStyle=theme===3?'#285c49':'#3b9b55';ctx.beginPath();ctx.arc(sx,GROUND-69,theme===3?35:27,0,Math.PI*2);ctx.arc(sx-19,GROUND-52,19,0,Math.PI*2);ctx.arc(sx+20,GROUND-52,20,0,Math.PI*2);ctx.fill();if(theme===0){ctx.fillStyle='#ffdc65';ctx.beginPath();ctx.arc(sx-12,GROUND-73,5,0,Math.PI*2);ctx.fill()}}
-  else if(theme===1){rect(sx-4,GROUND-47,8,47,'#397c55');rounded(sx-16,GROUND-73,32,30,10,'#3f9b57');rect(sx-21,GROUND-48,42,8,'#3f9b57');rect(sx-5,GROUND-82,10,10,'#f4c66f')}
-  else if(theme===2){rect(sx-5,GROUND-60,10,60,'#6e8797');ctx.fillStyle='#eafaff';ctx.beginPath();ctx.moveTo(sx-38,GROUND-42);ctx.lineTo(sx,GROUND-105);ctx.lineTo(sx+38,GROUND-42);ctx.closePath();ctx.fill()}
-  else if(theme===4){rect(sx-3,GROUND-85,6,85,'#547b8d');for(let k=0;k<3;k++){ctx.fillStyle=k%2?'#78eadc':'#a5fff0';ctx.beginPath();ctx.moveTo(sx,GROUND-110+k*22);ctx.lineTo(sx-22,GROUND-68+k*22);ctx.lineTo(sx+19,GROUND-68+k*22);ctx.closePath();ctx.fill()}}
-  else if(theme===5){ctx.fillStyle='#ffffff';ctx.beginPath();ctx.ellipse(sx,GROUND-30,34,19,0,0,Math.PI*2);ctx.ellipse(sx-18,GROUND-25,22,15,0,0,Math.PI*2);ctx.ellipse(sx+18,GROUND-25,22,15,0,0,Math.PI*2);ctx.fill()}
-  else if(theme===6){rect(sx-4,GROUND-65,8,65,'#67404a');ctx.fillStyle='#b65a45';ctx.beginPath();ctx.moveTo(sx-34,GROUND-50);ctx.lineTo(sx,GROUND-110);ctx.lineTo(sx+34,GROUND-50);ctx.closePath();ctx.fill();ctx.fillStyle='#ffb45f';ctx.fillRect(sx-5,GROUND-47,10,25)}
-  else{rect(sx-30,GROUND-100,60,100,'#303a59');rect(sx-38,GROUND-112,76,15,'#69748e');rect(sx-12,GROUND-66,24,66,'#171f39');rect(sx-4,GROUND-91,8,8,'#ff777c')}
+ // Repeating props use deterministic size and spacing so every stage has a composed, distinct backdrop.
+ for(let i=0;i<34;i++){
+  const wx=i*215+55,sx=wx-camera*.72;if(sx< -95||sx>W+95)continue;
+  const scale=.72+(i*17%5)*.13,ground=GROUND;
+  ctx.save();ctx.translate(sx,ground);ctx.scale(scale,scale);
+  if(theme===0){
+   // Meadows: rounded leafy trees, flowering shrubs and occasional fence posts.
+   rect(-5,-61,10,61,'#80533a');ctx.fillStyle=i%2?'#329653':'#3b9b55';ctx.beginPath();ctx.arc(0,-76,30,0,Math.PI*2);ctx.arc(-22,-59,21,0,Math.PI*2);ctx.arc(22,-59,22,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#ffdc65';for(let k=0;k<3;k++){ctx.beginPath();ctx.arc(-15+k*14,-77+(k%2)*12,4,0,Math.PI*2);ctx.fill()}
+  }else if(theme===1){
+   // Desert: unmistakable saguaro cacti, dry scrub and sun-bleached rock; no trees.
+   rect(-5,-67,10,67,'#66894d');rect(-22,-45,17,7,'#66894d');rect(-22,-57,7,19,'#66894d');rect(5,-35,18,7,'#66894d');rect(16,-49,7,21,'#66894d');
+   rect(-2,-63,2,58,'#9fba70');ctx.fillStyle=i%3?'#ad8651':'#c19a62';ctx.beginPath();ctx.ellipse(34,-8,19,7,-.15,0,Math.PI*2);ctx.fill();
+   if(i%3===0){ctx.fillStyle='#e7b66f';ctx.beginPath();ctx.arc(-35,-7,12,Math.PI,Math.PI*2);ctx.fill();rect(-47,-7,24,7,'#b98751')}
+  }else if(theme===2){
+   // Frost: snow-loaded firs and icy boulders.
+   rect(-4,-57,8,57,'#718a9a');ctx.fillStyle='#477e91';for(let k=0;k<3;k++){ctx.beginPath();ctx.moveTo(0,-112+k*25);ctx.lineTo(-31,-52+k*19);ctx.lineTo(31,-52+k*19);ctx.closePath();ctx.fill();ctx.fillStyle='#f2fcff';ctx.beginPath();ctx.moveTo(0,-112+k*25);ctx.lineTo(-20,-73+k*19);ctx.lineTo(0,-80+k*19);ctx.lineTo(18,-73+k*19);ctx.closePath();ctx.fill();ctx.fillStyle='#477e91'}
+   ctx.fillStyle='#d8f3f8';ctx.beginPath();ctx.ellipse(38,-8,23,9,0,0,Math.PI*2);ctx.fill();
+  }else if(theme===3){
+   // Whispering Woods: tall trunks, layered broad canopies, hanging vines and fern clusters.
+   rect(-7,-105,14,105,'#604b37');rect(-4,-95,4,37,'#98704b');ctx.strokeStyle='#604b37';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(0,-73);ctx.lineTo(-29,-101);ctx.moveTo(2,-80);ctx.lineTo(30,-111);ctx.stroke();
+   for(let k=0;k<5;k++){ctx.fillStyle=['#285b43','#34734b','#438653','#55965a','#2e6848'][(i+k)%5];ctx.beginPath();ctx.arc(-24+k*12,-116-(k%2)*12,27,0,Math.PI*2);ctx.fill()}
+   ctx.strokeStyle='#a6bd72';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(25,-105);ctx.quadraticCurveTo(40,-75,32,-55);ctx.stroke();
+   ctx.fillStyle='#4d985b';for(let k=0;k<3;k++){ctx.beginPath();ctx.ellipse(-30+k*9,-12,7,18,-.5,0,Math.PI*2);ctx.fill()}
+  }else if(theme===4){
+   // Caverns: crystal clusters and glowing mineral spires.
+   for(let k=0;k<3;k++){ctx.fillStyle=k%2?'#6ce5db':'#a2fff0';ctx.beginPath();ctx.moveTo(-20+k*19,0);ctx.lineTo(-13+k*19,-54-(k%2)*35);ctx.lineTo(-3+k*19,0);ctx.closePath();ctx.fill();ctx.fillStyle='#e0fffa';ctx.fillRect(-13+k*19,-43-(k%2)*35,3,20)}
+   ctx.fillStyle='#4c5a8b';ctx.beginPath();ctx.ellipse(34,-8,22,10,0,0,Math.PI*2);ctx.fill();
+  }else if(theme===5){
+   // Cloud islands: floating flowers, soft cloud shrubs and wind-bent sky plants.
+   ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(0,-20,35,19,0,0,Math.PI*2);ctx.ellipse(-22,-12,22,14,0,0,Math.PI*2);ctx.ellipse(23,-12,23,14,0,0,Math.PI*2);ctx.fill();
+   ctx.strokeStyle='#6caa9d';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(0,-28);ctx.quadraticCurveTo(12,-58,25,-68);ctx.stroke();ctx.fillStyle='#ffdf7c';ctx.beginPath();ctx.arc(26,-69,7,0,Math.PI*2);ctx.fill();
+  }else if(theme===6){
+   // Emberfall: scorched stumps, volcanic rock and small glowing lava vents.
+   rect(-5,-57,10,57,'#59404a');ctx.fillStyle='#70464a';ctx.beginPath();ctx.moveTo(-25,-8);ctx.lineTo(-20,-42);ctx.lineTo(-7,-32);ctx.lineTo(0,-51);ctx.lineTo(13,-30);ctx.lineTo(25,-8);ctx.closePath();ctx.fill();
+   ctx.fillStyle='#ffb45f';ctx.beginPath();ctx.ellipse(0,-5,15,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ffdf82';ctx.fillRect(-3,-13,6,8);
+  }else{
+   // Citadel: ruined towers, battlements, banners and narrow lit windows.
+   rect(-27,-92,54,92,'#303a59');rect(-34,-105,68,14,'#69748e');rect(-18,-119,12,15,'#46516f');rect(8,-119,12,15,'#46516f');rect(-7,-54,14,54,'#171f39');rect(-3,-82,6,12,'#ff777c');
+   ctx.fillStyle='#aab4d0';ctx.fillRect(-39,-8,78,8);
+  }
+  ctx.restore();
  }
- for(let i=0;i<90;i++){let sx=(i*109-camera*.95)%(W+60);if(sx<0)sx+=W+60;rect(sx,GROUND-7,3,7,theme===1?'#d5a653':theme===2?'#e6f9ff':theme===4?'#76e8db':theme===6?'#d87550':'#6aa95c');if(i%3===0)rect(sx-2,GROUND-10,7,4,world.accent)}
-}function drawGem(g){
+ // Small ground-level accents vary by biome; desert gets pebbles and dry tufts, not flowers or grass.
+ for(let i=0;i<110;i++){let sx=(i*97-camera*.94)%(W+70);if(sx<0)sx+=W+70;
+  if(theme===1){rect(sx,GROUND-5,5,3,'#c49a60');if(i%5===0)rect(sx+3,GROUND-9,3,4,'#9e9a59')}
+  else if(theme===2){rect(sx,GROUND-6,4,6,'#e6f9ff')}
+  else if(theme===4){rect(sx,GROUND-9,3,9,'#76e8db')}
+  else if(theme===6){rect(sx,GROUND-5,5,3,'#d87550');if(i%7===0)rect(sx+3,GROUND-10,3,5,'#ffb45f')}
+  else if(theme===7){rect(sx,GROUND-6,4,6,'#7b87a5')}
+  else{rect(sx,GROUND-7,3,7,theme===3?'#4c8750':'#6aa95c');if(i%3===0)rect(sx-2,GROUND-10,7,4,world.accent)}
+ }
+}
+function drawGem(g){
  const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob,spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
  ctx.save();ctx.translate(x,y);ctx.scale(spin,1);
  ctx.fillStyle='#a75a24';ctx.beginPath();ctx.arc(0,1,13,0,Math.PI*2);ctx.fill();

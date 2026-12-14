@@ -218,3 +218,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `05d5c5d5b71a84903ac3e053b22e9bf6395b2402`.
 - GitHub Pages deployment status: not yet confirmed at the time of this entry. Do not ask the user to test the live site until the Actions deployment succeeds.
 - Reversibility: this is isolated to the level-0 branch and can be reverted by reverting the game code commit. The old image-contour collision code has been removed and must not be restored as part of further tuning.
+
+
+## World 1-1 background scale correction — 14 December 2026
+
+- User reported the new meadow background was far too large vertically/zoomed in, with BAZ correctly positioned on the ground but visually appearing partway up the first tree.
+- Updated the World 1-1 background renderer to calculate scale from the source image's natural height and fit it to the 540px game viewport. Horizontal panorama tiling is retained so the scenery continues across the level.
+- No player coordinates, ground height, platform positions/colliders, goal position, or other-level code was changed in this correction.
+- JavaScript syntax check passed. Code commit: `7b653fbd79a4194bf76027690dc5ef9ccbed5eaf`.
+- Deployment status must be checked before asking the user to retest.

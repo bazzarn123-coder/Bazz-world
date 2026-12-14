@@ -23,7 +23,9 @@ const bullets=[],keys={};
 const bazSprite=new Image();bazSprite.src='Bazz.png';
 const meadowBackground=new Image();meadowBackground.src=encodeURI('world 1.1.jpg');
 // Walkable surface profile follows the grass ledges and steps painted into the World 1-1 panorama.
-const meadowProfile=[[0,390],[110,390],[190,420],[285,465],[620,465],[690,425],[735,390],[815,390],[875,465],[960,465],[1010,430],[1065,430],[1115,450],[1170,465],[1315,465],[1380,390],[1465,390],[1535,465],[1650,465],[1705,430],[1790,430],[1850,465],[2048,465]];
+// Surface heights use the panorama's own pixel coordinates (the image is 2048x256).
+// The previous values were offset 255px too low, placing BAZ beneath the painted ground.
+const meadowProfile=[[0,135],[110,135],[190,165],[285,210],[620,210],[690,170],[735,135],[815,135],[875,210],[960,210],[1010,175],[1065,175],[1115,195],[1170,210],[1315,210],[1380,135],[1465,135],[1535,210],[1650,210],[1705,175],[1790,175],[1850,210],[2048,210]];
 function meadowSurfaceAt(x){const tile=Math.floor(x/2048),local=x-tile*2048;for(let i=1;i<meadowProfile.length;i++){const a=meadowProfile[i-1],b=meadowProfile[i];if(local<=b[0]){const t=(local-a[0])/Math.max(1,b[0]-a[0]);return a[1]+(b[1]-a[1])*t}}return 465;}
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],goal={x:6000,y:180},decor=[];

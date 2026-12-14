@@ -40,10 +40,37 @@ function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y
 function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r)}else{const rr=Math.min(r,w/2,h/2);ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath()}ctx.fill()}
 function placeFirepowerPickups(index,len){
  powerups=[];
- if(index===3){const bossX=len-430;powerups.push({x:bossX-340,y:GROUND-30,taken:false},{x:650+Math.random()*Math.max(1,bossX-1450),y:GROUND-30,taken:false});return;}
- if(index<=2){const min=650,max=len-750,first=min+Math.random()*(max-min);let second=min+Math.random()*(max-min);if(Math.abs(second-first)<700)second=second+700<max?second+700:Math.max(min,second-700);powerups.push({x:first,y:GROUND-30,taken:false},{x:second,y:GROUND-30,taken:false});return;}
+ if(index<=3){
+  const candidates=platforms.slice(1).filter(p=>p[1]<=GROUND-65&&p[2]>=100&&p[0]>350&&p[0]+p[2]<len-250);
+  if(index===3){
+   const bossX=len-430;
+   const fixed=candidates.reduce((best,p)=>!best||Math.abs(p[0]+p[2]/2-(bossX-400))<Math.abs(best[0]+best[2]/2-(bossX-400))?p:best,null);
+   if(fixed)powerups.push({x:fixed[0]+fixed[2]/2,y:fixed[1]-26,taken:false,platformX:fixed[0]});
+  }
+  const pool=candidates.filter(p=>!powerups.some(q=>q.platformX===p[0]));
+  while(powerups.length<2&&pool.length){
+   const pick=Math.floor(Math.random()*pool.length),p=pool.splice(pick,1)[0];
+   powerups.push({x:p[0]+p[2]/2,y:p[1]-26,taken:false,platformX:p[0]});
+  }
+  return;
+ }
  const candidates=platforms.filter(p=>p[0]>450&&p[2]>=125&&p[0]+p[2]<len-400);
  for(let n=0;n<2;n++){const pool=candidates.filter(p=>!powerups.some(q=>q.platformX===p[0]));const p=pool[Math.floor(Math.random()*pool.length)]||platforms[platforms.length-1];const x=p[0]+Math.min(p[2]-26,Math.max(26,p[2]*(.25+Math.random()*.5)));powerups.push({x,y:p[1]-30,taken:false,platformX:p[0]});}
+}
+function addMeadowUpperPlatforms(index){
+ const bases=platforms.slice(1);
+ bases.forEach((p,i)=>{
+  if(i%3!==1)return;
+  const width=112,x=p[0]+(i%2?Math.max(10,p[2]-width-10):10);
+  const y=Math.max(278,p[1]-82-(i%2?8:0));
+  platforms.push([x,y,width,18]);
+  gems.push({x:x+width/2,y:y-34,taken:false});
+ });
+ if(index===3){
+  const bossX=levels[index].length-430,x=bossX-460,y=GROUND-118;
+  platforms.push([x,y,120,18]);
+  gems.push({x:x+60,y:y-34,taken:false});
+ }
 }
 function buildLevel(index){
  level=index;const info=levels[index];world=worlds[info.world];const len=info.length;
@@ -58,6 +85,7 @@ function buildLevel(index){
    [4620,374,180,18],[5120,394,190,18],[5600,370,170,18]];
   gems=[];enemies=[];decor=[];tinyWasps=[];
   for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
+  addMeadowUpperPlatforms(index);
   // World 1-1 wildlife: seven ground patrols and three looping aerial wasps.
   const hedgehogXs=[690,1450,2220,3000,3780,4620,5420];
   hedgehogXs.forEach((x,i)=>enemies.push({type:'hedgehog',x,y:GROUND-3,min:x-105,max:x+105,v:i%2?-48:48,alive:true,phase:i*.7}));
@@ -78,6 +106,7 @@ function buildLevel(index){
    [4620,368,180,18],[5120,398,190,18],[5620,370,180,18]];
   gems=[];enemies=[];decor=[];tinyWasps=[];
   for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
+  addMeadowUpperPlatforms(index);
   const hedgehogPairs=[760,1760,2760,3820,4880,5860];
   hedgehogPairs.forEach((x,i)=>{
    const direction=i%2?-52:52;
@@ -104,6 +133,7 @@ function buildLevel(index){
    [7950,366,180,18]];
   gems=[];enemies=[];decor=[];tinyWasps=[];
   for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
+  addMeadowUpperPlatforms(index);
   const hedgehogXs=[830,1630,2450,3270,4100,4930,5760,6600,7420,8100];
   hedgehogXs.forEach((x,i)=>enemies.push({type:'hedgehog',x,y:GROUND-3,min:x-105,max:x+105,v:i%2?-48:48,alive:true,phase:i*.63}));
   [[1250,320,72,32],[2850,315,82,38],[4550,325,78,35],[6250,315,85,38],[7750,320,75,34]].forEach((p,i)=>
@@ -124,6 +154,7 @@ function buildLevel(index){
    [5720,394,190,18],[6160,368,185,18],[6600,398,190,18]];
   gems=[];enemies=[];decor=[];tinyWasps=[];
   for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
+  addMeadowUpperPlatforms(index);
   const hedgehogXs=[720,1320,1940,2560,3180,3800,4420,5040,5660,6280,6860];
   hedgehogXs.forEach((x,i)=>enemies.push({type:'hedgehog',x,y:GROUND-3,min:x-90,max:x+90,v:i%2?-58:58,alive:true,phase:i*.57}));
   [[1080,300,78,34],[1850,280,86,40],[2580,305,82,36],[3330,275,90,42],[4100,300,84,38],[4880,278,92,42],[5600,300,86,38],[6320,278,90,42],[6900,305,80,36]].forEach((p,i)=>
@@ -221,7 +252,7 @@ function drawPlatforms(){
  platforms.forEach(([x,y,w,h])=>{if(level<=3&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
  const base=world.soil,top=world.ground;
  rounded(sx,y,w,h,theme===7?1:4,base);
- if(theme===0||theme===3){rect(sx+2,y+11,w-4,h-11,base);for(let k=12;k<w-8;k+=34){rect(sx+k,y+24,18,5,'#704b39');rect(sx+k+4,y+31,10,4,'#c18a55')}}
+ if(theme===0||theme===3){rect(sx+2,y+11,w-4,h-11,base);if(level>3||theme===3){for(let k=12;k<w-8;k+=34){rect(sx+k,y+24,18,5,'#704b39');rect(sx+k+4,y+31,10,4,'#c18a55')}}}
  else if(theme===1){rect(sx+2,y+12,w-4,h-12,'#a97843');for(let k=8;k<w-12;k+=42){rect(sx+k,y+22,30,3,'#e4bd79');rect(sx+k+12,y+36,3,8,'#815b3c')}}
  else if(theme===2){rect(sx+2,y+10,w-4,h-10,'#789aaa');for(let k=10;k<w-8;k+=30){rect(sx+k,y+20,15,4,'#c6eff6');rect(sx+k+5,y+34,8,3,'#4c7185')}}
  else if(theme===4){rect(sx+2,y+10,w-4,h-10,'#41466e');for(let k=10;k<w-8;k+=32){rect(sx+k,y+18,13,4,'#74e5d5');rect(sx+k+5,y+30,5,10,'#2b365d')}}

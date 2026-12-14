@@ -13,11 +13,15 @@ footer{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;padding:15px 
 @media(hover:none){.touch-controls{display:flex}}
 @media (orientation:landscape) and (max-height:600px){body{padding:5px}#game-shell{width:min(100%,calc((100svh - 82px)*16/9))}.topbar{margin-bottom:5px;flex-direction:row;align-items:center}.brand-mark{width:30px;height:30px;font-size:18px;border-radius:9px}.brand strong{font-size:12px}.brand small{font-size:7px}.hud{gap:4px}.hud-item{padding:4px 6px;min-width:58px}.hud-label{font-size:7px;margin-bottom:1px}.hud-item strong{font-size:9px}#stage{width:100%;aspect-ratio:16/9;max-height:calc(100svh - 82px)}footer{padding:4px;font-size:7px;gap:9px}.touch-controls{bottom:7px;left:7px;right:7px}.panel{padding:18px 22px}.map-panel{width:96%;padding:10px 14px}.map-panel h2{margin:6px}.map-panel p{margin:0 0 6px}#level-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:45vh;gap:5px}.world-group{padding:6px}.world-group h3{font-size:8px}.level-buttons button{font-size:9px;padding:6px 2px}}
 
-/* Phone-friendly full-screen play mode */
-#stage:fullscreen,#stage.phone-fullscreen{position:fixed;inset:0;width:100vw;height:100dvh;max-height:none;aspect-ratio:auto;z-index:9999;border:0;border-radius:0;background:#10172b;}
-#stage:fullscreen canvas,#stage.phone-fullscreen canvas{width:100%;height:100%;object-fit:contain;}
-#stage:fullscreen .touch-controls,#stage.phone-fullscreen .touch-controls{bottom:max(14px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));}
-@media(max-width:700px){body{padding:6px}#game-shell{width:100%}#stage{width:100%;}#fullscreen-button{width:100%;}}
+/* Immersive play: the entire game shell fills the screen after either entry action. */
+#game-shell:fullscreen,#game-shell.phone-fullscreen{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;z-index:9999;display:flex;flex-direction:column;gap:0;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#10172b;overflow:hidden;}
+#game-shell:fullscreen .topbar,#game-shell.phone-fullscreen .topbar{flex:0 0 auto;margin:0 0 6px;gap:8px;}
+#game-shell:fullscreen #stage,#game-shell.phone-fullscreen #stage{flex:1 1 auto;width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:auto;border-radius:8px;}
+#game-shell:fullscreen #stage canvas,#game-shell.phone-fullscreen #stage canvas{width:100%;height:100%;object-fit:contain;}
+#game-shell:fullscreen footer,#game-shell.phone-fullscreen footer{flex:0 0 auto;padding:5px 4px;gap:12px;}
+#game-shell:fullscreen .touch-controls,#game-shell.phone-fullscreen .touch-controls{bottom:max(14px,env(safe-area-inset-bottom));left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));}
+@media(max-width:700px){body{padding:0}#game-shell{width:100%}#stage{width:100%;}}
+@media (orientation:landscape) and (max-height:600px){#game-shell:fullscreen .topbar,#game-shell.phone-fullscreen .topbar{flex-direction:row;align-items:center}.brand-mark{width:30px;height:30px;font-size:18px}.brand strong{font-size:12px}.brand small{font-size:7px}.hud{gap:4px}.hud-item{padding:4px 6px;min-width:58px}.hud-label{font-size:7px;margin-bottom:1px}.hud-item strong{font-size:9px}#game-shell:fullscreen footer,#game-shell.phone-fullscreen footer{font-size:7px;gap:9px}}
 
 
 /* Bright, chunky arcade-platformer presentation */

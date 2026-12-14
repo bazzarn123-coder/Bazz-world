@@ -72,6 +72,6 @@ All characters, names, level designs, art, audio, and story elements should rema
 - [Play guide](PLAY.md)
 - [Project conversation history](PROJECT_HISTORY.md)
 
-## Instructions for future development chats
+## Instructions for every future ChatGPT conversation
 
-**Before answering questions about BAZWORLD or making repository changes, read \`PROJECT_HISTORY.md\` in full.** Treat it as the project's persistent handover. Review relevant source files before editing, preserve working gameplay, and update the history after each meaningful milestone.
+**At the start of every new conversation about BAZWORLD, read `PROJECT_HISTORY.md` in full before replying, planning work, or changing any files.** It is the project's persistent handover and the source of truth for decisions, corrections, requested features, completed work, outstanding tasks, bugs, commits, and deployment status. Do not ask the user to repeat information already recorded there. Before editing, inspect the relevant current repository files; preserve working gameplay; and update `PROJECT_HISTORY.md` after each meaningful development session, including decisions and follow-up work. Keep this README instruction in place.

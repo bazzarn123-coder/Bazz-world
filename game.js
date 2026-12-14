@@ -24,7 +24,8 @@ const bazSprite=new Image();bazSprite.src='Bazz.png';
 const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 // W 1-1 uses the replacement panorama as scenery only. Its ground collision
 // is a fixed horizontal line; no image sampling or terrain-following is used.
-const MEADOW_BACKGROUND_SCALE=3.44;
+// Fit the panorama to the visible game height instead of magnifying it.
+const meadowBackgroundScale=()=>meadowBackground.naturalHeight?H/meadowBackground.naturalHeight:1;
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],goal={x:6000,y:180},decor=[];
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
@@ -105,7 +106,7 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
 }function drawBackground(){
- if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);ctx.drawImage(meadowBackground,0,0,iw,ih,-camera,0,iw*MEADOW_BACKGROUND_SCALE,ih*MEADOW_BACKGROUND_SCALE);return;}
+ if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight,scale=meadowBackgroundScale(),drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadowBackground,0,0,iw,ih,tile*drawW-camera,0,drawW,drawH);return;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,world.sky[0]);g.addColorStop(.72,world.sky[1]);g.addColorStop(1,world.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const theme=level>>2;
  if(theme===0||theme===1||theme===5){ctx.fillStyle=world.accent;ctx.beginPath();ctx.arc(790,100,theme===5?30:38,0,Math.PI*2);ctx.fill()}

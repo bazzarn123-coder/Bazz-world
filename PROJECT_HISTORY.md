@@ -533,3 +533,19 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `699fbdd290851da1f4a10a59615137623a1b691c`.
 - The preceding mobile movement-button workflow run 137 (`49407672161`) was cancelled by a subsequent push; it did not deploy. This new game commit and the following history commit require their own GitHub Actions verification. Do not describe either change as live until the latest history commit's `Deploy site` step succeeds.
 - Reversibility: revert the game commit to restore the prior meadow platform texture, single-height ledge layouts, and ground-level firepower placement. Changes are scoped to the first four levels plus their shared pickup-placement branch; later levels and controls are unchanged.
+
+
+## Automatic level progression with no advance button — 14 December 2026
+
+- User requested that reaching the end of a level should advance automatically, without requiring or displaying a NEXT LEVEL button. They plan to create a GIF transition between levels later.
+- Updated `game.js`:
+  - Kept the existing short finish/flag-grab sequence and LEVEL COMPLETE overlay.
+  - After the completion overlay appears, wait 1.6 seconds, then automatically call `startLevel(level+1)`. The overlay copy now indicates that the next level is loading.
+  - Preserve the existing unlock/save update before advancing. After level 8-4 (index 31), automatic progression loops to level 1-1, matching the previous PLAY AGAIN button behaviour.
+  - Reset the transition timer whenever a level starts, including retry and map selection.
+- Updated `index.html`: removed the manual NEXT LEVEL / PLAY AGAIN button from the completion panel and replaced it with a non-interactive NEXT LEVEL LOADING note.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser/gameplay/phone playtest has been performed.
+- Game commit: `fbdbe3381d9cd92f9dd86f525b98932d358893d2`; HTML commit: `7d30c498b9666c30828c95b2ee6e1b0dbf24b849`.
+- GitHub Pages deployment verification is pending; verify the latest history commit's Actions run and its `Deploy site` step before saying this is live.
+- GIF transition is intentionally not implemented; the 1.6-second completion overlay is a temporary transition point that can later be replaced or extended with the user's GIF.
+- Reversibility: revert the game and HTML commits to restore the manual advance button and click-to-advance behaviour. No level layouts, controls, collision, enemy logic, or gameplay physics were changed.

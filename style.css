@@ -54,3 +54,21 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-shell.phone-fullscreen .message{top:58px;max-width:80%;white-space:normal;text-align:center;}
 #game-shell.phone-fullscreen .touch-controls{bottom:max(12px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));}
 #game-shell:fullscreen{width:100vw;height:100vh;height:100dvh;max-width:none;}
+
+
+/* Portrait-orientation gate: after entering immersive mode, pause the view
+   behind a full-screen rotate prompt until the device is landscape. */
+#rotate-screen{display:none;}
+#rotate-screen .rotate-card{display:grid;justify-items:center;gap:18px;padding:30px 42px;border:4px solid #f7d36a;border-radius:12px;background:linear-gradient(180deg,#3978a3,#18314f);box-shadow:0 0 0 4px #6b452e,0 12px 0 #342a40;color:#fff;text-align:center;}
+#rotate-screen .rotate-symbol{font-size:64px;line-height:1;color:#ffe36e;transform:rotate(-45deg);text-shadow:3px 4px 0 #9b4d38;}
+#rotate-screen strong{font:900 20px 'DM Mono',monospace;letter-spacing:.14em;color:#ffe36e;}
+@media (orientation:portrait) and (max-width:900px){
+  #game-shell.phone-fullscreen #rotate-screen,
+  :fullscreen #game-shell #rotate-screen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:24px;background:#10172b;}
+  #game-shell.phone-fullscreen #stage,
+  :fullscreen #game-shell #stage{visibility:hidden;}
+  #game-shell.phone-fullscreen .topbar,
+  #game-shell.phone-fullscreen footer,
+  :fullscreen #game-shell .topbar,
+  :fullscreen #game-shell footer{visibility:hidden;}
+}

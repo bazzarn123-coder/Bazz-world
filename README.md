@@ -1,12 +1,12 @@
-# GAZWORLD
+# BAZWORLD
 
-**An adventure begins.**
+**The Lost Meadows — an original 2D platform adventure.**
 
-GAZWORLD is an original 3D platform-adventure prototype. Its visual identity, character, world layout, and collectible design are original project elements.
+BAZWORLD is a side-scrolling platform game prototype built around responsive movement, jumping, collectible gems, roaming enemies, and a level-ending flag. It takes inspiration from the broad 2D platform-adventure genre while using its own character design, world, mechanics, and visual identity.
 
 ## Play locally
 
-The game uses Three.js as an ES module from jsDelivr. Because browsers restrict ES modules opened directly from disk, run a local web server:
+The game uses plain HTML, CSS, and JavaScript. You can open `index.html` directly in a modern browser, or run a local server:
 
 ```bash
 python -m http.server 8000
@@ -16,31 +16,33 @@ Then open http://localhost:8000.
 
 ## Controls
 
-- **WASD / Arrow keys** — move
-- **Space** — jump
-- **Shift** — sprint
-- **R** — restart
+- **A / D** or **Left / Right arrows** — move
+- **Space**, **W**, or **Up arrow** — jump
+- **R** — restart the level
+- **Touch controls** — on-screen movement and jump buttons on supported mobile devices
 
 ## Current prototype
 
-- Third-person follow camera
-- 3D movement, jumping, sprinting, and platform collision
-- Eight floating sky shards to collect
-- Portal objective and completion screen
-- Responsive HUD and original GAZWORLD styling
+- 2D side-scrolling camera and original meadow environment
+- Custom-drawn hero character and animated gem collectibles
+- Platform jumping, gravity, and landing collisions
+- Roaming enemies that can be avoided or jumped on
+- Three lives, gem counter, and level completion objective
+- Keyboard and mobile touch controls
+- Start, win, and retry screens
 
 ## Next development milestones
 
-1. Replace placeholder geometry with a distinctive animated hero.
-2. Add enemy behaviours, hazards, checkpoints, and more varied platform challenges.
-3. Build multiple themed worlds with original art and sound.
-4. Add controller support, accessibility options, and save data.
-5. Profile and optimise performance across desktop and mobile.
+1. Add a second level with a distinct biome and new platform challenges.
+2. Add checkpoints, moving platforms, hidden areas, and secret rewards.
+3. Refine hero animation and add original sound effects and music.
+4. Add more enemy types, boss encounters, and a level map.
+5. Add saved progress, controller support, and accessibility options.
 
 ## Technology
 
-- Three.js
-- JavaScript ES modules
-- HTML and CSS
+- HTML5 Canvas
+- JavaScript
+- CSS
 
-All characters, names, level designs, art, audio, and story elements should remain original. GAZWORLD is inspired by the broad platform-adventure genre, not a recreation of any existing game.
+All characters, names, level designs, art, audio, and story elements should remain original. BAZWORLD is an original project inspired by the broad side-scrolling platform genre, not a recreation of an existing game.

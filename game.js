@@ -107,7 +107,28 @@ fullscreenButton.addEventListener('click',async()=>{
  stage.classList.add('phone-fullscreen');fullscreenButton.textContent='EXIT FULL SCREEN';
 });
 document.addEventListener('fullscreenchange',()=>{fullscreenButton.textContent=document.fullscreenElement?'EXIT FULL SCREEN':'FULL SCREEN PLAY'});
-document.addEventListener('click',e=>{const button=e.target.closest('#start-button');if(!button)return;e.preventDefault();startLevel(0)},true);
+const startButton=document.querySelector('#start-button');
+let lastTouchStart=0;
+function activateStart(e){
+ if(e)e.preventDefault();
+ try{startLevel(0)}
+ catch(error){
+  console.error('BAZWORLD could not start:',error);
+  const note=document.querySelector('#message');
+  note.textContent='The level could not start: '+(error&&error.message?error.message:'unknown error');
+  note.style.pointerEvents='auto';
+ }
+}
+startButton.addEventListener('click',e=>{
+ if(performance.now()-lastTouchStart<700)return;
+ activateStart(e);
+});
+startButton.addEventListener('pointerup',e=>{
+ if(e.pointerType==='touch'){
+  lastTouchStart=performance.now();
+  activateStart(e);
+ }
+});
 document.querySelector('#next-button').addEventListener('click',()=>startLevel(level===31?0:level+1));
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);
 document.querySelector('#map-button').addEventListener('click',showMap);

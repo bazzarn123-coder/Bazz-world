@@ -520,3 +520,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: game `54db51d931856d45ee4d28e90815ba71f6af1b19`; HTML `c3f1d207082d396470f25ec6a13380b5308fb320`; CSS `9cf7861dda3c66ebec1066097cccaf2c1f372b81`.
 - GitHub Pages deployment is pending verification for the latest history commit. Do not describe this control revision as live until its Actions `Deploy site` step succeeds.
 - Reversibility: revert these HTML/CSS commits to restore the joystick appearance; reverting the game commit restores the joystick-specific steering handlers. The jump-buffer logic is retained independently.
+
+
+## World 1-1 through 1-4 platform detail and tiered routes — 14 December 2026
+
+- User asked to remove the repeated dot-like marks beneath the raised platforms in all four Lost Meadows stages, and to introduce multi-height platform routes that require landing and jumping again to reach higher gems or firepower.
+- Updated `game.js`:
+  - Suppressed the repeated brown/tan inset platform marks for the meadow levels 1-1 through 1-4. Platform tops, collision surfaces, base ground, and other biome platform textures remain unchanged.
+  - Added staggered upper ledges to each of the four meadow stages, with additional gems placed above those ledges. The upper ledges sit above existing platforms so the player can land, then jump again to reach the next height.
+  - Changed the two firepower pickups in levels 1-1 through 1-3 to spawn on separate elevated ledges. In level 1-4, one pickup is placed on the elevated ledge nearest the Wasp Queen approach; the second is randomized among the other elevated ledges. Other 28 levels' pickup placement is unchanged.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser, gameplay, or physical-phone playtest has been performed; verify ledge reachability, collision/landing, gem collection, and both pickup positions in each of the four stages.
+- Game commit: `699fbdd290851da1f4a10a59615137623a1b691c`.
+- The preceding mobile movement-button workflow run 137 (`49407672161`) was cancelled by a subsequent push; it did not deploy. This new game commit and the following history commit require their own GitHub Actions verification. Do not describe either change as live until the latest history commit's `Deploy site` step succeeds.
+- Reversibility: revert the game commit to restore the prior meadow platform texture, single-height ledge layouts, and ground-level firepower placement. Changes are scoped to the first four levels plus their shared pickup-placement branch; later levels and controls are unchanged.

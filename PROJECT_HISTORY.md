@@ -549,3 +549,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - GitHub Pages deployment verification is pending; verify the latest history commit's Actions run and its `Deploy site` step before saying this is live.
 - GIF transition is intentionally not implemented; the 1.6-second completion overlay is a temporary transition point that can later be replaced or extended with the user's GIF.
 - Reversibility: revert the game and HTML commits to restore the manual advance button and click-to-advance behaviour. No level layouts, controls, collision, enemy logic, or gameplay physics were changed.
+
+
+## Automatic progression startup fix — 14 December 2026
+
+- After the automatic-progression deployment, source inspection found a leftover click listener for the removed `#next-button`. Because the element no longer exists, registering the listener would throw during startup and prevent the game script from initializing.
+- Removed the obsolete listener from `game.js`. Automatic progression remains driven by the completion timer; no manual advance button is required.
+- Validated the full updated JavaScript with `new Function(game.js)` and confirmed no `#next-button` references remain.
+- Game fix commit: `a3ccedd5c0a4f2d86539e541fc2e897f14180261`.
+- No browser or phone playtest has been performed. GitHub Pages deployment for this correction must be verified before calling the fixed version live.
+- Reversibility: revert the game fix commit to restore the obsolete listener (not recommended); the intended automatic progression implementation is otherwise unchanged.

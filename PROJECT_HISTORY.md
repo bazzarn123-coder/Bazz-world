@@ -68,11 +68,11 @@ Then open http://localhost:8000 in a browser. Opening `index.html` directly may 
 
 ## Publishing status
 
-A public, verified playable web URL has **not yet been confirmed**. Added `.github/workflows/deploy-pages.yml` to deploy the repository root to GitHub Pages on pushes to `main` and on manual workflow dispatch. The initial commit did not yet show a workflow run, so deployment still needs to be confirmed in the Actions tab / Pages settings. The intended GitHub Pages address is:
+GitHub Pages is enabled and the deployment workflow completed successfully. The public game URL is:
 
 https://bazzarn123-coder.github.io/Bazz-world/
 
-Do not claim this address is live until GitHub Pages has been enabled and the deployed site has been checked. The repository's GitHub Pages settings may need to be configured to deploy from the `main` branch and the repository root (or via GitHub Actions).
+The workflow in `.github/workflows/deploy-pages.yml` deploys the repository root on pushes to `main` and manual dispatch. The successful deployment was verified in GitHub Actions; browser rendering should still be checked on target devices.
 
 ## Next priorities
 

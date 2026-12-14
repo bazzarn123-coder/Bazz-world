@@ -332,3 +332,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `7dc5e99c68ea4e7114cff1c847b17006e9902189`.
 - GitHub Pages workflow run 96 (ID `49370402303`) was queued immediately after the game commit. Deployment is not yet confirmed. Verify the latest Actions run succeeds before asking the user to test the live level.
 - Reversibility: the W1.2 layout, background selection, enemy placements, and spawn/finish adjustments are isolated to level index 1. The shared typed-enemy handling is additive; generic untyped enemy behaviour is preserved. Revert the game commit to remove this pass. No image assets, HTML, CSS, or other level layouts were changed.
+
+
+## World 1-2 vertical camera correction — 14 December 2026
+
+- User reported that BAZ appeared not to rise when jumping in World 1-2, while the platforms and level scenery moved down.
+- Inspected the shared update and render path. Root cause: vertical camera tracking was enabled for every level except index 0. As BAZ jumped upward, `cameraY` followed him, translating the entire platform/enemy/goal layer down on screen and largely cancelling his visible upward movement. The W1.2 background was drawn outside that translated layer, making the relative motion especially noticeable.
+- Changed the vertical camera rule so both World 1-1 (index 0) and World 1-2 (index 1) keep `cameraY=0`. BAZ now visibly rises against a stationary background and platforms during a jump. Vertical camera tracking remains unchanged for levels 1-3 through 8-4.
+- Only `game.js` changed for the fix; platform positions, collision, hedgehogs, wasps, background artwork, and all other levels' generation are unchanged.
+- JavaScript syntax validation passed using `new Function(updatedGameJs)` before commit. No browser/device playtest was performed in this session.
+- Game code commit: `64d4555850f8d20645e59954d411bccd6fe0e196`.
+- GitHub Pages deployment status: pending verification. Do not treat the fix as live until the new Actions run completes successfully.
+- Reversibility: revert this single camera-rule change to restore vertical tracking in World 1-2; later levels retain their prior camera behavior.

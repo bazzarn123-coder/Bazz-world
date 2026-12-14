@@ -34,13 +34,20 @@ const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 // Fit the panorama to the visible game height instead of magnifying it.
 const meadowBackgroundScale=()=>meadowBackground.naturalHeight?H/meadowBackground.naturalHeight:1;
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
-let platforms=[],gems=[],enemies=[],goal={x:6000,y:180},decor=[];
+let platforms=[],gems=[],enemies=[],powerups=[],hasFirepower=false,goal={x:6000,y:180},decor=[];
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r)}else{const rr=Math.min(r,w/2,h/2);ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath()}ctx.fill()}
+function placeFirepowerPickups(index,len){
+ powerups=[];
+ if(index===3){const bossX=len-430;powerups.push({x:bossX-340,y:GROUND-30,taken:false},{x:650+Math.random()*Math.max(1,bossX-1450),y:GROUND-30,taken:false});return;}
+ if(index<=2){const min=650,max=len-750,first=min+Math.random()*(max-min);let second=min+Math.random()*(max-min);if(Math.abs(second-first)<700)second=second+700<max?second+700:Math.max(min,second-700);powerups.push({x:first,y:GROUND-30,taken:false},{x:second,y:GROUND-30,taken:false});return;}
+ const candidates=platforms.filter(p=>p[0]>450&&p[2]>=125&&p[0]+p[2]<len-400);
+ for(let n=0;n<2;n++){const pool=candidates.filter(p=>!powerups.some(q=>q.platformX===p[0]));const p=pool[Math.floor(Math.random()*pool.length)]||platforms[platforms.length-1];const x=p[0]+Math.min(p[2]-26,Math.max(26,p[2]*(.25+Math.random()*.5)));powerups.push({x,y:p[1]-30,taken:false,platformX:p[0]});}
+}
 function buildLevel(index){
  level=index;const info=levels[index];world=worlds[info.world];const len=info.length;
- platforms=[[0,GROUND,560,90]];gems=[];enemies=[];decor=[];
+ platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];
  if(index===0){
   // Test layout: one uninterrupted flat floor plus simple, separate meadow ledges.
   // The first pass is deliberately adjustable after the user's playtest.
@@ -57,7 +64,7 @@ function buildLevel(index){
   const waspHomes=[{x:1250,y:265,r:92,a:48},{x:3050,y:225,r:108,a:58},{x:4860,y:275,r:96,a:52}];
   waspHomes.forEach((p,i)=>enemies.push({type:'wasp',x:p.x,y:p.y,cx:p.x,cy:p.y,r:p.r,a:p.a,phase:i*2.1,alive:true}));
   waspHomes.forEach((p,i)=>{for(let j=0;j<3;j++)tinyWasps.push({cx:p.x,cy:p.y,phase:i*2.1+j*2.094,r:30+j*8,a:13+j*4,size:17+(j%2)*3})});
-  goal={x:len-150,y:GROUND-142};camera=0;cameraY=0;score=0;bullets.length=0;
+  goal={x:len-150,y:GROUND-142};placeFirepowerPickups(index,len);camera=0;cameraY=0;score=0;bullets.length=0;
   scoreEl.textContent='0 / '+gems.length;
   document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-1';document.querySelector('#level-name').textContent='The Long Meadow';return;
  }
@@ -81,7 +88,7 @@ function buildLevel(index){
   [[1315,350,58,25],[3225,352,62,27],[5215,350,58,25]].forEach((p,i)=>
    enemies.push({type:'wasp',x:p[0],y:p[1],cx:p[0],cy:p[1],r:p[2],a:p[3],phase:i*1.9,alive:true})
   );
-  goal={x:len-150,y:GROUND-142};camera=0;cameraY=0;score=0;bullets.length=0;
+  goal={x:len-150,y:GROUND-142};placeFirepowerPickups(index,len);camera=0;cameraY=0;score=0;bullets.length=0;
   scoreEl.textContent='0 / '+gems.length;
   document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-2';document.querySelector('#level-name').textContent='Daisy Run';return;
  }
@@ -102,7 +109,7 @@ function buildLevel(index){
   [[1250,320,72,32],[2850,315,82,38],[4550,325,78,35],[6250,315,85,38],[7750,320,75,34]].forEach((p,i)=>
    enemies.push({type:'wasp',x:p[0],y:p[1],cx:p[0],cy:p[1],r:p[2],a:p[3],phase:i*1.55,alive:true})
   );
-  goal={x:len-150,y:GROUND-142};camera=0;cameraY=0;score=0;bullets.length=0;
+  goal={x:len-150,y:GROUND-142};placeFirepowerPickups(index,len);camera=0;cameraY=0;score=0;bullets.length=0;
   scoreEl.textContent='0 / '+gems.length;
   document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-3';document.querySelector('#level-name').textContent='Old Mill Crossing';return;
  }
@@ -123,8 +130,8 @@ function buildLevel(index){
    enemies.push({type:'wasp',x:p[0],y:p[1],cx:p[0],cy:p[1],r:p[2],a:p[3],phase:i*1.27,alive:true})
   );
   const bossX=len-430;
-  enemies.push({type:'bossWasp',x:bossX,y:405,cx:bossX,cy:405,r:58,a:25,phase:0,hp:12,maxHp:12,alive:true});
-  goal={x:len-120,y:GROUND-142};camera=0;cameraY=0;score=0;bullets.length=0;
+  enemies.push({type:'bossWasp',x:bossX,y:350,cx:bossX,cy:350,r:58,a:25,phase:0,hp:12,maxHp:12,alive:true,attackState:'patrol',attackClock:1.8,attackTimer:0,tilt:0});
+  goal={x:len-120,y:GROUND-142};placeFirepowerPickups(index,len);camera=0;cameraY=0;score=0;bullets.length=0;
   scoreEl.textContent='0 / '+gems.length;
   document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-4';document.querySelector('#level-name').textContent='The Wasp Queen';return;
  }
@@ -185,6 +192,7 @@ function buildLevel(index){
  document.querySelector('#world-label').textContent=String(info.world+1).padStart(2,'0')+' — '+world.short;
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
+ placeFirepowerPickups(index,len);
 }function drawBackground(){
  if(level===3&&meadow4Background.complete&&meadow4Background.naturalWidth){const iw=meadow4Background.naturalWidth,ih=meadow4Background.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadow4Background,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);return;}
  if(level===2&&meadow3Background.complete&&meadow3Background.naturalWidth){const iw=meadow3Background.naturalWidth,ih=meadow3Background.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadow3Background,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);return;}
@@ -281,6 +289,12 @@ function drawPlatforms(){
   else{rect(sx,GROUND-7,3,7,theme===3?'#4c8750':'#6aa95c');if(i%3===0)rect(sx-2,GROUND-10,7,4,world.accent)}
  }
 }
+function drawFirepowerPickup(p){
+ const bob=Math.sin(elapsed*5+p.x)*4,x=p.x-camera,y=p.y+bob;ctx.save();ctx.translate(x,y);
+ ctx.globalAlpha=.28;ctx.fillStyle='#fff16b';ctx.beginPath();ctx.arc(0,0,24,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+ ctx.fillStyle='#f4a52e';ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff4a5';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,11,0,Math.PI*2);ctx.stroke();
+ ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(3,-11);ctx.lineTo(-6,2);ctx.lineTo(0,2);ctx.lineTo(-3,12);ctx.lineTo(8,-2);ctx.lineTo(2,-2);ctx.closePath();ctx.fill();ctx.restore();
+}
 function drawGem(g){
  const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob,spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
  ctx.save();ctx.translate(x,y);ctx.scale(spin,1);
@@ -305,10 +319,10 @@ function drawEnemy(e){
  }
  if(e.type==='bossWasp'){
   const frame=Math.floor(elapsed*10)%Math.max(1,Math.round((waspSprite.naturalWidth||1)/(waspSprite.naturalHeight||1)));
-  ctx.save();ctx.globalAlpha=.48;ctx.fillStyle='#f5f4dc';ctx.beginPath();ctx.ellipse(x-27,y-26,34,17,-.5,0,Math.PI*2);ctx.ellipse(x+27,y-26,34,17,.5,0,Math.PI*2);ctx.fill();ctx.restore();
-  if(!drawSheetSprite(waspSprite,99,frame,x,y,116,100,Math.cos(elapsed)>=0?1:-1)){ctx.fillStyle='#d79c20';ctx.beginPath();ctx.ellipse(x,y,48,34,0,0,Math.PI*2);ctx.fill();}
+  ctx.save();ctx.translate(x,y);ctx.rotate(e.tilt||0);ctx.globalAlpha=.48;ctx.fillStyle='#f5f4dc';ctx.beginPath();ctx.ellipse(-27,-26,34,17,-.5,0,Math.PI*2);ctx.ellipse(27,-26,34,17,.5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+  if(!drawSheetSprite(waspSprite,99,frame,0,0,116,100,e.facing||1)){ctx.fillStyle='#d79c20';ctx.beginPath();ctx.ellipse(0,0,48,34,0,0,Math.PI*2);ctx.fill();}ctx.restore();
   rounded(x-58,y-69,116,10,4,'#24243a');rect(x-56,y-67,112*(e.hp/e.maxHp),6,'#e34b46');
-  return;
+  if(e.attackState==='telegraph'){ctx.strokeStyle='#fff2a0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,y+55);ctx.lineTo(e.targetX-camera,y+92);ctx.stroke();}return;
  }
  if(e.type==='wasp'){
   const count=Math.max(1,Math.round((waspSprite.naturalWidth||1)/(waspSprite.naturalHeight||1)));
@@ -335,14 +349,15 @@ function drawGoal(){const x=goal.x-camera;rect(x,goal.y,9,GROUND-goal.y,'#e8e4d5
 function drawTinyWasps(){
  tinyWasps.forEach((w)=>{const t=elapsed*1.45+w.phase,x=w.cx+Math.sin(t)*w.r,y=w.cy+Math.sin(t*2)*w.a;drawSheetSprite(waspSprite,99,Math.floor(elapsed*16+w.phase*3),x-camera,y,w.size,w.size*.82,Math.cos(t)>=0?1:-1);});
 }
+function drawPowerupStatus(){ctx.save();rounded(14,12,176,30,8,'#182b3dcc');ctx.fillStyle=hasFirepower?'#ffe27a':'#c7d4dc';ctx.font='bold 14px sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(hasFirepower?'FIREPOWER READY':'NO FIREPOWER',25,27);ctx.restore();}
 function drawBullets(){bullets.forEach(b=>{ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.ellipse(b.x-camera,b.y,9,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9945';ctx.beginPath();ctx.arc(b.x-camera-b.dir*5,b.y,3,0,Math.PI*2);ctx.fill()})}
-function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);if(level===0)drawTinyWasps();drawBullets();drawGoal();drawPlayer();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
-function hurt(){if(invuln>0)return;lives=Math.max(0,lives-1);livesEl.textContent='♥ '.repeat(lives).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Watch your step.'}
+function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);if(level===0)drawTinyWasps();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawGoal();drawPlayer();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function hurt(){if(invuln>0)return;const lostFirepower=hasFirepower;hasFirepower=false;bullets.length=0;lives=Math.max(0,lives-1);livesEl.textContent='♥ '.repeat(lives).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower?'Hit! Firepower lost.':'Ouch! Watch your step.'}
 function update(dt){
  if(!running||won||dead)return;elapsed+=dt;if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}document.querySelector('#win-eyebrow').textContent='WORLD '+String(Math.floor(level/4)+1).padStart(2,'0')+' — LEVEL '+String(level%4+1)+' COMPLETE';document.querySelector('#win-title').textContent=level===31?'BAZWORLD SAVED!':'LEVEL COMPLETE!';document.querySelector('#win-copy').textContent=level===31?'You have conquered all eight worlds.':'You made it through '+levels[level].name+'.';document.querySelector('#next-button').textContent=level===31?'PLAY AGAIN':'NEXT LEVEL';winScreen.classList.remove('hidden')}return}
  const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);player.vx=dir*285;if(dir)player.face=dir;player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));
- if((keys.KeyF||keys.KeyX)&&fireCooldown<=0){bullets.push({x:player.face>0?player.x+player.w+7:player.x-7,y:player.y+player.h*.48,dir:player.face,life:1.25});fireCooldown=.24}
+ if(hasFirepower&&(keys.KeyF||keys.KeyX)&&fireCooldown<=0){bullets.push({x:player.face>0?player.x+player.w+7:player.x-7,y:player.y+player.h*.48,dir:player.face,life:1.25});fireCooldown=.24}
  const wasGrounded=player.onGround;let jumped=false;
  if((keys.Space||keys.ArrowUp||keys.KeyW)&&player.onGround){player.vy=-610;player.onGround=false;jumped=true;keys.Space=keys.ArrowUp=keys.KeyW=false}
  const oldY=player.y;player.vy=Math.min(950,player.vy+1550*dt);player.y+=player.vy*dt;player.onGround=false;
@@ -352,7 +367,14 @@ function update(dt){
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  enemies.forEach(e=>{if(!e.alive)return;
   if(e.type==='hedgehog'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
-  else if(e.type==='bossWasp'){const t=elapsed*.72+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
+  else if(e.type==='bossWasp'){
+   e.attackClock+=dt;
+   if(e.attackState==='patrol'){const t=elapsed*.72+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a;e.tilt=Math.sin(t*2)*.05;e.facing=Math.cos(t)>=0?1:-1;if(e.attackClock>2.7){e.attackState='telegraph';e.attackTimer=.72;e.targetX=player.x+player.w/2;e.targetY=player.y+player.h/2;e.aimDir=Math.sign(e.targetX-e.x)||1;e.tilt=e.aimDir*.16;e.attackClock=0;}}
+   else if(e.attackState==='telegraph'){e.attackTimer-=dt;e.tilt=e.aimDir*.16;e.y=Math.max(210,e.y-18*dt);if(e.attackTimer<=0){e.attackState='rise';e.attackTimer=.48;e.riseX=e.x;e.riseY=e.y;e.riseTargetX=Math.max(e.cx-145,Math.min(e.cx+145,e.targetX+e.aimDir*145));e.facing=e.aimDir;}}
+   else if(e.attackState==='rise'){e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.48;e.x=e.riseX+(e.riseTargetX-e.riseX)*p;e.y=e.riseY+(155-e.riseY)*p;e.tilt=e.aimDir*.2;if(e.attackTimer<=0){e.attackState='dive';e.attackTimer=.68;e.diveX=e.x;e.diveY=e.y;e.diveTargetX=e.targetX;e.diveTargetY=Math.min(GROUND-52,Math.max(250,e.targetY+16));}}
+   else if(e.attackState==='dive'){e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.68;e.x=e.diveX+(e.diveTargetX-e.diveX)*p;e.y=e.diveY+(e.diveTargetY-e.diveY)*p;e.tilt=Math.atan2(e.diveTargetY-e.diveY,e.diveTargetX-e.diveX)*.55;e.facing=e.aimDir;if(e.attackTimer<=0){e.attackState='recover';e.attackTimer=.55;e.recoverX=e.x;e.recoverY=e.y;}}
+   else if(e.attackState==='recover'){e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.55;e.x=e.recoverX+(e.cx-e.recoverX)*p;e.y=e.recoverY+(e.cy-e.recoverY)*p;e.tilt*=.88;if(e.attackTimer<=0){e.attackState='patrol';e.attackClock=0;e.tilt=0;}}
+  }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
   const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:22;
@@ -362,13 +384,14 @@ function update(dt){
   if(hit&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&player.vy>80&&oldY+player.h<top+9){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt();
  });
  if(level===3){const boss=enemies.find(e=>e.type==='bossWasp'&&e.alive);if(boss&&player.x>boss.cx-155){player.x=boss.cx-155;player.vx=0;}}
+ powerups.forEach(p=>{if(p.taken)return;const dx=player.x+player.w/2-p.x,dy=player.y+player.h/2-p.y;if(dx*dx+dy*dy<38*38){p.taken=true;hasFirepower=true;message.textContent='FIREPOWER ACQUIRED — press F or X to fire.'}});
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='bossWasp'?64:e.type==='wasp'?24:25)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.y-8))<(e.type==='bossWasp'?58:25)){if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>GROUND+190)hurt();
  if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&player.x+player.w>goal.x-12&&player.x<goal.x+78&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;if(level<=2){player.x=goal.x-player.w;player.y=GROUND-player.h;player.onGround=true;}else{player.x=goal.x-27;player.y=goal.y+58;}player.vx=player.vy=0;player.face=1;message.textContent=level===0?'BAZ reached the finish!':'You grabbed the flag!'}
  camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level<=3?0:Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
 }
-function startLevel(index){buildLevel(index);lives=3;running=true;won=dead=grabbed=false;grabTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;player.x=70;player.y=index<=2?GROUND-player.h:390;player.vx=player.vy=0;player.onGround=index<=2;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
+function startLevel(index){buildLevel(index);hasFirepower=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;player.x=70;player.y=index<=2?GROUND-player.h:390;player.vx=player.vy=0;player.onGround=index<=2;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=!TEST_LEVEL_SELECT&&n>unlocked;btn.className=n===level?'current':'';btn.title=TEST_LEVEL_SELECT?'Temporary test access':'Complete earlier levels to unlock';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}
 function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}

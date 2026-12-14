@@ -508,3 +508,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commits: `0481f06625f7bd4ed9dc4efe51f654faa14269be` and `9dd8683d582390cc2d9d909b70be5744d6e49e9c`; HTML commit: `c5adbb552c33083daa0768ef2faed2799ca23b50`; CSS commit: `18fa3b6ed50224be59d615ee1f80c771baf11ec6`.
 - GitHub Pages deployment is not yet verified. Check the latest Actions run and confirm its `Deploy site` job succeeds before describing the update as live.
 - Reversibility: revert the jump-buffer game commits to restore immediate grounded-frame-only jump handling; revert the HTML and CSS commits to restore the arrow-marked joystick and side-by-side action controls. All changes are confined to input handling and mobile control presentation.
+
+
+## Restore separate mobile movement buttons — 14 December 2026
+
+- User disliked the phone-style joystick and asked to restore the two separate movement buttons for another test.
+- Replaced the joystick element with distinct left and right touch buttons in `index.html`, using the existing generic `data-key` pointer handlers for `ArrowLeft` and `ArrowRight`.
+- Removed the joystick-specific pointer-drag and steering handlers from `game.js`. The existing 200ms jump buffer remains in place, as do the separate JUMP and FIRE controls.
+- Updated `style.css` to show the two movement buttons side by side on the left. JUMP remains above FIRE on the right, retaining the previous vertical alignment.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser or physical-phone test has been performed.
+- Commits: game `54db51d931856d45ee4d28e90815ba71f6af1b19`; HTML `c3f1d207082d396470f25ec6a13380b5308fb320`; CSS `9cf7861dda3c66ebec1066097cccaf2c1f372b81`.
+- GitHub Pages deployment is pending verification for the latest history commit. Do not describe this control revision as live until its Actions `Deploy site` step succeeds.
+- Reversibility: revert these HTML/CSS commits to restore the joystick appearance; reverting the game commit restores the joystick-specific steering handlers. The jump-buffer logic is retained independently.

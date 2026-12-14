@@ -384,3 +384,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `1895b2b5bbddb26ad97f1ad16a78bd3602bb4308`.
 - Pages deployment pending verification; check the workflow for this commit before asking the user to retest.
 - Reversibility: revert this one-line renderer condition to restore generic ground-platform artwork.
+
+
+## World 1-4 wasp gauntlet and boss encounter — 14 December 2026
+
+- User requested World 1-4 to follow the same meadow/platform style, with more wasps to fight through, and a large wasp at the end that must be defeated before BAZ can reach the finish flag.
+- Added a dedicated level-index-3 branch in `game.js`, with a 7,800-unit meadow stage, continuous flat ground, 15 raised platforms and gems, 11 ground-patrolling hedgehogs, and nine looping regular wasps.
+- Added a large animated boss wasp at the far end. It has 12 hit points, a visible health bar, and a looping flight path. Player projectiles reduce its health; it cannot be stomped and contact damages BAZ.
+- Added a boss gate: while the boss is alive, BAZ is held outside the boss arena and the finish trigger is disabled. Defeating the boss removes the gate so the player can proceed to the existing chequered flag.
+- Renamed level 1-4 to `The Wasp Queen`. Other levels' layouts, background assets, collision, controls, and general enemy behavior were not intentionally changed. The existing universal three-heart damage system is reused.
+- JavaScript syntax validation passed using `new Function(code)`. No browser/device playtest has been performed; boss hit registration, sprite scale, health-bar visibility, gate behavior, and difficulty need live playtesting and balancing.
+- Game code commit: `78f99b8fe34bc04a0f210c082c73c295e376a4c4`.
+- Previous ground-art overlay correction was verified deployed successfully in GitHub Pages run 105 (ID `49396184311`). Deployment for this new World 1-4 change is pending; verify the new Actions run before calling it live.
+- Reversibility: revert this game commit to restore the generated World 1-4 level. The boss implementation is isolated behind level index 3; shared rendering/collision code only adds handling for the new `bossWasp` enemy type.

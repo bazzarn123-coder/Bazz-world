@@ -358,3 +358,17 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `62754431991038a0717e251e0b296aa5aa957e37`; HUD markup commit: `c51b6e668c352771d4468a48640650a677330a5b`.
 - Deployment status: pending GitHub Actions verification. Do not claim the changes are live until the latest deployment succeeds.
 - Reversibility: revert the game code commit to restore prior flags and collision rules; revert the HTML commit to restore the LIVES label. Hidden-heart feature remains deferred.
+
+
+
+## World 1-3 longer meadow panorama and wildlife — 14 December 2026
+
+- User requested a longer World 1-3 stage using their uploaded background placed next to itself again, making the level approximately twice as long, with wasps and hedgehogs. The user will decide on another feature later; no extra feature or hidden pickup was added.
+- Confirmed the existing repository asset `w1.3.jpg` is present and visually inspected it. Reused that asset without modifying it.
+- Updated only the dedicated level-index-2 branch in `game.js`: World 1-3 now uses an 8,640-unit stage, with the fitted `w1.3.jpg` panorama tiled exactly twice side-by-side. Added a continuous flat ground collider, 16 separate raised platforms with gems, ten ground-patrolling hedgehogs, and five looping figure-eight wasps.
+- The level starts BAZ on the ground, keeps vertical camera tracking locked like World 1-1 and 1-2, and places the existing universal chequered finish flag at the far end. Shared sprite rendering, hedgehog damage rules, wasp movement, hearts, controls, and other 31 levels were retained.
+- JavaScript syntax validation passed using `new Function(code)` before commit. No browser/device playtest has been performed; background/ground alignment, exact two-panel seam, platform spacing, wildlife placement, and collision fairness still require user feedback.
+- Game code commit: `0a57a24831847928fa55f10d79d6a117bf61cbf1`.
+- The preceding universal flag/heart update's GitHub Pages run 102 (ID `49374243302`) was checked and its Deploy site step succeeded. This new World 1-3 change has just been committed; its own Pages deployment is pending verification.
+- Outstanding: verify the latest Actions deployment succeeds, then ask the user to inspect the longer level and give feedback before adding their next feature.
+- Reversibility: revert the World 1-3 game commit to remove this level-specific layout and restore the prior generated level 1-3. The `w1.3.jpg` asset and all other level definitions remain untouched.

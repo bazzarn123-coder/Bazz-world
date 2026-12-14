@@ -1,110 +1,88 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js';
-
-const stage = document.querySelector('#stage');
-const loading = document.querySelector('#loading');
-const scoreText = document.querySelector('#score');
-const message = document.querySelector('#message');
-const winScreen = document.querySelector('#win-screen');
-const playAgain = document.querySelector('#play-again');
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x91d4ed);
-scene.fog = new THREE.Fog(0x91d4ed, 24, 76);
-const camera = new THREE.PerspectiveCamera(58, 1, .1, 120);
-const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-renderer.outputColorSpace = THREE.SRGBColorSpace;
-renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.12;
-stage.appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(0xdaf5ff, 0x53734d, 2.0));
-const sun = new THREE.DirectionalLight(0xfff1d2, 3.0);
-sun.position.set(-8, 16, 10); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -30; sun.shadow.camera.right = 30; sun.shadow.camera.top = 30; sun.shadow.camera.bottom = -30;
-scene.add(sun);
-
-const mat = (color, roughness=.8, metalness=0) => new THREE.MeshStandardMaterial({color, roughness, metalness});
-const grassMat = mat(0x4d9c72), topMat = mat(0x83c98a), dirtMat = mat(0x876044), stoneMat = mat(0x7d91a8);
-const platforms = [];
-function platform(x,y,z,w,d,h,color=0x83c98a){
-  const group = new THREE.Group(); group.position.set(x,y,z);
-  const base = new THREE.Mesh(new THREE.BoxGeometry(w,h,d), mat(color)); base.castShadow=true;base.receiveShadow=true;group.add(base);
-  const cap = new THREE.Mesh(new THREE.BoxGeometry(w+.08,.18,d+.08), topMat);cap.position.y=h/2+.055;cap.receiveShadow=true;group.add(cap);
-  scene.add(group); platforms.push({x,y,z,w,d,h,top:y+h/2+.14}); return group;
-}
-platform(0,-.25,0,12,12,.5,0x5b9b76);
-platform(0,.3,-10,6,5,.7,0x8b9eaa);
-platform(5,1.05,-17,5,5,.7,0x9b9a87);
-platform(-1,1.8,-24,6,5,.7,0x8b9eaa);
-platform(-7,2.35,-31,7,6,.7,0x9b9a87);
-platform(0,2.65,-40,10,8,.8,0x5b9b76);
-platform(0,2.65,-40,10,8,.8,0x5b9b76);
-
-// Decorative floating islands and cloud puffs
-for(let i=0;i<18;i++){
-  const a=i*2.4, r=18+(i%4)*4;
-  const cloud=new THREE.Group();cloud.position.set(Math.cos(a)*r,5+(i%5)*1.7,-10-Math.sin(a)*r);
-  for(let j=0;j<3;j++){const puff=new THREE.Mesh(new THREE.SphereGeometry(1.15-j*.12,16,12),new THREE.MeshStandardMaterial({color:0xf4fbff,roughness:1}));puff.position.set((j-1)*.9,Math.sin(j)*.25,0);puff.scale.y=.55;cloud.add(puff)}
-  scene.add(cloud);
-}
-const islandGeo=new THREE.CylinderGeometry(1.7,2.5,2.2,7);
-for(let i=0;i<7;i++){const island=new THREE.Mesh(islandGeo,mat(i%2?0x719b83:0x8d9eaa));island.position.set(Math.sin(i*8)*20, -2-i%3,-13-i*7);island.rotation.y=i;island.castShadow=true;scene.add(island)}
-
-const player = new THREE.Group();
-const body = new THREE.Mesh(new THREE.CapsuleGeometry(.42,.7,5,10),mat(0x315fe8,.55));
-body.position.y=.72;body.castShadow=true;player.add(body);
-const face = new THREE.Mesh(new THREE.SphereGeometry(.34,20,16),mat(0xffd7b0));face.position.set(0,1.35,.16);face.scale.set(.9,.85,.8);player.add(face);
-const visor = new THREE.Mesh(new THREE.BoxGeometry(.43,.13,.12),mat(0x17233d,.25));visor.position.set(0,1.42,.43);player.add(visor);
-const pack = new THREE.Mesh(new THREE.BoxGeometry(.52,.5,.25),mat(0x8cf3d2));pack.position.set(0,.8,-.38);player.add(pack);
-scene.add(player);
-let velocityY=0, grounded=false, collected=0, won=false;
-const startPos=new THREE.Vector3(0,.14,3);
-player.position.copy(startPos);
-
-const shardMat = new THREE.MeshStandardMaterial({color:0x65ffe0,emissive:0x21cfae,emissiveIntensity:1.8,metalness:.45,roughness:.2});
-const shards=[];
-const shardPositions=[[-2,1.5,-8],[0,1.5,-11],[5,2.2,-15],[5,2.4,-19],[0,3,-23],[-1,3.1,-26],[-7,3.5,-30],[-7,3.6,-34]];
-for(const p of shardPositions){const g=new THREE.Group();const gem=new THREE.Mesh(new THREE.OctahedronGeometry(.48),shardMat);gem.rotation.z=Math.PI/4;gem.castShadow=true;g.add(gem);const halo=new THREE.Mesh(new THREE.TorusGeometry(.62,.035,8,32),new THREE.MeshBasicMaterial({color:0x9affef}));halo.rotation.x=Math.PI/2;g.add(halo);g.position.set(...p);scene.add(g);shards.push({group:g,mesh:gem,taken:false})}
-
-const portal=new THREE.Group();portal.position.set(0,4.0,-40);
-const ring=new THREE.Mesh(new THREE.TorusGeometry(1.65,.18,16,64),new THREE.MeshStandardMaterial({color:0x9c7bff,emissive:0x603bff,emissiveIntensity:2,metalness:.4,roughness:.2}));portal.add(ring);
-const inner=new THREE.Mesh(new THREE.CircleGeometry(1.48,48),new THREE.MeshBasicMaterial({color:0x4a9dff,transparent:true,opacity:.35,side:THREE.DoubleSide}));inner.position.z=-.08;portal.add(inner);scene.add(portal);
-
+(() => {
+'use strict';
+const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
+const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');
+const startScreen=document.querySelector('#start-screen'),winScreen=document.querySelector('#win-screen'),gameOver=document.querySelector('#game-over');
+const W=960,H=540,worldW=3600,groundY=468;
+let camera=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0;
 const keys={};
-addEventListener('keydown',e=>{keys[e.code]=true;if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='KeyR')reset()});
-addEventListener('keyup',e=>keys[e.code]=false);
-function reset(){player.position.copy(startPos);velocityY=0;collected=0;won=false;shards.forEach(s=>{s.taken=false;s.group.visible=true});scoreText.textContent='0 / 8';winScreen.classList.add('hidden');message.textContent='Find the eight sky shards. Reach the glowing portal.'}
-playAgain.addEventListener('click',reset);
-
-const clock=new THREE.Clock();
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
-new ResizeObserver(resize).observe(stage);resize();loading.remove();
-
-function update(dt,t){
-  if(won)return;
-  const forward=new THREE.Vector3(0,0,-1), right=new THREE.Vector3(1,0,0);
-  const move=new THREE.Vector3();
-  if(keys.KeyW||keys.ArrowUp)move.add(forward);
-  if(keys.KeyS||keys.ArrowDown)move.sub(forward);
-  if(keys.KeyD||keys.ArrowRight)move.add(right);
-  if(keys.KeyA||keys.ArrowLeft)move.sub(right);
-  if(move.lengthSq())move.normalize();
-  const speed=keys.ShiftLeft||keys.ShiftRight?10:6.5;
-  player.position.x+=move.x*speed*dt;player.position.z+=move.z*speed*dt;
-  player.position.x=THREE.MathUtils.clamp(player.position.x,-11,11);
-  if(move.lengthSq())player.rotation.y=Math.atan2(move.x,move.z)+Math.PI;
-  if((keys.Space||keys.KeyW&&keys.Space)&&grounded){velocityY=9.4;grounded=false}
-  velocityY-=22*dt;player.position.y+=velocityY*dt;grounded=false;
-  for(const p of platforms){if(player.position.x>p.x-p.w/2-.3&&player.position.x<p.x+p.w/2+.3&&player.position.z>p.z-p.d/2-.3&&player.position.z<p.z+p.d/2+.3&&velocityY<=0&&player.position.y>=p.top-.12&&player.position.y+velocityY*dt<=p.top+.18){player.position.y=p.top;velocityY=0;grounded=true}}
-  if(player.position.y < -12) {player.position.copy(startPos);velocityY=0;message.textContent='Missed the jump. Try that section again.'}
-  for(const s of shards){if(s.taken)continue;s.group.rotation.y+=dt*1.5;s.mesh.rotation.x+=dt*.7;if(player.position.distanceTo(s.group.position)<1.25){s.taken=true;s.group.visible=false;collected++;scoreText.textContent=collected+' / 8';message.textContent=collected===8?'All shards found. Head for the portal!':'Sky shard collected.'}}
-  portal.rotation.z=Math.sin(t*.8)*.08;ring.rotation.y=t*.45;
-  if(collected===8&&player.position.distanceTo(portal.position)<2.3){won=true;winScreen.classList.remove('hidden')}
-  const desired=new THREE.Vector3(player.position.x*.65,player.position.y+5.5,player.position.z+10.5);
-  camera.position.lerp(desired,1-Math.pow(.001,dt));camera.lookAt(player.position.x,player.position.y+.7,player.position.z-3.5);
+const platforms=[
+[0,468,620,90],[700,430,210,32],[1000,390,190,30],[1270,448,300,55],[1640,405,190,30],[1900,360,220,30],[2200,430,300,55],[2570,390,190,30],[2830,345,220,30],[3140,445,460,80],
+[430,365,110,22],[1120,300,100,20],[1740,300,100,20],[2380,340,110,20],[2960,275,100,20]
+];
+const gems=[[250,410],[470,320],[760,375],[1080,335],[1160,250],[1370,390],[1710,350],[1785,250],[1990,305],[2300,370],[2440,285],[2640,330],[2900,285],[3010,230],[3290,385],[3410,385]].map(([x,y])=>({x,y,taken:false}));
+const enemies=[
+{x:560,y:438,min:500,max:600,v:65,alive:true},{x:1430,y:418,min:1320,max:1510,v:72,alive:true},
+{x:2080,y:330,min:1950,max:2100,v:82,alive:true},{x:2740,y:360,min:2600,max:2780,v:75,alive:true},
+{x:3240,y:415,min:3180,max:3440,v:90,alive:true}
+];
+const player={x:70,y:390,w:32,h:48,vx:0,vy:0,onGround:false,face:1,anim:0};
+const goal={x:3470,y:335};
+const clouds=Array.from({length:18},(_,i)=>({x:i*245+40,y:55+(i*47)%155,s:.65+(i%4)*.18}));
+function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function drawBackground(){
+ const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#71c9ed');g.addColorStop(.72,'#b5e8d8');g.addColorStop(1,'#e3f4c4');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#fff4b8';ctx.beginPath();ctx.arc(790,100,38,0,Math.PI*2);ctx.fill();
+ clouds.forEach(c=>{let x=((c.x-camera*.22)%(worldW+250)+worldW+250)%(worldW+250)-80;ctx.fillStyle='#ffffffb8';ctx.beginPath();ctx.ellipse(x,c.y,42*c.s,16*c.s,0,0,Math.PI*2);ctx.ellipse(x-22*c.s,c.y+4,24*c.s,13*c.s,0,0,Math.PI*2);ctx.ellipse(x+23*c.s,c.y+3,27*c.s,15*c.s,0,0,Math.PI*2);ctx.fill()});
+ for(let i=0;i<8;i++){let x=i*180-camera*.42;ctx.fillStyle=i%2?'#82c9a8':'#72b99e';ctx.beginPath();ctx.moveTo(x-100,groundY);ctx.quadraticCurveTo(x+20,230+(i%3)*35,x+150,groundY);ctx.fill()}
 }
-function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.04),t=clock.elapsedTime;update(dt,t);renderer.render(scene,camera)}
-animate();
+function drawPlatforms(){
+ platforms.forEach(([x,y,w,h])=>{let sx=x-camera;if(sx+w< -20||sx>W+20)return;
+ rounded(sx,y,w,h,7,'#865638');rect(sx,y+8,w,h-8,'#71472f');rounded(sx-2,y-5,w+4,14,5,'#62b86e');rect(sx+3,y+7,w-6,4,'#91d77c');
+ for(let k=18;k<w-10;k+=38){rect(sx+k,y+24,12,3,'#9a6b46')}
+ });
+}
+function drawGem(g){let bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(elapsed*2+g.x)*.18);ctx.fillStyle='#45e4cf';ctx.strokeStyle='#e0fff7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(10,-3);ctx.lineTo(7,10);ctx.lineTo(-7,10);ctx.lineTo(-10,-3);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#bafff2';ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(4,-2);ctx.lineTo(-2,4);ctx.closePath();ctx.fill();ctx.restore()}
+function drawEnemy(e){if(!e.alive)return;let x=e.x-camera;rounded(x-17,e.y-24,34,26,10,'#7c4d9d');rounded(x-13,e.y-19,26,19,7,'#a66bc1');ctx.fillStyle='#fff';ctx.fillRect(x-8,e.y-16,5,7);ctx.fillRect(x+4,e.y-16,5,7);ctx.fillStyle='#20233e';ctx.fillRect(x-6,e.y-14,3,4);ctx.fillRect(x+6,e.y-14,3,4);rect(x-12,e.y+1,9,5,'#53366e');rect(x+4,e.y+1,9,5,'#53366e')}
+function drawPlayer(){
+ const x=player.x-camera,y=player.y,step=Math.sin(player.anim*12)*3;
+ ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);
+ // backpack and body
+ rounded(-14,-7,28,25,8,'#236e83');rounded(-11,-13,22,29,7,'#f0a34d');
+ // scarf
+ rect(-11,-8,23,5,'#36d4b3');rect(8,-5,9,6,'#36d4b3');
+ // head and hair
+ rounded(-13,-24,26,23,8,'#f3c28f');rounded(-14,-27,27,10,6,'#293e61');rect(-14,-22,7,7,'#293e61');
+ // eye
+ rect(5,-17,3,5,'#18253c');
+ // boots
+ rounded(-12,15+step,11,8,3,'#293e61');rounded(2,15-step,12,8,3,'#293e61');
+ ctx.restore();
+}
+function drawGoal(){let x=goal.x-camera;rect(x,goal.y,8,130,'#f3f0d6');ctx.fillStyle='#ffcf5a';ctx.beginPath();ctx.moveTo(x+8,goal.y+5);ctx.lineTo(x+60,goal.y+22);ctx.lineTo(x+8,goal.y+42);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-6,9,0,Math.PI*2);ctx.fill()}
+function draw(){
+ drawBackground();drawPlatforms();
+ // flowers and foreground tufts
+ for(let i=0;i<75;i++){let x=(i*53-camera*.9)%(worldW+50);if(x<0)x+=worldW+50;x-=camera*.0;if(x<0||x>W)continue;rect(x,groundY-7,3,7,i%2?'#4b9b63':'#6aa95c');if(i%3===0){rect(x-2,groundY-10,7,4,'#f4d77b')}}
+ gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});
+ enemies.forEach(drawEnemy);drawGoal();drawPlayer();
+ if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff66';ctx.fillRect(0,0,W,H)}
+}
+function update(dt){
+ if(!running||won||dead)return;elapsed+=dt;if(invuln>0)invuln-=dt;
+ let dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
+ player.vx=dir*245;if(dir)player.face=dir;player.x+=player.vx*dt;player.x=Math.max(0,Math.min(worldW-player.w,player.x));
+ if((keys.Space||keys.ArrowUp||keys.KeyW)&&player.onGround){player.vy=-590;player.onGround=false;keys.Space=false;keys.ArrowUp=false;keys.KeyW=false}
+ player.vy=Math.min(900,player.vy+1500*dt);let oldY=player.y;player.y+=player.vy*dt;player.onGround=false;
+ if(player.vy>=0){for(const [x,y,w,h] of platforms){if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=y+8&&player.y+player.h>=y){player.y=y-player.h;player.vy=0;player.onGround=true}}}
+ player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
+ enemies.forEach(e=>{if(!e.alive)return;e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1;
+ const hit=player.x<e.x+16&&player.x+player.w>e.x-16&&player.y<e.y+5&&player.y+player.h>e.y-22;
+ if(hit&&player.vy>80&&oldY+player.h<e.y-7){e.alive=false;player.vy=-360}else if(hit&&invuln<=0){hurt()}});
+ gems.forEach(g=>{if(g.taken)return;let dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<30*30){g.taken=true;score++;scoreEl.textContent=score+' / 12';message.textContent='Gem collected! Keep exploring.'}});
+ if(player.y>H+100)hurt();
+ if(player.x>goal.x-20&&score>=12){won=true;winScreen.classList.remove('hidden');message.textContent='You made it through the Lost Meadows!'}
+ camera=Math.max(0,Math.min(worldW-W,player.x-W*.38));
+}
+function hurt(){if(invuln>0)return;lives--;livesEl.textContent='♥ '.repeat(lives).trim()||'—';if(lives<=0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-170);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Watch your step.'}
+function reset(){score=0;lives=3;camera=0;elapsed=0;won=false;dead=false;running=true;invuln=0;player.x=70;player.y=390;player.vx=0;player.vy=0;player.onGround=false;gems.forEach(g=>g.taken=false);enemies.forEach((e,i)=>{e.alive=true;e.x=[560,1430,2080,2740,3240][i]});scoreEl.textContent='0 / 12';livesEl.textContent='♥ ♥ ♥';message.textContent='Find the gems. Watch out for the little grumblers!';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden')}
+function frame(now){let dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
+document.querySelector('#start-button').addEventListener('click',reset);
+document.querySelector('#next-button').addEventListener('click',reset);
+document.querySelector('#retry-button').addEventListener('click',reset);
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==='KeyR')reset()});
+addEventListener('keyup',e=>keys[e.code]=false);
+document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,()=>keys[code]=false))});
+document.querySelector('#loading').remove();requestAnimationFrame(frame);
+})();

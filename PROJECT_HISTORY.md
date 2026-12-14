@@ -177,3 +177,22 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - World 1-1 player grounding now reads this image-derived map; other levels retain their existing collision handling.
 - The collision map is initialized both on image load and immediately if the browser has already completed loading the image. JavaScript syntax was checked before commit.
 - This is a code-level implementation; live gameplay still requires player testing after Pages deployment.
+
+
+## World 1-1 reset: flat ground and theme-matched test platforms — 14 December 2026
+
+- User deleted the previous World 1-1 background asset and replaced it with the new repository image `w1.1.jpg`. The new W 1.1 scene is intended to have a straight, completely flat ground line; it has no inclines for the game to detect.
+- **Explicitly abandon the previous World 1-1 terrain-detection work.** Do not continue, repair, tune, or build on the meadow contour profile, image/pixel scanning, surface-map generation, interpolation, terrain-following snaps, guessed slope colliders, or the old panorama-specific stair collision approach. Those were for the deleted background and are no longer the design.
+- New W 1.1 collision model: one continuous flat ground collider along the whole level, plus separate simple flat-top raised platform colliders. No image-based ground detection and no slope logic.
+- Add visible raised platforms whose materials, colours, shapes, and decoration are matched to the new W 1.1 background theme. Platform tops must align with their collision surfaces.
+- Place BAZ on the flat ground near the beginning so the user can run along the level and jump onto/over the new platforms. This is an initial test layout: the user will judge whether each platform's height is correct and give feedback for adjustment. Do not assume the first heights are final.
+- **Scope boundary:** for this pass, change World 1-1 only. Leave the other 31 levels and their gameplay, layouts, artwork, and collision untouched.
+- The above is the agreed design and next implementation task; it is not a claim that the code has already been changed or that the level has been tested/deployed. Before implementation, inspect current `game.js` and the current `w1.1.jpg` asset. After implementation, run syntax checks, update this history, and verify the GitHub Pages Actions deployment before saying the live game is updated.
+- Important reversibility note: keep this World 1-1 work isolated behind the level-0-specific code path. The previous terrain-detection implementation is obsolete and should not be restored unless the user explicitly requests it. Other-level code should remain unchanged.
+
+## Project handover and record-keeping rule — 14 December 2026
+
+- User explicitly requested a persistent record of what has been discussed, what decisions were made, what was changed, and what can be undone.
+- At the beginning of every BAZWORLD conversation, read this entire `PROJECT_HISTORY.md` before planning or editing. The README also directs future ChatGPT sessions here.
+- After each meaningful session, append a dated entry distinguishing: (1) user decisions/requirements, (2) files and code actually changed, (3) commit SHA, (4) checks and playtests actually completed, (5) deployment status, (6) outstanding work, and (7) what is isolated/reversible versus intentionally obsolete.
+- Never record a planned change as completed. Keep previous entries as historical context, but clearly mark superseded approaches as obsolete so they are not mistakenly revived.

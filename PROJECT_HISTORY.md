@@ -238,3 +238,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - No browser/device playtest has been performed in this session. GitHub Pages deployment status is pending verification.
 - Outstanding: user to inspect the live W 1-1 positioning and report whether BAZ or platform heights need further adjustment.
 - Reversibility: the 30px offsets are isolated to the World 1-1 player rendering and raised-platform definitions; revert the game code commit or adjust the single 30px offset/expressions. No other level code or the background asset was changed.
+
+
+## World 1-1 raised-platform character alignment correction — 14 December 2026
+
+- User confirmed the 30px character adjustment now places BAZ correctly on the continuous ground, but reported that BAZ appears to float by that amount above the raised platforms.
+- Updated `drawPlayer()` in `game.js` so the 30px visual correction remains active on the main ground and while airborne, but is omitted when the World 1-1 player is grounded on one of the raised platform tops. Platform colliders/artwork, player physics, ground baseline, background, and all other levels are unchanged.
+- JavaScript syntax check passed using `new Function(gameJs)`.
+- Game code commit: `436480c8694904c17adaec120e4c66b331531d79`.
+- No browser/device playtest has been performed for this correction. GitHub Pages deployment status pending verification.
+- Outstanding: confirm on the live site that BAZ's shoes now meet the raised platform tops without disturbing his correct ground position.
+- Reversibility: the change is isolated to the World 1-1 player drawing offset; revert this commit to restore the previous uniform 30px visual offset.

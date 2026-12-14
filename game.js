@@ -352,7 +352,7 @@ function drawTinyWasps(){
 function drawPowerupStatus(){ctx.save();rounded(14,12,176,30,8,'#182b3dcc');ctx.fillStyle=hasFirepower?'#ffe27a':'#c7d4dc';ctx.font='bold 14px sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(hasFirepower?'FIREPOWER READY':'NO FIREPOWER',25,27);ctx.restore();}
 function drawBullets(){bullets.forEach(b=>{ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.ellipse(b.x-camera,b.y,9,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9945';ctx.beginPath();ctx.arc(b.x-camera-b.dir*5,b.y,3,0,Math.PI*2);ctx.fill()})}
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);if(level===0)drawTinyWasps();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawGoal();drawPlayer();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
-function hurt(){if(invuln>0)return;const lostFirepower=hasFirepower;hasFirepower=false;bullets.length=0;lives=Math.max(0,lives-1);livesEl.textContent='♥ '.repeat(lives).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower?'Hit! Firepower lost.':'Ouch! Watch your step.'}
+function hurt(){if(invuln>0)return;const lostFirepower=hasFirepower;hasFirepower=false;bullets.length=0;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower?'Hit! Firepower lost.':'Ouch! Watch your step.'}
 function update(dt){
  if(!running||won||dead)return;elapsed+=dt;if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}document.querySelector('#win-eyebrow').textContent='WORLD '+String(Math.floor(level/4)+1).padStart(2,'0')+' — LEVEL '+String(level%4+1)+' COMPLETE';document.querySelector('#win-title').textContent=level===31?'BAZWORLD SAVED!':'LEVEL COMPLETE!';document.querySelector('#win-copy').textContent=level===31?'You have conquered all eight worlds.':'You made it through '+levels[level].name+'.';document.querySelector('#next-button').textContent=level===31?'PLAY AGAIN':'NEXT LEVEL';winScreen.classList.remove('hidden')}return}
@@ -474,5 +474,32 @@ document.querySelector('#map-close').addEventListener('click',()=>{mapScreen.cla
 addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
 addEventListener('keyup',e=>keys[e.code]=false);
 document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,()=>keys[code]=false))});
+const joystick=document.querySelector('.move-joystick');
+let joystickPointer=null;
+function steerJoystick(e){
+ const bounds=joystick.getBoundingClientRect();
+ const offset=e.clientX-(bounds.left+bounds.width/2);
+ const deadZone=Math.max(16,bounds.width*.07);
+ keys.ArrowLeft=offset < -deadZone;
+ keys.ArrowRight=offset > deadZone;
+}
+function releaseJoystick(){
+ keys.ArrowLeft=false;
+ keys.ArrowRight=false;
+ joystickPointer=null;
+}
+joystick.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ if(joystickPointer!==null)return;
+ joystickPointer=e.pointerId;
+ joystick.setPointerCapture(e.pointerId);
+ steerJoystick(e);
+});
+joystick.addEventListener('pointermove',e=>{
+ if(e.pointerId===joystickPointer)steerJoystick(e);
+});
+['pointerup','pointercancel','lostpointercapture'].forEach(type=>
+ joystick.addEventListener(type,e=>{if(e.pointerId===joystickPointer)releaseJoystick()})
+);
 document.querySelector('#loading').remove();startLevel(0);running=false;startScreen.classList.remove('hidden');requestAnimationFrame(frame);
 })();

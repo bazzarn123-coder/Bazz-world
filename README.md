@@ -18,17 +18,19 @@ Then open http://localhost:8000.
 
 - **A / D** or **Left / Right arrows** — move
 - **Space**, **W**, or **Up arrow** — jump
+- **F** or **X** — fire a projectile
 - **R** — restart the level
-- **Touch controls** — on-screen movement and jump buttons on supported mobile devices
+- **Touch controls** — hold left/right while jumping and firing; the buttons support simultaneous multi-touch
 
 ## Current prototype
 
 - 2D side-scrolling camera and original meadow environment
 - Custom-drawn hero character and animated gem collectibles
-- Platform jumping, gravity, and landing collisions
-- Roaming enemies that can be avoided or jumped on
+- Platform jumping, gravity, landing collisions, and horizontal plus vertical camera tracking
+- Roaming enemies that can be avoided, jumped on, or defeated with projectiles
 - Three lives, gem counter, and level completion objective
-- Keyboard and mobile touch controls
+- Keyboard and multi-touch mobile controls, including a dedicated fire button
+- Taller flagpole with a flag-grab animation; gems are optional for level completion
 - Start, win, and retry screens
 
 ## Next development milestones

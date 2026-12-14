@@ -372,3 +372,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - The preceding universal flag/heart update's GitHub Pages run 102 (ID `49374243302`) was checked and its Deploy site step succeeded. This new World 1-3 change has just been committed; its own Pages deployment is pending verification.
 - Outstanding: verify the latest Actions deployment succeeds, then ask the user to inspect the longer level and give feedback before adding their next feature.
 - Reversibility: revert the World 1-3 game commit to remove this level-specific layout and restore the prior generated level 1-3. The `w1.3.jpg` asset and all other level definitions remain untouched.
+
+
+## World 1-2 and World 1-3 background ground-art overlay correction — 14 December 2026
+
+- User reported that in levels 1-2 and 1-3 the old generic platform/soil artwork appears low on screen in front of their uploaded panorama, hiding the panorama's own pebble/earth texture beneath the grass.
+- Inspected the renderer. The continuous ground collider is also included in `platforms`; `drawPlatforms()` was painting a generic brown soil slab for that collider after the uploaded background had already been drawn. This generic art obscured the pebble strip in the user's images.
+- Changed the existing base-platform artwork skip condition from World 1-1 only to level indices 0–2. The continuous ground collider remains active for physics, player support, hedgehog placement, and falling detection; raised platforms continue to draw normally. The uploaded `w1.1.jpg`, `w1.2.jpg`, and `w1.3.jpg` ground textures are now visible without the generic soil slab painted over them.
+- Only `game.js` changed for this correction; no background assets, collider heights, player positions, platforms, enemy placement, or other-world generation were changed.
+- JavaScript syntax validation passed using `new Function(code)`. No browser/device visual playtest has yet been performed.
+- Game code commit: `1895b2b5bbddb26ad97f1ad16a78bd3602bb4308`.
+- Pages deployment pending verification; check the workflow for this commit before asking the user to retest.
+- Reversibility: revert this one-line renderer condition to restore generic ground-platform artwork.

@@ -2,26 +2,48 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#10172b" />
-  <title>GAZWORLD — An adventure begins</title>
+  <meta name="description" content="BAZWORLD — an original 2D side-scrolling platform adventure." />
+  <title>BAZWORLD — An adventure begins</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <main id="game-shell">
-    <div class="brand"><span class="brand-mark">G</span><div><strong>GAZWORLD</strong><small>AN ADVENTURE BEGINS</small></div></div>
-    <section class="hud" aria-label="Game status">
-      <div class="hud-item"><span class="hud-label">SHARDS</span><strong id="score">0 / 8</strong></div>
-      <div class="hud-item"><span class="hud-label">WORLD</span><strong>01 — SKY MEADOW</strong></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">B</span><div><strong>BAZWORLD</strong><small>THE LOST MEADOWS</small></div></div>
+      <div class="hud" aria-label="Game status">
+        <div class="hud-item"><span class="hud-label">GEMS</span><strong id="score">0 / 12</strong></div>
+        <div class="hud-item"><span class="hud-label">LIVES</span><strong id="lives">♥ ♥ ♥</strong></div>
+        <div class="hud-item"><span class="hud-label">WORLD</span><strong>01 — MEADOW</strong></div>
+      </div>
+    </header>
+    <section id="stage" aria-label="BAZWORLD game">
+      <canvas id="game" width="960" height="540" aria-label="2D platform game"></canvas>
+      <div id="loading">GETTING THE WORLD READY…</div>
+      <div id="message" class="message">Find the gems. Watch out for the little grumblers!</div>
+      <div id="start-screen" class="overlay">
+        <div class="panel">
+          <div class="eyebrow">A BRAND NEW ADVENTURE</div>
+          <h1>BAZ<span>WORLD</span></h1>
+          <p>Run, leap, explore. The Lost Meadows are waiting.</p>
+          <button id="start-button">START ADVENTURE</button>
+          <small>MOVE: A / D OR ← → &nbsp; JUMP: SPACE / W / ↑</small>
+        </div>
+      </div>
+      <div id="win-screen" class="overlay hidden">
+        <div class="panel"><div class="eyebrow">WORLD 01 COMPLETE</div><h2>MEADOW MASTER!</h2><p>You found the way through the Lost Meadows.</p><button id="next-button">PLAY AGAIN</button></div>
+      </div>
+      <div id="game-over" class="overlay hidden">
+        <div class="panel"><div class="eyebrow">ADVENTURE PAUSED</div><h2>TRY AGAIN?</h2><p>The meadow still has secrets to find.</p><button id="retry-button">RESTART LEVEL</button></div>
+      </div>
+      <div class="touch-controls" aria-label="Touch controls">
+        <div><button data-key="ArrowLeft" aria-label="Move left">◀</button><button data-key="ArrowRight" aria-label="Move right">▶</button></div>
+        <button class="jump" data-key="Space" aria-label="Jump">JUMP</button>
+      </div>
     </section>
-    <div id="stage">
-      <div id="loading">BUILDING YOUR WORLD…</div>
-      <div class="crosshair" aria-hidden="true"></div>
-      <div class="message" id="message">Find the eight sky shards. Reach the glowing portal.</div>
-    </div>
-    <footer><span>WASD / ARROWS <i>MOVE</i></span><span>SPACE <i>JUMP</i></span><span>SHIFT <i>SPRINT</i></span><span>R <i>RESTART</i></span></footer>
-    <div id="win-screen" class="overlay hidden"><div class="win-card"><div class="eyebrow">WORLD 01 COMPLETE</div><h1>YOU MADE IT.</h1><p>The next world is waiting.</p><button id="play-again">PLAY AGAIN</button></div></div>
+    <footer><span><i>MOVE</i> A / D · ← →</span><span><i>JUMP</i> SPACE · W · ↑</span><span><i>RESTART</i> R</span><span>COLLECT 12 GEMS · REACH THE FLAG</span></footer>
   </main>
-  <script type="module" src="./game.js"></script>
+  <script src="./game.js"></script>
 </body>
 </html>

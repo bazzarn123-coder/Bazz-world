@@ -285,3 +285,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Deployment status: pending GitHub Actions verification.
 - Outstanding: user must retest on the phone after deployment; verify both START WORLD 1-1 and WORLD MAP fill the available screen and touch controls remain accessible.
 - Reversibility: changes are limited to immersive-mode CSS and the fullscreen entry helper. Reverting these two commits restores the prior shell-column layout; gameplay, levels, controls, and saved progress are unchanged.
+
+
+## Portrait rotation prompt — 14 December 2026
+
+- User specified that BAZWORLD must not be playable in portrait phone orientation and should display a rotate-to-play prompt instead.
+- Added a dedicated `#rotate-screen` status overlay to `index.html` and portrait-only CSS in `style.css`. On narrow portrait screens after immersive mode is entered, the playfield and HUD are hidden behind a full-screen **ROTATE TO PLAY** prompt; switching to landscape removes the prompt and restores the game. No gameplay logic, controls, level data, or save data changed.
+- Changes are CSS/markup only. No JavaScript change was required. No physical phone orientation test has been performed.
+- Commits: HTML `40edbeeef9901f900808fa097550546b43b0b1b0`; CSS `391b89a8c4ce2bb9478dc16fd242e407a3110802`.
+- Deployment status: pending GitHub Actions verification.
+- Outstanding: test portrait prompt and landscape return on a real phone after deployment. This gate applies to narrow phone-sized viewports; desktop/tablet layouts are not intentionally blocked.
+- Reversibility: revert the two markup/CSS commits to remove the prompt and restore portrait layout; gameplay code remains untouched.

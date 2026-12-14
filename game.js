@@ -273,18 +273,16 @@ function drawEnemy(e){
  ctx.restore();
 }function drawPlayer(){const x=player.x-camera,y=player.y;if(bazSprite.complete&&bazSprite.naturalWidth>=6){const fw=bazSprite.naturalWidth/6,fh=bazSprite.naturalHeight;const moving=Math.abs(player.vx)>8;const frame=player.onGround?(moving?1+Math.floor(elapsed*10)%5:0):1;const size=76;ctx.save();ctx.translate(x+player.w/2,y+player.h-size+player.h/2+16);ctx.scale(player.face,1);ctx.drawImage(bazSprite,frame*fw,0,fw,fh,-size/2,-size/2,size,size);ctx.restore();return;}const step=Math.sin(player.anim*12)*3;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');rounded(-13,-25,26,23,7,'#f6c99a');rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');ctx.restore();}
 function drawGoal(){const x=goal.x-camera;rect(x,goal.y,9,GROUND-goal.y,'#e8e4d5');rect(x+2,goal.y,3,GROUND-goal.y,'#fff');
- if(level===0){
-  // Clear black-and-white chequered finish flag for the redesigned meadow stage.
-  const cell=11,cols=6,rows=4;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)rect(x+9+c*cell,goal.y+7+r*cell,cell,cell,(r+c)%2?'#fff':'#171923');
-  rect(x-17,GROUND-5,43,7,'#80533a');rect(x-14,GROUND-2,37,4,'#c18a55');return;
- }
- const wave=Math.sin(elapsed*5)*5;ctx.fillStyle=world.accent;ctx.beginPath();ctx.moveTo(x+10,goal.y+14);ctx.lineTo(x+78,goal.y+32+wave);ctx.lineTo(x+10,goal.y+55);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-7,10,0,Math.PI*2);ctx.fill();rect(x-18,GROUND-5,40,7,world.soil)}
+ // Every level ends with the same clear black-and-white chequered finish flag.
+ const cell=11,cols=6,rows=4;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)rect(x+9+c*cell,goal.y+7+r*cell,cell,cell,(r+c)%2?'#fff':'#171923');
+ rect(x-17,GROUND-5,43,7,world.soil);rect(x-14,GROUND-2,37,4,'#c18a55');
+}
 function drawTinyWasps(){
  tinyWasps.forEach((w)=>{const t=elapsed*1.45+w.phase,x=w.cx+Math.sin(t)*w.r,y=w.cy+Math.sin(t*2)*w.a;drawSheetSprite(waspSprite,99,Math.floor(elapsed*16+w.phase*3),x-camera,y,w.size,w.size*.82,Math.cos(t)>=0?1:-1);});
 }
 function drawBullets(){bullets.forEach(b=>{ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.ellipse(b.x-camera,b.y,9,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9945';ctx.beginPath();ctx.arc(b.x-camera-b.dir*5,b.y,3,0,Math.PI*2);ctx.fill()})}
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);if(level===0)drawTinyWasps();drawBullets();drawGoal();drawPlayer();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
-function hurt(){if(invuln>0)return;lives--;livesEl.textContent='♥ '.repeat(lives).trim()||'—';if(lives<=0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Watch your step.'}
+function hurt(){if(invuln>0)return;lives=Math.max(0,lives-1);livesEl.textContent='♥ '.repeat(lives).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Watch your step.'}
 function update(dt){
  if(!running||won||dead)return;elapsed+=dt;if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}document.querySelector('#win-eyebrow').textContent='WORLD '+String(Math.floor(level/4)+1).padStart(2,'0')+' — LEVEL '+String(level%4+1)+' COMPLETE';document.querySelector('#win-title').textContent=level===31?'BAZWORLD SAVED!':'LEVEL COMPLETE!';document.querySelector('#win-copy').textContent=level===31?'You have conquered all eight worlds.':'You made it through '+levels[level].name+'.';document.querySelector('#next-button').textContent=level===31?'PLAY AGAIN':'NEXT LEVEL';winScreen.classList.remove('hidden')}return}
@@ -305,7 +303,7 @@ function update(dt){
   const top=e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.y-21;
   const bottom=e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.y+4;
   const hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
-  if(hit&&player.vy>80&&oldY+player.h<top+9){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt();
+  if(hit&&e.type!=='hedgehog'&&player.vy>80&&oldY+player.h<top+9){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt();
  });
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='wasp'?24:25)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.y-8))<25){e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});

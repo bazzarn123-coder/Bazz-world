@@ -482,3 +482,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `1b5bff3c55d398615f68e0b74a00a20a99c5f9b4`; HTML commit: `047bf5af330e7a20ad4019277207f3ddf3cb5c5c`; CSS commit: `a806c9db03628ca80d2424a58f2e60d3e5b2c79c`.
 - The preceding Wasp Queen visibility-gating change was confirmed deployed successfully in Actions run `49404100011`, including its `Deploy site` step. This new set of commits has not yet been deployment-verified; check the latest Actions run after this history update before describing the changes as live.
 - Reversibility: revert the game commit to restore disappearing hearts and remove the joystick steering handler; revert the HTML commit to restore the separate left/right touch buttons; revert the CSS commit to remove the transparent joystick layout. The existing retry/pickup regeneration behavior is retained.
+
+
+## Mid-screen visible mobile controls — 14 December 2026
+
+- User requested a more visible movement joystick, positioned on the left side around halfway up the screen, with JUMP and FIRE also moved to approximately halfway up the screen.
+- Updated `index.html` to add directional arrow markings and a centre knob inside the existing joystick interaction area. The joystick remains controlled by the existing pointer-drag handler; no movement logic changed.
+- Updated `style.css`: the joystick is now a clearly visible circular directional pad at the vertical centre on the left. JUMP and FIRE are larger circular buttons grouped at the vertical centre on the right. Both controls account for screen safe-area insets and scale down in short landscape viewports. The controls remain touch-only; desktop keyboard controls are unchanged.
+- The prior change's deployment was still being checked when this layout request arrived; this new layout is committed separately and supersedes its lower-edge invisible joystick styling.
+- HTML commit: `d0e2d0489d2ee816e2905958abd099f22684ed88`; CSS commit: `9787d82ef432c79876a0430b1509b59a3a37c374`.
+- No JavaScript was changed; no syntax check was needed for this CSS/HTML-only adjustment. No browser or physical-device test has been performed.
+- Deployment status: pending GitHub Actions verification for this latest history commit. Do not tell the user the new control layout is live until its `Deploy site` step succeeds.
+- Reversibility: revert the CSS commit to restore the previous bottom-edge transparent control layout; revert the HTML commit to remove the visible arrow/centre markings while retaining the joystick interaction zone.

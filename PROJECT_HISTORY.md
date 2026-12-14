@@ -409,3 +409,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `ba8db2fb1b9c85c2f72d5bfe7743cfb309c96616`; map copy commit: `5df87f8be3b981be8cd770d923bca66c643faefc`.
 - Project history update follows in this commit. GitHub Pages deployment is pending; verify the latest Actions run and its Deploy site step before calling this available on the live site.
 - Reversibility: set `TEST_LEVEL_SELECT=false` to restore the existing sequential lock behavior without changing saved progress, or revert the game and HTML commits. No level layouts, physics, enemies, controls, or assets were changed.
+
+
+## World 1-4 uploaded panorama integration — 14 December 2026
+
+- User asked to connect the existing repository asset `w1.4.jpg` to World 1-4 so they can playtest the level.
+- Confirmed `w1.4.jpg` already exists in the repository (411,596 bytes; blob SHA `dc6fc229447290224401097fb5fa068c7cfe0d26`). The previous inspection missed it because the game code did not yet reference it.
+- Updated `game.js` to load `w1.4.jpg` and render it only when level index 3 (World 1-4) is active. It uses the same height-fit, horizontally tiled panorama treatment as W1-2 and W1-3, including the existing 30px vertical image offset.
+- Suppressed the generated distant meadow scenery and generic full-width ground artwork for level index 3, as is already done for W1-1 through W1-3. The continuous ground collider remains active; raised platforms, gems, hedgehogs, regular wasps, Wasp Queen boss, boss gate, finish flag, hearts, controls, and level length are unchanged.
+- JavaScript syntax validation passed using `new Function(game.js)`.
+- No browser or phone playtest has been performed yet. User will test the deployed level; panorama scale/alignment and any visual mismatch remain open to feedback.
+- Game commit: `52f18aaa42181842e2538b5413c1b4cd363b007f`.
+- Deployment: pending GitHub Actions verification; do not describe this change as live until the latest deployment run succeeds.
+- Reversibility: the new image load and level-3 rendering branch are isolated; removing those additions restores the generated World 1-4 backdrop. Ground-collider and gameplay logic are unchanged.

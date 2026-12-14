@@ -99,6 +99,14 @@ function startLevel(index){buildLevel(index);lives=3;running=true;won=dead=grabb
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=n>unlocked;btn.className=n===level?'current':'';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}
 function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
+const stage=document.querySelector('#stage'),fullscreenButton=document.querySelector('#fullscreen-button');
+fullscreenButton.addEventListener('click',async()=>{
+ if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{});return}
+ if(stage.classList.contains('phone-fullscreen')){stage.classList.remove('phone-fullscreen');fullscreenButton.textContent='FULL SCREEN PLAY';return}
+ if(stage.requestFullscreen){try{await stage.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});return}catch(e){}}
+ stage.classList.add('phone-fullscreen');fullscreenButton.textContent='EXIT FULL SCREEN';
+});
+document.addEventListener('fullscreenchange',()=>{fullscreenButton.textContent=document.fullscreenElement?'EXIT FULL SCREEN':'FULL SCREEN PLAY'});
 document.querySelector('#start-button').addEventListener('click',()=>startLevel(0));
 document.querySelector('#next-button').addEventListener('click',()=>startLevel(level===31?0:level+1));
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);

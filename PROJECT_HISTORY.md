@@ -1,6 +1,6 @@
 # BAZWORLD — Project Conversation History
 
-_Last updated: 14 December 2026 — start-button touch input hardening_
+_Last updated: 14 December 2026 — World 1-4 Wasp Queen screen-visibility gating_
 
 This file is the persistent handover for future development chats. Read it at the start of a new chat before making changes.
 
@@ -458,3 +458,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `21f78964e50bf735fea57e4bdb3c0a92fe61d662`.
 - Project history commit: `11d7ebc71de51c734a06eb1046b83b5e06f0eb55`.
 - JavaScript syntax check passed before commit. GitHub Pages run `49403043033` (run #119, history commit) is queued; run `49403035461` for the game commit was cancelled because the history commit superseded it. Deployment is not yet confirmed. Reversibility: revert game commit `21f78964` to restore the prior telegraph line and boss collision check.
+
+
+## World 1-4 Wasp Queen screen-visibility gating — 14 December 2026
+
+- User tested the preceding phantom-hit correction and reported that it did not resolve the problem. User then explicitly approved the alternative: keep the Wasp Queen paused until she enters BAZ's visible game frame near the end of World 1-4.
+- Updated only the World 1-4 boss logic in `game.js`. The Queen's patrol movement, telegraph, rise, dive, recovery, and attack timers now advance only while her sprite overlaps the horizontal viewport currently visible to BAZ. If she moves off-screen, her state and timers pause and resume when she re-enters the frame. Her initial attack delay now starts at zero, so the full patrol delay runs after she first becomes visible.
+- Existing boss health, damage collision, boss gate, finish flag, projectiles, player movement, and all other levels remain unchanged.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser/device playtest has been performed. The user must verify that the Queen remains stationary/off-screen until BAZ approaches the end, then only moves and attacks while visible.
+- Game code commit: `4e26241bfcc67aef577a888edf363018a5699ebb`.
+- Project history update and GitHub Pages deployment are being committed/verified separately. Do not treat this change as live until the latest Actions run's `Deploy site` step succeeds.
+- Reversibility: revert game commit `4e26241b` to restore the previous always-running Wasp Queen state machine. This visibility gate is isolated to the `bossWasp` update branch in World 1-4; it does not change any other enemy or level.

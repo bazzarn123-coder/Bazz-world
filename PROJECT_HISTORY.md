@@ -422,3 +422,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `52f18aaa42181842e2538b5413c1b4cd363b007f`.
 - Deployment: pending GitHub Actions verification; do not describe this change as live until the latest deployment run succeeds.
 - Reversibility: the new image load and level-3 rendering branch are isolated; removing those additions restores the generated World 1-4 backdrop. Ground-collider and gameplay logic are unchanged.
+
+
+## World 1-4 vertical camera correction — 14 December 2026
+
+- User reported the same jump/camera symptom previously corrected in World 1-2: BAZ stayed at nearly the same screen height while the platform beneath him moved downward during a jump.
+- Inspected the shared update loop. The vertical camera lock covered level indices 0–2 only; level index 3 still tracked BAZ vertically. This translated platforms and other world objects opposite to the jump, visually cancelling BAZ's upward movement.
+- Extended the existing fixed-vertical-camera rule from `level<=2` to `level<=3`. World 1-4 now keeps `cameraY=0`, so BAZ visibly rises relative to stationary platforms and scenery. Later levels retain their existing vertical camera tracking.
+- No platform coordinates, colliders, jump physics, enemy placement, boss movement/health, background image, goal, or controls were changed.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser/device playtest was performed; user will verify the live jump behavior.
+- Game commit: `6501ffd0098fd90b38de555ef02bb6682f220f41`.
+- Deployment pending GitHub Actions verification; do not call this live until the latest Deploy site step succeeds.
+- Reversibility: restore the previous `level<=2` condition to re-enable vertical camera tracking in World 1-4.

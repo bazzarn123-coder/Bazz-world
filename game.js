@@ -21,54 +21,10 @@ const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,unlocked=0;
 const bullets=[],keys={};
 const bazSprite=new Image();bazSprite.src='Bazz.png';
-const meadowBackground=new Image();meadowBackground.src=encodeURI('world 1.1.jpg');
-// World 1-1 uses four equal sprite slices from the untouched panorama.
-// Derive the walkable contour from the grass/earth edge instead of guessed coordinates.
-const meadowFallback=[[0,232],[160,232],[230,215],[300,194],[350,230],[820,230],[900,207],[980,194],[1100,194],[1160,220],[1310,230],[1380,160],[1460,160],[1535,230],[1650,230],[1710,205],[1790,205],[1850,230],[2048,230]];
-let meadowSurfaceMap=null;
-function meadowSurfaceAt(x){
- const width=meadowBackground.naturalWidth||2496;
- const local=Math.max(0,Math.min(width-1,x-Math.floor(x/width)*width));
- if(meadowSurfaceMap&&meadowSurfaceMap.length===width)return meadowSurfaceMap[Math.round(local)];
- const scale=width/2048;
- for(let i=1;i<meadowFallback.length;i++){const a=meadowFallback[i-1],b=meadowFallback[i];if(local<=b[0]*scale){const t=(local-a[0]*scale)/Math.max(1,(b[0]-a[0])*scale);return a[1]+(b[1]-a[1])*t}}
- return 230;
-}
-function buildMeadowSurfaceMap(){
- if(!meadowBackground.complete||!meadowBackground.naturalWidth)return;
- const w=meadowBackground.naturalWidth,h=meadowBackground.naturalHeight;
- if(w<4||h<200)return;
- const sample=document.createElement('canvas');sample.width=w;sample.height=h;
- const sc=sample.getContext('2d',{willReadFrequently:true});sc.drawImage(meadowBackground,0,0);
- const px=sc.getImageData(0,0,w,h).data,raw=new Array(w).fill(NaN);
- const grass=(r,g,b)=>g>78&&g>b*1.18&&g>r*.92;
- const earth=(r,g,b)=>r>65&&r>g*1.08&&g>b*1.08;
- // A walkable edge is a real grass-to-soil transition, not foliage with brown
- // pixels somewhere nearby. Require soil immediately under the green edge.
- for(let x=0;x<w;x++)for(let y=115;y<h-4;y++){
-  const p=(y*w+x)*4;
-  if(!grass(px[p],px[p+1],px[p+2]))continue;
-  const q=(y+1)*w*4+x*4,r=(y+2)*w*4+x*4;
-  const soil1=earth(px[q],px[q+1],px[q+2]),soil2=earth(px[r],px[r+1],px[r+2]);
-  if(soil1&&soil2){raw[x]=y;break}
- }
- // Reject isolated colour transitions on plants: neighbouring columns should
- // describe approximately the same continuous terrain edge.
- const detected=raw.slice();
- for(let x=0;x<w;x++)if(Number.isFinite(detected[x])){
-  let support=0;
-  for(let dx=-3;dx<=3;dx++)if(dx&&x+dx>=0&&x+dx<w&&Number.isFinite(detected[x+dx])&&Math.abs(detected[x+dx]-detected[x])<=5)support++;
-  if(support<2)raw[x]=NaN;
- }
- // Fill tiny texture gaps from the nearest valid terrain column.
- for(let x=0;x<w;x++)if(!Number.isFinite(raw[x])){
-  let v=NaN;for(let d=1;d<40&&!Number.isFinite(v);d++){if(x-d>=0&&Number.isFinite(raw[x-d]))v=raw[x-d];else if(x+d<w&&Number.isFinite(raw[x+d]))v=raw[x+d]}
-  raw[x]=Number.isFinite(v)?v:230;
- }
- // A narrow median filter removes JPEG speckles without flattening slopes.
- meadowSurfaceMap=raw.map((v,x)=>{const a=[];for(let k=-2;k<=2;k++)a.push(raw[Math.max(0,Math.min(w-1,x+k))]);a.sort((m,n)=>m-n);return a[2]});
-}
-meadowBackground.addEventListener('load',buildMeadowSurfaceMap);if(meadowBackground.complete)buildMeadowSurfaceMap();
+const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
+// W 1-1 uses the replacement panorama as scenery only. Its ground collision
+// is a fixed horizontal line; no image sampling or terrain-following is used.
+const MEADOW_BACKGROUND_SCALE=3.44;
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],goal={x:6000,y:180},decor=[];
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
@@ -78,12 +34,16 @@ function buildLevel(index){
  level=index;const info=levels[index];world=worlds[info.world];const len=info.length;
  platforms=[[0,GROUND,560,90]];gems=[];enemies=[];decor=[];
  if(index===0){
-  // The pixel-derived contour handles slopes, flats and stair tops; no guessed ledges.
-  platforms=[];
+  // Test layout: one uninterrupted flat floor plus simple, separate meadow ledges.
+  // The first pass is deliberately adjustable after the user's playtest.
+  platforms=[[0,GROUND,len,90],
+   [520,400,176,18],[760,374,166,18],[1080,392,190,18],
+   [1580,366,180,18],[2070,398,190,18],[2580,374,176,18],
+   [3100,394,190,18],[3600,368,180,18],[4110,398,190,18],
+   [4620,374,180,18],[5120,394,190,18],[5600,370,170,18]];
   gems=[];enemies=[];decor=[];
-  for(let x=260;x<5900;x+=390){const y=meadowSurfaceAt(x);gems.push({x,y:y-52,taken:false},{x:x+55,y:y-90,taken:false})}
-  for(const x of [520,1580,2670,3780,4860,5600]){const y=meadowSurfaceAt(x);enemies.push({x,y:y-7,min:x-45,max:x+45,v:66,alive:true})}
-  goal={x:6039,y:92};camera=0;cameraY=0;score=0;bullets.length=0;
+  for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
+  goal={x:len-150,y:GROUND-142};camera=0;cameraY=0;score=0;bullets.length=0;
   scoreEl.textContent='0 / '+gems.length;
   document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-1';document.querySelector('#level-name').textContent='The Long Meadow';return;
  }
@@ -145,7 +105,7 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
 }function drawBackground(){
- if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight,slice=iw/4,first=Math.floor(camera/iw);ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let t=first;t<=Math.ceil((camera+VIEW_W)/iw)+1;t++){for(let part=0;part<4;part++){const worldX=t*iw+part*slice;ctx.drawImage(meadowBackground,part*slice,0,slice,ih,worldX-camera,0,slice,ih)}}return;}
+ if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);ctx.drawImage(meadowBackground,0,0,iw,ih,-camera,0,iw*MEADOW_BACKGROUND_SCALE,ih*MEADOW_BACKGROUND_SCALE);return;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,world.sky[0]);g.addColorStop(.72,world.sky[1]);g.addColorStop(1,world.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const theme=level>>2;
  if(theme===0||theme===1||theme===5){ctx.fillStyle=world.accent;ctx.beginPath();ctx.arc(790,100,theme===5?30:38,0,Math.PI*2);ctx.fill()}
@@ -165,9 +125,8 @@ function buildLevel(index){
  if(theme!==1){for(let i=0;i<7;i++){let x=((i*230-camera*.13)%(W+300)+W+300)%(W+300)-100;ctx.fillStyle=theme===4?'#8be9dc':'#ffffffaa';ctx.beginPath();ctx.ellipse(x,65+(i*43)%120,38,13,0,0,Math.PI*2);ctx.fill()}}
 }
 function drawPlatforms(){
- if(level===0)return; // World 1-1 platforms are already painted into its background image.
  const theme=level>>2;
- platforms.forEach(([x,y,w,h])=>{let sx=x-camera;if(sx+w< -20||sx>W+20)return;
+ platforms.forEach(([x,y,w,h])=>{if(level===0&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
  const base=world.soil,top=world.ground;
  rounded(sx,y,w,h,theme===7?1:4,base);
  if(theme===0||theme===3){rect(sx+2,y+11,w-4,h-11,base);for(let k=12;k<w-8;k+=34){rect(sx+k,y+24,18,5,'#704b39');rect(sx+k+4,y+31,10,4,'#c18a55')}}
@@ -259,7 +218,13 @@ function drawGem(g){
  else{ctx.fillStyle='#9ba7c7';ctx.beginPath();ctx.arc(0,-8,18,Math.PI,0);ctx.lineTo(18,5);ctx.quadraticCurveTo(0,17,-18,5);ctx.closePath();ctx.fill();rect(-9,-11,5,7,'#ff777c');rect(5,-11,5,7,'#ff777c')}
  ctx.restore();
 }function drawPlayer(){const x=player.x-camera,y=player.y;if(bazSprite.complete&&bazSprite.naturalWidth>=6){const fw=bazSprite.naturalWidth/6,fh=bazSprite.naturalHeight;const moving=Math.abs(player.vx)>8;const frame=player.onGround?(moving?1+Math.floor(elapsed*10)%5:0):1;const size=76;ctx.save();ctx.translate(x+player.w/2,y+player.h-size+player.h/2+16);ctx.scale(player.face,1);ctx.drawImage(bazSprite,frame*fw,0,fw,fh,-size/2,-size/2,size,size);ctx.restore();return;}const step=Math.sin(player.anim*12)*3;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');rounded(-13,-25,26,23,7,'#f6c99a');rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');ctx.restore();}
-function drawGoal(){const x=goal.x-camera;rect(x,goal.y,10,GROUND-goal.y,'#f3f0d6');rect(x+2,goal.y,3,GROUND-goal.y,'#fff');const wave=Math.sin(elapsed*5)*5;ctx.fillStyle=world.accent;ctx.beginPath();ctx.moveTo(x+10,goal.y+14);ctx.lineTo(x+78,goal.y+32+wave);ctx.lineTo(x+10,goal.y+55);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-7,10,0,Math.PI*2);ctx.fill();rect(x-18,GROUND-5,40,7,world.soil)}
+function drawGoal(){const x=goal.x-camera;rect(x,goal.y,9,GROUND-goal.y,'#e8e4d5');rect(x+2,goal.y,3,GROUND-goal.y,'#fff');
+ if(level===0){
+  // Clear black-and-white chequered finish flag for the redesigned meadow stage.
+  const cell=11,cols=6,rows=4;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)rect(x+9+c*cell,goal.y+7+r*cell,cell,cell,(r+c)%2?'#fff':'#171923');
+  rect(x-17,GROUND-5,43,7,'#80533a');rect(x-14,GROUND-2,37,4,'#c18a55');return;
+ }
+ const wave=Math.sin(elapsed*5)*5;ctx.fillStyle=world.accent;ctx.beginPath();ctx.moveTo(x+10,goal.y+14);ctx.lineTo(x+78,goal.y+32+wave);ctx.lineTo(x+10,goal.y+55);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-7,10,0,Math.PI*2);ctx.fill();rect(x-18,GROUND-5,40,7,world.soil)}
 function drawBullets(){bullets.forEach(b=>{ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.ellipse(b.x-camera,b.y,9,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9945';ctx.beginPath();ctx.arc(b.x-camera-b.dir*5,b.y,3,0,Math.PI*2);ctx.fill()})}
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);drawBullets();drawGoal();drawPlayer();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurt(){if(invuln>0)return;lives--;livesEl.textContent='♥ '.repeat(lives).trim()||'—';if(lives<=0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Watch your step.'}
@@ -271,26 +236,7 @@ function update(dt){
  const wasGrounded=player.onGround;let jumped=false;
  if((keys.Space||keys.ArrowUp||keys.KeyW)&&player.onGround){player.vy=-610;player.onGround=false;jumped=true;keys.Space=keys.ArrowUp=keys.KeyW=false}
  const oldY=player.y;player.vy=Math.min(950,player.vy+1550*dt);player.y+=player.vy*dt;player.onGround=false;
- if(level===0){
-  // Follow the painted meadow contour while grounded; never snap a jumping BAZ down to it.
-  const centerX=player.x+player.w/2;
-  const surface=meadowSurfaceAt(centerX),oldFeet=oldY+player.h,newFeet=player.y+player.h;
-  if(wasGrounded&&!jumped){
-   player.y=surface-player.h;player.vy=0;player.onGround=true;
-  }else if(player.vy>=0&&oldFeet<=surface+2&&newFeet>=surface){
-   player.y=surface-player.h;player.vy=0;player.onGround=true;
-  }
-  // The broad flat stair tops also have dedicated invisible platform colliders.
-  // These catch a descending player at the ledge edge without drawing duplicate art.
-  if(!player.onGround&&player.vy>=0){
-   for(const [x,y,w] of platforms){
-    const overlaps=player.x+player.w>x&&player.x<x+w;
-    if(overlaps&&oldFeet<=y+3&&newFeet>=y){
-     player.y=y-player.h;player.vy=0;player.onGround=true;break;
-    }
-   }
-  }
- }else if(player.vy>=0){
+ if(player.vy>=0){
   for(const [x,y,w] of platforms){if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=y+9&&player.y+player.h>=y){player.y=y-player.h;player.vy=0;player.onGround=true}}
  }
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
@@ -298,10 +244,10 @@ function update(dt){
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<25&&Math.abs(b.y-(e.y-8))<25){e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>GROUND+190)hurt();
- if(player.x+player.w>goal.x-12&&player.x<goal.x+38&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;player.x=goal.x-27;player.y=goal.y+58;player.vx=player.vy=0;player.face=1;message.textContent='You grabbed the flag!'}
+ if(player.x+player.w>goal.x-12&&player.x<goal.x+78&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;if(level===0){player.x=goal.x-player.w;player.y=GROUND-player.h;player.onGround=true;}else{player.x=goal.x-27;player.y=goal.y+58;}player.vx=player.vy=0;player.face=1;message.textContent=level===0?'BAZ reached the finish!':'You grabbed the flag!'}
  camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level===0?0:Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
 }
-function startLevel(index){buildLevel(index);lives=3;running=true;won=dead=grabbed=false;grabTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;player.x=70;player.y=index===0?meadowSurfaceAt(70)-player.h:390;player.vx=player.vy=0;player.onGround=index===0;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
+function startLevel(index){buildLevel(index);lives=3;running=true;won=dead=grabbed=false;grabTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;player.x=70;player.y=index===0?GROUND-player.h:390;player.vx=player.vy=0;player.onGround=index===0;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=n>unlocked;btn.className=n===level?'current':'';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}
 function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}

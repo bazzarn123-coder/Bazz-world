@@ -469,3 +469,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `4e26241bfcc67aef577a888edf363018a5699ebb`.
 - Project history update and GitHub Pages deployment are being committed/verified separately. Do not treat this change as live until the latest Actions run's `Deploy site` step succeeds.
 - Reversibility: revert game commit `4e26241b` to restore the previous always-running Wasp Queen state machine. This visibility gate is isolated to the `bossWasp` update branch in World 1-4; it does not change any other enemy or level.
+
+
+## Empty-heart HUD, retry pickups, and invisible movement joystick — 14 December 2026
+
+- User requested that the three heart positions remain visible after BAZ loses all health, that firepower pickups return when restarting the level, and that mobile left/right buttons be replaced by a large, nearly invisible joystick.
+- Updated `game.js`: the HUD now always displays three heart slots. Remaining health uses filled hearts and lost health uses hollow hearts, including three hollow hearts on the game-over screen.
+- Inspected the retry path: `RESTART LEVEL` calls `resetCurrent()`, which calls `startLevel(level)`; `startLevel()` rebuilds the level, and each level's build path calls `placeFirepowerPickups()` to create its two pickups again. This already provides the requested pickup reset, so no additional retry logic was necessary. The reset also restores three filled hearts and clears active firepower.
+- Replaced the separate mobile left/right buttons in `index.html` with a large transparent movement zone. Added pointer-based horizontal steering in `game.js`: touching left or right of the zone's centre moves in that direction, dragging across the centre changes direction, and releasing the touch stops movement. Jump and fire buttons remain separate and can still be pressed simultaneously.
+- Updated `style.css` to size the invisible joystick area across the lower-left portion of the mobile controls without drawing a visible joystick graphic. Keyboard controls and desktop movement remain unchanged.
+- JavaScript syntax validation passed using `new Function(game.js)`. Code inspection confirmed the retry path rebuilds two pickups per level. No browser, phone, or touch-device playtest has been performed.
+- Game code commit: `1b5bff3c55d398615f68e0b74a00a20a99c5f9b4`; HTML commit: `047bf5af330e7a20ad4019277207f3ddf3cb5c5c`; CSS commit: `a806c9db03628ca80d2424a58f2e60d3e5b2c79c`.
+- The preceding Wasp Queen visibility-gating change was confirmed deployed successfully in Actions run `49404100011`, including its `Deploy site` step. This new set of commits has not yet been deployment-verified; check the latest Actions run after this history update before describing the changes as live.
+- Reversibility: revert the game commit to restore disappearing hearts and remove the joystick steering handler; revert the HTML commit to restore the separate left/right touch buttons; revert the CSS commit to remove the transparent joystick layout. The existing retry/pickup regeneration behavior is retained.

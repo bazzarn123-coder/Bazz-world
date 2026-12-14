@@ -20,6 +20,7 @@ const names=['The Long Meadow','Daisy Run','Old Mill Crossing','Meadow Keep','Du
 const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,length:6200+(i%4)*420+Math.floor(i/4)*130}));
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,unlocked=0;
 const bullets=[],keys={};
+const bazSprite=new Image();bazSprite.src='Bazz.png';
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],goal={x:6000,y:180},decor=[];
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
@@ -148,21 +149,8 @@ function buildLevel(index){
  else if(theme===6){rounded(-19,-16,38,24,8,'#b75a42');ctx.fillStyle='#ffb45f';ctx.beginPath();ctx.moveTo(-12,-15);ctx.lineTo(-5,-29);ctx.lineTo(0,-15);ctx.lineTo(7,-29);ctx.lineTo(13,-14);ctx.fill();rect(-9,-9,5,6,'#fff');rect(5,-9,5,6,'#fff');rect(-7,-7,2,3,'#422d3c');rect(7,-7,2,3,'#422d3c')}
  else{ctx.fillStyle='#9ba7c7';ctx.beginPath();ctx.arc(0,-8,18,Math.PI,0);ctx.lineTo(18,5);ctx.quadraticCurveTo(0,17,-18,5);ctx.closePath();ctx.fill();rect(-9,-11,5,7,'#ff777c');rect(5,-11,5,7,'#ff777c')}
  ctx.restore();
-}function drawPlayer(){
- const x=player.x-camera,y=player.y,step=Math.sin(player.anim*12)*3;
- ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);
- // BAZ: a small explorer with a teal cap, bright jacket, scarf and oversized boots.
- rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');
- rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');
- rounded(-13,-25,26,23,7,'#f6c99a');
- rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');
- ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);
- ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);
- rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');
- rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');
- if(grabbed){rect(9,-10,6,14,'#f6c99a');rect(11,-18,11,8,'#f6c99a')}
- ctx.restore();
-}function drawGoal(){const x=goal.x-camera;rect(x,goal.y,10,GROUND-goal.y,'#f3f0d6');rect(x+2,goal.y,3,GROUND-goal.y,'#fff');const wave=Math.sin(elapsed*5)*5;ctx.fillStyle=world.accent;ctx.beginPath();ctx.moveTo(x+10,goal.y+14);ctx.lineTo(x+78,goal.y+32+wave);ctx.lineTo(x+10,goal.y+55);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-7,10,0,Math.PI*2);ctx.fill();rect(x-18,GROUND-5,40,7,world.soil)}
+}function drawPlayer(){const x=player.x-camera,y=player.y;if(bazSprite.complete&&bazSprite.naturalWidth>=6){const fw=bazSprite.naturalWidth/6,fh=bazSprite.naturalHeight;const moving=Math.abs(player.vx)>8;const frame=player.onGround?(moving?1+Math.floor(elapsed*10)%5:0):1;const size=76;ctx.save();ctx.translate(x+player.w/2,y+player.h-size+player.h/2);ctx.scale(player.face,1);ctx.drawImage(bazSprite,frame*fw,0,fw,fh,-size/2,-size/2,size,size);ctx.restore();return;}const step=Math.sin(player.anim*12)*3;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');rounded(-13,-25,26,23,7,'#f6c99a');rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');ctx.restore();}
+function drawGoal(){const x=goal.x-camera;rect(x,goal.y,10,GROUND-goal.y,'#f3f0d6');rect(x+2,goal.y,3,GROUND-goal.y,'#fff');const wave=Math.sin(elapsed*5)*5;ctx.fillStyle=world.accent;ctx.beginPath();ctx.moveTo(x+10,goal.y+14);ctx.lineTo(x+78,goal.y+32+wave);ctx.lineTo(x+10,goal.y+55);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-7,10,0,Math.PI*2);ctx.fill();rect(x-18,GROUND-5,40,7,world.soil)}
 function drawBullets(){bullets.forEach(b=>{ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.ellipse(b.x-camera,b.y,9,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9945';ctx.beginPath();ctx.arc(b.x-camera-b.dir*5,b.y,3,0,Math.PI*2);ctx.fill()})}
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);drawBullets();drawGoal();drawPlayer();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurt(){if(invuln>0)return;lives--;livesEl.textContent='♥ '.repeat(lives).trim()||'—';if(lives<=0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Watch your step.'}

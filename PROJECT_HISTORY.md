@@ -494,3 +494,17 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - No JavaScript was changed; no syntax check was needed for this CSS/HTML-only adjustment. No browser or physical-device test has been performed.
 - Deployment status: pending GitHub Actions verification for this latest history commit. Do not tell the user the new control layout is live until its `Deploy site` step succeeds.
 - Reversibility: revert the CSS commit to restore the previous bottom-edge transparent control layout; revert the HTML commit to remove the visible arrow/centre markings while retaining the joystick interaction zone.
+
+
+## Mobile jump buffering and phone-style joystick revision — 14 December 2026
+
+- User reported intermittent missed jumps when steering and jumping simultaneously, and requested the joystick be moved slightly lower, changed to a phone-style thumbstick without directional arrows, and the JUMP and FIRE buttons be stacked vertically with JUMP above FIRE at the joystick's height.
+- Inspected the current touch handlers and player update loop. Jump input was checked only on the exact frame BAZ was grounded; a brief press during the final part of a landing could expire before the next grounded update.
+- Added a 200ms jump-input buffer for touch and keyboard input. A jump pressed shortly before landing is now queued and consumed on the first grounded update. The buffer is reset when a level starts. Existing jump strength, movement speed, fire handling, and simultaneous pointer capture remain unchanged.
+- Changed the joystick markup to remove left/right arrows and add a circular recessed track with a movable central thumb knob. The knob follows horizontal pointer movement and returns to centre on release; left/right movement remains controlled by the existing dead-zone logic.
+- Lowered the joystick and action-button group from 50% to 54% of the game frame. The action buttons now form a vertical stack, with JUMP above FIRE.
+- Files changed: `game.js`, `index.html`, and `style.css`.
+- JavaScript syntax validation passed with `new Function(game.js)`. No browser, phone, or physical multi-touch playtest has been performed.
+- Game commits: `0481f06625f7bd4ed9dc4efe51f654faa14269be` and `9dd8683d582390cc2d9d909b70be5744d6e49e9c`; HTML commit: `c5adbb552c33083daa0768ef2faed2799ca23b50`; CSS commit: `18fa3b6ed50224be59d615ee1f80c771baf11ec6`.
+- GitHub Pages deployment is not yet verified. Check the latest Actions run and confirm its `Deploy site` job succeeds before describing the update as live.
+- Reversibility: revert the jump-buffer game commits to restore immediate grounded-frame-only jump handling; revert the HTML and CSS commits to restore the arrow-marked joystick and side-by-side action controls. All changes are confined to input handling and mobile control presentation.

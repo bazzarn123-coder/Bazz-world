@@ -139,3 +139,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added World 1-1-specific gem and enemy placement, aligned to the image's walkable route. Spawn and vertical camera framing are adjusted for the image's ground height.
 - Game source passed a JavaScript syntax check. Visual alignment, image loading on mobile, and the repeated panorama seams still require in-game playtesting.
 - Integration commit: `5ce5538f1e798a8a830fbb10b362ec96bce5879c`.
+
+
+## World 1-1 camera and BAZ vertical framing correction — 14 December 2026
+
+- User identified that the camera framing was too high: the panorama appeared low in the play area, leaving a large empty dark region above it, and BAZ was so low that only the top of his head could be seen during jumps.
+- Shifted the World 1-1 panorama to the top of the game canvas and aligned the meadow collision profile to the same vertical origin (removed the previous +260px offset).
+- Added a sky fill behind the panorama so any area below the image remains part of the meadow sky rather than exposing the page background.
+- Changed the World 1-1 spawn height to derive from the terrain profile, ensuring BAZ starts on the visible ground. Other levels' spawn positions and camera behavior remain unchanged.
+- JavaScript syntax check passed. Requires visual confirmation on the user's phone; if terrain and painted ledges do not line up, refine the profile against the screenshot.
+- Game commit: 11ff1961e7d35798eb09ef9519b818c854b4ced5.

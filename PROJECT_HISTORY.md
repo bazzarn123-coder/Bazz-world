@@ -227,3 +227,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - No player coordinates, ground height, platform positions/colliders, goal position, or other-level code was changed in this correction.
 - JavaScript syntax check passed. Code commit: `7b653fbd79a4194bf76027690dc5ef9ccbed5eaf`.
 - Deployment status must be checked before asking the user to retest.
+
+
+## World 1-1 BAZ and platform 30px adjustment — 14 December 2026
+
+- User approved an initial 30px upward adjustment to BAZ and the raised platforms, with further visual feedback to follow if needed.
+- Updated only the World 1-1 branch in `game.js`: shifted the BAZ rendering upward by 30 game pixels while retaining the ground/player collision baseline, and raised each of the 12 separate raised platform colliders and their matching artwork by 30 pixels. Gem placement follows the adjusted platform tops. The flat continuous ground, background image/scale, finish flag, and other 31 levels remain unchanged.
+- JavaScript syntax check passed using `new Function(gameJs)`.
+- Game code commit: `45d24b62d9b4110d8b1529152547b40206914f7a`.
+- No browser/device playtest has been performed in this session. GitHub Pages deployment status is pending verification.
+- Outstanding: user to inspect the live W 1-1 positioning and report whether BAZ or platform heights need further adjustment.
+- Reversibility: the 30px offsets are isolated to the World 1-1 player rendering and raised-platform definitions; revert the game code commit or adjust the single 30px offset/expressions. No other level code or the background asset was changed.

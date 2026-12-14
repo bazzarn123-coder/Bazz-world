@@ -22,11 +22,37 @@ let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,ru
 const bullets=[],keys={};
 const bazSprite=new Image();bazSprite.src='Bazz.png';
 const meadowBackground=new Image();meadowBackground.src=encodeURI('world 1.1.jpg');
-// Walkable surface profile follows the grass ledges and steps painted into the World 1-1 panorama.
-// Surface heights use the panorama's own pixel coordinates (the image is 2048x256).
-// The previous values were offset 255px too low, placing BAZ beneath the painted ground.
-const meadowProfile=[[0,135],[110,135],[190,165],[285,210],[620,210],[690,170],[735,135],[815,135],[875,210],[960,210],[1010,175],[1065,175],[1115,195],[1170,210],[1315,210],[1380,135],[1465,135],[1535,210],[1650,210],[1705,175],[1790,175],[1850,210],[2048,210]];
-function meadowSurfaceAt(x){const tile=Math.floor(x/2048),local=x-tile*2048;for(let i=1;i<meadowProfile.length;i++){const a=meadowProfile[i-1],b=meadowProfile[i];if(local<=b[0]){const t=(local-a[0])/Math.max(1,b[0]-a[0]);return a[1]+(b[1]-a[1])*t}}return 465;}
+// World 1-1 uses four 512px sprite slices from the untouched 2048px source.
+// Derive the walkable contour from the grass/earth edge instead of guessed coordinates.
+const meadowFallback=[[0,232],[160,232],[230,215],[300,194],[350,230],[820,230],[900,207],[980,194],[1100,194],[1160,220],[1310,230],[1380,160],[1460,160],[1535,230],[1650,230],[1710,205],[1790,205],[1850,230],[2048,230]];
+let meadowSurfaceMap=null;
+function meadowSurfaceAt(x){
+ const local=Math.max(0,Math.min(2047,x-Math.floor(x/2048)*2048));
+ if(meadowSurfaceMap&&meadowSurfaceMap.length===2048)return meadowSurfaceMap[Math.round(local)];
+ for(let i=1;i<meadowFallback.length;i++){const a=meadowFallback[i-1],b=meadowFallback[i];if(local<=b[0]){const t=(local-a[0])/Math.max(1,b[0]-a[0]);return a[1]+(b[1]-a[1])*t}}
+ return 230;
+}
+function buildMeadowSurfaceMap(){
+ if(!meadowBackground.complete||!meadowBackground.naturalWidth)return;
+ const w=meadowBackground.naturalWidth,h=meadowBackground.naturalHeight;
+ if(w!==2048||h<200)return;
+ const sample=document.createElement('canvas');sample.width=w;sample.height=h;
+ const sc=sample.getContext('2d',{willReadFrequently:true});sc.drawImage(meadowBackground,0,0);
+ const px=sc.getImageData(0,0,w,h).data,raw=new Array(w).fill(NaN);
+ const grass=(r,g,b)=>g>78&&g>b*1.18&&g>r*.92;
+ const earth=(r,g,b)=>r>65&&r>g*1.08&&g>b*1.08;
+ for(let x=0;x<w;x++)for(let y=115;y<h-2;y++){
+  const p=(y*w+x)*4;if(!grass(px[p],px[p+1],px[p+2]))continue;
+  let hits=0;for(let yy=y+2;yy<=Math.min(h-1,y+18);yy++){const q=(yy*w+x)*4;if(earth(px[q],px[q+1],px[q+2]))hits++}
+  if(hits>=3){raw[x]=y;break}
+ }
+ for(let x=0;x<w;x++)if(!Number.isFinite(raw[x])){
+  let v=NaN;for(let d=1;d<40&&!Number.isFinite(v);d++){if(x-d>=0&&Number.isFinite(raw[x-d]))v=raw[x-d];else if(x+d<w&&Number.isFinite(raw[x+d]))v=raw[x+d]}
+  raw[x]=Number.isFinite(v)?v:230;
+ }
+ meadowSurfaceMap=raw.map((v,x)=>{const a=[];for(let k=-3;k<=3;k++)a.push(raw[Math.max(0,Math.min(w-1,x+k))]);a.sort((m,n)=>m-n);return a[3]});
+}
+meadowBackground.addEventListener('load',buildMeadowSurfaceMap);
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],goal={x:6000,y:180},decor=[];
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
@@ -36,17 +62,8 @@ function buildLevel(index){
  level=index;const info=levels[index];world=worlds[info.world];const len=info.length;
  platforms=[[0,GROUND,560,90]];gems=[];enemies=[];decor=[];
  if(index===0){
-  // Invisible collision ledges sit exactly on each broad, flat step in the panorama.
-  // The continuous meadow profile below still handles all slopes and rolling ground.
+  // The pixel-derived contour handles slopes, flats and stair tops; no guessed ledges.
   platforms=[];
-  for(let tile=0;tile<3;tile++){
-   for(let i=1;i<meadowProfile.length;i++){
-    const a=meadowProfile[i-1],b=meadowProfile[i];
-    if(Math.abs(a[1]-b[1])<0.01&&b[0]-a[0]>=40){
-     platforms.push([tile*2048+a[0],a[1],b[0]-a[0],24]);
-    }
-   }
-  }
   gems=[];enemies=[];decor=[];
   for(let x=260;x<5900;x+=390){const y=meadowSurfaceAt(x);gems.push({x,y:y-52,taken:false},{x:x+55,y:y-90,taken:false})}
   for(const x of [520,1580,2670,3780,4860,5600]){const y=meadowSurfaceAt(x);enemies.push({x,y:y-7,min:x-45,max:x+45,v:66,alive:true})}
@@ -112,7 +129,7 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
 }function drawBackground(){
- if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight;const first=Math.floor(camera/iw);ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let t=first;t<=Math.ceil((camera+VIEW_W)/iw)+1;t++)ctx.drawImage(meadowBackground,t*iw-camera,0,iw,ih);return;}
+ if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight,first=Math.floor(camera/iw);ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let t=first;t<=Math.ceil((camera+VIEW_W)/iw)+1;t++){for(let part=0;part<4;part++){const worldX=t*iw+part*512;ctx.drawImage(meadowBackground,part*512,0,512,ih,worldX-camera,0,512,ih)}}return;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,world.sky[0]);g.addColorStop(.72,world.sky[1]);g.addColorStop(1,world.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const theme=level>>2;
  if(theme===0||theme===1||theme===5){ctx.fillStyle=world.accent;ctx.beginPath();ctx.arc(790,100,theme===5?30:38,0,Math.PI*2);ctx.fill()}

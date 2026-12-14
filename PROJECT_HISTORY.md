@@ -445,3 +445,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Scope: shared pickup/firepower behavior applies to all 32 levels; the swoop state machine and fixed pre-boss pickup are limited to World 1-4. No other level layouts, controls, hearts, camera rules, backgrounds, or assets were intentionally changed.
 - JavaScript syntax validation: passed with `new Function(game.js)` before commit. No browser/device playtest has been performed. Verify that pickups sit on reachable surfaces in generated levels, that each stage displays exactly two, that taking damage removes firepower, and that the boss telegraph/dive is readable and dodgeable.
 - Game and history commits and GitHub Pages deployment status will be recorded after committing. Reversibility: revert this game commit to remove the shared firepower system and W1-4 swoop; all prior level definitions and progression code remain available.
+
+
+## World 1-4 phantom-hit and boss warning correction — 14 December 2026
+
+- User reported a World 1-4 glitch: a line appears to lift from the ground, followed by BAZ taking damage when no hazard seems to be touching him.
+- Inspected the current `game.js` and full project history. Found the Wasp Queen telegraph was drawn as a long line from the boss to the aimed-at player position; because the boss rises during the warning, this line visibly swept upward and could be mistaken for a ground hazard. Also found boss damage used a broad, unrotated rectangular hitbox during every attack phase, including telegraph, rise, and recovery, even though the rendered boss is an oval and the dive is the intended damaging move.
+- Replaced the sweeping line with a fixed ground-level target marker during the telegraph, so the intended danger area is clear and does not look like a lifting ground line.
+- Changed Wasp Queen collision to an oval/ellipse-vs-player-rectangle test. Boss contact can damage BAZ during normal patrol or the committed dive only; telegraph, upward reposition, and recovery phases cannot cause contact damage. Other enemies and their collision rules are unchanged.
+- Scope: World 1-4 boss rendering/collision only. No level terrain, platform geometry, enemy placements, boss health, firepower, player movement, or other levels changed.
+- JavaScript syntax validation passed with `new Function(game.js)`. No browser/device playtest has been performed; user should verify the warning marker and that damage only occurs when the Queen visibly overlaps BAZ during patrol/dive.
+- Game and history commits and Pages deployment status to be recorded after committing. Reversibility: revert the dedicated game commit to restore the prior telegraph line and boss collision check.

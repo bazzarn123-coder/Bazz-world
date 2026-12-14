@@ -16,8 +16,8 @@ const worlds=[
 {name:'Emberfall Peaks',short:'EMBER',sky:['#442d4a','#9a5360','#e49b6b'],far:'#8e5360',ground:'#a85e43',soil:'#67404a',accent:'#ffc56d'},
 {name:'Nightfall Citadel',short:'CITADEL',sky:['#101a36','#27345c','#59617d'],far:'#343e62',ground:'#536078',soil:'#353b55',accent:'#ff777c'}
 ];
-const names=['The Long Meadow','Daisy Run','Old Mill Crossing','Meadow Keep','Dune Tracks','Mirage Pass','Sunken Ruins','Sandstone Gate','Icicle Trail','Blueglass Bridge','Snowdrift Sprint','Frostpeak Keep','Mosslight Path','Bramble Run','Hollow Treeway','Thornroot Hall','Glowworm Grotto','Prism Passage','Crystal River','Deepstone Vault','Updraft Fields','Cloudtop Crossing','Stormbell Ridge','Skyward Spire','Cinder Trail','Ashen Switchbacks','Magma Run','Emberheart Keep','Dusk Approach','Broken Battlements','Nightfall Bridge','The Last Beacon'];
-const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,length:i===0?6144:i===2?8640:6200+(i%4)*420+Math.floor(i/4)*130}));
+const names=['The Long Meadow','Daisy Run','Old Mill Crossing','The Wasp Queen','Dune Tracks','Mirage Pass','Sunken Ruins','Sandstone Gate','Icicle Trail','Blueglass Bridge','Snowdrift Sprint','Frostpeak Keep','Mosslight Path','Bramble Run','Hollow Treeway','Thornroot Hall','Glowworm Grotto','Prism Passage','Crystal River','Deepstone Vault','Updraft Fields','Cloudtop Crossing','Stormbell Ridge','Skyward Spire','Cinder Trail','Ashen Switchbacks','Magma Run','Emberheart Keep','Dusk Approach','Broken Battlements','Nightfall Bridge','The Last Beacon'];
+const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,length:i===0?6144:i===2?8640:i===3?7800:6200+(i%4)*420+Math.floor(i/4)*130}));
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,unlocked=0;
 const bullets=[],keys={};
 const bazSprite=new Image();bazSprite.src='Bazz.png';
@@ -103,6 +103,28 @@ function buildLevel(index){
   goal={x:len-150,y:GROUND-142};camera=0;cameraY=0;score=0;bullets.length=0;
   scoreEl.textContent='0 / '+gems.length;
   document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-3';document.querySelector('#level-name').textContent='Old Mill Crossing';return;
+ }
+ if(index===3){
+  // World 1-4 meadow finale: a longer run with dense wasp traffic and a
+  // large wasp boss guarding the chequered finish flag.
+  platforms=[[0,GROUND,len,90],
+   [500,405,185,18],[900,378,180,18],[1320,398,190,18],
+   [1760,365,185,18],[2200,394,190,18],[2640,370,180,18],
+   [3080,402,190,18],[3520,366,185,18],[3960,394,190,18],
+   [4400,370,180,18],[4840,400,190,18],[5280,365,185,18],
+   [5720,394,190,18],[6160,368,185,18],[6600,398,190,18]];
+  gems=[];enemies=[];decor=[];tinyWasps=[];
+  for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
+  const hedgehogXs=[720,1320,1940,2560,3180,3800,4420,5040,5660,6280,6860];
+  hedgehogXs.forEach((x,i)=>enemies.push({type:'hedgehog',x,y:GROUND-3,min:x-90,max:x+90,v:i%2?-58:58,alive:true,phase:i*.57}));
+  [[1080,300,78,34],[1850,280,86,40],[2580,305,82,36],[3330,275,90,42],[4100,300,84,38],[4880,278,92,42],[5600,300,86,38],[6320,278,90,42],[6900,305,80,36]].forEach((p,i)=>
+   enemies.push({type:'wasp',x:p[0],y:p[1],cx:p[0],cy:p[1],r:p[2],a:p[3],phase:i*1.27,alive:true})
+  );
+  const bossX=len-430;
+  enemies.push({type:'bossWasp',x:bossX,y:405,cx:bossX,cy:405,r:58,a:25,phase:0,hp:12,maxHp:12,alive:true});
+  goal={x:len-120,y:GROUND-142};camera=0;cameraY=0;score=0;bullets.length=0;
+  scoreEl.textContent='0 / '+gems.length;
+  document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-4';document.querySelector('#level-name').textContent='The Wasp Queen';return;
  }
  const difficulty=info.world*4+info.stage;
  const profiles=[
@@ -278,6 +300,13 @@ function drawEnemy(e){
   if(!drawSheetSprite(hedgehogSprite,99,frame,x,y-18,58,48,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,y-14,23,15,0,0,Math.PI*2);ctx.fill();}
   return;
  }
+ if(e.type==='bossWasp'){
+  const frame=Math.floor(elapsed*10)%Math.max(1,Math.round((waspSprite.naturalWidth||1)/(waspSprite.naturalHeight||1)));
+  ctx.save();ctx.globalAlpha=.48;ctx.fillStyle='#f5f4dc';ctx.beginPath();ctx.ellipse(x-27,y-26,34,17,-.5,0,Math.PI*2);ctx.ellipse(x+27,y-26,34,17,.5,0,Math.PI*2);ctx.fill();ctx.restore();
+  if(!drawSheetSprite(waspSprite,99,frame,x,y,116,100,Math.cos(elapsed)>=0?1:-1)){ctx.fillStyle='#d79c20';ctx.beginPath();ctx.ellipse(x,y,48,34,0,0,Math.PI*2);ctx.fill();}
+  rounded(x-58,y-69,116,10,4,'#24243a');rect(x-56,y-67,112*(e.hp/e.maxHp),6,'#e34b46');
+  return;
+ }
  if(e.type==='wasp'){
   const count=Math.max(1,Math.round((waspSprite.naturalWidth||1)/(waspSprite.naturalHeight||1)));
   const frame=Math.floor(elapsed*13+e.phase*2)%count;
@@ -320,18 +349,20 @@ function update(dt){
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  enemies.forEach(e=>{if(!e.alive)return;
   if(e.type==='hedgehog'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
+  else if(e.type==='bossWasp'){const t=elapsed*.72+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='wasp'?18:e.type==='hedgehog'?24:22;
-  const top=e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.y-21;
-  const bottom=e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.y+4;
+  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:22;
+  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.y-21;
+  const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.y+4;
   const hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
-  if(hit&&e.type!=='hedgehog'&&player.vy>80&&oldY+player.h<top+9){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt();
+  if(hit&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&player.vy>80&&oldY+player.h<top+9){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt();
  });
- for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='wasp'?24:25)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.y-8))<25){e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
+ if(level===3){const boss=enemies.find(e=>e.type==='bossWasp'&&e.alive);if(boss&&player.x>boss.cx-155){player.x=boss.cx-155;player.vx=0;}}
+ for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='bossWasp'?64:e.type==='wasp'?24:25)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.y-8))<(e.type==='bossWasp'?58:25)){if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>GROUND+190)hurt();
- if(player.x+player.w>goal.x-12&&player.x<goal.x+78&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;if(level<=2){player.x=goal.x-player.w;player.y=GROUND-player.h;player.onGround=true;}else{player.x=goal.x-27;player.y=goal.y+58;}player.vx=player.vy=0;player.face=1;message.textContent=level===0?'BAZ reached the finish!':'You grabbed the flag!'}
+ if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&player.x+player.w>goal.x-12&&player.x<goal.x+78&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;if(level<=2){player.x=goal.x-player.w;player.y=GROUND-player.h;player.onGround=true;}else{player.x=goal.x-27;player.y=goal.y+58;}player.vx=player.vy=0;player.face=1;message.textContent=level===0?'BAZ reached the finish!':'You grabbed the flag!'}
  camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level<=2?0:Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
 }
 function startLevel(index){buildLevel(index);lives=3;running=true;won=dead=grabbed=false;grabTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;player.x=70;player.y=index<=2?GROUND-player.h:390;player.vx=player.vy=0;player.onGround=index<=2;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}

@@ -434,3 +434,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `6501ffd0098fd90b38de555ef02bb6682f220f41`.
 - Deployment pending GitHub Actions verification; do not call this live until the latest Deploy site step succeeds.
 - Reversibility: restore the previous `level<=2` condition to re-enable vertical camera tracking in World 1-4.
+
+
+## Universal firepower pickups and Wasp Queen swoop attack — 14 December 2026
+
+- User requirements: BAZ starts every level without firing ability; each of the 32 levels contains exactly two firepower pickups at randomized locations; collecting one enables F/X projectile fire; any accepted hit removes firepower. World 1-4 must have one firepower pickup immediately before the Wasp Queen encounter. The boss should telegraph its intended direction with a slight body lean, rise above BAZ, then dive diagonally toward his earlier position so BAZ can dodge and continue firing.
+- Updated `game.js` with a shared two-pickup placement system. Meadow levels use two randomized ground positions; generated levels select two randomized walkable platform tops. World 1-4 reserves one pickup just before the boss gate and randomizes the second earlier in the level.
+- Added a visible animated firepower pickup and a compact on-canvas `FIREPOWER READY` / `NO FIREPOWER` indicator. F/X input creates projectiles only while powered. Collecting a pickup enables firing; taking damage clears active firepower and any projectiles. Starting or restarting any level resets firepower.
+- Replaced the Wasp Queen's simple looping flight with a repeating patrol, short telegraph/lean, upward reposition, diagonal dive toward BAZ's telegraphed location, and recovery. The target is locked at the warning stage, allowing BAZ to dodge the committed dive. Boss health, projectile damage, collision damage, and the boss gate remain in place.
+- Scope: shared pickup/firepower behavior applies to all 32 levels; the swoop state machine and fixed pre-boss pickup are limited to World 1-4. No other level layouts, controls, hearts, camera rules, backgrounds, or assets were intentionally changed.
+- JavaScript syntax validation: passed with `new Function(game.js)` before commit. No browser/device playtest has been performed. Verify that pickups sit on reachable surfaces in generated levels, that each stage displays exactly two, that taking damage removes firepower, and that the boss telegraph/dive is readable and dodgeable.
+- Game and history commits and GitHub Pages deployment status will be recorded after committing. Reversibility: revert this game commit to remove the shared firepower system and W1-4 swoop; all prior level definitions and progression code remain available.

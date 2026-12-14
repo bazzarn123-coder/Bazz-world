@@ -196,3 +196,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - At the beginning of every BAZWORLD conversation, read this entire `PROJECT_HISTORY.md` before planning or editing. The README also directs future ChatGPT sessions here.
 - After each meaningful session, append a dated entry distinguishing: (1) user decisions/requirements, (2) files and code actually changed, (3) commit SHA, (4) checks and playtests actually completed, (5) deployment status, (6) outstanding work, and (7) what is isolated/reversible versus intentionally obsolete.
 - Never record a planned change as completed. Keep previous entries as historical context, but clearly mark superseded approaches as obsolete so they are not mistakenly revived.
+
+
+## World 1-1 finish flag and completion behaviour — 14 December 2026
+
+- User added a requirement to the pending World 1-1 flat-ground redesign: place a clearly visible **chequered finish flag at the very end of the level**.
+- When BAZ reaches/touches the flag, trigger level completion and stop his movement so he remains standing at the finish. The trigger should be tied to reaching the flag, not merely reaching the screen edge or camera boundary.
+- This requirement belongs to the World 1-1 redesign only for now; do not change finish behaviour in the other 31 levels.
+- **Status: planned, not implemented or tested.** No game code was changed in this session. Implement together with the flat ground and theme-matched test platforms, then syntax-check, playtest, update history, and verify Pages deployment.

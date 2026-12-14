@@ -5,7 +5,8 @@ ctx.imageSmoothingEnabled=false;
 const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');
 const startScreen=document.querySelector('#start-screen'),winScreen=document.querySelector('#win-screen'),gameOver=document.querySelector('#game-over');
 const W=960,H=540,worldW=3600,groundY=468;
-let camera=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0;
+let camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0;
+const bullets=[];
 const keys={};
 const platforms=[
 [0,468,620,90],[700,430,210,32],[1000,390,190,30],[1270,448,300,55],[1640,405,190,30],[1900,360,220,30],[2200,430,300,55],[2570,390,190,30],[2830,345,220,30],[3140,445,460,80],
@@ -17,8 +18,8 @@ const enemies=[
 {x:2080,y:330,min:1950,max:2100,v:82,alive:true},{x:2740,y:360,min:2600,max:2780,v:75,alive:true},
 {x:3240,y:415,min:3180,max:3440,v:90,alive:true}
 ];
-const player={x:70,y:390,w:32,h:48,vx:0,vy:0,onGround:false,face:1,anim:0};
-const goal={x:3470,y:335};
+const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
+const goal={x:3470,y:190};
 const clouds=Array.from({length:18},(_,i)=>({x:i*245+40,y:55+(i*47)%155,s:.65+(i%4)*.18}));
 const trees=Array.from({length:24},(_,i)=>({x:120+i*148+(i%3)*33,y:groundY-8,scale:.65+(i%4)*.16,kind:i%3}));
 const flowers=Array.from({length:150},(_,i)=>({x:(i*97+34)%worldW,y:groundY-(i%4)*3,kind:i%5}));
@@ -48,7 +49,7 @@ function drawFlower(f){
  ctx.fillRect(x-3,f.y-12,4,4);ctx.fillRect(x+1,f.y-9,4,4);ctx.fillRect(x-3,f.y-5,4,3);rect(x,f.y-8,3,3,'#f8f0a5');
 }
 function drawGem(g){let bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(elapsed*2+g.x)*.18);ctx.fillStyle='#45e4cf';ctx.strokeStyle='#e0fff7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(10,-3);ctx.lineTo(7,10);ctx.lineTo(-7,10);ctx.lineTo(-10,-3);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#bafff2';ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(4,-2);ctx.lineTo(-2,4);ctx.closePath();ctx.fill();ctx.restore()}
-function drawEnemy(e){if(!e.alive)return;let x=e.x-camera;rounded(x-17,e.y-24,34,26,10,'#7c4d9d');rounded(x-13,e.y-19,26,19,7,'#a66bc1');ctx.fillStyle='#fff';ctx.fillRect(x-8,e.y-16,5,7);ctx.fillRect(x+4,e.y-16,5,7);ctx.fillStyle='#20233e';ctx.fillRect(x-6,e.y-14,3,4);ctx.fillRect(x+6,e.y-14,3,4);rect(x-12,e.y+1,9,5,'#53366e');rect(x+4,e.y+1,9,5,'#53366e')}
+function drawEnemy(e){if(!e.alive)return;let x=e.x-camera;rounded(x-22,e.y-21,44,25,10,'#7c4d9d');rounded(x-17,e.y-17,34,18,7,'#a66bc1');ctx.fillStyle='#fff';ctx.fillRect(x-9,e.y-15,6,7);ctx.fillRect(x+4,e.y-15,6,7);ctx.fillStyle='#20233e';ctx.fillRect(x-7,e.y-13,3,4);ctx.fillRect(x+6,e.y-13,3,4);rect(x-15,e.y+2,11,5,'#53366e');rect(x+4,e.y+2,11,5,'#53366e')}
 function drawPlayer(){
  const x=player.x-camera,y=player.y,step=Math.sin(player.anim*12)*3;
  ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);
@@ -64,33 +65,38 @@ function drawPlayer(){
  rounded(-12,15+step,11,8,3,'#293e61');rounded(2,15-step,12,8,3,'#293e61');
  ctx.restore();
 }
-function drawGoal(){let x=goal.x-camera;rect(x,goal.y,8,130,'#f3f0d6');ctx.fillStyle='#ffcf5a';ctx.beginPath();ctx.moveTo(x+8,goal.y+5);ctx.lineTo(x+60,goal.y+22);ctx.lineTo(x+8,goal.y+42);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-6,9,0,Math.PI*2);ctx.fill()}
+function drawGoal(){let x=goal.x-camera;rect(x,goal.y,9,groundY-goal.y,'#f3f0d6');rect(x+2,goal.y,3,groundY-goal.y,'#ffffff');const wave=Math.sin(elapsed*5)*5;ctx.fillStyle='#ffcf5a';ctx.beginPath();ctx.moveTo(x+9,goal.y+12);ctx.lineTo(x+67,goal.y+28+wave);ctx.lineTo(x+9,goal.y+52);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-6,10,0,Math.PI*2);ctx.fill();rect(x-12,groundY-5,34,6,'#805034')}
+function drawBullets(){bullets.forEach(b=>{ctx.fillStyle='#ffef9c';ctx.beginPath();ctx.ellipse(b.x-camera,b.y,9,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9c45';ctx.beginPath();ctx.arc(b.x-camera-b.dir*5,b.y,3,0,Math.PI*2);ctx.fill()})}
 function draw(){
- drawBackground();trees.forEach(drawTree);drawPlatforms();flowers.forEach(drawFlower);
+ drawBackground();ctx.save();ctx.translate(0,-cameraY);trees.forEach(drawTree);drawPlatforms();flowers.forEach(drawFlower);
  // flowers and foreground tufts
  for(let i=0;i<75;i++){let x=(i*53-camera*.9)%(worldW+50);if(x<0)x+=worldW+50;x-=camera*.0;if(x<0||x>W)continue;rect(x,groundY-7,3,7,i%2?'#4b9b63':'#6aa95c');if(i%3===0){rect(x-2,groundY-10,7,4,'#f4d77b')}}
  gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});
- enemies.forEach(drawEnemy);drawGoal();drawPlayer();
+ enemies.forEach(drawEnemy);drawBullets();drawGoal();drawPlayer();ctx.restore();
  if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff66';ctx.fillRect(0,0,W,H)}
 }
 function update(dt){
- if(!running||won||dead)return;elapsed+=dt;if(invuln>0)invuln-=dt;
+ if(!running||won||dead)return;elapsed+=dt;if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
+ if(grabbed){grabTimer+=dt;if(grabTimer>.72){won=true;winScreen.classList.remove('hidden');message.textContent='You grabbed the meadow flag! World complete.'}return;}
  let dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
- player.vx=dir*245;if(dir)player.face=dir;player.x+=player.vx*dt;player.x=Math.max(0,Math.min(worldW-player.w,player.x));
+ player.vx=dir*270;if(dir)player.face=dir;player.x+=player.vx*dt;player.x=Math.max(0,Math.min(worldW-player.w,player.x));
+ if((keys.KeyF||keys.KeyX)&&fireCooldown<=0){bullets.push({x:player.face>0?player.x+player.w+7:player.x-7,y:player.y+player.h*.48,dir:player.face,life:1.25});fireCooldown=.24;}
  if((keys.Space||keys.ArrowUp||keys.KeyW)&&player.onGround){player.vy=-590;player.onGround=false;keys.Space=false;keys.ArrowUp=false;keys.KeyW=false}
  player.vy=Math.min(900,player.vy+1500*dt);let oldY=player.y;player.y+=player.vy*dt;player.onGround=false;
  if(player.vy>=0){for(const [x,y,w,h] of platforms){if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=y+8&&player.y+player.h>=y){player.y=y-player.h;player.vy=0;player.onGround=true}}}
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  enemies.forEach(e=>{if(!e.alive)return;e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1;
- const hit=player.x<e.x+16&&player.x+player.w>e.x-16&&player.y<e.y+5&&player.y+player.h>e.y-22;
+ const hit=player.x<e.x+22&&player.x+player.w>e.x-22&&player.y<e.y+4&&player.y+player.h>e.y-21;
  if(hit&&player.vy>80&&oldY+player.h<e.y-7){e.alive=false;player.vy=-360}else if(hit&&invuln<=0){hurt()}});
- gems.forEach(g=>{if(g.taken)return;let dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<30*30){g.taken=true;score++;scoreEl.textContent=score+' / 12';message.textContent='Gem collected! Keep exploring.'}});
- if(player.y>H+100)hurt();
- if(player.x>goal.x-20&&score>=12){won=true;winScreen.classList.remove('hidden');message.textContent='You made it through the Lost Meadows!'}
+ for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*570*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>worldW;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<25&&Math.abs(b.y-(e.y-8))<25){e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
+ gems.forEach(g=>{if(g.taken)return;let dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<30*30){g.taken=true;score++;scoreEl.textContent=score+' / 16';message.textContent='Gem collected! Keep exploring.'}});
+ if(player.y>groundY+180)hurt();
+ if(player.x+player.w>goal.x-10&&player.x<goal.x+34&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;player.x=goal.x-27;player.y=goal.y+58;player.vx=0;player.vy=0;player.face=1;message.textContent='You grabbed the flag!';}
  camera=Math.max(0,Math.min(worldW-W,player.x-W*.38));
+ cameraY=Math.max(-150,Math.min(210,player.y-H*.48));
 }
 function hurt(){if(invuln>0)return;lives--;livesEl.textContent='♥ '.repeat(lives).trim()||'—';if(lives<=0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-170);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Watch your step.'}
-function reset(){score=0;lives=3;camera=0;elapsed=0;won=false;dead=false;running=true;invuln=0;player.x=70;player.y=390;player.vx=0;player.vy=0;player.onGround=false;gems.forEach(g=>g.taken=false);enemies.forEach((e,i)=>{e.alive=true;e.x=[560,1430,2080,2740,3240][i]});scoreEl.textContent='0 / 12';livesEl.textContent='♥ ♥ ♥';message.textContent='Find the gems. Watch out for the little grumblers!';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden')}
+function reset(){score=0;lives=3;camera=0;cameraY=0;elapsed=0;won=false;dead=false;grabbed=false;grabTimer=0;running=true;invuln=0;fireCooldown=0;bullets.length=0;player.x=70;player.y=390;player.vx=0;player.vy=0;player.onGround=false;gems.forEach(g=>g.taken=false);enemies.forEach((e,i)=>{e.alive=true;e.x=[560,1430,2080,2740,3240][i]});scoreEl.textContent='0 / 16';livesEl.textContent='♥ ♥ ♥';message.textContent='Find the gems. Watch out for the little grumblers!';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden')}
 function frame(now){let dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
 document.querySelector('#start-button').addEventListener('click',reset);
 document.querySelector('#next-button').addEventListener('click',reset);

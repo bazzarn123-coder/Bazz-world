@@ -104,9 +104,27 @@ function buildLevel(index){
   else{rect(sx-30,GROUND-100,60,100,'#303a59');rect(sx-38,GROUND-112,76,15,'#69748e');rect(sx-12,GROUND-66,24,66,'#171f39');rect(sx-4,GROUND-91,8,8,'#ff777c')}
  }
  for(let i=0;i<90;i++){let sx=(i*109-camera*.95)%(W+60);if(sx<0)sx+=W+60;rect(sx,GROUND-7,3,7,theme===1?'#d5a653':theme===2?'#e6f9ff':theme===4?'#76e8db':theme===6?'#d87550':'#6aa95c');if(i%3===0)rect(sx-2,GROUND-10,7,4,world.accent)}
-}function drawGem(g){const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(elapsed*2+g.x)*.18);ctx.fillStyle=world.accent;ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(10,-3);ctx.lineTo(7,10);ctx.lineTo(-7,10);ctx.lineTo(-10,-3);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
-function drawEnemy(e){if(!e.alive)return;let x=e.x-camera;rounded(x-22,e.y-21,44,25,10,'#714a91');rounded(x-17,e.y-17,34,18,7,'#a66bc1');ctx.fillStyle='#fff';ctx.fillRect(x-9,e.y-15,6,7);ctx.fillRect(x+4,e.y-15,6,7);ctx.fillStyle='#20233e';ctx.fillRect(x-7,e.y-13,3,4);ctx.fillRect(x+6,e.y-13,3,4);rect(x-15,e.y+2,11,5,'#53366e');rect(x+4,e.y+2,11,5,'#53366e')}
-function drawPlayer(){
+}function drawGem(g){
+ const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob,spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
+ ctx.save();ctx.translate(x,y);ctx.scale(spin,1);
+ ctx.fillStyle='#a75a24';ctx.beginPath();ctx.arc(0,1,13,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#ffdb55';ctx.beginPath();ctx.arc(0,-1,11,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#fff2a1';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-1,7,0,Math.PI*2);ctx.stroke();
+ ctx.fillStyle='#9b642a';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('B',0,0);
+ ctx.restore();
+}function drawEnemy(e){
+ if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
+ ctx.save();ctx.translate(x,y);
+ if(theme===0){rounded(-21,-18,42,24,11,'#714a91');rounded(-16,-14,32,17,8,'#b879ce');rect(-10,-14,5,7,'#fff');rect(5,-14,5,7,'#fff');rect(-8,-12,3,4,'#20233e');rect(7,-12,3,4,'#20233e');rect(-15,4,10,5,'#52356c');rect(5,4,10,5,'#52356c')}
+ else if(theme===1){ctx.strokeStyle='#7b4b32';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(-28,-12);ctx.moveTo(12,0);ctx.lineTo(28,-12);ctx.stroke();rounded(-19,-13,38,20,8,'#c87539');ctx.fillStyle='#f8df9a';ctx.fillRect(-10,-9,5,5);ctx.fillRect(6,-9,5,5);ctx.fillStyle='#29243a';ctx.fillRect(-8,-8,2,3);ctx.fillRect(8,-8,2,3)}
+ else if(theme===2){ctx.fillStyle='#dffaff';ctx.beginPath();ctx.arc(-8,-4,12,0,Math.PI*2);ctx.arc(7,-8,14,0,Math.PI*2);ctx.arc(17,0,9,0,Math.PI*2);ctx.fill();rect(-8,-8,4,6,'#3b536c');rect(7,-8,4,6,'#3b536c')}
+ else if(theme===3){rounded(-20,-15,40,22,7,'#416d43');ctx.fillStyle='#a3ce6c';ctx.beginPath();ctx.arc(0,-16,12,Math.PI,Math.PI*2);ctx.fill();rect(-9,-8,5,6,'#fff');rect(5,-8,5,6,'#fff');rect(-7,-6,2,3,'#1d3429');rect(7,-6,2,3,'#1d3429')}
+ else if(theme===4){ctx.fillStyle='#5be0dc';ctx.beginPath();ctx.arc(0,-5,18,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#d4fff7';ctx.lineWidth=3;ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(-7,-10,5,7);ctx.fillRect(5,-10,5,7);ctx.fillStyle='#29385b';ctx.fillRect(-5,-8,2,4);ctx.fillRect(7,-8,2,4)}
+ else if(theme===5){ctx.fillStyle='#f2f4ff';ctx.beginPath();ctx.ellipse(0,-5,21,13,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(-12,-7);ctx.lineTo(-25,-19);ctx.lineTo(-18,-2);ctx.fill();ctx.beginPath();ctx.moveTo(12,-7);ctx.lineTo(25,-19);ctx.lineTo(18,-2);ctx.fill();rect(-7,-9,4,6,'#24324b');rect(5,-9,4,6,'#24324b');ctx.fillStyle='#f4b34d';ctx.beginPath();ctx.moveTo(0,-3);ctx.lineTo(12,1);ctx.lineTo(0,3);ctx.fill()}
+ else if(theme===6){rounded(-19,-16,38,24,8,'#b75a42');ctx.fillStyle='#ffb45f';ctx.beginPath();ctx.moveTo(-12,-15);ctx.lineTo(-5,-29);ctx.lineTo(0,-15);ctx.lineTo(7,-29);ctx.lineTo(13,-14);ctx.fill();rect(-9,-9,5,6,'#fff');rect(5,-9,5,6,'#fff');rect(-7,-7,2,3,'#422d3c');rect(7,-7,2,3,'#422d3c')}
+ else{ctx.fillStyle='#9ba7c7';ctx.beginPath();ctx.arc(0,-8,18,Math.PI,0);ctx.lineTo(18,5);ctx.quadraticCurveTo(0,17,-18,5);ctx.closePath();ctx.fill();rect(-9,-11,5,7,'#ff777c');rect(5,-11,5,7,'#ff777c')}
+ ctx.restore();
+}function drawPlayer(){
  const x=player.x-camera,y=player.y,step=Math.sin(player.anim*12)*3;
  ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);
  // BAZ: a small explorer with a teal cap, bright jacket, scarf and oversized boots.

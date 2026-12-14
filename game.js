@@ -252,18 +252,23 @@ function startLevel(index){buildLevel(index);lives=3;running=true;won=dead=grabb
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=n>unlocked;btn.className=n===level?'current':'';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}
 function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
-const stage=document.querySelector('#stage'),fullscreenButton=document.querySelector('#fullscreen-button');
-fullscreenButton.addEventListener('click',async()=>{
- if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{});return}
- if(stage.classList.contains('phone-fullscreen')){stage.classList.remove('phone-fullscreen');fullscreenButton.textContent='FULL SCREEN PLAY';return}
- if(stage.requestFullscreen){try{await stage.requestFullscreen();if(screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});return}catch(e){}}
- stage.classList.add('phone-fullscreen');fullscreenButton.textContent='EXIT FULL SCREEN';
-});
-document.addEventListener('fullscreenchange',()=>{fullscreenButton.textContent=document.fullscreenElement?'EXIT FULL SCREEN':'FULL SCREEN PLAY'});
+const shell=document.querySelector('#game-shell');
+async function enterFullscreen(){
+ if(document.fullscreenElement===shell||shell.classList.contains('phone-fullscreen'))return;
+ if(shell.requestFullscreen){
+  try{
+   await shell.requestFullscreen();
+   if(screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});
+   return;
+  }catch(error){}
+ }
+ shell.classList.add('phone-fullscreen');
+}
 const startButton=document.querySelector('#start-button');
 let lastTouchStart=0;
 function activateStart(e){
  if(e)e.preventDefault();
+ enterFullscreen();
  try{startLevel(0)}
  catch(error){
   console.error('BAZWORLD could not start:',error);
@@ -284,7 +289,23 @@ startButton.addEventListener('pointerup',e=>{
 });
 document.querySelector('#next-button').addEventListener('click',()=>startLevel(level===31?0:level+1));
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);
-document.querySelector('#map-button').addEventListener('click',showMap);
+const mapButton=document.querySelector('#map-button');
+let lastTouchMap=0;
+function activateMap(e){
+ if(e)e.preventDefault();
+ enterFullscreen();
+ showMap();
+}
+mapButton.addEventListener('click',e=>{
+ if(performance.now()-lastTouchMap<700)return;
+ activateMap(e);
+});
+mapButton.addEventListener('pointerup',e=>{
+ if(e.pointerType==='touch'){
+  lastTouchMap=performance.now();
+  activateMap(e);
+ }
+});
 document.querySelector('#map-close').addEventListener('click',()=>{mapScreen.classList.add('hidden');if(!running)startLevel(level)});
 addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
 addEventListener('keyup',e=>keys[e.code]=false);

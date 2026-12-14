@@ -4,45 +4,50 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#10172b" />
-  <meta name="description" content="BAZWORLD — an original 2D side-scrolling platform adventure." />
-  <title>BAZWORLD — An adventure begins</title>
+  <meta name="description" content="BAZWORLD — an original 32-level platform adventure across eight worlds." />
+  <title>BAZWORLD — Eight Worlds, One Adventure</title>
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
   <main id="game-shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">B</span><div><strong>BAZWORLD</strong><small>THE LOST MEADOWS</small></div></div>
+      <div class="brand"><span class="brand-mark">B</span><div><strong>BAZWORLD</strong><small>EIGHT WORLDS · 32 LEVELS</small></div></div>
       <div class="hud" aria-label="Game status">
-        <div class="hud-item"><span class="hud-label">GEMS</span><strong id="score">0 / 16</strong></div>
+        <div class="hud-item"><span class="hud-label">GEMS</span><strong id="score">0 / 0</strong></div>
         <div class="hud-item"><span class="hud-label">LIVES</span><strong id="lives">♥ ♥ ♥</strong></div>
-        <div class="hud-item"><span class="hud-label">WORLD</span><strong>01 — MEADOW</strong></div>
+        <div class="hud-item"><span class="hud-label">WORLD</span><strong id="world-label">01 — MEADOW</strong></div>
+        <div class="hud-item"><span class="hud-label">LEVEL</span><strong id="level-label">1-1</strong></div>
       </div>
     </header>
     <section id="stage" aria-label="BAZWORLD game">
       <canvas id="game" width="960" height="540" aria-label="2D platform game"></canvas>
       <div id="loading">GETTING THE WORLD READY…</div>
-      <div id="message" class="message">Find the gems. Watch out for the little grumblers!</div>
+      <div id="message" class="message">A long adventure across eight worlds awaits.</div>
       <div id="start-screen" class="overlay">
         <div class="panel">
-          <div class="eyebrow">A BRAND NEW ADVENTURE</div>
+          <div class="eyebrow">32 LEVELS · 8 ORIGINAL WORLDS</div>
           <h1>BAZ<span>WORLD</span></h1>
-          <p>Run, leap, explore. The Lost Meadows are waiting.</p>
-          <button id="start-button">START ADVENTURE</button>
+          <p>Run, leap, explore. Eight worlds stand between you and the final beacon.</p>
+          <button id="start-button">START WORLD 1-1</button>
+          <button id="map-button" class="secondary">WORLD MAP</button>
           <small>MOVE: A / D OR ← → &nbsp; JUMP: SPACE / W / ↑ &nbsp; FIRE: F / X</small>
         </div>
       </div>
       <div id="win-screen" class="overlay hidden">
-        <div class="panel"><div class="eyebrow">WORLD 01 COMPLETE</div><h2>MEADOW MASTER!</h2><p>You found the way through the Lost Meadows.</p><button id="next-button">PLAY AGAIN</button></div>
+        <div class="panel"><div class="eyebrow" id="win-eyebrow">LEVEL COMPLETE</div><h2 id="win-title">LEVEL COMPLETE!</h2><p id="win-copy">You made it through the level.</p><button id="next-button">NEXT LEVEL</button></div>
       </div>
       <div id="game-over" class="overlay hidden">
-        <div class="panel"><div class="eyebrow">ADVENTURE PAUSED</div><h2>TRY AGAIN?</h2><p>The meadow still has secrets to find.</p><button id="retry-button">RESTART LEVEL</button></div>
+        <div class="panel"><div class="eyebrow">ADVENTURE PAUSED</div><h2>TRY AGAIN?</h2><p>This level is still waiting to be conquered.</p><button id="retry-button">RESTART LEVEL</button></div>
+      </div>
+      <div id="map-screen" class="overlay hidden">
+        <div class="panel map-panel"><div class="eyebrow">YOUR ADVENTURE</div><h2>WORLD MAP</h2><p>Complete each level to unlock the next one.</p><div id="level-grid"></div><button id="map-close" class="secondary">BACK TO GAME</button></div>
       </div>
       <div class="touch-controls" aria-label="Touch controls">
         <div><button data-key="ArrowLeft" aria-label="Move left">◀</button><button data-key="ArrowRight" aria-label="Move right">▶</button></div>
         <div class="action-buttons"><button class="jump" data-key="Space" aria-label="Jump">JUMP</button><button class="fire" data-key="KeyF" aria-label="Fire">FIRE</button></div>
       </div>
     </section>
-    <footer><span><i>MOVE</i> A / D · ← →</span><span><i>JUMP</i> SPACE · W · ↑</span><span><i>FIRE</i> F · X</span><span><i>RESTART</i> R</span><span>GEMS ARE OPTIONAL · GRAB THE FLAG</span></footer>
+    <footer><span><i>MOVE</i> A / D · ← →</span><span><i>JUMP</i> SPACE · W · ↑</span><span><i>FIRE</i> F · X</span><span><i>RESTART</i> R</span><span>32 LEVELS · REACH EACH FLAG</span></footer>
   </main>
   <script src="./game.js"></script>
 </body>

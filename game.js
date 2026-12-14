@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
+ctx.imageSmoothingEnabled=false;
 const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');
 const startScreen=document.querySelector('#start-screen'),winScreen=document.querySelector('#win-screen'),gameOver=document.querySelector('#game-over');
 const W=960,H=540,worldW=3600,groundY=468;
@@ -19,6 +20,8 @@ const enemies=[
 const player={x:70,y:390,w:32,h:48,vx:0,vy:0,onGround:false,face:1,anim:0};
 const goal={x:3470,y:335};
 const clouds=Array.from({length:18},(_,i)=>({x:i*245+40,y:55+(i*47)%155,s:.65+(i%4)*.18}));
+const trees=Array.from({length:24},(_,i)=>({x:120+i*148+(i%3)*33,y:groundY-8,scale:.65+(i%4)*.16,kind:i%3}));
+const flowers=Array.from({length:150},(_,i)=>({x:(i*97+34)%worldW,y:groundY-(i%4)*3,kind:i%5}));
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
 function drawBackground(){
@@ -29,9 +32,20 @@ function drawBackground(){
 }
 function drawPlatforms(){
  platforms.forEach(([x,y,w,h])=>{let sx=x-camera;if(sx+w< -20||sx>W+20)return;
- rounded(sx,y,w,h,7,'#865638');rect(sx,y+8,w,h-8,'#71472f');rounded(sx-2,y-5,w+4,14,5,'#62b86e');rect(sx+3,y+7,w-6,4,'#91d77c');
- for(let k=18;k<w-10;k+=38){rect(sx+k,y+24,12,3,'#9a6b46')}
+ rounded(sx,y,w,h,5,'#805034');rect(sx+2,y+10,w-4,h-10,'#a96d43');rect(sx+3,y+15,w-6,4,'#bd8251');rounded(sx-3,y-7,w+6,16,5,'#4d9c5c');rect(sx+3,y-3,w-6,5,'#8bd36c');rect(sx+8,y+8,w-16,3,'#c1e78a');
+ for(let k=14;k<w-8;k+=34){rect(sx+k,y+25,13,4,'#8b5738');rect(sx+k+5,y+31,5,3,'#c18a55')}for(let k=22;k<w-12;k+=57){rect(sx+k,y-11,3,7,'#4d9c5c');rect(sx+k+3,y-8,3,5,'#6dbb61')}
  });
+}
+function drawTree(t){
+ const x=t.x-camera*.78,y=t.y,s=t.scale;if(x< -70||x>W+70)return;
+ rect(x-5*s,y-63*s,11*s,66*s,'#86563b');rect(x-2*s,y-60*s,4*s,52*s,'#a97449');
+ ctx.fillStyle=t.kind===0?'#3f9b67':t.kind===1?'#55ad68':'#459b79';ctx.beginPath();ctx.arc(x,y-75*s,27*s,0,Math.PI*2);ctx.arc(x-18*s,y-60*s,19*s,0,Math.PI*2);ctx.arc(x+18*s,y-59*s,20*s,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#8ed879';ctx.fillRect(x-13*s,y-87*s,10*s,5*s);ctx.fillRect(x+7*s,y-68*s,8*s,5*s);
+}
+function drawFlower(f){
+ let x=f.x-camera*.98;if(x< -8||x>W+8)return;rect(x,f.y-8,2,8,'#418d53');
+ const colors=['#ffdf72','#fff2d0','#e9a9d5','#a9d8ff','#ff9c87'];ctx.fillStyle=colors[f.kind];
+ ctx.fillRect(x-3,f.y-12,4,4);ctx.fillRect(x+1,f.y-9,4,4);ctx.fillRect(x-3,f.y-5,4,3);rect(x,f.y-8,3,3,'#f8f0a5');
 }
 function drawGem(g){let bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob;ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(elapsed*2+g.x)*.18);ctx.fillStyle='#45e4cf';ctx.strokeStyle='#e0fff7';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-13);ctx.lineTo(10,-3);ctx.lineTo(7,10);ctx.lineTo(-7,10);ctx.lineTo(-10,-3);ctx.closePath();ctx.fill();ctx.stroke();ctx.fillStyle='#bafff2';ctx.beginPath();ctx.moveTo(0,-9);ctx.lineTo(4,-2);ctx.lineTo(-2,4);ctx.closePath();ctx.fill();ctx.restore()}
 function drawEnemy(e){if(!e.alive)return;let x=e.x-camera;rounded(x-17,e.y-24,34,26,10,'#7c4d9d');rounded(x-13,e.y-19,26,19,7,'#a66bc1');ctx.fillStyle='#fff';ctx.fillRect(x-8,e.y-16,5,7);ctx.fillRect(x+4,e.y-16,5,7);ctx.fillStyle='#20233e';ctx.fillRect(x-6,e.y-14,3,4);ctx.fillRect(x+6,e.y-14,3,4);rect(x-12,e.y+1,9,5,'#53366e');rect(x+4,e.y+1,9,5,'#53366e')}
@@ -52,7 +66,7 @@ function drawPlayer(){
 }
 function drawGoal(){let x=goal.x-camera;rect(x,goal.y,8,130,'#f3f0d6');ctx.fillStyle='#ffcf5a';ctx.beginPath();ctx.moveTo(x+8,goal.y+5);ctx.lineTo(x+60,goal.y+22);ctx.lineTo(x+8,goal.y+42);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-6,9,0,Math.PI*2);ctx.fill()}
 function draw(){
- drawBackground();drawPlatforms();
+ drawBackground();trees.forEach(drawTree);drawPlatforms();flowers.forEach(drawFlower);
  // flowers and foreground tufts
  for(let i=0;i<75;i++){let x=(i*53-camera*.9)%(worldW+50);if(x<0)x+=worldW+50;x-=camera*.0;if(x<0||x>W)continue;rect(x,groundY-7,3,7,i%2?'#4b9b63':'#6aa95c');if(i%3===0){rect(x-2,groundY-10,7,4,'#f4d77b')}}
  gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});

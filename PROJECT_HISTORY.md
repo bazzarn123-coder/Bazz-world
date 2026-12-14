@@ -272,3 +272,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: game `5f71f17d1739fe8c0e63ed9c8494e9e48f735109`; HTML `ae8cdc1f4b75dd0adb796e3ffface8f4af757fbd`; CSS `4605d2ccf533ee87abdaeefb5e49c8a2d967098a`.
 - Deployment status: pending GitHub Actions verification. Outstanding: test both entry buttons on a phone and desktop; verify the browser grants fullscreen from both gestures and the layout fits the viewport. Browsers may still expose their own system/browser exit-fullscreen controls; a webpage cannot disable those.
 - Reversibility: isolated to opening-screen markup, fullscreen entry handlers, and presentation CSS. Revert these commits to restore the separate fullscreen toggle and previous page layout. Core gameplay and all level data are unchanged.
+
+
+## Mobile fullscreen viewport correction — 14 December 2026
+
+- User reported that the fullscreen presentation did not fill the phone screen and asked whether a new game was needed. Decision: retain the existing BAZWORLD project; no new game or restart is required.
+- Root cause addressed in the entry/layout approach: the prior CSS expanded the whole shell as a column, reserving vertical space for the header and footer, and the fallback was only applied after a native fullscreen request failed. On mobile, that could leave the actual playfield visibly smaller than the available viewport.
+- Updated `game.js` so the full-viewport CSS mode is applied immediately from either opening action, before attempting native fullscreen on the document root. If the browser refuses or lacks the Fullscreen API, the viewport layout remains active.
+- Updated `style.css` so immersive mode makes the stage/canvas occupy the full viewport, removes the footer and brand block from the play area, overlays a compact HUD, and keeps touch controls visible within safe-area insets. Canvas is stretched to the viewport in this mode so the playfield covers the entire screen; slight aspect-ratio distortion is possible on unusually wide/tall screens.
+- JavaScript syntax check passed with `new Function(gameJs)`. No real phone/browser test has yet been performed.
+- Commits: CSS `285a929212c75f40b0218ce760b24d44c9c24593`; game code `052d04f27c4675c1a6f42834b6c56442b70b3cf8`.
+- Deployment status: pending GitHub Actions verification.
+- Outstanding: user must retest on the phone after deployment; verify both START WORLD 1-1 and WORLD MAP fill the available screen and touch controls remain accessible.
+- Reversibility: changes are limited to immersive-mode CSS and the fullscreen entry helper. Reverting these two commits restores the prior shell-column layout; gameplay, levels, controls, and saved progress are unchanged.

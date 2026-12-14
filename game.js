@@ -22,20 +22,22 @@ let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,ru
 const bullets=[],keys={};
 const bazSprite=new Image();bazSprite.src='Bazz.png';
 const meadowBackground=new Image();meadowBackground.src=encodeURI('world 1.1.jpg');
-// World 1-1 uses four 512px sprite slices from the untouched 2048px source.
+// World 1-1 uses four equal sprite slices from the untouched panorama.
 // Derive the walkable contour from the grass/earth edge instead of guessed coordinates.
 const meadowFallback=[[0,232],[160,232],[230,215],[300,194],[350,230],[820,230],[900,207],[980,194],[1100,194],[1160,220],[1310,230],[1380,160],[1460,160],[1535,230],[1650,230],[1710,205],[1790,205],[1850,230],[2048,230]];
 let meadowSurfaceMap=null;
 function meadowSurfaceAt(x){
- const local=Math.max(0,Math.min(2047,x-Math.floor(x/2048)*2048));
- if(meadowSurfaceMap&&meadowSurfaceMap.length===2048)return meadowSurfaceMap[Math.round(local)];
- for(let i=1;i<meadowFallback.length;i++){const a=meadowFallback[i-1],b=meadowFallback[i];if(local<=b[0]){const t=(local-a[0])/Math.max(1,b[0]-a[0]);return a[1]+(b[1]-a[1])*t}}
+ const width=meadowBackground.naturalWidth||2496;
+ const local=Math.max(0,Math.min(width-1,x-Math.floor(x/width)*width));
+ if(meadowSurfaceMap&&meadowSurfaceMap.length===width)return meadowSurfaceMap[Math.round(local)];
+ const scale=width/2048;
+ for(let i=1;i<meadowFallback.length;i++){const a=meadowFallback[i-1],b=meadowFallback[i];if(local<=b[0]*scale){const t=(local-a[0]*scale)/Math.max(1,(b[0]-a[0])*scale);return a[1]+(b[1]-a[1])*t}}
  return 230;
 }
 function buildMeadowSurfaceMap(){
  if(!meadowBackground.complete||!meadowBackground.naturalWidth)return;
  const w=meadowBackground.naturalWidth,h=meadowBackground.naturalHeight;
- if(w!==2048||h<200)return;
+ if(w<4||h<200)return;
  const sample=document.createElement('canvas');sample.width=w;sample.height=h;
  const sc=sample.getContext('2d',{willReadFrequently:true});sc.drawImage(meadowBackground,0,0);
  const px=sc.getImageData(0,0,w,h).data,raw=new Array(w).fill(NaN);
@@ -129,7 +131,7 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
 }function drawBackground(){
- if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight,first=Math.floor(camera/iw);ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let t=first;t<=Math.ceil((camera+VIEW_W)/iw)+1;t++){for(let part=0;part<4;part++){const worldX=t*iw+part*512;ctx.drawImage(meadowBackground,part*512,0,512,ih,worldX-camera,0,512,ih)}}return;}
+ if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight,slice=iw/4,first=Math.floor(camera/iw);ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let t=first;t<=Math.ceil((camera+VIEW_W)/iw)+1;t++){for(let part=0;part<4;part++){const worldX=t*iw+part*slice;ctx.drawImage(meadowBackground,part*slice,0,slice,ih,worldX-camera,0,slice,ih)}}return;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,world.sky[0]);g.addColorStop(.72,world.sky[1]);g.addColorStop(1,world.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const theme=level>>2;
  if(theme===0||theme===1||theme===5){ctx.fillStyle=world.accent;ctx.beginPath();ctx.arc(790,100,theme===5?30:38,0,Math.PI*2);ctx.fill()}

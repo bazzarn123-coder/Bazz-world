@@ -21,6 +21,9 @@ const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,unlocked=0;
 const bullets=[],keys={};
 const bazSprite=new Image();bazSprite.src='Bazz.png';
+const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
+const waspSprite=new Image();waspSprite.src='wasp.png';
+let tinyWasps=[];
 const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 // W 1-1 uses the replacement panorama as scenery only. Its ground collision
 // is a fixed horizontal line; no image sampling or terrain-following is used.
@@ -42,8 +45,14 @@ function buildLevel(index){
    [1580,366,180,18],[2070,398,190,18],[2580,374,176,18],
    [3100,394,190,18],[3600,368,180,18],[4110,398,190,18],
    [4620,374,180,18],[5120,394,190,18],[5600,370,170,18]];
-  gems=[];enemies=[];decor=[];
+  gems=[];enemies=[];decor=[];tinyWasps=[];
   for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
+  // World 1-1 wildlife: seven ground patrols and three looping aerial wasps.
+  const hedgehogXs=[690,1450,2220,3000,3780,4620,5420];
+  hedgehogXs.forEach((x,i)=>enemies.push({type:'hedgehog',x,y:GROUND-3,min:x-105,max:x+105,v:i%2?-48:48,alive:true,phase:i*.7}));
+  const waspHomes=[{x:1250,y:265,r:92,a:48},{x:3050,y:225,r:108,a:58},{x:4860,y:275,r:96,a:52}];
+  waspHomes.forEach((p,i)=>enemies.push({type:'wasp',x:p.x,y:p.y,cx:p.x,cy:p.y,r:p.r,a:p.a,phase:i*2.1,alive:true}));
+  waspHomes.forEach((p,i)=>{for(let j=0;j<3;j++)tinyWasps.push({cx:p.x,cy:p.y,phase:i*2.1+j*2.094,r:30+j*8,a:13+j*4,size:17+(j%2)*3})});
   goal={x:len-150,y:GROUND-142};camera=0;cameraY=0;score=0;bullets.length=0;
   scoreEl.textContent='0 / '+gems.length;
   document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-1';document.querySelector('#level-name').textContent='The Long Meadow';return;
@@ -206,8 +215,26 @@ function drawGem(g){
  ctx.strokeStyle='#fff2a1';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-1,7,0,Math.PI*2);ctx.stroke();
  ctx.fillStyle='#9b642a';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('B',0,0);
  ctx.restore();
-}function drawEnemy(e){
+}function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1){
+ if(!img.complete||!img.naturalWidth)return false;
+ const count=Math.max(1,Math.min(frameCount,Math.round(img.naturalWidth/img.naturalHeight)));
+ const fw=img.naturalWidth/count,fh=img.naturalHeight;
+ ctx.save();ctx.translate(x,y);ctx.scale(flip,1);ctx.drawImage(img,(frame%count)*fw,0,fw,fh,-w/2,-h/2,w,h);ctx.restore();return true;
+}
+function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
+ if(level===0&&e.type==='hedgehog'){
+  const count=Math.max(1,Math.round((hedgehogSprite.naturalWidth||1)/(hedgehogSprite.naturalHeight||1)));
+  const frame=Math.floor(elapsed*9+e.phase)%count;
+  if(!drawSheetSprite(hedgehogSprite,99,frame,x,y-18,58,48,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,y-14,23,15,0,0,Math.PI*2);ctx.fill();}
+  return;
+ }
+ if(level===0&&e.type==='wasp'){
+  const count=Math.max(1,Math.round((waspSprite.naturalWidth||1)/(waspSprite.naturalHeight||1)));
+  const frame=Math.floor(elapsed*13+e.phase*2)%count;
+  if(!drawSheetSprite(waspSprite,99,frame,x,y,48,42,Math.cos(elapsed+e.phase)>=0?1:-1)){ctx.fillStyle='#e6bd35';ctx.beginPath();ctx.ellipse(x,y,17,10,0,0,Math.PI*2);ctx.fill();}
+  return;
+ }
  ctx.save();ctx.translate(x,y);
  if(theme===0){rounded(-21,-18,42,24,11,'#714a91');rounded(-16,-14,32,17,8,'#b879ce');rect(-10,-14,5,7,'#fff');rect(5,-14,5,7,'#fff');rect(-8,-12,3,4,'#20233e');rect(7,-12,3,4,'#20233e');rect(-15,4,10,5,'#52356c');rect(5,4,10,5,'#52356c')}
  else if(theme===1){ctx.strokeStyle='#7b4b32';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-12,0);ctx.lineTo(-28,-12);ctx.moveTo(12,0);ctx.lineTo(28,-12);ctx.stroke();rounded(-19,-13,38,20,8,'#c87539');ctx.fillStyle='#f8df9a';ctx.fillRect(-10,-9,5,5);ctx.fillRect(6,-9,5,5);ctx.fillStyle='#29243a';ctx.fillRect(-8,-8,2,3);ctx.fillRect(8,-8,2,3)}
@@ -226,8 +253,11 @@ function drawGoal(){const x=goal.x-camera;rect(x,goal.y,9,GROUND-goal.y,'#e8e4d5
   rect(x-17,GROUND-5,43,7,'#80533a');rect(x-14,GROUND-2,37,4,'#c18a55');return;
  }
  const wave=Math.sin(elapsed*5)*5;ctx.fillStyle=world.accent;ctx.beginPath();ctx.moveTo(x+10,goal.y+14);ctx.lineTo(x+78,goal.y+32+wave);ctx.lineTo(x+10,goal.y+55);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-7,10,0,Math.PI*2);ctx.fill();rect(x-18,GROUND-5,40,7,world.soil)}
+function drawTinyWasps(){
+ tinyWasps.forEach((w)=>{const t=elapsed*1.45+w.phase,x=w.cx+Math.sin(t)*w.r,y=w.cy+Math.sin(t*2)*w.a;drawSheetSprite(waspSprite,99,Math.floor(elapsed*16+w.phase*3),x-camera,y,w.size,w.size*.82,Math.cos(t)>=0?1:-1);});
+}
 function drawBullets(){bullets.forEach(b=>{ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.ellipse(b.x-camera,b.y,9,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9945';ctx.beginPath();ctx.arc(b.x-camera-b.dir*5,b.y,3,0,Math.PI*2);ctx.fill()})}
-function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);drawBullets();drawGoal();drawPlayer();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);if(level===0)drawTinyWasps();drawBullets();drawGoal();drawPlayer();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurt(){if(invuln>0)return;lives--;livesEl.textContent='♥ '.repeat(lives).trim()||'—';if(lives<=0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Watch your step.'}
 function update(dt){
  if(!running||won||dead)return;elapsed+=dt;if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
@@ -241,8 +271,17 @@ function update(dt){
   for(const [x,y,w] of platforms){if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=y+9&&player.y+player.h>=y){player.y=y-player.h;player.vy=0;player.onGround=true}}
  }
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
- enemies.forEach(e=>{if(!e.alive)return;e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1;const hit=player.x<e.x+22&&player.x+player.w>e.x-22&&player.y<e.y+4&&player.y+player.h>e.y-21;if(hit&&player.vy>80&&oldY+player.h<e.y-7){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt()});
- for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<25&&Math.abs(b.y-(e.y-8))<25){e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
+ enemies.forEach(e=>{if(!e.alive)return;
+  if(level===0&&e.type==='hedgehog'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
+  else if(level===0&&e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
+  else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
+  const halfW=level===0&&e.type==='wasp'?18:level===0&&e.type==='hedgehog'?24:22;
+  const top=level===0&&e.type==='wasp'?e.y-17:level===0&&e.type==='hedgehog'?GROUND-43:e.y-21;
+  const bottom=level===0&&e.type==='wasp'?e.y+17:level===0&&e.type==='hedgehog'?GROUND:e.y+4;
+  const hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
+  if(hit&&player.vy>80&&oldY+player.h<top+9){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt();
+ });
+ for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='wasp'?24:25)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.y-8))<25){e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>GROUND+190)hurt();
  if(player.x+player.w>goal.x-12&&player.x<goal.x+78&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;if(level===0){player.x=goal.x-player.w;player.y=GROUND-player.h;player.onGround=true;}else{player.x=goal.x-27;player.y=goal.y+58;}player.vx=player.vy=0;player.face=1;message.textContent=level===0?'BAZ reached the finish!':'You grabbed the flag!'}

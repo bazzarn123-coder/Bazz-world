@@ -52,7 +52,7 @@ function buildMeadowSurfaceMap(){
  }
  meadowSurfaceMap=raw.map((v,x)=>{const a=[];for(let k=-3;k<=3;k++)a.push(raw[Math.max(0,Math.min(w-1,x+k))]);a.sort((m,n)=>m-n);return a[3]});
 }
-meadowBackground.addEventListener('load',buildMeadowSurfaceMap);
+meadowBackground.addEventListener('load',buildMeadowSurfaceMap);if(meadowBackground.complete)buildMeadowSurfaceMap();
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],goal={x:6000,y:180},decor=[];
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}

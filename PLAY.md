@@ -14,22 +14,12 @@ python -m http.server 8000
 
 You can also try opening index.html directly in a modern browser.
 
-## Planned public shortcut
+## Public game link
 
-Once GitHub Pages is enabled and the first deployment succeeds, the intended direct game link is:
+The GitHub Pages deployment is enabled and the latest deployment completed successfully. Play the game here:
 
 **https://bazzarn123-coder.github.io/Bazz-world/**
 
-This is the planned address, not a verified live link yet.
-
-## Enable the public shortcut
-
-In the GitHub repository:
-
-1. Open Settings → Pages.
-2. Under Build and deployment, choose Deploy from a branch.
-3. Select branch main and folder /(root).
-4. Save, then wait for the Pages deployment to finish.
-5. Open the address above and confirm the game loads.
+The repository uses the GitHub Actions workflow in `.github/workflows/deploy-pages.yml` to publish updates pushed to `main`. Check the Actions tab if a future update does not appear on the live site.
 
 The game entry point is index.html. The repository's PROJECT_HISTORY.md records project decisions and progress for future chats.

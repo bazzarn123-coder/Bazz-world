@@ -135,7 +135,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - User uploaded `world 1.1.jpg` to the repository. Confirmed it is a JPEG, 343,774 bytes (approximately 344 KB). The panorama depicts the Lost Meadows scenery and includes the visible grassy terrain, raised shelves, steps, trees and clouds.
 - Integrated this image as the World 1-1 (The Long Meadow) background. It scrolls with the level and repeats horizontally across a 6,144-unit stage; the other 31 levels retain their existing generated artwork.
-- Replaced World 1-1's generic platform generation with a dedicated walkable surface profile aligned to the terrain and ledges in the uploaded image. Collision platforms are sampled along the profile, and grounded movement follows the sloped sections. The image itself supplies the visible platform artwork, avoiding duplicate procedural platforms and scenery.
+- Replaced World 1-1's generic platform generation with a dedicated walkable surface profile aligned to the terrain and ledges in the uploaded image. Collision platforms are sampled along the profile, and grounded movement snaps to the sampled terrain surface while descending or running across the sloped sections. The image itself supplies the visible platform artwork, avoiding duplicate procedural platforms and scenery.
 - Added World 1-1-specific gem and enemy placement, aligned to the image's walkable route. Spawn and vertical camera framing are adjusted for the image's ground height.
 - Game source passed a JavaScript syntax check. Visual alignment, image loading on mobile, and the repeated panorama seams still require in-game playtesting.
 - Integration commit: `5ce5538f1e798a8a830fbb10b362ec96bce5879c`.

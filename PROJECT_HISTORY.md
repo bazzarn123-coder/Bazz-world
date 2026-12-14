@@ -204,3 +204,17 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - When BAZ reaches/touches the flag, trigger level completion and stop his movement so he remains standing at the finish. The trigger should be tied to reaching the flag, not merely reaching the screen edge or camera boundary.
 - This requirement belongs to the World 1-1 redesign only for now; do not change finish behaviour in the other 31 levels.
 - **Status: planned, not implemented or tested.** No game code was changed in this session. Implement together with the flat ground and theme-matched test platforms, then syntax-check, playtest, update history, and verify Pages deployment.
+
+
+## World 1-1 flat-ground redesign and chequered finish implementation — 14 December 2026
+
+- Implemented the agreed World 1-1-only redesign in `game.js`.
+- Replaced the stale `world 1.1.jpg` reference with the current `w1.1.jpg` asset. The replacement panorama is now scenery only; removed the old fallback contour, image pixel scanning, surface-map construction, interpolation, and terrain-following collision.
+- World 1-1 now has one continuous flat ground collider at the shared ground height and 12 separate raised platform colliders. Visible platform artwork uses the Lost Meadows grass/earth styling and aligns its flat tops with the colliders.
+- BAZ now spawns on the flat ground near the beginning. Added a first-pass gem layout on the raised platforms; removed the old terrain-dependent enemy placements so the initial platform test is unobstructed. Platform heights and spacing are provisional and should be adjusted from the user's playtest feedback.
+- Added a black-and-white chequered flag at the end of World 1-1. On reaching the flag, BAZ is positioned standing on the ground beside the pole, movement stops, and the existing level-completion screen follows.
+- Kept changes behind World 1-1-specific conditions. The commit diff changes only `game.js`; the other 31 levels' layouts, artwork, and gameplay generation are not intentionally altered.
+- JavaScript syntax check passed using `new Function(gameJs)`. No live browser/device playtest has been performed yet.
+- Game code commit: `05d5c5d5b71a84903ac3e053b22e9bf6395b2402`.
+- GitHub Pages deployment status: not yet confirmed at the time of this entry. Do not ask the user to test the live site until the Actions deployment succeeds.
+- Reversibility: this is isolated to the level-0 branch and can be reverted by reverting the game code commit. The old image-contour collision code has been removed and must not be restored as part of further tuning.

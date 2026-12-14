@@ -43,16 +43,30 @@ function buildMeadowSurfaceMap(){
  const px=sc.getImageData(0,0,w,h).data,raw=new Array(w).fill(NaN);
  const grass=(r,g,b)=>g>78&&g>b*1.18&&g>r*.92;
  const earth=(r,g,b)=>r>65&&r>g*1.08&&g>b*1.08;
- for(let x=0;x<w;x++)for(let y=115;y<h-2;y++){
-  const p=(y*w+x)*4;if(!grass(px[p],px[p+1],px[p+2]))continue;
-  let hits=0;for(let yy=y+2;yy<=Math.min(h-1,y+18);yy++){const q=(yy*w+x)*4;if(earth(px[q],px[q+1],px[q+2]))hits++}
-  if(hits>=3){raw[x]=y;break}
+ // A walkable edge is a real grass-to-soil transition, not foliage with brown
+ // pixels somewhere nearby. Require soil immediately under the green edge.
+ for(let x=0;x<w;x++)for(let y=115;y<h-4;y++){
+  const p=(y*w+x)*4;
+  if(!grass(px[p],px[p+1],px[p+2]))continue;
+  const q=(y+1)*w*4+x*4,r=(y+2)*w*4+x*4;
+  const soil1=earth(px[q],px[q+1],px[q+2]),soil2=earth(px[r],px[r+1],px[r+2]);
+  if(soil1&&soil2){raw[x]=y;break}
  }
+ // Reject isolated colour transitions on plants: neighbouring columns should
+ // describe approximately the same continuous terrain edge.
+ const detected=raw.slice();
+ for(let x=0;x<w;x++)if(Number.isFinite(detected[x])){
+  let support=0;
+  for(let dx=-3;dx<=3;dx++)if(dx&&x+dx>=0&&x+dx<w&&Number.isFinite(detected[x+dx])&&Math.abs(detected[x+dx]-detected[x])<=5)support++;
+  if(support<2)raw[x]=NaN;
+ }
+ // Fill tiny texture gaps from the nearest valid terrain column.
  for(let x=0;x<w;x++)if(!Number.isFinite(raw[x])){
   let v=NaN;for(let d=1;d<40&&!Number.isFinite(v);d++){if(x-d>=0&&Number.isFinite(raw[x-d]))v=raw[x-d];else if(x+d<w&&Number.isFinite(raw[x+d]))v=raw[x+d]}
   raw[x]=Number.isFinite(v)?v:230;
  }
- meadowSurfaceMap=raw.map((v,x)=>{const a=[];for(let k=-3;k<=3;k++)a.push(raw[Math.max(0,Math.min(w-1,x+k))]);a.sort((m,n)=>m-n);return a[3]});
+ // A narrow median filter removes JPEG speckles without flattening slopes.
+ meadowSurfaceMap=raw.map((v,x)=>{const a=[];for(let k=-2;k<=2;k++)a.push(raw[Math.max(0,Math.min(w-1,x+k))]);a.sort((m,n)=>m-n);return a[2]});
 }
 meadowBackground.addEventListener('load',buildMeadowSurfaceMap);if(meadowBackground.complete)buildMeadowSurfaceMap();
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};

@@ -38,7 +38,7 @@ function buildLevel(index){
   if(segment%3===1)platforms.push([x+55,y-95,105,18]);
   if(segment%4===2)platforms.push([x+width-145,y-75,110,18]);
   gems.push({x:x+width*.3,y:y-48,taken:false},{x:x+width*.68,y:y-52,taken:false});
-  if(segment%2===0)enemies.push({x:x+width*.52,y:y-30,min:x+25,max:x+width-25,v:58+info.world*5,alive:true});
+  if(segment%2===0)enemies.push({x:x+width*.52,y:y-7,min:x+25,max:x+width-25,v:58+info.world*5,alive:true});
   decor.push({x:x+width*.18,y:y,kind:segment%4});
   x+=width;segment++;
  }

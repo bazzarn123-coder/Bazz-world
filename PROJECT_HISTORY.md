@@ -344,3 +344,17 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `64d4555850f8d20645e59954d411bccd6fe0e196`.
 - GitHub Pages deployment status: pending verification. Do not treat the fix as live until the new Actions run completes successfully.
 - Reversibility: revert this single camera-rule change to restore vertical tracking in World 1-2; later levels retain their prior camera behavior.
+
+
+## Universal finish flags, hedgehog damage, and three-heart HUD — 14 December 2026
+
+- User requirements: every level should end with a black-and-white chequered flag; hedgehogs/porcupines must hurt BAZ on contact even if he lands on them from above (no stomping them); show three hearts at the top, remove one heart per hit, and end the run when all three are gone. A hidden heart was explicitly deferred and is not part of this change.
+- Updated `game.js`: replaced the single-level chequered flag special case and generic waving flags with the same six-by-four chequered flag on every level. Kept existing flag pole, goal location, and level-completion trigger.
+- Changed enemy collision resolution so hedgehogs are never defeated by jumping onto them; any overlap causes damage subject to the existing temporary invulnerability window. Other enemy types retain their existing stomp behaviour.
+- Hardened the heart count to clamp at zero, update the visible heart icons after each accepted hit, and show game over at zero hearts. The existing start/reset path restores three hearts.
+- Updated `index.html` HUD label from LIVES to HEARTS; the existing three-heart display remains at the top of the screen.
+- No hidden heart/pickup added. Existing level layouts, backgrounds, platforms, wasp behaviour, movement, and controls were not intentionally changed.
+- JavaScript syntax check passed using `new Function(code)` before commit. No browser/device playtest performed in this session.
+- Game code commit: `62754431991038a0717e251e0b296aa5aa957e37`; HUD markup commit: `c51b6e668c352771d4468a48640650a677330a5b`.
+- Deployment status: pending GitHub Actions verification. Do not claim the changes are live until the latest deployment succeeds.
+- Reversibility: revert the game code commit to restore prior flags and collision rules; revert the HTML commit to restore the LIVES label. Hidden-heart feature remains deferred.

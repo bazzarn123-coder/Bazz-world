@@ -1,6 +1,6 @@
 # BAZWORLD — Project Conversation History
 
-_Last updated: 14 December 2026_
+_Last updated: 14 December 2026 — mobile, camera, combat and goal update_
 
 This file is the persistent handover for future development chats. Read it at the start of a new chat before making changes, so the project can continue without the user having to repeat its history.
 
@@ -36,6 +36,12 @@ This file is the persistent handover for future development chats. Read it at th
    - A level-ending flag and win state.
    - Start, game-over, and retry screens.
    - Keyboard and mobile touch controls.
+6. Improved first-level controls and camera after playtesting feedback:
+   - Taller flagpole, flag-grab animation, and completion triggered by reaching the pole; gems are optional.
+   - Camera follows the player horizontally and vertically to keep jumps in view.
+   - Fixed the stage to a 16:9 aspect ratio and added a compact landscape-mobile layout.
+   - Added fire projectiles on F / X and a dedicated mobile fire button.
+   - Expanded mobile controls for simultaneous multi-touch (movement, jump, and fire).
 4. Completed a visual polish pass:
    - Pixel-style rendering with image smoothing disabled.
    - Trees and flowers.
@@ -46,8 +52,9 @@ This file is the persistent handover for future development chats. Read it at th
 
 - A / D or Left / Right arrows: move.
 - Space, W, or Up arrow: jump.
+- F or X: fire a projectile.
 - R: restart.
-- Mobile: on-screen movement and jump controls.
+- Mobile: left/right, jump and fire controls; multiple controls can be held simultaneously.
 
 ## How to run the current game locally
 
@@ -69,11 +76,9 @@ Do not claim this address is live until GitHub Pages has been enabled and the de
 
 ## Next priorities
 
-1. Publish the current first level and verify a direct play URL.
-2. Make a simple, obvious “Play BAZWORLD” entry point.
-3. Test the first level in desktop and mobile browsers; fix bugs before expanding content.
-4. Add a second level with a distinct biome and new platform challenges.
-5. Consider checkpoints, moving platforms, hidden areas, secret rewards, improved animation, original audio, more enemy types, boss encounters, a level map, saved progress, controller support, and accessibility options.
+1. Test the revised first level on desktop and mobile, especially multi-touch, vertical camera tracking, projectile collisions, and flag grabbing.
+2. Add a second level with a distinct biome and new platform challenges.
+3. Consider checkpoints, moving platforms, hidden areas, secret rewards, improved animation, original audio, more enemy types, boss encounters, a level map, saved progress, controller support, and accessibility options.
 
 ## Working agreements for future chats
 

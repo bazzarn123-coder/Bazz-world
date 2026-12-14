@@ -1,91 +1,79 @@
 # BAZWORLD — Project Conversation History
 
-_Last updated: 14 December 2026 — mobile, camera, combat and goal update_
+_Last updated: 14 December 2026 — eight-world, 32-level adventure structure_
 
-This file is the persistent handover for future development chats. Read it at the start of a new chat before making changes, so the project can continue without the user having to repeat its history.
+This file is the persistent handover for future development chats. Read it at the start of a new chat before making changes.
 
 ## Project identity
 
 - **Project name:** BAZWORLD (always use this spelling; not GAZWORLD).
 - **Repository:** https://github.com/bazzarn123-coder/Bazz-world
-- **Default branch:** `main`
+- **Default branch:** \`main\`
 - **Genre:** Original 2D side-scrolling platform adventure.
-- **Current level/world:** The Lost Meadows.
-- **Goal:** Build a polished, playable platform game with its own identity. It may take broad inspiration from classic platformers, but must not copy Mario/Nintendo characters, art, music, names, levels, or distinctive expression.
+- **Creative reference:** The user loves the original Super Mario Bros. (1985) and wants BAZWORLD to evoke the accessible, direct, side-scrolling feel and progression of early platform games. Do not copy Nintendo characters, sprites, music, level layouts, names, or distinctive expression.
+- **Goal:** A polished, original, substantial platform adventure with its own identity.
 
 ## Current repository structure
 
-- `index.html` — game page, title/branding, HUD, start/win/game-over screens, touch controls.
-- `style.css` — responsive presentation and game UI styling.
-- `game.js` — Canvas game logic, player, platforms, gems, enemies, scenery, and controls.
-- `README.md` — overview, local run instructions, controls, prototype features, and milestones.
-- `PROJECT_HISTORY.md` — this persistent project handover.
-- `PLAY.md` — quick-start and browser publishing instructions.
+- \`index.html\` — game page, HUD, start/win/game-over/map screens, touch controls.
+- \`style.css\` — responsive presentation, game UI, and world-map layout.
+- \`game.js\` — Canvas game logic, 32 level definitions/generation, player, platforms, gems, enemies, scenery, camera, combat, and progression.
+- \`README.md\` — overview, world list, controls, and features.
+- \`PROJECT_HISTORY.md\` — persistent project handover.
+- \`PLAY.md\` — quick-start and browser publishing instructions.
+- \`.github/workflows/deploy-pages.yml\` — GitHub Pages deployment workflow.
 
 ## Work completed
 
 1. Rebranded the initial prototype from GAZWORLD to BAZWORLD.
-2. Replaced the earlier 3D Three.js prototype with an original 2D Canvas side-scrolling platformer.
-3. Implemented the first playable level, The Lost Meadows, including:
-   - A custom-drawn original hero.
-   - Side-scrolling camera and platform movement.
-   - Jumping, gravity, and landing/collision handling.
-   - Collectible gems.
-   - Roaming enemies.
-   - Three lives and a gem counter.
-   - A level-ending flag and win state.
-   - Start, game-over, and retry screens.
-   - Keyboard and mobile touch controls.
-6. Improved first-level controls and camera after playtesting feedback:
-   - Taller flagpole, flag-grab animation, and completion triggered by reaching the pole; gems are optional.
-   - Camera follows the player horizontally and vertically to keep jumps in view.
-   - Fixed the stage to a 16:9 aspect ratio and added a compact landscape-mobile layout.
-   - Added fire projectiles on F / X and a dedicated mobile fire button.
-   - Expanded mobile controls for simultaneous multi-touch (movement, jump, and fire).
-4. Completed a visual polish pass:
-   - Pixel-style rendering with image smoothing disabled.
-   - Trees and flowers.
-   - More detailed grassy platform tops and soil.
-5. The visual polish changes were committed with the message: “Polish Lost Meadows with richer pixel-art scenery”.
+2. Replaced the earlier 3D prototype with an original 2D Canvas side-scrolling platformer.
+3. Built the first Lost Meadows prototype with a custom hero, jumping, gems, enemies, lives, flag finish, and keyboard/touch controls.
+4. Added richer pixel-style scenery, trees, flowers, and platform details.
+5. Improved the camera to track horizontal and vertical player movement; added a taller flag, flag-grab pose, projectile combat, and simultaneous multi-touch controls.
+6. Enabled GitHub Pages. Public URL: https://bazzarn123-coder.github.io/Bazz-world/
+7. Expanded the game into **eight worlds and 32 levels**:
+   - World 1: Lost Meadows
+   - World 2: Sunscorch Sands
+   - World 3: Frostpeak Ridge
+   - World 4: Whispering Woods
+   - World 5: Crystal Caverns
+   - World 6: Cloudbreak Isles
+   - World 7: Emberfall Peaks
+   - World 8: Nightfall Citadel
+   - Four levels per world, 1-1 through 8-4.
+8. Levels are now long-form side-scrolling stages, generated with varied platform heights, gaps, raised paths, gems, enemies, and a finish flag. Each world has its own palette.
+9. Added a world map, sequential unlocking, and browser-local progress saving. Each level has a separate completion and next-level flow.
 
 ## Controls
 
 - A / D or Left / Right arrows: move.
 - Space, W, or Up arrow: jump.
-- F or X: fire a projectile.
-- R: restart.
-- Mobile: left/right, jump and fire controls; multiple controls can be held simultaneously.
+- F or X: fire.
+- R: restart current level.
+- Escape: open world map.
+- Mobile: movement, jump, and fire buttons support simultaneous touch.
 
-## How to run the current game locally
+## Publishing
 
-From the repository root, run:
-
-```bash
-python -m http.server 8000
-```
-
-Then open http://localhost:8000 in a browser. Opening `index.html` directly may also work in a modern browser.
-
-## Publishing status
-
-GitHub Pages is enabled and the deployment workflow completed successfully. The public game URL is:
+GitHub Pages publishes the repository root on pushes to \`main\` using \`.github/workflows/deploy-pages.yml\`. Public game URL:
 
 https://bazzarn123-coder.github.io/Bazz-world/
 
-The workflow in `.github/workflows/deploy-pages.yml` deploys the repository root on pushes to `main` and manual dispatch. The successful deployment was verified in GitHub Actions; browser rendering should still be checked on target devices.
+Check the latest GitHub Actions run after changes. Do not claim a new version is live until its deployment has succeeded.
 
-## Next priorities
+## Current testing priorities
 
-1. Test the revised first level on desktop and mobile, especially multi-touch, vertical camera tracking, projectile collisions, and flag grabbing.
-2. Add a second level with a distinct biome and new platform challenges.
-3. Consider checkpoints, moving platforms, hidden areas, secret rewards, improved animation, original audio, more enemy types, boss encounters, a level map, saved progress, controller support, and accessibility options.
+- Test all four levels in each world for progression and finish triggers.
+- Test the world map unlock state and browser-local save.
+- Check that long-stage gaps are jumpable and platforms are reachable.
+- Test touch multi-input and landscape layout on a real phone.
+- Tune level lengths, enemy placement, difficulty curve, checkpoints, and boss encounters based on play feedback.
 
-## Working agreements for future chats
+## Working agreements
 
 - Always spell the title **BAZWORLD**.
-- Treat the existing repository as the source of truth; inspect the current files and recent commits before editing.
-- Preserve working gameplay and controls when making visual or structural changes.
+- Treat the repository as the source of truth; inspect current files and recent commits before editing.
+- Preserve working controls and gameplay when changing the project.
 - Keep all characters, environments, names, level designs, art, audio, and story elements original.
-- Do not describe the game as finished; it is currently a first-level prototype.
-- Update this history file whenever meaningful decisions, features, fixes, or milestones are completed.
-- At the start of a new development chat, read this file and the README before asking the user to repeat project context.
+- Do not describe the game as finished; this is a major playable expansion and still needs playtesting and balancing.
+- Update this history after meaningful decisions, features, and fixes.

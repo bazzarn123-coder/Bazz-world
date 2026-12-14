@@ -105,3 +105,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a modest 1.14x camera zoom and adjusted camera tracking bounds for the smaller visible world area.
 - Game source passes a JavaScript syntax check. This is a procedural generation pass and still requires real-device playtesting, especially later-stage jump distances and phone framing.
 - Level-generation commit: `424eeae9201f0ab6fcbfe731ed2c3155f454d513`; camera render-transform follow-up: `ed7aeeb5650f534dbdd94dd13a1bba0f7dee11aa`.
+
+
+## BAZ character sprite integration — 14 December 2026
+
+- Confirmed repository asset `Bazz.png` is a 2496 × 416 RGBA sprite sheet with six 416 × 416 horizontal frames.
+- Integrated the six-frame sheet as the playable character: frame 1 is idle; frames 2–6 cycle during running; sprite mirrors when facing left.
+- Sprite draws at 76 pixels high while existing collision body and movement physics remain unchanged. A procedural fallback remains until the image loads.
+- Game commit: 21030e5a369847080c02054dbd6ab921761b2af6.

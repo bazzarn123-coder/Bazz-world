@@ -185,7 +185,7 @@ function buildLevel(index){
 }
 function drawPlatforms(){
  const theme=level>>2;
- platforms.forEach(([x,y,w,h])=>{if(level===0&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
+ platforms.forEach(([x,y,w,h])=>{if(level<=2&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
  const base=world.soil,top=world.ground;
  rounded(sx,y,w,h,theme===7?1:4,base);
  if(theme===0||theme===3){rect(sx+2,y+11,w-4,h-11,base);for(let k=12;k<w-8;k+=34){rect(sx+k,y+24,18,5,'#704b39');rect(sx+k+4,y+31,10,4,'#c18a55')}}

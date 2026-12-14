@@ -63,6 +63,7 @@ function drawPlayer(){
  rect(5,-17,3,5,'#18253c');
  // boots
  rounded(-12,15+step,11,8,3,'#293e61');rounded(2,15-step,12,8,3,'#293e61');
+ if(grabbed){rect(8,-10,6,14,'#f3c28f');rect(10,-17,10,7,'#f3c28f');rect(18,-18,4,5,'#f3c28f')}
  ctx.restore();
 }
 function drawGoal(){let x=goal.x-camera;rect(x,goal.y,9,groundY-goal.y,'#f3f0d6');rect(x+2,goal.y,3,groundY-goal.y,'#ffffff');const wave=Math.sin(elapsed*5)*5;ctx.fillStyle='#ffcf5a';ctx.beginPath();ctx.moveTo(x+9,goal.y+12);ctx.lineTo(x+67,goal.y+28+wave);ctx.lineTo(x+9,goal.y+52);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-6,10,0,Math.PI*2);ctx.fill();rect(x-12,groundY-5,34,6,'#805034')}

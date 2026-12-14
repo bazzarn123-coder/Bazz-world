@@ -17,10 +17,14 @@ const worlds=[
 {name:'Nightfall Citadel',short:'CITADEL',sky:['#101a36','#27345c','#59617d'],far:'#343e62',ground:'#536078',soil:'#353b55',accent:'#ff777c'}
 ];
 const names=['The Long Meadow','Daisy Run','Old Mill Crossing','Meadow Keep','Dune Tracks','Mirage Pass','Sunken Ruins','Sandstone Gate','Icicle Trail','Blueglass Bridge','Snowdrift Sprint','Frostpeak Keep','Mosslight Path','Bramble Run','Hollow Treeway','Thornroot Hall','Glowworm Grotto','Prism Passage','Crystal River','Deepstone Vault','Updraft Fields','Cloudtop Crossing','Stormbell Ridge','Skyward Spire','Cinder Trail','Ashen Switchbacks','Magma Run','Emberheart Keep','Dusk Approach','Broken Battlements','Nightfall Bridge','The Last Beacon'];
-const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,length:6200+(i%4)*420+Math.floor(i/4)*130}));
+const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,length:i===0?6144:6200+(i%4)*420+Math.floor(i/4)*130}));
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,unlocked=0;
 const bullets=[],keys={};
 const bazSprite=new Image();bazSprite.src='Bazz.png';
+const meadowBackground=new Image();meadowBackground.src=encodeURI('world 1.1.jpg');
+// Walkable surface profile follows the grass ledges and steps painted into the World 1-1 panorama.
+const meadowProfile=[[0,390],[110,390],[190,420],[285,465],[620,465],[690,425],[735,390],[815,390],[875,465],[960,465],[1010,430],[1065,430],[1115,450],[1170,465],[1315,465],[1380,390],[1465,390],[1535,465],[1650,465],[1705,430],[1790,430],[1850,465],[2048,465]];
+function meadowSurfaceAt(x){const tile=Math.floor(x/2048),local=x-tile*2048;for(let i=1;i<meadowProfile.length;i++){const a=meadowProfile[i-1],b=meadowProfile[i];if(local<=b[0]){const t=(local-a[0])/Math.max(1,b[0]-a[0]);return a[1]+(b[1]-a[1])*t+260}}return 725;}
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],goal={x:6000,y:180},decor=[];
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
@@ -29,6 +33,16 @@ function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();if(typeof ctx.roun
 function buildLevel(index){
  level=index;const info=levels[index];world=worlds[info.world];const len=info.length;
  platforms=[[0,GROUND,560,90]];gems=[];enemies=[];decor=[];
+ if(index===0){
+  platforms=[];
+  for(let tile=0;tile<3;tile++)for(let px=0;px<2048;px+=24){const sy=meadowSurfaceAt(tile*2048+px+12);platforms.push([tile*2048+px,sy,25,Math.max(20,GROUND+120-sy)])}
+  gems=[];enemies=[];decor=[];
+  for(let x=260;x<5900;x+=390){const y=meadowSurfaceAt(x);gems.push({x,y:y-52,taken:false},{x:x+55,y:y-90,taken:false})}
+  for(const x of [520,1580,2670,3780,4860,5600]){const y=meadowSurfaceAt(x);enemies.push({x,y:y-7,min:x-45,max:x+45,v:66,alive:true})}
+  goal={x:6039,y:92};camera=0;cameraY=0;score=0;bullets.length=0;
+  scoreEl.textContent='0 / '+gems.length;
+  document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-1';document.querySelector('#level-name').textContent='The Long Meadow';return;
+ }
  const difficulty=info.world*4+info.stage;
  const profiles=[
   {gap:54,width:300,base:420,amp:34,ledge:0.22,enemy:0.30},
@@ -87,6 +101,7 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
 }function drawBackground(){
+ if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight;const first=Math.floor(camera/iw);for(let t=first;t<=Math.ceil((camera+VIEW_W)/iw)+1;t++)ctx.drawImage(meadowBackground,t*iw-camera,260,iw,ih);return;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,world.sky[0]);g.addColorStop(.72,world.sky[1]);g.addColorStop(1,world.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const theme=level>>2;
  if(theme===0||theme===1||theme===5){ctx.fillStyle=world.accent;ctx.beginPath();ctx.arc(790,100,theme===5?30:38,0,Math.PI*2);ctx.fill()}
@@ -106,6 +121,7 @@ function buildLevel(index){
  if(theme!==1){for(let i=0;i<7;i++){let x=((i*230-camera*.13)%(W+300)+W+300)%(W+300)-100;ctx.fillStyle=theme===4?'#8be9dc':'#ffffffaa';ctx.beginPath();ctx.ellipse(x,65+(i*43)%120,38,13,0,0,Math.PI*2);ctx.fill()}}
 }
 function drawPlatforms(){
+ if(level===0)return; // World 1-1 platforms are already painted into its background image.
  const theme=level>>2;
  platforms.forEach(([x,y,w,h])=>{let sx=x-camera;if(sx+w< -20||sx>W+20)return;
  const base=world.soil,top=world.ground;
@@ -123,6 +139,7 @@ function drawPlatforms(){
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });
 }function drawScenery(){
+ if(level===0)return; // The uploaded panorama supplies the complete meadow scenery.
  const theme=level>>2;
  // Repeating props use deterministic size and spacing so every stage has a composed, distinct backdrop.
  for(let i=0;i<34;i++){
@@ -210,13 +227,14 @@ function update(dt){
  if((keys.Space||keys.ArrowUp||keys.KeyW)&&player.onGround){player.vy=-610;player.onGround=false;keys.Space=keys.ArrowUp=keys.KeyW=false}
  player.vy=Math.min(950,player.vy+1550*dt);const oldY=player.y;player.y+=player.vy*dt;player.onGround=false;
  if(player.vy>=0){for(const [x,y,w] of platforms){if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=y+9&&player.y+player.h>=y){player.y=y-player.h;player.vy=0;player.onGround=true}}}
+ if(level===0&&player.onGround){const surface=meadowSurfaceAt(player.x+player.w/2);if(Math.abs(player.y+player.h-surface)<34){player.y=surface-player.h;player.vy=0;}}
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  enemies.forEach(e=>{if(!e.alive)return;e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1;const hit=player.x<e.x+22&&player.x+player.w>e.x-22&&player.y<e.y+4&&player.y+player.h>e.y-21;if(hit&&player.vy>80&&oldY+player.h<e.y-7){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt()});
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<25&&Math.abs(b.y-(e.y-8))<25){e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>GROUND+190)hurt();
  if(player.x+player.w>goal.x-12&&player.x<goal.x+38&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;player.x=goal.x-27;player.y=goal.y+58;player.vx=player.vy=0;player.face=1;message.textContent='You grabbed the flag!'}
- camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
+ camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level===0?0:Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
 }
 function startLevel(index){buildLevel(index);lives=3;running=true;won=dead=grabbed=false;grabTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;player.x=70;player.y=390;player.vx=player.vy=0;player.onGround=false;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=n>unlocked;btn.className=n===level?'current':'';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}

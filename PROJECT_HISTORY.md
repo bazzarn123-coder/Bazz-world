@@ -397,3 +397,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `78f99b8fe34bc04a0f210c082c73c295e376a4c4`.
 - Previous ground-art overlay correction was verified deployed successfully in GitHub Pages run 105 (ID `49396184311`). Deployment for this new World 1-4 change is pending; verify the new Actions run before calling it live.
 - Reversibility: revert this game commit to restore the generated World 1-4 level. The boss implementation is isolated behind level index 3; shared rendering/collision code only adds handling for the new `bossWasp` enemy type.
+
+
+## Temporary all-level test selection — 14 December 2026
+
+- User requested direct access to every stage so any of the 32 levels can be inspected without completing the earlier levels.
+- Added a clearly marked temporary QA switch in `game.js` (`TEST_LEVEL_SELECT=true`). The world map now enables all 32 level buttons regardless of the browser's saved unlock value.
+- Test access does not overwrite or advance the user's saved sequential unlock progress when a level is completed. Existing saved progress is preserved. Normal unlock enforcement and saving can be restored by setting the single test switch to `false`.
+- Updated the world-map explanation in `index.html` so the temporary access and its effect on saved progress are explicit.
+- JavaScript syntax validation passed using `new Function(gameJs)`. No browser/device playtest has been performed.
+- Game code commit: `ba8db2fb1b9c85c2f72d5bfe7743cfb309c96616`; map copy commit: `5df87f8be3b981be8cd770d923bca66c643faefc`.
+- Project history update follows in this commit. GitHub Pages deployment is pending; verify the latest Actions run and its Deploy site step before calling this available on the live site.
+- Reversibility: set `TEST_LEVEL_SELECT=false` to restore the existing sequential lock behavior without changing saved progress, or revert the game and HTML commits. No level layouts, physics, enemies, controls, or assets were changed.

@@ -260,3 +260,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - No browser/device playtest has been performed yet. GitHub Pages deployment must be confirmed through Actions before asking the user to test.
 - Outstanding: user to check whether the original BAZ/platform alignment is restored by the 30px background shift; adjust only from feedback.
 - Reversibility: the change is isolated to the World 1-1 branch and background renderer; revert this game commit to restore the immediately previous layout. The obsolete image-contour collision system remains removed and must not be revived.
+
+
+## Fullscreen entry and opening-screen button simplification — 14 December 2026
+
+- User clarified the desired flow: either of the two opening actions — starting the selected/default level (initially World 1-1) or opening the World Map — should enter fullscreen. The separate fullscreen toggle is not wanted. The opening screen should show only WORLD MAP and START WORLD 1-1.
+- Removed the standalone FULL SCREEN PLAY button from `index.html`.
+- Updated `game.js` so both START WORLD 1-1 and WORLD MAP request browser fullscreen directly from the user's click/touch gesture. If native fullscreen is unavailable or denied, a fixed full-viewport fallback is applied. No in-game exit-fullscreen control is provided. The map's level selection remains inside fullscreen.
+- Updated `style.css` so the complete game shell (HUD, stage, touch controls and control legend) fills the viewport in fullscreen/fallback mode, rather than fullscreening only the canvas stage.
+- JavaScript syntax check passed with `new Function(gameJs)`. Markup/CSS were checked for the intended button removal and fullscreen selectors; no real browser/device test was performed.
+- Commits: game `5f71f17d1739fe8c0e63ed9c8494e9e48f735109`; HTML `ae8cdc1f4b75dd0adb796e3ffface8f4af757fbd`; CSS `4605d2ccf533ee87abdaeefb5e49c8a2d967098a`.
+- Deployment status: pending GitHub Actions verification. Outstanding: test both entry buttons on a phone and desktop; verify the browser grants fullscreen from both gestures and the layout fits the viewport. Browsers may still expose their own system/browser exit-fullscreen controls; a webpage cannot disable those.
+- Reversibility: isolated to opening-screen markup, fullscreen entry handlers, and presentation CSS. Revert these commits to restore the separate fullscreen toggle and previous page layout. Core gameplay and all level data are unchanged.

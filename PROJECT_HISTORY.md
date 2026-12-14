@@ -149,3 +149,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed the World 1-1 spawn height to derive from the terrain profile, ensuring BAZ starts on the visible ground. Other levels' spawn positions and camera behavior remain unchanged.
 - JavaScript syntax check passed. Requires visual confirmation on the user's phone; if terrain and painted ledges do not line up, refine the profile against the screenshot.
 - Game commit: 11ff1961e7d35798eb09ef9519b818c854b4ced5.
+
+
+## World 1-1 terrain-following collision correction — 14 December 2026
+
+- User tested World 1-1 in an incognito browser and reported that BAZ walked downhill while appearing detached from the painted path; he seemed to follow an old platform instead of the visible terrain.
+- Root cause in the movement code: World 1-1 was still running the generic generated-platform collision loop before an approximate 60px terrain snap. That allowed stale sampled platform surfaces to compete with the panorama's terrain profile. The broad snap could also pull an airborne jumper back toward the ground.
+- Changed World 1-1 to bypass generic platform collision completely. While grounded, BAZ now follows the current panorama terrain profile directly each frame. While airborne, he only lands when descending across the terrain surface from above; jumping no longer triggers a proximity snap. Other 31 levels retain their existing platform collision behavior.
+- World 1-1 now starts with its grounded state set so the first movement frame follows the terrain contour immediately.
+- JavaScript syntax check passed with `new Function(gameJs)`. This corrects the collision logic, but the profile's exact match to every painted slope still needs user playtesting and possible point-by-point tuning.
+- Game commit: `907f7d19c2487ff7c2f75f9b81ead93d3d828dbe`.

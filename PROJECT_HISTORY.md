@@ -249,3 +249,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - No browser/device playtest has been performed for this correction. GitHub Pages deployment status pending verification.
 - Outstanding: confirm on the live site that BAZ's shoes now meet the raised platform tops without disturbing his correct ground position.
 - Reversibility: the change is isolated to the World 1-1 player drawing offset; revert this commit to restore the previous uniform 30px visual offset.
+
+
+## World 1-1 background vertical alignment revision — 14 December 2026
+
+- User proposed the simpler alignment solution: restore BAZ and the raised platforms to their prior positions, then move the World 1-1 background down 30 pixels so the artwork aligns with the existing ground and platform geometry.
+- Updated only the World 1-1 presentation/layout in `game.js`: removed the 30px upward adjustment from all 12 raised platform colliders/artwork; removed the World 1-1-only 30px player render offset and its raised-platform special case; shifted the fitted/tiled World 1-1 background image down by 30 pixels. The flat ground collider, player physics, flag, platform spacing, and other 31 levels remain unchanged.
+- JavaScript syntax check passed with `new Function(gameJs)` before commit.
+- Game code commit: `a6c176e0babc0ed66e8a048f73ee898c3a740dca`.
+- No browser/device playtest has been performed yet. GitHub Pages deployment must be confirmed through Actions before asking the user to test.
+- Outstanding: user to check whether the original BAZ/platform alignment is restored by the 30px background shift; adjust only from feedback.
+- Reversibility: the change is isolated to the World 1-1 branch and background renderer; revert this game commit to restore the immediately previous layout. The obsolete image-contour collision system remains removed and must not be revived.

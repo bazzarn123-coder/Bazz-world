@@ -34,8 +34,17 @@ function buildLevel(index){
  level=index;const info=levels[index];world=worlds[info.world];const len=info.length;
  platforms=[[0,GROUND,560,90]];gems=[];enemies=[];decor=[];
  if(index===0){
+  // Invisible collision ledges sit exactly on each broad, flat step in the panorama.
+  // The continuous meadow profile below still handles all slopes and rolling ground.
   platforms=[];
-  for(let tile=0;tile<3;tile++)for(let px=0;px<2048;px+=24){const sy=meadowSurfaceAt(tile*2048+px+12);platforms.push([tile*2048+px,sy,25,Math.max(20,GROUND+120-sy)])}
+  for(let tile=0;tile<3;tile++){
+   for(let i=1;i<meadowProfile.length;i++){
+    const a=meadowProfile[i-1],b=meadowProfile[i];
+    if(Math.abs(a[1]-b[1])<0.01&&b[0]-a[0]>=40){
+     platforms.push([tile*2048+a[0],a[1],b[0]-a[0],24]);
+    }
+   }
+  }
   gems=[];enemies=[];decor=[];
   for(let x=260;x<5900;x+=390){const y=meadowSurfaceAt(x);gems.push({x,y:y-52,taken:false},{x:x+55,y:y-90,taken:false})}
   for(const x of [520,1580,2670,3780,4860,5600]){const y=meadowSurfaceAt(x);enemies.push({x,y:y-7,min:x-45,max:x+45,v:66,alive:true})}
@@ -228,11 +237,24 @@ function update(dt){
  if((keys.Space||keys.ArrowUp||keys.KeyW)&&player.onGround){player.vy=-610;player.onGround=false;jumped=true;keys.Space=keys.ArrowUp=keys.KeyW=false}
  const oldY=player.y;player.vy=Math.min(950,player.vy+1550*dt);player.y+=player.vy*dt;player.onGround=false;
  if(level===0){
-  // World 1-1 uses the painted panorama's continuous terrain profile as its ONLY ground collider.
-  // A grounded runner follows the contour directly; an airborne player lands only when crossing it from above.
-  const surface=meadowSurfaceAt(player.x+player.w/2),oldFeet=oldY+player.h,newFeet=player.y+player.h;
-  if(wasGrounded&&!jumped){player.y=surface-player.h;player.vy=0;player.onGround=true;}
-  else if(player.vy>=0&&oldFeet<=surface+2&&newFeet>=surface){player.y=surface-player.h;player.vy=0;player.onGround=true;}
+  // Follow the painted meadow contour while grounded; never snap a jumping BAZ down to it.
+  const centerX=player.x+player.w/2;
+  const surface=meadowSurfaceAt(centerX),oldFeet=oldY+player.h,newFeet=player.y+player.h;
+  if(wasGrounded&&!jumped){
+   player.y=surface-player.h;player.vy=0;player.onGround=true;
+  }else if(player.vy>=0&&oldFeet<=surface+2&&newFeet>=surface){
+   player.y=surface-player.h;player.vy=0;player.onGround=true;
+  }
+  // The broad flat stair tops also have dedicated invisible platform colliders.
+  // These catch a descending player at the ledge edge without drawing duplicate art.
+  if(!player.onGround&&player.vy>=0){
+   for(const [x,y,w] of platforms){
+    const overlaps=player.x+player.w>x&&player.x<x+w;
+    if(overlaps&&oldFeet<=y+3&&newFeet>=y){
+     player.y=y-player.h;player.vy=0;player.onGround=true;break;
+    }
+   }
+  }
  }else if(player.vy>=0){
   for(const [x,y,w] of platforms){if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=y+9&&player.y+player.h>=y){player.y=y-player.h;player.vy=0;player.onGround=true}}
  }

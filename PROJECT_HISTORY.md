@@ -318,3 +318,17 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Recovery action: create a new commit containing this operational history entry to trigger a completely fresh push workflow run. No game source, image assets, or workflow configuration are changed.
 - Individual jobs cannot be deleted using the available GitHub connection. The old failed run is left as historical evidence; the new run has its own clean artifact scope.
 - Verification remains pending: check the new run's upload step and ensure Deploy site succeeds before treating the wildlife update as live. If a fresh run also fails, inspect its new deploy log before changing workflow configuration.
+
+
+
+## World 1-2 first wildlife and platform layout — 14 December 2026
+
+- User approved starting World 1-2 using the uploaded `w1.2.jpg` background, the existing hedgehog and wasp sprites, paired hedgehog hazards, and only occasional wasps flying around raised platforms.
+- Added a dedicated World 1-2 branch in `game.js`: the `w1.2.jpg` panorama is fitted to the game viewport and tiled horizontally; the level has a continuous flat ground collider, 12 separate raised meadow platforms, and gems above those platforms.
+- Added six pairs of walking hedgehogs (12 total) spaced along the ground, plus three wasps flying in looping paths around selected raised platforms. The existing uploaded sprite assets and their animation renderer are reused. Tiny decorative wasps remain exclusive to World 1-1.
+- Updated typed hedgehog/wasp rendering, movement, and collision handling so those same enemy types can operate in World 1-2. Untyped enemies and the generic procedural levels retain their previous movement/rendering behaviour. World 1-1 layout and wildlife placement are unchanged.
+- World 1-2 starts BAZ on the ground and finishes with him standing at the ground-level flag. Other levels' layouts and background rendering are not intentionally changed.
+- JavaScript syntax validation passed using `new Function(gameJs)`. No browser/device playtest has been performed; background-to-ground alignment, platform spacing/heights, and paired-enemy fairness still need user feedback.
+- Game code commit: `7dc5e99c68ea4e7114cff1c847b17006e9902189`.
+- GitHub Pages workflow run 96 (ID `49370402303`) was queued immediately after the game commit. Deployment is not yet confirmed. Verify the latest Actions run succeeds before asking the user to test the live level.
+- Reversibility: the W1.2 layout, background selection, enemy placements, and spawn/finish adjustments are isolated to level index 1. The shared typed-enemy handling is additive; generic untyped enemy behaviour is preserved. Revert the game commit to remove this pass. No image assets, HTML, CSS, or other level layouts were changed.

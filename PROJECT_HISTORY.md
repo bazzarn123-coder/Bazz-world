@@ -61,7 +61,7 @@ Then open http://localhost:8000 in a browser. Opening `index.html` directly may 
 
 ## Publishing status
 
-A public, verified playable web URL has **not yet been confirmed**. The intended GitHub Pages address is:
+A public, verified playable web URL has **not yet been confirmed**. Added `.github/workflows/deploy-pages.yml` to deploy the repository root to GitHub Pages on pushes to `main` and on manual workflow dispatch. The initial commit did not yet show a workflow run, so deployment still needs to be confirmed in the Actions tab / Pages settings. The intended GitHub Pages address is:
 
 https://bazzarn123-coder.github.io/Bazz-world/
 

@@ -4,7 +4,7 @@ const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=false;
 const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');
 const startScreen=document.querySelector('#start-screen'),winScreen=document.querySelector('#win-screen'),gameOver=document.querySelector('#game-over'),mapScreen=document.querySelector('#map-screen');
-const W=960,H=540,GROUND=468,LEVEL_COUNT=32;
+const W=960,H=540,GROUND=468,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/ZOOM,VIEW_H=H/ZOOM;
 const worlds=[
 {name:'Lost Meadows',short:'MEADOW',sky:['#71c9ed','#b5e8d8','#e3f4c4'],far:'#82c9a8',ground:'#4d9c5c',soil:'#a96d43',accent:'#ffcf5a'},
 {name:'Sunscorch Sands',short:'DESERT',sky:['#f5b96b','#f6d49a','#f7e5b5'],far:'#d9a45e',ground:'#bd9650',soil:'#9b643d',accent:'#fff08a'},
@@ -26,32 +26,55 @@ function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y
 function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r)}else{const rr=Math.min(r,w/2,h/2);ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath()}ctx.fill()}
 function buildLevel(index){
  level=index;const info=levels[index];world=worlds[info.world];const len=info.length;
- platforms=[[0,GROUND,500,90]];gems=[];enemies=[];decor=[];
- const routes=[
-  [410,468,420,390,468,430],
-  [430,390,350,410,370,450],
-  [468,430,390,430,468,390],
-  [410,360,410,340,390,430]
+ platforms=[[0,GROUND,560,90]];gems=[];enemies=[];decor=[];
+ const difficulty=info.world*4+info.stage;
+ const profiles=[
+  {gap:54,width:300,base:420,amp:34,ledge:0.22,enemy:0.30},
+  {gap:68,width:250,base:402,amp:48,ledge:0.52,enemy:0.42},
+  {gap:72,width:245,base:390,amp:55,ledge:0.58,enemy:0.48},
+  {gap:76,width:230,base:385,amp:62,ledge:0.62,enemy:0.52},
+  {gap:80,width:220,base:380,amp:65,ledge:0.68,enemy:0.56},
+  {gap:82,width:220,base:375,amp:68,ledge:0.70,enemy:0.58},
+  {gap:88,width:205,base:370,amp:72,ledge:0.74,enemy:0.62},
+  {gap:92,width:195,base:365,amp:76,ledge:0.78,enemy:0.66}
  ];
- const heights=routes[info.stage],theme=info.world;
- let x=500,segment=0;
- while(x<len-520){
-  const gap=58+((segment*29+theme*11+info.stage*17)%58);
-  const width=190+((segment*67+info.stage*53+theme*19)%220);
-  const y=heights[segment%heights.length];
+ const p=profiles[info.world],gapExtra=Math.min(42,difficulty*1.35),widthLoss=Math.min(105,difficulty*3.1);
+ let x=560,segment=0,previousY=GROUND;
+ while(x<len-560){
+  const wave=Math.sin((segment+info.stage*.7)*1.17);
+  const gap=p.gap+gapExtra+((segment*17+info.stage*11)%25);
+  const width=Math.max(145,p.width-widthLoss+((segment*43+info.world*19)%95));
+  let y=Math.round(p.base+wave*p.amp+((segment*13+info.stage*7)%19)-9);
+  y=Math.max(330,Math.min(445,y));
+  // Meadows use rolling, forgiving ground; the desert switches to broken ruin terraces.
+  if(info.world===0)y=Math.max(390,Math.min(445,y));
+  if(info.world===1)y=Math.max(350,Math.min(432, y+(segment%3===1?-22:segment%3===2?15:0)));
+  // Later stages introduce more abrupt but still jumpable height changes.
+  const maxStep= difficulty<4?42: difficulty<12?62:78;
+  y=Math.max(previousY-maxStep,Math.min(previousY+maxStep,y));
   x+=gap;
   platforms.push([x,y,width,GROUND-y+90]);
-  if(segment%3===1)platforms.push([x+35,y-92,100,18]);
-  if(segment%4===2)platforms.push([x+width-135,y-66,105,18]);
-  if(info.stage===2&&segment%3===0)platforms.push([x+width*.35,y-138,92,18]);
-  if(info.stage===3&&segment%2===1)platforms.push([x+width*.48,y-105,120,18]);
+  const ledgeChance=p.ledge+difficulty*.006;
+  if(((segment+info.world)%4)/4<ledgeChance){
+   const lift=info.world===1?112:88;
+   platforms.push([x+Math.max(18,width*.18),Math.max(285,y-lift-(info.stage*5)),Math.max(76,Math.min(112,width*.48)),18]);
+  }
+  if(difficulty>=5&&segment%3===1)platforms.push([x+width*.58,Math.max(292,y-72-difficulty*.45),Math.max(78,Math.min(108,width*.38)),18]);
+  if(difficulty>=13&&segment%4===2)platforms.push([x+width*.34,Math.max(275,y-132),84,16]);
   gems.push({x:x+width*.28,y:y-48,taken:false},{x:x+width*.72,y:y-48,taken:false});
-  if(segment%2===0||info.stage===3&&segment%3===0)enemies.push({x:x+width*.52,y:y-7,min:x+25,max:x+width-25,v:58+theme*5,alive:true});
-  decor.push({x:x+width*.18,y,kind:(segment+info.stage)%4});
-  x+=width;segment++;
+  const enemyEvery=Math.max(1,Math.round(4-p.enemy*2-difficulty*.035));
+  if(segment%enemyEvery===0||difficulty>=12&&segment%3===1){
+   const speed=58+ difficulty*3.1;
+   enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
+  }
+  decor.push({x:x+width*.18,y,kind:(segment+info.stage+info.world)%4});
+  // Desert ruins get isolated pillars and short stepping-stones; meadow gets wider turf shelves.
+  if(info.world===1&&segment%2===0)platforms.push([x+width*.38,Math.max(300,y-154),Math.min(92,width*.34),16]);
+  if(info.world===0&&segment%3===2)platforms.push([x+width*.42,Math.max(340,y-76),Math.min(105,width*.42),18]);
+  previousY=y;x+=width;segment++;
  }
- platforms.push([len-420,GROUND,420,90]);
- for(let j=0;j<3;j++)platforms.push([len-590+j*110,GROUND-75-(j%2)*35,90,18]);
+ platforms.push([len-470,GROUND,470,90]);
+ for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);
  goal={x:len-105,y:92};
  for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});
  gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});
@@ -140,7 +163,7 @@ function buildLevel(index){
  ctx.restore();
 }function drawGoal(){const x=goal.x-camera;rect(x,goal.y,10,GROUND-goal.y,'#f3f0d6');rect(x+2,goal.y,3,GROUND-goal.y,'#fff');const wave=Math.sin(elapsed*5)*5;ctx.fillStyle=world.accent;ctx.beginPath();ctx.moveTo(x+10,goal.y+14);ctx.lineTo(x+78,goal.y+32+wave);ctx.lineTo(x+10,goal.y+55);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x+5,goal.y-7,10,0,Math.PI*2);ctx.fill();rect(x-18,GROUND-5,40,7,world.soil)}
 function drawBullets(){bullets.forEach(b=>{ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.ellipse(b.x-camera,b.y,9,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9945';ctx.beginPath();ctx.arc(b.x-camera-b.dir*5,b.y,3,0,Math.PI*2);ctx.fill()})}
-function draw(){drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);drawBullets();drawGoal();drawPlayer();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function draw(){drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);drawBullets();drawGoal();drawPlayer();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurt(){if(invuln>0)return;lives--;livesEl.textContent='♥ '.repeat(lives).trim()||'—';if(lives<=0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Watch your step.'}
 function update(dt){
  if(!running||won||dead)return;elapsed+=dt;if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
@@ -156,7 +179,7 @@ function update(dt){
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>GROUND+190)hurt();
  if(player.x+player.w>goal.x-12&&player.x<goal.x+38&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;player.x=goal.x-27;player.y=goal.y+58;player.vx=player.vy=0;player.face=1;message.textContent='You grabbed the flag!'}
- camera=Math.max(0,Math.min(levels[level].length-W,player.x-W*.38));cameraY=Math.max(-170,Math.min(205,player.y-H*.48));
+ camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
 }
 function startLevel(index){buildLevel(index);lives=3;running=true;won=dead=grabbed=false;grabTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;player.x=70;player.y=390;player.vx=player.vy=0;player.onGround=false;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=n>unlocked;btn.className=n===level?'current':'';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}

@@ -474,32 +474,5 @@ document.querySelector('#map-close').addEventListener('click',()=>{mapScreen.cla
 addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code))jumpBuffer=.2;if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
 addEventListener('keyup',e=>keys[e.code]=false);
 document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;if(code==='Space')jumpBuffer=.2;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,()=>keys[code]=false))});
-const joystick=document.querySelector('.move-joystick');
-let joystickPointer=null;
-function steerJoystick(e){
- const bounds=joystick.getBoundingClientRect();
- const offset=e.clientX-(bounds.left+bounds.width/2);
- const deadZone=Math.max(16,bounds.width*.07);
- keys.ArrowLeft=offset < -deadZone;
- keys.ArrowRight=offset > deadZone;
-}
-function releaseJoystick(){
- keys.ArrowLeft=false;
- keys.ArrowRight=false;
- joystickPointer=null;
-}
-joystick.addEventListener('pointerdown',e=>{
- e.preventDefault();
- if(joystickPointer!==null)return;
- joystickPointer=e.pointerId;
- joystick.setPointerCapture(e.pointerId);
- steerJoystick(e);
-});
-joystick.addEventListener('pointermove',e=>{
- if(e.pointerId===joystickPointer)steerJoystick(e);
-});
-['pointerup','pointercancel','lostpointercapture'].forEach(type=>
- joystick.addEventListener(type,e=>{if(e.pointerId===joystickPointer)releaseJoystick()})
-);
 document.querySelector('#loading').remove();startLevel(0);running=false;startScreen.classList.remove('hidden');requestAnimationFrame(frame);
 })();

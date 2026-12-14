@@ -51,3 +51,7 @@ All characters, names, level designs, art, audio, and story elements should rema
 
 - [Play guide](PLAY.md) — quick local launch and instructions for enabling the public game shortcut.
 - [Project conversation history](PROJECT_HISTORY.md) — persistent handover for future development chats.
+
+## Instructions for future ChatGPT development chats
+
+**Before answering questions about BAZWORLD or making any repository changes, read `PROJECT_HISTORY.md` in full.** Treat it as the project's persistent conversation history and handover. It records the decisions, completed work, current state, and next steps so the user does not need to repeat the background. Also review the relevant current source files before editing them. After each meaningful development milestone, update `PROJECT_HISTORY.md` so the handover stays current.

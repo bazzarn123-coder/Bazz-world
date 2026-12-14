@@ -61,7 +61,7 @@ const visor = new THREE.Mesh(new THREE.BoxGeometry(.43,.13,.12),mat(0x17233d,.25
 const pack = new THREE.Mesh(new THREE.BoxGeometry(.52,.5,.25),mat(0x8cf3d2));pack.position.set(0,.8,-.38);player.add(pack);
 scene.add(player);
 let velocityY=0, grounded=false, collected=0, won=false;
-const startPos=new THREE.Vector3(0,0,3);
+const startPos=new THREE.Vector3(0,.14,3);
 player.position.copy(startPos);
 
 const shardMat = new THREE.MeshStandardMaterial({color:0x65ffe0,emissive:0x21cfae,emissiveIntensity:1.8,metalness:.45,roughness:.2});

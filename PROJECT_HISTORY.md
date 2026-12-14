@@ -113,3 +113,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Integrated the six-frame sheet as the playable character: frame 1 is idle; frames 2–6 cycle during running; sprite mirrors when facing left.
 - Sprite draws at 76 pixels high while existing collision body and movement physics remain unchanged. A procedural fallback remains until the image loads.
 - Game commit: 21030e5a369847080c02054dbd6ab921761b2af6.
+
+
+## BAZ sprite ground alignment — 14 December 2026
+
+- Lowered the six-frame character sprite by 16 game pixels (approximately half the rendered head width) so the boots align with the player's ground collision position instead of appearing to float.
+- Left movement, collision dimensions, camera zoom, and animation frames unchanged.
+- JavaScript syntax check passed; needs visual confirmation in the live game.
+- Code commit: 67bab25c2cc86195b169de022e734deec37df339.

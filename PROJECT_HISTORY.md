@@ -95,3 +95,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Keep all characters, environments, names, level designs, art, audio, and story elements original.
 - Do not describe the game as finished; this is a major playable expansion and still needs playtesting and balancing.
 - Update this history after meaningful decisions, features, and fixes.
+
+
+## World identity, difficulty curve, and camera zoom — 14 December 2026
+
+- User correctly noted that the first redesign changed palettes and decorative art but left level structure and challenge too repetitive.
+- Rebuilt procedural route generation around eight world-specific profiles. Lost Meadows now uses longer, lower, forgiving grassy shelves; Sunscorch Sands uses narrower, stepped ruin routes and more raised stone ledges.
+- Difficulty now scales across all 32 levels using a world-plus-stage index: later levels progressively increase gaps and enemy speed, reduce platform widths, add more elevated routes, and increase enemy frequency. Height changes are bounded to remain jumpable.
+- Added a modest 1.14x camera zoom and adjusted camera tracking bounds for the smaller visible world area.
+- Game source passes a JavaScript syntax check. This is a procedural generation pass and still requires real-device playtesting, especially later-stage jump distances and phone framing.
+- Code commit: `424eeae9201f0ab6fcbfe731ed2c3155f454d513`.

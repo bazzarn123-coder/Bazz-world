@@ -121,3 +121,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Left movement, collision dimensions, camera zoom, and animation frames unchanged.
 - JavaScript syntax check passed; needs visual confirmation in the live game.
 - Code commit: 67bab25c2cc86195b169de022e734deec37df339.
+
+
+## Biome-specific level artwork expansion — 14 December 2026
+
+- User requested that all level artwork match its environment, not just use a different palette. Explicit example: Sunscorch Sands should have cacti and desert plants, not woodland trees.
+- Reworked distant backgrounds and parallax scenery across all eight worlds: meadow trees and flowers; desert saguaro cacti, scrub and rocks; snowy firs and icy boulders; layered Whispering Woods trees, trunks, branches, vines and ferns; glowing Crystal Cavern formations; floating cloud-island plants; Emberfall scorched stumps, volcanic rocks and lava vents; Nightfall Citadel ruins, battlements and lit windows.
+- Added deterministic variations in prop scale, shape and spacing. Desert ground accents are pebbles/dry tufts rather than grass/flowers. Existing world-specific platform textures, enemies, tokens and level generation are retained.
+- This is procedural Canvas artwork; no upload is needed. Requires visual playtesting across all eight worlds and mobile framing.

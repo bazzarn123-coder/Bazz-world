@@ -482,7 +482,7 @@ startButton.addEventListener('pointerup',e=>{
   activateStart(e);
  }
 });
-document.querySelector('#next-button').addEventListener('click',()=>startLevel(level===31?0:level+1));
+
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);
 const mapButton=document.querySelector('#map-button');
 let lastTouchMap=0;

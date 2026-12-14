@@ -203,3 +203,41 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   align-items:center;
   gap:9px;
 }
+
+
+/* Restore separate left/right touch buttons; retain stacked jump and fire. */
+.touch-controls .movement-buttons{
+  position:absolute;
+  left:max(18px,env(safe-area-inset-left));
+  top:54%;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:10px;
+  pointer-events:auto;
+}
+.touch-controls .movement-buttons .move-button{
+  display:grid;
+  place-items:center;
+  width:clamp(64px,10vw,82px);
+  height:clamp(64px,10vw,82px);
+  border:3px solid #fff2b2;
+  border-radius:18px;
+  background:linear-gradient(#6686ad,#344e70);
+  color:#fff;
+  font-size:clamp(22px,3vw,30px);
+  box-shadow:0 4px 0 #182c48,0 7px 14px #0008;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.touch-controls .action-buttons{
+  top:54%;
+  flex-direction:column;
+  align-items:center;
+}
+@media (orientation:landscape) and (max-height:600px){
+  .touch-controls .movement-buttons{gap:8px;}
+  .touch-controls .movement-buttons .move-button{width:clamp(58px,11vh,72px);height:clamp(58px,11vh,72px);}
+}

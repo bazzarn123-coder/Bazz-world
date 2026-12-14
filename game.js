@@ -107,7 +107,7 @@ fullscreenButton.addEventListener('click',async()=>{
  stage.classList.add('phone-fullscreen');fullscreenButton.textContent='EXIT FULL SCREEN';
 });
 document.addEventListener('fullscreenchange',()=>{fullscreenButton.textContent=document.fullscreenElement?'EXIT FULL SCREEN':'FULL SCREEN PLAY'});
-document.querySelector('#start-button').addEventListener('click',()=>startLevel(0));
+document.addEventListener('click',e=>{const button=e.target.closest('#start-button');if(!button)return;e.preventDefault();startLevel(0)},true);
 document.querySelector('#next-button').addEventListener('click',()=>startLevel(level===31?0:level+1));
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);
 document.querySelector('#map-button').addEventListener('click',showMap);

@@ -296,3 +296,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Deployment status: pending GitHub Actions verification.
 - Outstanding: test portrait prompt and landscape return on a real phone after deployment. This gate applies to narrow phone-sized viewports; desktop/tablet layouts are not intentionally blocked.
 - Reversibility: revert the two markup/CSS commits to remove the prompt and restore portrait layout; gameplay code remains untouched.
+
+
+## World 1-1 hedgehogs and flying wasps — 14 December 2026
+
+- User requested seven hedgehogs walking along the bottom of World 1-1, three wasps flying through figure-eight paths, and a few smaller decorative wasps. Cactuses were explicitly deferred and are not added in this pass.
+- Confirmed uploaded repository assets are present: `hedgehog .png` (filename contains a space) and `wasp.png`. Both are loaded by the game using the encoded hedgehog filename.
+- Updated only the level-0 branch in `game.js`: added seven ground-patrol hedgehog hazards, three aerial wasp hazards following figure-eight paths, and nine small decorative wasps orbiting near the larger wasps. Main hazards use the uploaded sprites when loaded, with simple fallback silhouettes. Existing stomping, projectile defeat, and player-damage behavior is integrated for these enemies.
+- Other 31 levels' enemy generation, level layouts, and scenery were not intentionally changed. No cactus art or cactus hazards were added.
+- JavaScript syntax validation passed using `new Function(gameJs)` before commit. No browser/device playtest or sprite-sheet visual inspection was possible in this session; the sprite renderer assumes horizontal animation frames and uses a safe first-frame fallback if an image cannot load.
+- Game code commit: `3bc9f959639848c37dce8b194115c293c32fd6fb`.
+- GitHub Pages deployment status: pending Actions verification.
+- Outstanding: verify actual sprite frame layout, relative sprite scale, patrol spacing, wasp flight heights, and collision fairness in World 1-1 on desktop and phone. Adjust only from playtest feedback.
+- Reversibility: the wildlife setup, update paths, and sprite rendering are isolated to World 1-1; revert the game code commit to remove the new wildlife without changing other levels. The older obsolete World 1-1 image-terrain collision approaches remain obsolete.

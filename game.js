@@ -19,7 +19,7 @@ const worlds=[
 const names=['The Long Meadow','Daisy Run','Old Mill Crossing','The Wasp Queen','Dune Tracks','Mirage Pass','Sunken Ruins','Sandstone Gate','Icicle Trail','Blueglass Bridge','Snowdrift Sprint','Frostpeak Keep','Mosslight Path','Bramble Run','Hollow Treeway','Thornroot Hall','Glowworm Grotto','Prism Passage','Crystal River','Deepstone Vault','Updraft Fields','Cloudtop Crossing','Stormbell Ridge','Skyward Spire','Cinder Trail','Ashen Switchbacks','Magma Run','Emberheart Keep','Dusk Approach','Broken Battlements','Nightfall Bridge','The Last Beacon'];
 const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,length:i===0?6144:i===2?8640:i===3?7800:6200+(i%4)*420+Math.floor(i/4)*130}));
 const TEST_LEVEL_SELECT=true; // Temporary QA access: all stages selectable without changing saved progression.
-let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,unlocked=0;
+let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,unlocked=0,jumpBuffer=0;
 const bullets=[],keys={};
 const bazSprite=new Image();bazSprite.src='Bazz.png';
 const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
@@ -471,9 +471,9 @@ mapButton.addEventListener('pointerup',e=>{
  }
 });
 document.querySelector('#map-close').addEventListener('click',()=>{mapScreen.classList.add('hidden');if(!running)startLevel(level)});
-addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code))jumpBuffer=.2;if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
 addEventListener('keyup',e=>keys[e.code]=false);
-document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,()=>keys[code]=false))});
+document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;if(code==='Space')jumpBuffer=.2;btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,()=>keys[code]=false))});
 const joystick=document.querySelector('.move-joystick');
 let joystickPointer=null;
 function steerJoystick(e){

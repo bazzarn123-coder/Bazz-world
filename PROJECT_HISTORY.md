@@ -455,4 +455,6 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed Wasp Queen collision to an oval/ellipse-vs-player-rectangle test. Boss contact can damage BAZ during normal patrol or the committed dive only; telegraph, upward reposition, and recovery phases cannot cause contact damage. Other enemies and their collision rules are unchanged.
 - Scope: World 1-4 boss rendering/collision only. No level terrain, platform geometry, enemy placements, boss health, firepower, player movement, or other levels changed.
 - JavaScript syntax validation passed with `new Function(game.js)`. No browser/device playtest has been performed; user should verify the warning marker and that damage only occurs when the Queen visibly overlaps BAZ during patrol/dive.
-- Game and history commits and Pages deployment status to be recorded after committing. Reversibility: revert the dedicated game commit to restore the prior telegraph line and boss collision check.
+- Game code commit: `21f78964e50bf735fea57e4bdb3c0a92fe61d662`.
+- Project history commit: `11d7ebc71de51c734a06eb1046b83b5e06f0eb55`.
+- JavaScript syntax check passed before commit. GitHub Pages run `49403043033` (run #119, history commit) is queued; run `49403035461` for the game commit was cancelled because the history commit superseded it. Deployment is not yet confirmed. Reversibility: revert game commit `21f78964` to restore the prior telegraph line and boss collision check.

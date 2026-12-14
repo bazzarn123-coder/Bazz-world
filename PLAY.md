@@ -1,25 +1,28 @@
-# Play BAZWORLD — The Lost Meadows
+# Play BAZWORLD — Eight Worlds
 
-## Quick local launch
+## Public game
 
-1. Download or clone this repository.
-2. Open a terminal in the repository folder.
-3. Run:
+https://bazzarn123-coder.github.io/Bazz-world/
 
-```bash
+The adventure contains eight worlds and four levels per world. Finish a stage to unlock the next one. Use the WORLD MAP button on the start screen, or press Escape during play, to view stage progression.
+
+## Controls
+
+- A / D or Left / Right: move
+- Space / W / Up: jump
+- F / X: fire
+- R: restart the current stage
+- Escape: open the world map
+- Mobile: hold movement, jump, and fire controls together
+
+## Local launch
+
+From the repository folder, run:
+
+\`\`\`bash
 python -m http.server 8000
-```
+\`\`\`
 
-4. Open http://localhost:8000.
+Then open http://localhost:8000. Opening \`index.html\` directly may also work in a modern browser.
 
-You can also try opening index.html directly in a modern browser.
-
-## Public game link
-
-The GitHub Pages deployment is enabled and the latest deployment completed successfully. Play the game here:
-
-**https://bazzarn123-coder.github.io/Bazz-world/**
-
-The repository uses the GitHub Actions workflow in `.github/workflows/deploy-pages.yml` to publish updates pushed to `main`. Check the Actions tab if a future update does not appear on the live site.
-
-The game entry point is index.html. The repository's PROJECT_HISTORY.md records project decisions and progress for future chats.
+Progress is stored locally in the browser on the device you play on.

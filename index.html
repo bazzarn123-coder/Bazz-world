@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10172b" />
+  <title>GAZWORLD — An adventure begins</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main id="game-shell">
+    <div class="brand"><span class="brand-mark">G</span><div><strong>GAZWORLD</strong><small>AN ADVENTURE BEGINS</small></div></div>
+    <section class="hud" aria-label="Game status">
+      <div class="hud-item"><span class="hud-label">SHARDS</span><strong id="score">0 / 8</strong></div>
+      <div class="hud-item"><span class="hud-label">WORLD</span><strong>01 — SKY MEADOW</strong></div>
+    </section>
+    <div id="stage">
+      <div id="loading">BUILDING YOUR WORLD…</div>
+      <div class="crosshair" aria-hidden="true"></div>
+      <div class="message" id="message">Find the eight sky shards. Reach the glowing portal.</div>
+    </div>
+    <footer><span>WASD / ARROWS <i>MOVE</i></span><span>SPACE <i>JUMP</i></span><span>SHIFT <i>SPRINT</i></span><span>R <i>RESTART</i></span></footer>
+    <div id="win-screen" class="overlay hidden"><div class="win-card"><div class="eyebrow">WORLD 01 COMPLETE</div><h1>YOU MADE IT.</h1><p>The next world is waiting.</p><button id="play-again">PLAY AGAIN</button></div></div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

@@ -30,7 +30,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261215-w2boss1';
+const WORLD2_ASSET_VERSION='20261215-w2boss2';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -255,7 +255,7 @@ function buildLevel(index){
   for(let n=0;n<4;n++){const x=Math.round(len*(n+1)/5),y=205+(n%2)*48;enemies.push({type:'snowOwl',x,y,baseY:y,state:'waiting',vx:-360,phase:n*.8,diveOnPass:n%2===0,alive:true});}
   // Icebound Gate finale: 50 successful shots unlock the stomp phase;
   // three top-down stomps defeat the roaming boss and release the finish gate.
-  if(index===7){const bossX=len-540;enemies.push({type:'frostBoss',x:bossX,y:FROST_GROUND,minX:len-760,maxX:len-360,v:96,phase:'shoot',shotsLeft:50,maxShots:50,stompHits:0,stompAnim:0,alive:true});}
+  if(index===7){const bossX=len-540;enemies.push({type:'frostBoss',x:bossX,y:FROST_GROUND,minX:len-760,maxX:len-360,v:0,phase:'shoot',shotsLeft:50,maxShots:50,stompHits:0,stompAnim:0,attackState:'waiting',attackTimer:3.5,slideCount:0,slideFrom:bossX,slideTo:bossX,slideDir:-1,alive:true});}
  }else{platforms.push([len-470,GROUND,470,90]);for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);}
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:92};
  if(info.world!==1){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
@@ -434,7 +434,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='frostBoss'){
-  const reacting=e.stompAnim>0,frame=reacting?4+Math.floor((.42-e.stompAnim)/.21)%2:Math.floor(elapsed*9+(e.phase==='stomp'?1:0))%4;
+  const reacting=e.stompAnim>0;let frame=0;if(reacting)frame=4+Math.floor((.42-e.stompAnim)/.21)%2;else if(e.phase==='shoot'){if(e.attackState==='crouch')frame=1;else if(e.attackState==='slide')frame=e.attackTimer<.16?3:2;}
   const size=160,width=136;
   if(!drawSheetSprite(frostBossSprite,6,frame,x,y-size/2,width,size,e.v>=0?1:-1)){
    ctx.save();ctx.translate(x,y-size/2);ctx.fillStyle='#24394e';ctx.beginPath();ctx.ellipse(0,0,48,65,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,12,30,43,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e6a13e';ctx.beginPath();ctx.moveTo(12,-18);ctx.lineTo(48,-8);ctx.lineTo(12,0);ctx.fill();ctx.restore();
@@ -519,8 +519,22 @@ function update(dt){
  enemies.forEach(e=>{if(!e.alive)return;
   if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}
    else if(e.type==='frostBoss'){
-    e.x+=e.v*dt;
-    if(e.x<e.minX||e.x>e.maxX){e.x=Math.max(e.minX,Math.min(e.maxX,e.x));e.v*=-1;}
+    if(e.phase==='shoot'){
+     e.attackTimer-=dt;
+     if(e.attackState==='waiting'&&e.attackTimer<=0){
+      e.attackState='crouch';e.attackTimer=.22;e.slideDir=Math.sign(player.x+player.w/2-e.x)||1;
+     }else if(e.attackState==='crouch'&&e.attackTimer<=0){
+      e.attackState='slide';e.attackTimer=.72;e.slideFrom=e.x;e.slideDir=Math.sign(player.x+player.w/2-e.x)||e.slideDir;
+      e.slideTo=Math.max(e.minX,Math.min(e.maxX,player.x+player.w/2+e.slideDir*90));
+     }else if(e.attackState==='slide'){
+      const p=1-Math.max(0,e.attackTimer)/.72;e.x=e.slideFrom+(e.slideTo-e.slideFrom)*p;
+      if(e.attackTimer<=0){e.x=e.slideTo;e.attackState='recover';e.attackTimer=.68;}
+     }else if(e.attackState==='recover'&&e.attackTimer<=0){
+      e.slideCount++;
+      if(e.slideCount>=2){e.slideCount=0;e.attackState='waiting';e.attackTimer=3.5;}
+      else{e.attackState='waiting';e.attackTimer=1.0;}
+     }
+    }
     if(e.stompAnim>0)e.stompAnim=Math.max(0,e.stompAnim-dt);
    }
    else if(e.type==='hedgehog'||e.type==='snowmanWalker'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
@@ -561,11 +575,14 @@ function update(dt){
   if(e.type==='frostBoss'){
    const overlapsX=player.x+player.w>e.x-halfW&&player.x<e.x+halfW;
    const stompSurface=e.y-112;
-   const landsOnBoss=e.phase==='stomp'&&overlapsX&&player.vy>80&&oldY+player.h<=stompSurface+12&&player.y+player.h>=stompSurface-12;
-   if(landsOnBoss){
-    player.y=stompSurface-player.h;player.vy=-470;player.onGround=false;e.stompHits++;e.stompAnim=.42;
-    if(e.stompHits>=3){e.alive=false;message.textContent='FROST KING DEFEATED — reach the flag for World 3!';}
-    else message.textContent='Direct hit! '+(3-e.stompHits)+' more stomp'+(3-e.stompHits===1?'':'s')+' to go.';
+   const crossedBossTop=overlapsX&&player.vy>0&&oldY+player.h<=stompSurface+18&&player.y+player.h>=stompSurface-18;
+   if(crossedBossTop){
+    player.y=stompSurface-player.h;player.vy=-470;player.onGround=false;
+    if(e.phase==='stomp'){
+     e.stompHits++;e.stompAnim=.42;
+     if(e.stompHits>=3){e.alive=false;message.textContent='FROST KING DEFEATED — reach the flag for World 3!';}
+     else message.textContent='Direct hit! '+(3-e.stompHits)+' more stomp'+(3-e.stompHits===1?'':'s')+' to go.';
+    }else message.textContent='BOUNCED! Keep firing at the Frost King.';
     hit=false;
    }else hit=overlapsX&&player.y<e.y&&player.y+player.h>e.y-160;
   }else if(e.type==='bossWasp'){

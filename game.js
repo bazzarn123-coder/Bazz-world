@@ -211,7 +211,7 @@ function buildLevel(index){
   // World 2 has a guaranteed, deliberate snow-enemy roster; never fall back to the old generic critters.
   if(info.world===1 ? segment%2===0 : (segment%enemyEvery===0||difficulty>=12&&segment%3===1)){
    const speed=58+ difficulty*3.1;
-   if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower','snowOwl'][(Math.floor(segment/2)+info.stage)%4];if(kind==='snowOwl')enemies.push({type:kind,x:x+width*.52,y:y-76,cx:x+width*.52,cy:y-76,r:58,a:24,phase:segment*.9,alive:true});else enemies.push({type:kind,x:x+width*.52,y:y-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:kind==='penguin'?-speed*.55:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
+   if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower'][(Math.floor(segment/2)+info.stage)%3];enemies.push({type:kind,x:x+width*.52,y:y-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:kind==='penguin'?-speed*.55:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
   }
   decor.push({x:x+width*.18,y,kind:(segment+info.stage+info.world)%4});
   // Desert ruins get isolated pillars and short stepping-stones; meadow gets wider turf shelves.
@@ -389,7 +389,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='snowOwl'){
-  const drawn=drawSheetSprite(snowOwlSprite,6,Math.floor(elapsed*9+(e.phase||0)),x,y,104,100,Math.cos(elapsed+(e.phase||0))>=0?1:-1,88,166);
+  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='perched'?0:Math.floor(elapsed*9+(e.phase||0)),x,y,112,108,-1,88,166);
   if(!drawn){ctx.save();ctx.translate(x,y);ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,0,24,18,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(-10,-11,12,0,Math.PI*2);ctx.arc(10,-11,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263a50';ctx.beginPath();ctx.arc(-10,-11,3,0,Math.PI*2);ctx.arc(10,-11,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e9a33c';ctx.beginPath();ctx.moveTo(-3,-6);ctx.lineTo(3,-6);ctx.lineTo(0,1);ctx.fill();ctx.restore();}
   return;
  }
@@ -439,7 +439,16 @@ function update(dt){
   if(e.type==='penguin'){e.x+=e.v*dt;}
    else if(e.type==='hedgehog'||e.type==='snowmanWalker'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
   else if(e.type==='snowmanThrower'){e.throwCooldown-=dt;if(e.throwCooldown<=0){const dir=Math.sign(player.x+player.w/2-e.x)||1;snowballs.push({x:e.x+dir*24,y:e.y-42,vx:dir*225,vy:-135,life:3.2});e.throwCooldown=2.4;}}
-  else if(e.type==='snowOwl'){const t=elapsed*.85+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
+  else if(e.type==='snowOwl'){
+    if(e.state==='perched'){
+     if(player.x+VIEW_W*.62>=e.x){e.state='flying';e.flightClock=0;e.vx=-205;e.diveClock=0;e.diveTargetY=player.y+player.h/2;}
+    }else{
+     e.flightClock+=dt;e.x+=e.vx*dt;
+     if(e.dive&&e.diveClock<1.05){e.diveClock+=dt;const target=e.diveTargetY+Math.sin(e.flightClock*2)*8;e.y+=(target-e.y)*Math.min(1,dt*2.6);}
+     else{e.y+=(e.baseY-e.y)*Math.min(1,dt*2.2);}
+     if(e.x<camera-160)e.alive=false;
+    }
+   }
   else if(e.type==='bossWasp'){
    // The Queen is completely paused until her sprite enters BAZ's horizontal viewport.
    // Attack timers and movement also pause if she moves off-screen, then resume on re-entry.

@@ -403,9 +403,8 @@ function drawGem(g){
 function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
  if(e.type==='hedgehog'){
-  const count=Math.max(1,Math.round((hedgehogSprite.naturalWidth||1)/(hedgehogSprite.naturalHeight||1)));
-  const frame=Math.floor(elapsed*9+e.phase)%count;
-  if(!drawSheetSprite(hedgehogSprite,99,frame,x,y-18,58,48,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,y-14,23,15,0,0,Math.PI*2);ctx.fill();}
+  const frame=Math.floor(elapsed*9+(e.phase||0))%2;
+  if(!drawSheetSprite(hedgehogSprite,2,frame,x,y-43,84,84,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,y-25,34,23,0,0,Math.PI*2);ctx.fill();}
   return;
  }
  if(e.type==='bossWasp'){
@@ -508,8 +507,8 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?31:e.type==='hedgehog'?24:e.type==='snowOwl'?50:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
-  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
+  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?31:e.type==='hedgehog'?38:e.type==='snowOwl'?50:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
+  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-78:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
   const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.y+2;
   let hit;
   if(e.type==='bossWasp'){

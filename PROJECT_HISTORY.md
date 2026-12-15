@@ -703,3 +703,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `2700908e06cfe8c0f212ed2776b7cce578f92e7b`. Cache-bust update and this history note are committed separately.
 - Outstanding: ice platform alignment and walking snowman sprite appearance still require correction/verification. This movement change alone does not make World 2 ready.
 - Reversibility: revert this game commit to restore the previous penguin patrol/reversal behaviour.
+
+
+## World 2 six-by-one sprite-sheet rendering correction — 15 December 2026
+
+- Reaffirmed the supplied character sheets are arranged six frames across by one row. The shared renderer now takes the explicit frame count and always crops exactly one of six equal horizontal cells; it no longer infers a two-frame count from the sheet's overall width-to-height ratio.
+- Fixed the earlier walking-snowman crop implementation: the helper previously accepted only eight parameters, so the attempted source crop arguments were silently ignored. It now supports an explicit source Y and source height. The walking snowman uses the six-cell sheet with a vertical crop to remove transparent padding; the throwing snowman uses six explicit frames without the walking-sheet crop.
+- Owls now use six explicit frames rather than the old inferred count, and their render size has been increased from 66 × 58 to 104 × 100 game pixels.
+- JavaScript syntax validation passed. No browser/device playtest has been performed, so rendered scale and positioning still require confirmation.
+- Game commit: `c1b8371faffd38360231c5e51009bb9a5de5bcfa`. Index cache-bust update and this history note are being committed separately.
+- Outstanding: World 2 ground/platform alignment and BAZ's apparent vertical offset are not addressed by this sprite-sheet change. Penguin movement behaviour remains as in the previous commit and still needs an in-game check. Do not mark World 2 ready until those issues are resolved and deployment/playtest are confirmed.
+- Reversibility: revert this game commit to restore the previous inferred sprite-frame count, ignored crop arguments, and small owl rendering.

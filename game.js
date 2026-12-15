@@ -404,7 +404,7 @@ function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
  if(e.type==='hedgehog'){
   const frame=Math.floor(elapsed*9+(e.phase||0))%2;
-  if(!drawSheetSprite(hedgehogSprite,2,frame,x,y-43,84,84,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,y-25,34,23,0,0,Math.PI*2);ctx.fill();}
+  if(!drawSheetSprite(hedgehogSprite,2,frame,x,y-39,84,84,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,y-25,34,23,0,0,Math.PI*2);ctx.fill();}
   return;
  }
  if(e.type==='bossWasp'){

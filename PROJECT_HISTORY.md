@@ -659,3 +659,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed with `new Function(game.js)`. No browser or phone playtest has been performed; confirm the visible snow baseline aligns with the existing GROUND height. If it does not, tune that single World 2 floor height after a screenshot/playtest. Other worlds' collision generation is unchanged.
 - Game commit: 18b4df93c4d28964ef30b5956fb528e491b50144; HTML commit: d031aaaf67e20f1b07f185ccb2b938d25390d0f7. History commit and Pages deployment verification pending.
 - Reversibility: revert the World 2 conditional full-width collider and cache-version changes. The change is scoped to `info.world===1`; other seven worlds are untouched.
+
+
+## World 2 penguin sprite correction — 15 December 2026
+
+- Inspected the supplied `penguin.png`: it is a six-frame horizontal sprite sheet (537 × 302 pixels). The renderer had been asked to infer the frame count from the overall sheet aspect ratio, which incorrectly selected two frames, and it drew the sprite into a small 54 × 58 box.
+- Updated the penguin renderer in `game.js` to use the confirmed six frames explicitly and draw the sprite at 76 × 94 game pixels, aligned to the snow surface. Increased the penguin's collision width and upper collision bound to match the larger visible character. No penguin asset replacement or user-side editing is needed.
+- JavaScript syntax validation passed with `new Function(game.js)`. No browser/device playtest has been performed.
+- Game commit: `f124ef1ee4f23fa6af1f49ae9a443e5068273b74`.
+- Outstanding: the World 2 invisible platform-to-ice-cube alignment is still not corrected or verified. The existing continuous snow-floor collider and flat terrain remain unchanged. Do not call World 2 ready until the platform layout is aligned, tested, and the Pages deployment succeeds.
+- Reversibility: revert this game commit to restore the previous inferred two-frame penguin crop and smaller render/collision dimensions. Other enemies, controls, terrain, and worlds are unchanged.

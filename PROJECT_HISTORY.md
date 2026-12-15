@@ -772,3 +772,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `bd51c95a4b58f31acd984dfef3e6b4941d9659be`; index cache-bust and history are separate commits.
 - Next validation is only whether BAZ's feet align with the painted snow floor on all four World 2 levels. Enemy work stays paused until that is confirmed.
 - Reversible by reverting the game commit; World 2 enemy spawning and the previous floor coordinate return.
+
+
+## Frostbound visible and invisible ice platforms — 15 December 2026
+
+- User confirmed the BAZ-only ground alignment test worked and requested visible ice-coloured platforms with matching invisible collision surfaces on top of the painted ice blocks.
+- Kept the existing per-stage ice-block collision geometry in `addFrostIcePlatforms` unchanged. The visible ice cubes are now drawn from those exact same platform x/y/width values, so their top edges coincide with the invisible collider top surfaces. Each cube uses a pale cyan/blue gradient, bright top lip, icy highlights and darker side shading. The continuous snow-floor collider remains separate and unchanged.
+- No new image upload is needed: the existing World 2 panorama assets and the in-code ice styling are used. No enemies were re-enabled; the BAZ-only test remains isolated.
+- JavaScript syntax validation passed. No browser/device playtest has yet been performed; the user must confirm visual overlap against the background ice art and whether the jumpable tops feel correct.
+- Game commit: `f2cd1d21f60cce5088e800b8bfdc4277eef08b15`; index cache-bust and history are follow-up commits.
+- Outstanding: verify all four stages; adjust any per-level block coordinates or widths if the visible cubes do not sit exactly over the panorama's ice formations. Enemy work remains paused.
+- Reversible by reverting the game commit; this restores invisible-only Frostbound platforms.

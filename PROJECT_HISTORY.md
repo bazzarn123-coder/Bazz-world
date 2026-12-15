@@ -751,3 +751,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `3a134e0f93ddb1f91fd1732ce0afd4eef99640c2`. Index cache-bust and this history entry are separate follow-up commits.
 - Outstanding: confirm all four stages in browser; adjust any remaining per-background collider coordinates based on live play; verify owl perch locations, dives, snowman full-body rendering, and BAZ landing. Do not mark World 2 ready until deployed and tested.
 - Reversibility: revert the game commit to restore procedural World 2 platforms, old floor baseline, and previous sprite framing/roster.
+
+
+## Follow-up from 15 December 2026 mobile recording
+
+- Reviewed the user's 14.47-second mobile gameplay recording. It shows World 2 sprites visually sitting too low in the play area; the snowmen and penguin render boxes were vertically centered around the enemy foot anchor instead of being bottom-aligned to it. Corrected both snowman render origins from y-56 to y-112 for 112px-high frames, and penguin origin from y-90 to y-180 for 180px-high frames. This keeps the six-frame strips intact and places the sprite bottoms on their ground anchor.
+- Lowered the Frostbound floor baseline from Y=510 to Y=490 to bring BAZ and ground-enemy feet up onto the visible snow surface in the recording. Other worlds are unchanged.
+- JavaScript syntax check passed. No browser/device playtest yet; ice-top collider coordinates and owl tree-perch positions remain to be visually verified. The recording still shows the prior build's ice/collision alignment needs further validation; do not mark World 2 complete.
+- Game commit: `74661fb4aa1be15aaf56ed230137e7f37c846501`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

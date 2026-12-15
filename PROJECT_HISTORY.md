@@ -570,3 +570,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validated with `new Function(game.js)`. No browser, gameplay, or phone playtest performed.
 - GitHub Pages deployment for this change must be checked before calling it live.
 - Reversibility: revert the game commit to restore the prior timed transition/completion overlay.
+
+
+## World 1-4 finish run-off ground alignment — 15 December 2026
+
+- User reported that in World 1-4 BAZ reaches the flag roughly ten pixels above it and then continues the run-off at that elevated height. Requirement: BAZ must be at the normal ground-running height when he reaches the flag and during the exit.
+- Root cause: the meadow finish handler placed levels 1-1 through 1-3 at `GROUND-player.h`, but placed World 1-4 at `goal.y+58`, an elevated position tied to the flag artwork. The subsequent run-off preserves that Y coordinate.
+- Updated `game.js` so all four Lost Meadows levels, including World 1-4, position BAZ at `GROUND-player.h` and mark him grounded when the finish flag is reached. The existing rightward run-off and automatic next-level transition are unchanged. Other worlds retain their existing finish positioning.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser/gameplay/phone playtest has been performed yet.
+- Game commit: `23f8e2c97fe1fe9c3042bb3fb7925cce21efc5ca`.
+- GitHub Pages deployment must be verified before asking the user to test the live change.
+- Reversibility: revert the game commit to restore the previous elevated World 1-4 finish position. The adjustment is scoped to the finish-position branch for levels 1-1 through 1-4.

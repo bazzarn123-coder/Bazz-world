@@ -429,7 +429,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='snowOwl'){
-  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='waiting'?0:Math.floor(elapsed*9+(e.phase||0)),x,y,112,159,-1,210,310);
+  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='waiting'?0:Math.floor(elapsed*10+(e.phase||0)),x,y,105,134,-1,0,166);
   if(!drawn){ctx.save();ctx.translate(x,y);ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,0,24,18,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(-10,-11,12,0,Math.PI*2);ctx.arc(10,-11,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263a50';ctx.beginPath();ctx.arc(-10,-11,3,0,Math.PI*2);ctx.arc(10,-11,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e9a33c';ctx.beginPath();ctx.moveTo(-3,-6);ctx.lineTo(3,-6);ctx.lineTo(0,1);ctx.fill();ctx.restore();}
   return;
  }
@@ -528,7 +528,7 @@ function update(dt){
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='bossWasp'?64:e.type==='wasp'?24:e.type==='snowOwl'?46:32)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.y-28))<(e.type==='bossWasp'?58:38)){if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>floorY()+190)hurt();
- if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&player.x+player.w>goal.x-12&&player.x<goal.x+78&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;if(level<=3){player.x=goal.x-player.w;player.y=floorY()-player.h;player.onGround=true;}else{player.x=goal.x-27;player.y=goal.y+58;}player.vx=player.vy=0;player.face=1;message.textContent=level===0?'BAZ reached the finish!':'You grabbed the flag!'}
+ if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&player.x+player.w>=goal.x){won=true;player.vx=420;player.face=1;message.textContent='Level complete!';const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}}
  camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level<=7?0:Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
 }
 function startLevel(index){buildLevel(index);jumpBuffer=0;hasFirepower=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;player.x=70;player.y=index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:390;player.vx=player.vy=0;player.onGround=(index<=3||(index>=4&&index<=7));player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}

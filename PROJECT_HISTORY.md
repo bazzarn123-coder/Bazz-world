@@ -669,3 +669,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `f124ef1ee4f23fa6af1f49ae9a443e5068273b74`.
 - Outstanding: the World 2 invisible platform-to-ice-cube alignment is still not corrected or verified. The existing continuous snow-floor collider and flat terrain remain unchanged. Do not call World 2 ready until the platform layout is aligned, tested, and the Pages deployment succeeds.
 - Reversibility: revert this game commit to restore the previous inferred two-frame penguin crop and smaller render/collision dimensions. Other enemies, controls, terrain, and worlds are unchanged.
+
+
+## World 2 penguin sprite-sheet animation correction — 15 December 2026
+
+- User identified that the penguins appeared as a still strip/group rather than one animated penguin. Inspection of the actual 537 × 302 PNG confirmed six individual horizontal frames.
+- Root cause: the shared sprite helper overrode explicit frame counts by inferring a count from the full sheet's width-to-height ratio. The penguin branch therefore selected two crops, each containing three penguins, rather than six individual frames. The earlier attempted six-frame setting did not fix this helper-level override.
+- Corrected the helper so an explicit frame count is honoured. The penguin renderer now advances through all six frames at 10 frames per second and draws a single penguin at 90 × 210 game pixels. Collision width and upper collision bounds were adjusted to the larger visible penguin.
+- JavaScript syntax validation passed using `new Function(game.js)`. This is a code-level correction; no browser/device playtest has yet confirmed the animation or final on-screen scale.
+- Game commits: `bad0cf2243e90b456790897386e94f4d1fcbe287` (initial scale/frame branch update) and `7dd5e94f271170a2d48d7f51504d6af7b129b8ab` (corrected explicit frame-count handling).
+- Outstanding: invisible platform heights/positions still do not match the painted ice blocks and remain the primary World 2 gameplay defect. Do not change the user's continuous flat snow terrain. Deployment must be verified from the latest Pages workflow run.
+- Reversibility: revert the two game commits to restore the previous penguin rendering. Other enemy types, movement controls, terrain, and worlds are not intentionally changed.

@@ -29,6 +29,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
+const desertBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src;return img;});
 // W 1-1 uses the replacement panorama as scenery only. Its ground collision
 // is a fixed horizontal line; no image sampling or terrain-following is used.
 // Fit the panorama to the visible game height instead of magnifying it.
@@ -225,6 +226,15 @@ function buildLevel(index){
  document.querySelector('#level-name').textContent=info.name;
  placeFirepowerPickups(index,len);
 }function drawBackground(){
+ if(level>=4&&level<=7){
+  const bg=desertBackgrounds[level-4];
+  if(bg.complete&&bg.naturalWidth){
+   const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;
+   ctx.fillStyle='#e9b86f';ctx.fillRect(0,0,W,H);
+   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);
+   return;
+  }
+ }
  if(level===3&&meadow4Background.complete&&meadow4Background.naturalWidth){const iw=meadow4Background.naturalWidth,ih=meadow4Background.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadow4Background,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);return;}
  if(level===2&&meadow3Background.complete&&meadow3Background.naturalWidth){const iw=meadow3Background.naturalWidth,ih=meadow3Background.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadow3Background,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);return;}
  if(level===1&&meadow2Background.complete&&meadow2Background.naturalWidth){const iw=meadow2Background.naturalWidth,ih=meadow2Background.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadow2Background,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);return;}
@@ -265,7 +275,7 @@ function drawPlatforms(){
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });
 }function drawScenery(){
- if(level<=3)return; // The uploaded meadow panoramas supply the complete scenery.
+ if(level<=7)return; // Uploaded meadow and Sunscorch Sands panoramas supply the level scenery.
  const theme=level>>2;
  // Repeating props use deterministic size and spacing so every stage has a composed, distinct backdrop.
  for(let i=0;i<34;i++){

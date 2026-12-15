@@ -897,3 +897,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No live browser/device playtest performed.
 - Game commit: `b34e4e4e0abf457949412ade14e24b641c0ac07b`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## World 1 hedgehog four-pixel ground alignment — 15 December 2026
+
+- User requested lowering the hedgehog sprites by four pixels after the two-frame visibility correction.
+- Changed only the hedgehog draw anchor from `y-43` to `y-39`, moving the 84×84 sprite down exactly four game pixels. This aligns the bottom of the sprite with the existing ground collision baseline. Enemy positions, movement, animation, damage bounds, counts, and all other sprites remain unchanged.
+- JavaScript syntax validation passed. No live browser/device test performed.
+- Game commit: `1effad2fc36b56868ff118a986777a37e2544b5a`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

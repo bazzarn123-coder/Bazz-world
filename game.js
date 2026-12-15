@@ -228,11 +228,11 @@ function buildLevel(index){
  if(info.world===1){
   platforms=[[0,FROST_GROUND,len,90]];
   addFrostIcePlatforms(info.stage,len);
-  // World 2 enemy roster temporarily disabled while BAZ ground alignment is isolated.
+  // Four owls wait off-screen and fly left-to-right only when BAZ shares their viewport.
+  for(let n=0;n<4;n++){const x=Math.round(len*(n+1)/5),y=205+(n%2)*48;enemies.push({type:'snowOwl',x,y,baseY:y,state:'waiting',vx:188,phase:n*.8,alive:true});}
  }else{platforms.push([len-470,GROUND,470,90]);for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);}
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:92};
- for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});
- gems.push({x:len-700,y:(info.world===1?FROST_GROUND:GROUND)-120,taken:false},{x:len-490,y:(info.world===1?FROST_GROUND:GROUND)-90,taken:false});
+ if(info.world!==1){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
  camera=0;cameraY=0;score=0;bullets.length=0;
  scoreEl.textContent='0 / '+gems.length;
@@ -280,7 +280,6 @@ function addFrostIcePlatforms(stage,len){
   [[150,177,3],[150,240,2],[445,177,4],[900,204,2],[1500,177,3],[1535,240,2]],
   [[377,204,2],[870,170,3],[1530,204,3],[1775,204,2]]
  ];
- // Panorama layout coordinates were measured on its 2048 x 341 preview.
  const previewScale=H/(416*2048/2496),blockH=42*previewScale;
  const sprites={2:ice2PlatformSprite,3:ice3PlatformSprite,4:ice4PlatformSprite};
  frostPlatforms=[];
@@ -288,8 +287,11 @@ function addFrostIcePlatforms(stage,len){
   for(const [left,top,count] of layouts[stage]||layouts[0]){
    const sprite=sprites[count],ratio=count===2?1028/504:count===3?742/250:844/220;
    const x=tile*2496*H/416+left*previewScale,y=30+top*previewScale,w=blockH*ratio;
-   platforms.push([x+w*.025,y,w*.95,12]);
-   frostPlatforms.push({x,y,w,h:blockH,sprite});
+   platforms.push([x+w*.025,y,w*.95,12]);frostPlatforms.push({x,y,w,h:blockH,sprite});
+   const stepW=112,stepH=54,stepX=x>150?x-stepW-24:x+w+24,stepY=y+(FROST_GROUND-y)*.5;
+   platforms.push([stepX,stepY,stepW,12]);
+   frostPlatforms.push({x:stepX,y:stepY,w:stepW,h:stepH,sprite:ice2PlatformSprite,step:true});
+   gems.push({x:x+w/2,y:y-24,taken:false});
   }
  }
 }
@@ -427,7 +429,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='snowOwl'){
-  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='perched'?0:Math.floor(elapsed*9+(e.phase||0)),x,y,112,108,-1,88,166);
+  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='waiting'?0:Math.floor(elapsed*9+(e.phase||0)),x,y,132,122,1,88,166);
   if(!drawn){ctx.save();ctx.translate(x,y);ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,0,24,18,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(-10,-11,12,0,Math.PI*2);ctx.arc(10,-11,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263a50';ctx.beginPath();ctx.arc(-10,-11,3,0,Math.PI*2);ctx.arc(10,-11,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e9a33c';ctx.beginPath();ctx.moveTo(-3,-6);ctx.lineTo(3,-6);ctx.lineTo(0,1);ctx.fill();ctx.restore();}
   return;
  }
@@ -478,13 +480,11 @@ function update(dt){
    else if(e.type==='hedgehog'||e.type==='snowmanWalker'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
   else if(e.type==='snowmanThrower'){e.throwCooldown-=dt;if(e.throwCooldown<=0){const dir=Math.sign(player.x+player.w/2-e.x)||1;snowballs.push({x:e.x+dir*24,y:e.y-42,vx:dir*225,vy:-135,life:3.2});e.throwCooldown=2.4;}}
   else if(e.type==='snowOwl'){
-    if(e.state==='perched'){
-     if(player.x+VIEW_W*.62>=e.x){e.state='flying';e.flightClock=0;e.vx=-205;e.diveClock=0;e.diveTargetY=player.y+player.h/2;}
+    if(e.state==='waiting'){
+     if(e.x>=camera-30&&e.x<=camera+VIEW_W+30){e.state='flying';e.flightClock=0;e.vx=188;}
     }else{
-     e.flightClock+=dt;e.x+=e.vx*dt;
-     if(e.dive&&e.diveClock<1.05){e.diveClock+=dt;const target=e.diveTargetY+Math.sin(e.flightClock*2)*8;e.y+=(target-e.y)*Math.min(1,dt*2.6);}
-     else{e.y+=(e.baseY-e.y)*Math.min(1,dt*2.2);}
-     if(e.x<camera-160)e.alive=false;
+     e.flightClock+=dt;e.x+=e.vx*dt;e.y=e.baseY+Math.sin(e.flightClock*4+e.phase)*9;
+     if(e.x>camera+VIEW_W+155)e.alive=false;
     }
    }
   else if(e.type==='bossWasp'){
@@ -505,9 +505,9 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:e.type==='snowOwl'?32:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
-  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-28:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
-  const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+25:e.y+2;
+  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:e.type==='snowOwl'?43:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
+  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-48:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
+  const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+35:e.y+2;
   let hit;
   if(e.type==='bossWasp'){
    // The Queen's sprite is oval, not a full rectangular hazard. Only its
@@ -525,7 +525,7 @@ function update(dt){
  if(level===3){const boss=enemies.find(e=>e.type==='bossWasp'&&e.alive);if(boss&&player.x>boss.cx-155){player.x=boss.cx-155;player.vx=0;}}
  for(let i=snowballs.length-1;i>=0;i--){const b=snowballs[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=360*dt;b.life-=dt;const hit=player.x+player.w>b.x-9&&player.x<b.x+9&&player.y+player.h>b.y-9&&player.y<b.y+9;if(hit&&invuln<=0){snowballs.splice(i,1);hurt();continue}if(b.life<=0||b.x<camera-100||b.x>levels[level].length||b.y>floorY()+40)snowballs.splice(i,1)}
  powerups.forEach(p=>{if(p.taken)return;const dx=player.x+player.w/2-p.x,dy=player.y+player.h/2-p.y;if(dx*dx+dy*dy<38*38){p.taken=true;hasFirepower=true;message.textContent='FIREPOWER ACQUIRED — press F or X to fire.'}});
- for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='bossWasp'?64:e.type==='wasp'?24:e.type==='snowOwl'?35:32)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.y-28))<(e.type==='bossWasp'?58:38)){if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
+ for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='bossWasp'?64:e.type==='wasp'?24:e.type==='snowOwl'?46:32)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.y-28))<(e.type==='bossWasp'?58:38)){if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>floorY()+190)hurt();
  if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&player.x+player.w>goal.x-12&&player.x<goal.x+78&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;if(level<=3){player.x=goal.x-player.w;player.y=floorY()-player.h;player.onGround=true;}else{player.x=goal.x-27;player.y=goal.y+58;}player.vx=player.vy=0;player.face=1;message.textContent=level===0?'BAZ reached the finish!':'You grabbed the flag!'}

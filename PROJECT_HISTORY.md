@@ -848,3 +848,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No live browser/device playtest performed. Confirm visually that the resized owl sheet has six clean poses and the finish transition feels right.
 - Game commit: `60a5c3525615d107617ff892caffb842aa32e75f`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## Owl sprite inspection and flagpost pass-through — 15 December 2026
+
+- Inspected the current replacement `owl.png` directly from the repository. It is a transparent horizontal strip, 784×166 px, containing six owl poses. The six equal animation cells are 130 px wide; 4 trailing pixels remain outside the six cells.
+- The shared sprite helper previously used a fractional frame width (784/6 = 130.666… px). Sampling fractional source rectangles can bleed edge pixels from the adjacent pose, explaining stray wing tips appearing on another frame. Changed source slicing to integer 130 px cells, using x offsets 0, 130, 260, 390, 520 and 650. Kept the full 166 px image height; no vertical crop is applied to the owl.
+- Changed level completion detection to trigger only after BAZ's right edge passes 80 px beyond the flagpole, so he visibly runs past the post rather than ending the level at the pole. Existing run-through transition remains in place; no flag-grab animation is used by this finish condition.
+- JavaScript syntax validation passed. No live browser/device visual test performed.
+- Game commit: `77b4c73094b4882d0dc459bd4ec26486edadf445`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

@@ -29,7 +29,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261215-w2fix2';
+const WORLD2_ASSET_VERSION='20261215-w2fix3';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -219,6 +219,8 @@ function buildLevel(index){
   if(info.world===0&&segment%3===2)platforms.push([x+width*.42,Math.max(340,y-76),Math.min(105,width*.42),18]);
   previousY=y;x+=width;segment++;
  }
+ // World 2's painted snow floor is continuous: keep one full-length invisible ground collider beneath every generated shelf and apparent snow gap.
+ if(info.world===1)platforms.push([0,GROUND,len,90]);
  platforms.push([len-470,GROUND,470,90]);
  for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);
  goal={x:len-105,y:92};

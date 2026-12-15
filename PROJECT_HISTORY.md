@@ -692,3 +692,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `fa75f1d111dea234f903ae73a59224ab483a0110`. Index cache-bust update and this history entry are being committed separately.
 - Outstanding: invisible platform heights/positions still do not match the painted ice blocks. Preserve the user's continuous flat snow floor; platform alignment is not fixed by this sprite change. Do not call World 2 ready until collider mapping, deployment, and a real playtest are complete.
 - Reversibility: revert the game and index commits to restore the previous snowman frame selection, transparent-canvas rendering, and sprite dimensions. Penguin rendering, enemy movement, snowball physics, terrain, and other worlds are otherwise unchanged.
+
+
+## World 2 penguin movement direction — 15 December 2026
+
+- User clarified penguins should continuously walk from right to left, pass the ice formations, and keep going; they should not reverse direction at patrol boundaries.
+- Changed World 2 penguin spawn velocity to a constant negative horizontal speed. Separated penguin movement from the bounded patrol logic used by walking snowmen/hedgehogs, so penguins simply continue left and do not bounce or clamp at their spawn segment bounds.
+- Penguin sprite scale and frame rendering were not changed. Snowmen, snowballs, terrain, and ice collider geometry were not changed in this commit.
+- JavaScript syntax validation passed. No browser/device playtest performed.
+- Game commit: `2700908e06cfe8c0f212ed2776b7cce578f92e7b`. Cache-bust update and this history note are committed separately.
+- Outstanding: ice platform alignment and walking snowman sprite appearance still require correction/verification. This movement change alone does not make World 2 ready.
+- Reversibility: revert this game commit to restore the previous penguin patrol/reversal behaviour.

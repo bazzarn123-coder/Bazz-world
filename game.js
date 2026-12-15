@@ -30,7 +30,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261215-w2platformsprites1';
+const WORLD2_ASSET_VERSION='20261215-w2penguins1';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -228,8 +228,14 @@ function buildLevel(index){
  if(info.world===1){
   platforms=[[0,FROST_GROUND,len,90]];
   addFrostIcePlatforms(info.stage,len);
-  // Four owls wait off-screen and fly left-to-right only when BAZ shares their viewport.
+  // Four owls wait off-screen and launch right-to-left when BAZ enters their scene.
   for(let n=0;n<4;n++){const x=Math.round(len*(n+1)/5),y=205+(n%2)*48;enemies.push({type:'snowOwl',x,y,baseY:y,state:'waiting',vx:-360,phase:n*.8,diveOnPass:n%2===0,alive:true});}
+  // Four ground penguins per Frostbound stage. They keep walking left and
+  // leave behind the camera; they never reverse at patrol boundaries.
+  for(let n=0;n<4;n++){
+   const x=Math.round(len*(n+1)/5+180);
+   enemies.push({type:'penguin',x,y:FROST_GROUND-3,v:-86,phase:n*1.3,alive:true});
+  }
  }else{platforms.push([len-470,GROUND,470,90]);for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);}
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:92};
  if(info.world!==1){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}

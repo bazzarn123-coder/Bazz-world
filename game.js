@@ -507,8 +507,8 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?31:e.type==='hedgehog'?34:e.type==='snowOwl'?50:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
-  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-70:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
+  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
+  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
   const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.y+2;
   let hit;
   if(e.type==='bossWasp'){

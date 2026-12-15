@@ -481,10 +481,10 @@ function update(dt){
   else if(e.type==='snowmanThrower'){e.throwCooldown-=dt;if(e.throwCooldown<=0){const dir=Math.sign(player.x+player.w/2-e.x)||1;snowballs.push({x:e.x+dir*24,y:e.y-42,vx:dir*225,vy:-135,life:3.2});e.throwCooldown=2.4;}}
   else if(e.type==='snowOwl'){
     if(e.state==='waiting'){
-     if(e.x>=camera-30&&e.x<=camera+VIEW_W+30){e.state='flying';e.flightClock=0;e.vx=188;}
+     if(e.x>=camera-30&&e.x<=camera+VIEW_W+30){e.state='flying';e.flightClock=0;e.vx=360;}
     }else{
      e.flightClock+=dt;e.x+=e.vx*dt;e.y=e.baseY+Math.sin(e.flightClock*4+e.phase)*9;
-     if(e.x>camera+VIEW_W+155)e.alive=false;
+     if(e.x>camera+VIEW_W+155||e.x<camera-155)e.alive=false;
     }
    }
   else if(e.type==='bossWasp'){

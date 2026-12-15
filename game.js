@@ -30,7 +30,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261215-w2penguins1';
+const WORLD2_ASSET_VERSION='20261215-w2penguins2';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -429,7 +429,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='penguin'){
-  const drawn=drawSheetSprite(penguinSprite,6,Math.floor(elapsed*10+(e.phase||0)),x,y-180,104,180,e.v>=0?1:-1,90,212);
+  const drawn=drawSheetSprite(penguinSprite,6,Math.floor(elapsed*10+(e.phase||0)),x,y-80,68,160,e.v>=0?1:-1,90,212);
   if(!drawn){ctx.save();ctx.translate(x,y-25);ctx.fillStyle='#253c53';ctx.beginPath();ctx.ellipse(0,0,19,27,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f7fbff';ctx.beginPath();ctx.ellipse(0,5,12,19,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0a43e';ctx.beginPath();ctx.moveTo(4,-4);ctx.lineTo(19,1);ctx.lineTo(4,5);ctx.fill();ctx.fillRect(-12,24,11,5);ctx.fillRect(3,24,11,5);ctx.restore();}
   return;
  }
@@ -513,8 +513,8 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
-  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
+  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:29;
+  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-160:e.type==='snowmanWalker'?e.y-112:e.y-112;
   const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.y+2;
   let hit;
   if(e.type==='bossWasp'){

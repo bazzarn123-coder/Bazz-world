@@ -29,7 +29,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261215-w2fix1';
+const WORLD2_ASSET_VERSION='20261215-w2fix2';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -208,9 +208,10 @@ function buildLevel(index){
   if(difficulty>=13&&segment%4===2)platforms.push([x+width*.34,Math.max(275,y-132),84,16]);
   gems.push({x:x+width*.28,y:y-48,taken:false},{x:x+width*.72,y:y-48,taken:false});
   const enemyEvery=Math.max(1,Math.round(4-p.enemy*2-difficulty*.035));
-  if(segment%enemyEvery===0||difficulty>=12&&segment%3===1){
+  // World 2 has a guaranteed, deliberate snow-enemy roster; never fall back to the old generic critters.
+  if(info.world===1 ? segment%2===0 : (segment%enemyEvery===0||difficulty>=12&&segment%3===1)){
    const speed=58+ difficulty*3.1;
-   if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower','snowOwl'][segment%4];if(kind==='snowOwl')enemies.push({type:kind,x:x+width*.52,y:y-76,cx:x+width*.52,cy:y-76,r:58,a:24,phase:segment*.9,alive:true});else enemies.push({type:kind,x:x+width*.52,y:y-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
+   if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower','snowOwl'][(Math.floor(segment/2)+info.stage)%4];if(kind==='snowOwl')enemies.push({type:kind,x:x+width*.52,y:y-76,cx:x+width*.52,cy:y-76,r:58,a:24,phase:segment*.9,alive:true});else enemies.push({type:kind,x:x+width*.52,y:y-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
   }
   decor.push({x:x+width*.18,y,kind:(segment+info.stage+info.world)%4});
   // Desert ruins get isolated pillars and short stepping-stones; meadow gets wider turf shelves.
@@ -246,6 +247,7 @@ function buildLevel(index){
  if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight,scale=meadowBackgroundScale(),drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadowBackground,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);return;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,world.sky[0]);g.addColorStop(.72,world.sky[1]);g.addColorStop(1,world.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const theme=level>>2;
+ if(level>=4&&level<=7){ctx.fillStyle='#c9eaf5';ctx.fillRect(0,0,W,H);return;} // Never show the old desert fallback over an ice-world panorama.
  if(theme===0||theme===5){ctx.fillStyle=world.accent;ctx.beginPath();ctx.arc(790,100,theme===5?30:38,0,Math.PI*2);ctx.fill()}
  // Distant silhouettes are specific to each biome, with a slow parallax drift.
  if(theme===0){for(let i=0;i<8;i++){let x=i*175-camera*.16;ctx.fillStyle=i%2?'#69ad83':'#86c99a';ctx.beginPath();ctx.ellipse(x+100,GROUND+15,145,75,0,Math.PI,Math.PI*2);ctx.fill()}}

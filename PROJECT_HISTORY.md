@@ -906,3 +906,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No live browser/device test performed.
 - Game commit: `1effad2fc36b56868ff118a986777a37e2544b5a`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## World 1 hedgehog 10-percent size and hitbox reduction — 15 December 2026
+
+- User reported continued contact with hedgehogs and that the newly corrected sprites looked too large; requested a 10% reduction.
+- Reduced the hedgehog render box from 84×84 to 76×76 game pixels (approximately 9.5% smaller). Shifted the vertical draw centre from `y-39` to `y-35` to preserve the sprite's bottom alignment with the ground.
+- Reduced the matching damage hitbox from 76×78 (half-width 38, height 78) to 68×70 (half-width 34, height 70), keeping the lower edge at the ground. This reduces both visible size and the area that can damage BAZ; enemy placement, patrol movement, frame count, animation rate, and enemy count are unchanged.
+- JavaScript syntax validation passed. No browser/device playtest performed; verify the new visual scale and contact distance in World 1.
+- Game commit: `2e3e489d94a2de9abf2c8491e03b691cc73e5d6c`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

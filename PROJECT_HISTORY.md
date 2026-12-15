@@ -949,3 +949,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `ccd9a716574477a7e8313489c30590d44764a247`; index cache-bust commit: `eb48e3d36b0ac2fcdc7a1dfbe8d5214bc64fffaf`.
 - GitHub Pages deployment status: pending verification for the history commit. Do not describe this update as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the game and index commits. The owl code and all non-penguin behaviour are unchanged.
+
+
+## Frostbound penguin lowered by 162 pixels — 15 December 2026
+
+- User explicitly instructed lowering the current penguin position by 162 game pixels.
+- Updated the penguin sprite's vertical draw centre from `y-80` to `y+82`, moving the complete 160px render box down exactly 162 game pixels. Shifted the penguin's collision rectangle down by the same amount so visual and damage bounds remain aligned. Penguin count, horizontal movement, animation frames/rate, source crop, owls, floor geometry, and other worlds are unchanged.
+- Bumped the World 2 asset/script cache version to `20261215-w2penguins3` in `game.js` and `index.html`.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser/device playtest has been performed. Note: with the penguin's ground anchor at the snow-floor line, this literal 162px downward offset places nearly all of its body below that line; check the result and request a smaller offset if that is not the intended appearance.
+- Game commit: dd7a77b0f50345db9d24286033d8b4efe7023bc2; index cache-bust commit: e91454d79fb4f1359820918cd01bd4894d3573fe.
+- GitHub Pages deployment must be verified from the latest Actions run and successful Deploy site job before calling this live.
+- Reversible by restoring the previous penguin draw/collision offsets and cache version. Owl code and all non-penguin behaviour are unchanged.

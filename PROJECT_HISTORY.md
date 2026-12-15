@@ -807,3 +807,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax check passed. No live gameplay/browser test has yet been performed; user must confirm that the PNG blocks line up with the background and that BAZ lands on their top surfaces.
 - Game commit: `29c36765687667d7fb4915f9d484f5000a8ecdf5`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## Frostbound stepping stones, reachable coins and four scene-triggered owls — 15 December 2026
+
+- User reported that some ice platforms were too high to jump to, coins were out of reach, and requested four owls per World 2 level flying left-to-right only while in BAZ's scene.
+- Added one smaller visible ice stepping-stone platform beside every main ice stack in each of the four World 2 layouts. Each stepping stone has a matching collision surface; its top is halfway between the snow floor and the main stack top, splitting the climb into two smaller jumps. Stepping stones reuse the uploaded two-block ice artwork at a reduced size.
+- Added coins above the top of each main ice stack. Removed the generic high-floating coin placements from World 2; other worlds retain their existing coin layout.
+- Added exactly four owl entities to each World 2 level. They remain still while outside the current camera scene, activate only when they enter BAZ's viewport, then animate and fly from left to right at 360 world units/second. They are removed after leaving the scene. Increased rendered owl size and adjusted collision bounds to match.
+- Kept BAZ's snow-floor alignment, the uploaded 2/3/4-block platform sprites, and the World 2 enemy pause (only owls enabled) otherwise unchanged.
+- JavaScript syntax validation passed. No live browser/device playtest has been performed; user confirmation is required for jump reachability, coin pickup height, and owl direction/activation.
+- Game commits: `c518300e97e6f332a21e5bb29e47e479af9ff117` (stepping stones, coins, four owls), `7e3170c2e9bd016997b65c2827484c1b58cdadea` (owl direction/speed and off-screen cleanup). Index cache-bust and history are follow-up commits.
+- Reversible by reverting those two game commits.

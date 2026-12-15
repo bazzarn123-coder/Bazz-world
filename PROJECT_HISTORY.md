@@ -960,3 +960,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: dd7a77b0f50345db9d24286033d8b4efe7023bc2; index cache-bust commit: e91454d79fb4f1359820918cd01bd4894d3573fe.
 - GitHub Pages deployment must be verified from the latest Actions run and successful Deploy site job before calling this live.
 - Reversible by restoring the previous penguin draw/collision offsets and cache version. Owl code and all non-penguin behaviour are unchanged.
+
+
+## Frostbound penguin foot-to-floor alignment correction — 15 December 2026
+
+- User clarified that the intended 162px adjustment was to bring the previously floating penguin down to the snow floor; the prior change instead shifted a ground-anchored sprite centre down by 162px, burying the penguin.
+- Corrected the sprite placement using its actual centred draw geometry: the 160px-high render box is centred at `e.y-80`, so its bottom edge lands at the enemy's floor anchor. Set the penguin spawn anchor to exactly `FROST_GROUND` (rather than three pixels above it).
+- Restored the collision rectangle to the same visible 160px vertical extent, from `e.y-160` to `e.y`. Penguin width, six-frame animation, movement speed/direction, owl behaviour, floor geometry, and other worlds remain unchanged.
+- Updated the World 2 asset/script version to `20261215-w2penguins4` in `game.js` and `index.html`.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser/device visual playtest has been performed; verify that penguin feet now meet the snow surface.
+- Game and index commits are recorded in GitHub. Pages deployment must be verified before describing this correction as live.
+- Reversible by restoring the previous penguin draw/spawn/collision offsets and cache version. Owl code and all non-penguin behaviour are unchanged.

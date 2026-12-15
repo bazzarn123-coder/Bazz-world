@@ -405,11 +405,13 @@ function update(dt){
    const bossInFrame=e.x+58>=frameLeft&&e.x-58<=frameLeft+VIEW_W;
    if(bossInFrame){
     e.attackClock+=dt;
-    if(e.attackState==='patrol'){const t=elapsed*.72+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a;e.tilt=Math.sin(t*2)*.05;e.facing=Math.cos(t)>=0?1:-1;if(e.attackClock>2.7){e.attackState='telegraph';e.attackTimer=.72;e.targetX=player.x+player.w/2;e.targetY=player.y+player.h/2;e.aimDir=Math.sign(e.targetX-e.x)||1;e.tilt=e.aimDir*.16;e.attackClock=0;}}
+    if(e.attackState==='patrol'){const t=elapsed*.72+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a;e.tilt=Math.sin(t*2)*.05;e.facing=Math.cos(t)>=0?1:-1;if(e.attackClock>2.7){e.attackState='telegraph';e.attackTimer=.72;e.targetX=Math.max(e.cx-135,Math.min(e.cx+135,player.x+player.w/2));e.targetY=player.y+player.h/2;e.aimDir=Math.sign(e.targetX-e.x)||1;e.tilt=e.aimDir*.16;e.attackClock=0;}}
     else if(e.attackState==='telegraph'){e.attackTimer-=dt;e.tilt=e.aimDir*.16;e.y=Math.max(210,e.y-18*dt);if(e.attackTimer<=0){e.attackState='rise';e.attackTimer=.48;e.riseX=e.x;e.riseY=e.y;e.riseTargetX=Math.max(e.cx-145,Math.min(e.cx+145,e.targetX+e.aimDir*145));e.facing=e.aimDir;}}
-    else if(e.attackState==='rise'){e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.48;e.x=e.riseX+(e.riseTargetX-e.riseX)*p;e.y=e.riseY+(155-e.riseY)*p;e.tilt=e.aimDir*.2;if(e.attackTimer<=0){e.attackState='dive';e.attackTimer=.68;e.diveX=e.x;e.diveY=e.y;e.diveTargetX=e.targetX;e.diveTargetY=Math.min(GROUND-52,Math.max(250,e.targetY+16));}}
+    else if(e.attackState==='rise'){e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.48;e.x=e.riseX+(e.riseTargetX-e.riseX)*p;e.y=e.riseY+(155-e.riseY)*p;e.tilt=e.aimDir*.2;if(e.attackTimer<=0){e.attackState='dive';e.attackTimer=.68;e.diveX=e.x;e.diveY=e.y;e.diveTargetX=Math.max(e.cx-135,Math.min(e.cx+135,e.targetX));e.diveTargetY=Math.min(GROUND-52,Math.max(250,e.targetY+16));}}
     else if(e.attackState==='dive'){e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.68;e.x=e.diveX+(e.diveTargetX-e.diveX)*p;e.y=e.diveY+(e.diveTargetY-e.diveY)*p;e.tilt=Math.atan2(e.diveTargetY-e.diveY,e.diveTargetX-e.diveX)*.55;e.facing=e.aimDir;if(e.attackTimer<=0){e.attackState='recover';e.attackTimer=.55;e.recoverX=e.x;e.recoverY=e.y;}}
     else if(e.attackState==='recover'){e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.55;e.x=e.recoverX+(e.cx-e.recoverX)*p;e.y=e.recoverY+(e.cy-e.recoverY)*p;e.tilt*=.88;if(e.attackTimer<=0){e.attackState='patrol';e.attackClock=0;e.tilt=0;}}
+    // Keep every attack phase inside the Wasp Queen's arena so she cannot chase BAZ across the level.
+    e.x=Math.max(e.cx-150,Math.min(e.cx+150,e.x));
    }
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}

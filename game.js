@@ -356,7 +356,8 @@ function drawGem(g){
  ctx.restore();
 }function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1){
  if(!img.complete||!img.naturalWidth)return false;
- const count=Math.max(1,Math.min(frameCount,Math.round(img.naturalWidth/img.naturalHeight)));
+ const inferredCount=Math.max(1,Math.round(img.naturalWidth/img.naturalHeight));
+ const count=frameCount===99?inferredCount:Math.max(1,Math.min(frameCount,Math.floor(img.naturalWidth/(img.naturalHeight/frameCount))));
  const fw=img.naturalWidth/count,fh=img.naturalHeight;
  ctx.save();ctx.translate(x,y);ctx.scale(flip,1);ctx.drawImage(img,(frame%count)*fw,0,fw,fh,-w/2,-h/2,w,h);ctx.restore();return true;
 }
@@ -382,7 +383,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='penguin'){
-  const drawn=drawSheetSprite(penguinSprite,99,Math.floor(elapsed*8+(e.phase||0)),x,y-24,54,58,e.v>=0?1:-1);
+  const drawn=drawSheetSprite(penguinSprite,6,Math.floor(elapsed*10+(e.phase||0)),x,y-102,90,210,e.v>=0?1:-1);
   if(!drawn){ctx.save();ctx.translate(x,y-25);ctx.fillStyle='#253c53';ctx.beginPath();ctx.ellipse(0,0,19,27,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f7fbff';ctx.beginPath();ctx.ellipse(0,5,12,19,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0a43e';ctx.beginPath();ctx.moveTo(4,-4);ctx.lineTo(19,1);ctx.lineTo(4,5);ctx.fill();ctx.fillRect(-12,24,11,5);ctx.fillRect(3,24,11,5);ctx.restore();}
   return;
  }
@@ -455,8 +456,8 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:e.type==='snowOwl'?32:e.type==='penguin'?37:29;
-  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-28:e.type==='penguin'?e.y-91:e.y-62;
+  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:e.type==='snowOwl'?32:e.type==='penguin'?45:29;
+  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-28:e.type==='penguin'?e.y-207:e.y-62;
   const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+25:e.y+2;
   let hit;
   if(e.type==='bossWasp'){

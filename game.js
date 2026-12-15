@@ -211,7 +211,7 @@ function buildLevel(index){
   // World 2 has a guaranteed, deliberate snow-enemy roster; never fall back to the old generic critters.
   if(info.world===1 ? segment%2===0 : (segment%enemyEvery===0||difficulty>=12&&segment%3===1)){
    const speed=58+ difficulty*3.1;
-   if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower','snowOwl'][(Math.floor(segment/2)+info.stage)%4];if(kind==='snowOwl')enemies.push({type:kind,x:x+width*.52,y:y-76,cx:x+width*.52,cy:y-76,r:58,a:24,phase:segment*.9,alive:true});else enemies.push({type:kind,x:x+width*.52,y:y-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
+   if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower','snowOwl'][(Math.floor(segment/2)+info.stage)%4];if(kind==='snowOwl')enemies.push({type:kind,x:x+width*.52,y:y-76,cx:x+width*.52,cy:y-76,r:58,a:24,phase:segment*.9,alive:true});else enemies.push({type:kind,x:x+width*.52,y:y-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:kind==='penguin'?-speed*.55:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
   }
   decor.push({x:x+width*.18,y,kind:(segment+info.stage+info.world)%4});
   // Desert ruins get isolated pillars and short stepping-stones; meadow gets wider turf shelves.
@@ -437,7 +437,8 @@ function update(dt){
  }
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  enemies.forEach(e=>{if(!e.alive)return;
-  if(e.type==='hedgehog'||e.type==='snowmanWalker'||e.type==='penguin'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
+  if(e.type==='penguin'){e.x+=e.v*dt;}
+   else if(e.type==='hedgehog'||e.type==='snowmanWalker'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
   else if(e.type==='snowmanThrower'){e.throwCooldown-=dt;if(e.throwCooldown<=0){const dir=Math.sign(player.x+player.w/2-e.x)||1;snowballs.push({x:e.x+dir*24,y:e.y-42,vx:dir*225,vy:-135,life:3.2});e.throwCooldown=2.4;}}
   else if(e.type==='snowOwl'){const t=elapsed*.85+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else if(e.type==='bossWasp'){

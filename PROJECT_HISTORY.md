@@ -795,3 +795,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No live browser/device test has yet been performed; user confirmation is still required for platform overlap and jumpability on all four stages.
 - Game commit: `74ff51eec514721c3b393722add33d71791b964a`; index cache-bust and history are separate commits.
 - Reversible by reverting the game commit.
+
+
+## Frostbound uploaded ice platform sprites — 15 December 2026
+
+- User requested using the three newly uploaded repository assets `ice 2 block.png`, `ice 3 block.png`, and `ice 4 block.png` as the visible platforms, with invisible collision surfaces directly on top.
+- Verified the assets exist in the repository and inspected them. Dimensions: 1028×504 (2-block), 742×250 (3-block), and 844×220 (4-block). Added image loaders with URL-encoded filenames and a new asset cache version.
+- Replaced the previous generated gradient rectangles with the supplied PNG sprites. Each platform record now creates both a sprite draw record and a collision rectangle from the same x/y/width values. The invisible collision strip is at the visible top edge; the sprite's transparent headroom is accounted for when drawing.
+- Reworked the Frostbound placement coordinates to the panorama preview coordinate system and converted them using the actual background draw scale (2496×416 panorama shown as 2048×341 preview). This corrects the earlier missing 2496/2048 horizontal and 416/341 vertical conversion.
+- BAZ's verified ground baseline remains unchanged; enemies remain disabled. No other worlds changed.
+- JavaScript syntax check passed. No live gameplay/browser test has yet been performed; user must confirm that the PNG blocks line up with the background and that BAZ lands on their top surfaces.
+- Game commit: `29c36765687667d7fb4915f9d484f5000a8ecdf5`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

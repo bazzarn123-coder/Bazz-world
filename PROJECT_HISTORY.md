@@ -882,3 +882,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No live browser/device playtest performed; user confirmation is still needed for sprite appearance and gameplay collision feel.
 - Game commit: `c3b465f0a70659235ada0e51e0a202f12972f71d`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## World 1 hedgehog visibility fix — 15 December 2026
+
+- Inspected the repository asset `hedgehog .png`: 563×281 pixels, two side-by-side animation frames.
+- Found the invisible-hazard cause: hedgehog drawing passed frameCount=99 to the sprite helper, despite the asset having only two frames. The helper therefore divided the 563-pixel strip into 99 slivers while collision remained active.
+- Changed the hedgehog renderer to use exactly two frames at 9 FPS. Increased the rendered sprite to 84×84 pixels and adjusted the collision bounds to match the larger visible body.
+- Kept all hedgehog placements and enemy counts unchanged.
+- JavaScript syntax validation passed. No live browser/device playtest performed.
+- Game commit: `b34e4e4e0abf457949412ade14e24b641c0ac07b`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

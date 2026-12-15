@@ -829,3 +829,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No live gameplay test performed.
 - Game commit: `b0d68b30d231e46fc225a5fd8a027a6ab61091be`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## Replacement owl sprite-sheet animation fit — 15 December 2026
+
+- User replaced `owl.png` with a new six-frame horizontal sprite sheet (asset verified in repository; 1308×736 pixels, six 218-pixel-wide frames).
+- Kept the six-frame animation and existing right-to-left flight/scene activation. Corrected the source crop: previous renderer used Y=88 and height=166, which cut across the upper part of this new artwork. New crop uses Y=210 and height=310 to include the owl body and wing poses within each 218×736 frame.
+- Corrected destination dimensions to 112×159 to preserve the new frame's approximate aspect ratio rather than stretching it into the previous 132×122 box. Updated owl collision bounds to match the taller rendering.
+- JavaScript syntax validation passed. No browser/device playtest performed; user confirmation still needed for visual animation and frame alignment.
+- Game commit: `5b3a494a19ce3a7c4ce3aaea28adb1464e1eacdc`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

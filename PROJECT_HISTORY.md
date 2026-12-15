@@ -870,3 +870,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No live browser/device playtest performed; user should verify frame cleanliness, apparent size, swoop depth and collision feel.
 - Game commit: `a9b118b46f51100586528c3625b12c95518f6b70`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## World 1 wasp sprite visibility and animation fix — 15 December 2026
+
+- Inspected the repository's `wasp.png`: 896×179 pixels, a horizontal strip of five square animation frames (about 179×179 each).
+- Found the cause of the tiny/blip rendering: World 1 renderers passed a frame count of 99 to the sprite helper. Since the helper caps frame count against image width, it sliced the strip into roughly nine-pixel slivers instead of five full wasp poses. This affected regular wasps, the World 1-4 boss wasp, and the decorative mini-wasp swarm.
+- Corrected all wasp sheet references to five frames. Main wasps now animate at 9 FPS and render at 82×82 rather than 48×42. The boss wasp uses the correct five-frame sheet and a 116×116 render. Mini-wasp decorative effects also use the correct five-frame crop and 9 FPS.
+- Increased regular wasp collision bounds to match the larger visible sprite and bullet hit area.
+- Kept all World 1 wasp enemy placements and hedgehogs unchanged. No enemies were removed.
+- JavaScript syntax validation passed. No live browser/device playtest performed; user confirmation is still needed for sprite appearance and gameplay collision feel.
+- Game commit: `c3b465f0a70659235ada0e51e0a202f12972f71d`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

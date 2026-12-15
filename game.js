@@ -409,9 +409,9 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='bossWasp'){
-  const frame=Math.floor(elapsed*10)%Math.max(1,Math.round((waspSprite.naturalWidth||1)/(waspSprite.naturalHeight||1)));
+  const frame=Math.floor(elapsed*9)%5;
   ctx.save();ctx.translate(x,y);ctx.rotate(e.tilt||0);ctx.globalAlpha=.48;ctx.fillStyle='#f5f4dc';ctx.beginPath();ctx.ellipse(-27,-26,34,17,-.5,0,Math.PI*2);ctx.ellipse(27,-26,34,17,.5,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
-  if(!drawSheetSprite(waspSprite,99,frame,0,0,116,100,e.facing||1)){ctx.fillStyle='#d79c20';ctx.beginPath();ctx.ellipse(0,0,48,34,0,0,Math.PI*2);ctx.fill();}ctx.restore();
+  if(!drawSheetSprite(waspSprite,5,frame,0,0,116,116,e.facing||1)){ctx.fillStyle='#d79c20';ctx.beginPath();ctx.ellipse(0,0,48,34,0,0,Math.PI*2);ctx.fill();}ctx.restore();
   rounded(x-58,y-69,116,10,4,'#24243a');rect(x-56,y-67,112*(e.hp/e.maxHp),6,'#e34b46');
   if(e.attackState==='telegraph'){const markerX=e.targetX-camera;ctx.save();ctx.strokeStyle='#fff2a0';ctx.fillStyle='#fff2a044';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(markerX,GROUND-8,25,7,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.moveTo(markerX,GROUND-28);ctx.lineTo(markerX-8,GROUND-16);ctx.lineTo(markerX+8,GROUND-16);ctx.closePath();ctx.stroke();ctx.restore();}return;
  }
@@ -434,9 +434,9 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='wasp'){
-  const count=Math.max(1,Math.round((waspSprite.naturalWidth||1)/(waspSprite.naturalHeight||1)));
+  const count=5;
   const frame=Math.floor(elapsed*13+e.phase*2)%count;
-  if(!drawSheetSprite(waspSprite,99,frame,x,y,48,42,Math.cos(elapsed+e.phase)>=0?1:-1)){ctx.fillStyle='#e6bd35';ctx.beginPath();ctx.ellipse(x,y,17,10,0,0,Math.PI*2);ctx.fill();}
+  if(!drawSheetSprite(waspSprite,5,frame,x,y,82,82,Math.cos(elapsed+e.phase)>=0?1:-1)){ctx.fillStyle='#e6bd35';ctx.beginPath();ctx.ellipse(x,y,17,10,0,0,Math.PI*2);ctx.fill();}
   return;
  }
  ctx.save();ctx.translate(x,y);
@@ -456,7 +456,7 @@ function drawGoal(){const base=floorY(),x=goal.x-camera;rect(x,goal.y,9,base-goa
  rect(x-17,base-5,43,7,world.soil);rect(x-14,base-2,37,4,'#c18a55');
 }
 function drawTinyWasps(){
- tinyWasps.forEach((w)=>{const t=elapsed*1.45+w.phase,x=w.cx+Math.sin(t)*w.r,y=w.cy+Math.sin(t*2)*w.a;drawSheetSprite(waspSprite,99,Math.floor(elapsed*16+w.phase*3),x-camera,y,w.size,w.size*.82,Math.cos(t)>=0?1:-1);});
+ tinyWasps.forEach((w)=>{const t=elapsed*1.45+w.phase,x=w.cx+Math.sin(t)*w.r,y=w.cy+Math.sin(t*2)*w.a;drawSheetSprite(waspSprite,5,Math.floor(elapsed*9+w.phase*3),x-camera,y,w.size,w.size*.82,Math.cos(t)>=0?1:-1);});
 }
 function drawPowerupStatus(){ctx.save();rounded(14,12,176,30,8,'#182b3dcc');ctx.fillStyle=hasFirepower?'#ffe27a':'#c7d4dc';ctx.font='bold 14px sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(hasFirepower?'FIREPOWER READY':'NO FIREPOWER',25,27);ctx.restore();}
 function drawBullets(){bullets.forEach(b=>{ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.ellipse(b.x-camera,b.y,9,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9945';ctx.beginPath();ctx.arc(b.x-camera-b.dir*5,b.y,3,0,Math.PI*2);ctx.fill()})}
@@ -508,9 +508,9 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:e.type==='snowOwl'?50:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
-  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
-  const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.y+2;
+  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?31:e.type==='hedgehog'?24:e.type==='snowOwl'?50:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
+  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
+  const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.y+2;
   let hit;
   if(e.type==='bossWasp'){
    // The Queen's sprite is oval, not a full rectangular hazard. Only its
@@ -528,7 +528,7 @@ function update(dt){
  if(level===3){const boss=enemies.find(e=>e.type==='bossWasp'&&e.alive);if(boss&&player.x>boss.cx-155){player.x=boss.cx-155;player.vx=0;}}
  for(let i=snowballs.length-1;i>=0;i--){const b=snowballs[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=360*dt;b.life-=dt;const hit=player.x+player.w>b.x-9&&player.x<b.x+9&&player.y+player.h>b.y-9&&player.y<b.y+9;if(hit&&invuln<=0){snowballs.splice(i,1);hurt();continue}if(b.life<=0||b.x<camera-100||b.x>levels[level].length||b.y>floorY()+40)snowballs.splice(i,1)}
  powerups.forEach(p=>{if(p.taken)return;const dx=player.x+player.w/2-p.x,dy=player.y+player.h/2-p.y;if(dx*dx+dy*dy<38*38){p.taken=true;hasFirepower=true;message.textContent='FIREPOWER ACQUIRED — press F or X to fire.'}});
- for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='bossWasp'?64:e.type==='wasp'?24:e.type==='snowOwl'?52:32)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.y-28))<(e.type==='bossWasp'?58:38)){if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
+ for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='bossWasp'?64:e.type==='wasp'?38:e.type==='snowOwl'?52:32)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.y-28))<(e.type==='bossWasp'?58:38)){if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>floorY()+190)hurt();
  if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&player.x+player.w>=goal.x+80){won=true;player.vx=420;player.face=1;message.textContent='Level complete!';const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}}

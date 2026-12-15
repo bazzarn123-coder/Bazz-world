@@ -29,7 +29,7 @@ Then open http://localhost:8000.
 ## Worlds
 
 1. Lost Meadows
-2. Sunscorch Sands
+2. Frostbound Expanse
 3. Frostpeak Ridge
 4. Whispering Woods
 5. Crystal Caverns

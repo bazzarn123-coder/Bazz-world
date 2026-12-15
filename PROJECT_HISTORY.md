@@ -650,3 +650,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed using `new Function(game.js)`. Browser/device playtest and exact ice-cube collider alignment remain unverified.
 - Game commit: 9001017acaf5d3381e6f8adb5bf6527058b49bf4; HTML commit: cd482eefc657a73098a96845c7787f8bc30eb456. Deployment status pending GitHub Actions verification.
 - Reversibility: revert this change to restore the previous probabilistic World 2 enemy spawning and desert fallback behavior. Other worlds' enemy spawning is unchanged.
+
+## World 2 continuous snow-floor collision fix — 15 December 2026
+
+- User reported that BAZ fell through sections of visually continuous snow because the generated World 2 route only had separated platform colliders; the initial ground collider covered only the first 560 units and the generated shelves left unsupported horizontal gaps.
+- Updated `game.js` so all four Frostbound Expanse levels receive one invisible, full-level-width ground collider at the existing `GROUND` height, underneath the generated shelves. This provides continuous support wherever the panorama depicts uninterrupted snow while retaining the higher generated collision shelves and the four supplied panoramas/enemy assets.
+- Bumped the World 2 asset/script cache version to `20261215-w2fix3` in `game.js` and `index.html` so browsers request the corrected build.
+- JavaScript syntax validation passed with `new Function(game.js)`. No browser or phone playtest has been performed; confirm the visible snow baseline aligns with the existing GROUND height. If it does not, tune that single World 2 floor height after a screenshot/playtest. Other worlds' collision generation is unchanged.
+- Game commit: 18b4df93c4d28964ef30b5956fb528e491b50144; HTML commit: d031aaaf67e20f1b07f185ccb2b938d25390d0f7. History commit and Pages deployment verification pending.
+- Reversibility: revert the World 2 conditional full-width collider and cache-version changes. The change is scoped to `info.world===1`; other seven worlds are untouched.

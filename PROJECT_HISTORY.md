@@ -738,3 +738,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `dac30d2dff08239b87c43c795d720d2a7877d0fa`. Index cache-bust update and this history entry are committed separately.
 - Outstanding: BAZ's own apparent vertical alignment and ice-block collider mapping remain unverified/unfixed. Do not call World 2 ready until deployment and live testing confirm all alignments.
 - Reversibility: revert this game commit to restore procedural-height enemy spawns, truncated walking-snowman crop, and previous snowman/penguin dimensions.
+
+
+## World 2 all-level floor, ice collision and sprite correction — 15 December 2026
+
+- Scope explicitly covers all four Frostbound stages: 2-1 Snowbound Trail, 2-2 Glacier Pass, 2-3 Frozen Ruins, and 2-4 Icebound Gate.
+- Replaced World 2's procedural variable-height terrain shelves and random floating ledges with a single continuous snow-floor collider plus explicit invisible top-surface colliders mapped to the visible ice formations in each of the four supplied panoramas. Collider widths follow the visible one-block and multi-block group widths. Existing panorama artwork and the flat floor presentation are unchanged.
+- Added a World 2-specific floor baseline at game Y=510 (other worlds retain Y=468) and applied it to player spawn/landing, enemy placement, goal flag, fall checks, snowball cleanup and dropped powerups. This corrects the old 42-pixel mismatch between the World 2 collision floor and the painted snow surface.
+- All World 2 ground enemies now spawn at the same snow-floor baseline. Walking snowmen use a full-body crop (source rows 132–302) and a larger 96 × 112 draw box; throwing snowmen use a 96 × 112 draw box. Penguins use six horizontal frames with the full-body source crop and continue left until they leave the camera view.
+- Added four perched owls per Frostbound level. They wait in the treeline, launch left when BAZ approaches, and alternating owls perform a downward dive. Owl flight uses the six-frame horizontal strip.
+- JavaScript syntax validation passed. No browser/device playtest has been performed. Ice collider coordinates and the 510-pixel floor baseline are initial measured alignments from the supplied panorama artwork and must be visually confirmed in the deployed build.
+- Game commit: `3a134e0f93ddb1f91fd1732ce0afd4eef99640c2`. Index cache-bust and this history entry are separate follow-up commits.
+- Outstanding: confirm all four stages in browser; adjust any remaining per-background collider coordinates based on live play; verify owl perch locations, dives, snowman full-body rendering, and BAZ landing. Do not mark World 2 ready until deployed and tested.
+- Reversibility: revert the game commit to restore procedural World 2 platforms, old floor baseline, and previous sprite framing/roster.

@@ -858,3 +858,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No live browser/device visual test performed.
 - Game commit: `77b4c73094b4882d0dc459bd4ec26486edadf445`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## New owl sheet, nine-FPS animation and swoop passes — 15 December 2026
+
+- Inspected the replacement `owl.png` from the repository: 1126×140 pixels, six poses arranged horizontally. The width is not evenly divisible by six (1126/6 = 187.666…), so simple fixed-width integer crops drift across the strip.
+- Updated the shared sprite-sheet renderer to calculate each frame's left and right source boundaries independently using rounded proportional boundaries. This covers the full 1126-pixel strip without cumulative drift and keeps each frame in its own cell.
+- Updated owl animation to 9 frames per second. Render size is 150×112, matching the approximately 1.34:1 frame aspect ratio, with the full 140-pixel source height and no vertical crop. Kept right-to-left travel.
+- Added a smooth 1.55-second swoop arc to alternating owls: they descend by up to 118 world pixels, then rise back to their original flight height while continuing left. The other two owls maintain their normal flight path, preserving occasional rather than constant dives. Four owls remain assigned to each World 2 level.
+- Adjusted owl collision bounds to better match the new rendered size.
+- JavaScript syntax validation passed. No live browser/device playtest performed; user should verify frame cleanliness, apparent size, swoop depth and collision feel.
+- Game commit: `a9b118b46f51100586528c3625b12c95518f6b70`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

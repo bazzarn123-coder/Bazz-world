@@ -429,7 +429,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='snowOwl'){
-  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='waiting'?0:Math.floor(elapsed*9+(e.phase||0)),x,y,132,122,-1,88,166);
+  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='waiting'?0:Math.floor(elapsed*9+(e.phase||0)),x,y,112,159,-1,210,310);
   if(!drawn){ctx.save();ctx.translate(x,y);ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,0,24,18,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(-10,-11,12,0,Math.PI*2);ctx.arc(10,-11,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263a50';ctx.beginPath();ctx.arc(-10,-11,3,0,Math.PI*2);ctx.arc(10,-11,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e9a33c';ctx.beginPath();ctx.moveTo(-3,-6);ctx.lineTo(3,-6);ctx.lineTo(0,1);ctx.fill();ctx.restore();}
   return;
  }
@@ -505,9 +505,9 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:e.type==='snowOwl'?43:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
-  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-48:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
-  const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+35:e.y+2;
+  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:e.type==='snowOwl'?42:e.type==='penguin'?45:e.type==='snowmanWalker'?37:29;
+  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-76:e.type==='penguin'?e.y-180:e.type==='snowmanWalker'?e.y-112:e.y-112;
+  const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+76:e.y+2;
   let hit;
   if(e.type==='bossWasp'){
    // The Queen's sprite is oval, not a full rectangular hazard. Only its

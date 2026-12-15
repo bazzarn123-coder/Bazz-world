@@ -615,3 +615,17 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `5871693dc37363bf4db4235e9ab395d2eb95828c`.
 - Project history update and GitHub Pages deployment verification are pending. Do not describe the new backgrounds as live until the latest Actions run's deployment job succeeds.
 - Reversibility: revert this game commit to restore the generated Sunscorch Sands backgrounds and procedural scenery for World 2-1 through 2-4. Uploaded image files are retained in the repository.
+
+## World 2 ice presentation and snow enemies — 15 December 2026
+
+- User reported that the uploaded ice panoramas were covered by the old desert/platform artwork and that World 2 had no enemies. User also requested invisible collision platforms so BAZ appears to jump on visible ice blocks in the panorama.
+- Changed World 2 identity from Sunscorch Sands to Frostbound Expanse and renamed its four stages Snowbound Trail, Glacier Pass, Frozen Ruins, and Icebound Gate. Updated the README world name.
+- `drawPlatforms()` now suppresses all visible procedural platform artwork for level indices 4–7 while leaving the platform collision arrays active. The ice panorama remains the visible foreground/background art; the existing generated platform surfaces are therefore invisible colliders. This is a first pass: exact collider-to-cube alignment still needs browser playtesting against the supplied panoramas.
+- Replaced the desert panorama loader name with the ice panorama loader and changed its loading fallback sky to icy blue. Removed the desert sun from the World 2 fallback rendering.
+- Added World 2 enemy types using uploaded `snowman walking.png`, `snowman throwing.png`, `owl.png`, and `penguin.png`. The generated World 2 enemy slots now cycle through walking snowmen, penguins, snowman throwers, and flying owls. Snowmen and penguins patrol, owls fly in loops, and throwers launch white snowballs with gravity and player collision. Existing BAZ bullets can defeat these enemies.
+- Added snowball drawing, movement, expiry, player collision, and reset on level start. World 2 starts BAZ on the fixed snow-floor line and keeps the vertical camera stable. Other worlds' platform drawing, enemy types, and camera behavior remain unchanged.
+- JavaScript syntax validation passed with `new Function(game.js)` before commit. No browser or phone playtest has been performed. In particular, verify that invisible collider tops align with the visible ice cubes and are jumpable; adjust their positions after visual playtest if required.
+- Game commit: `a1fe64d55a7d2f8ac01df856dfe798d71f967c77`; README commit: `197989a2ffda6aa80d356060e6216ee4979d8cb2`.
+- GitHub Pages deployment must be verified from the latest history commit's Actions run and successful `Deploy site` step before the update is described as live.
+- Outstanding: verify all four panoramas, collider alignment, enemy sprite framing/scaling, spawn spacing, snowball difficulty, and no regressions in other worlds. Not physically playtested.
+- Reversibility: revert the game commit to restore the desert world label, visible desert-style procedural platform art, old generic World 2 enemy generation, and prior camera framing. Revert the README commit to restore the prior world name. Uploaded image assets are retained.

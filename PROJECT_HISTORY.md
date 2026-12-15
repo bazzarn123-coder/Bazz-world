@@ -981,3 +981,17 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed using `new Function(game.js)`. No browser/device visual playtest has been performed; verify that the penguin's feet now meet the snow surface. The collision rectangle follows the full shifted render box and may need trimming if the transparent sprite margins make it larger than the visible body.
 - Game and index commits recorded in GitHub. GitHub Pages deployment must be verified before describing this as live.
 - Reversible by restoring the previous penguin draw/collision offsets and cache version. Owl code, BAZ rendering, floor geometry, and other worlds are unchanged.
+
+
+## Frostbound snowmen reintroduced — 15 December 2026
+
+- User approved the corrected penguin height/feet placement and requested the snowmen be added back: approximately four walking snowmen patrolling defined sections, plus one or two snowball throwers positioned on raised ice platforms.
+- Re-enabled snowmen in all four Frostbound Expanse stages (2-1 through 2-4). Each stage now receives exactly four walking snowmen, each patrolling its own bounded section of the continuous snow floor and turning around at its patrol limits.
+- Added two stationary snowball-throwing snowmen per stage, placed on separate existing main ice platforms (not the small stepping stones). Their feet are anchored to the exact platform top/collision height. They use the existing snowball trajectory, gravity, player-hit handling, and projectile defeat logic.
+- Corrected the snowman sprite draw centre from `y-112` to `y-56` for the existing 96×112 render box. The renderer uses centre coordinates, so this puts the sprite's bottom edge on its ground/platform anchor and aligns the visible body with its existing collision rectangle. Existing walking/throwing sprite sheets and frame crops are retained.
+- Kept all four penguins and four owls per stage unchanged, including penguin height/feet placement, penguin leftward travel, owl activation/dive behaviour, and the continuous snow floor. Ice platform geometry, panoramas, pickups, controls, and other worlds are unchanged.
+- Updated the World 2 asset/script cache key to `20261215-w2snowmen1` in `game.js` and `index.html`.
+- JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test has been performed; verify the four walking patrols, two throwers per stage, sprite grounding, snowball aim/trajectory, and platform placement in all four Frostbound levels.
+- Game commit: `71c772e54a6985a0183b99f3628a78e019829a85`; index cache-bust commit: `3aa015b8606256a30953f25c404acb16cf5e9e41`.
+- GitHub Pages deployment: pending verification. Do not describe the changes as live until the latest Actions run's Deploy site job succeeds.
+- Reversible by reverting the game commit and cache-bust commit. Penguins, owls, ice platform definitions, and non-Frostbound worlds remain unchanged.

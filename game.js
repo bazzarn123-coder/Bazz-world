@@ -434,7 +434,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='frostBoss'){
-  const reacting=e.stompAnim>0;let frame=0;if(reacting)frame=4+Math.floor((.42-e.stompAnim)/.21)%2;else if(e.phase==='shoot'){if(e.attackState==='crouch')frame=1;else if(e.attackState==='slide')frame=e.attackTimer<.16?3:2;}
+  const reacting=e.stompAnim>0;let frame=0;if(reacting)frame=4+Math.floor((.42-e.stompAnim)/.21)%2;else if(e.phase==='shoot'){if(e.attackState==='crouch')frame=1;else if(e.attackState==='slide')frame=2;else if(e.attackState==='recover'&&e.attackTimer>.42)frame=3;}
   const size=160,width=136;
   if(!drawSheetSprite(frostBossSprite,6,frame,x,y-size/2,width,size,e.v>=0?1:-1)){
    ctx.save();ctx.translate(x,y-size/2);ctx.fillStyle='#24394e';ctx.beginPath();ctx.ellipse(0,0,48,65,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,12,30,43,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e6a13e';ctx.beginPath();ctx.moveTo(12,-18);ctx.lineTo(48,-8);ctx.lineTo(12,0);ctx.fill();ctx.restore();

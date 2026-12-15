@@ -680,3 +680,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commits: `bad0cf2243e90b456790897386e94f4d1fcbe287` (initial scale/frame branch update) and `7dd5e94f271170a2d48d7f51504d6af7b129b8ab` (corrected explicit frame-count handling).
 - Outstanding: invisible platform heights/positions still do not match the painted ice blocks and remain the primary World 2 gameplay defect. Do not change the user's continuous flat snow terrain. Deployment must be verified from the latest Pages workflow run.
 - Reversibility: revert the two game commits to restore the previous penguin rendering. Other enemy types, movement controls, terrain, and worlds are not intentionally changed.
+
+
+## World 2 walking snowman sprite scale correction — 15 December 2026
+
+- User clarified that the penguins are already full size; the tiny characters are the walking snowmen. Do not change penguin scale based on that earlier misunderstanding.
+- Inspected the supplied `snowman walking.png`: it is a six-frame horizontal sprite sheet with substantial transparent space above the character in each frame. The prior renderer both inferred the wrong frame count from the sheet's overall aspect ratio and scaled the full transparent canvas into a small 58 × 62 box, leaving the visible snowman very small.
+- Updated the shared sprite drawing helper to support a vertical source crop. The walking snowman now uses six explicit frames, crops away the transparent top padding, animates at 9 frames per second, and renders at 76 × 84 game pixels. Its collision bounds were increased to match. The snowman thrower now also uses six explicit frames and a larger 76 × 76 render box; its projectile behaviour is unchanged. Penguin size/rendering is unchanged.
+- Bumped the game script and World 2 asset cache version to `20261215-w2fix4`.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser or phone playtest has been performed; actual on-screen size and animation still need confirmation after deployment.
+- Game commit: `fa75f1d111dea234f903ae73a59224ab483a0110`. Index cache-bust update and this history entry are being committed separately.
+- Outstanding: invisible platform heights/positions still do not match the painted ice blocks. Preserve the user's continuous flat snow floor; platform alignment is not fixed by this sprite change. Do not call World 2 ready until collider mapping, deployment, and a real playtest are complete.
+- Reversibility: revert the game and index commits to restore the previous snowman frame selection, transparent-canvas rendering, and sprite dimensions. Penguin rendering, enemy movement, snowball physics, terrain, and other worlds are otherwise unchanged.

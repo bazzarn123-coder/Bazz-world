@@ -839,3 +839,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No browser/device playtest performed; user confirmation still needed for visual animation and frame alignment.
 - Game commit: `5b3a494a19ce3a7c4ce3aaea28adb1464e1eacdc`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## Owl replacement crop and run-through finish trigger — 15 December 2026
+
+- Inspected the current repository `owl.png`: it is 784×166 pixels, consistent with six horizontal frames of about 130.7×166 each. The prior crop requested Y=210 and height=310, which clamped to a one-pixel strip at the bottom of the 166-pixel image; this explains the wing-tip slivers. Updated the six-frame renderer to use the full frame (source Y=0, height=166), with 105×134 destination dimensions preserving the frame aspect ratio. The owl continues to animate six frames and face/fly right-to-left.
+- Changed finish behavior: when BAZ's leading edge reaches/passes the finish post, the level completes immediately. BAZ is not snapped onto the flag, stopped, or required to touch/grab it; he continues running right as the transition begins. Existing boss-gate condition for the first-world boss stage is retained. Level unlock progress is saved at completion.
+- JavaScript syntax validation passed. No live browser/device playtest performed. Confirm visually that the resized owl sheet has six clean poses and the finish transition feels right.
+- Game commit: `60a5c3525615d107617ff892caffb842aa32e75f`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

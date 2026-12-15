@@ -629,3 +629,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - GitHub Pages deployment must be verified from the latest history commit's Actions run and successful `Deploy site` step before the update is described as live.
 - Outstanding: verify all four panoramas, collider alignment, enemy sprite framing/scaling, spawn spacing, snowball difficulty, and no regressions in other worlds. Not physically playtested.
 - Reversibility: revert the game commit to restore the desert world label, visible desert-style procedural platform art, old generic World 2 enemy generation, and prior camera framing. Revert the README commit to restore the prior world name. Uploaded image assets are retained.
+
+## World 2 cache refresh and snow-enemy visibility correction — 15 December 2026
+
+- User reported that World 2 still displayed the old terrain/platform artwork and original small enemies instead of the supplied ice panoramas and snow enemies.
+- Source inspection confirmed that the World 2 code already suppresses procedural platform drawing and creates snow enemy types, but the HTML loaded `game.js` without a version query and the replacement World 2 panoramas reused the same filenames as the previous desert images. Browsers could therefore continue serving cached JavaScript and cached background files. The snow enemy render branches also returned without a visible fallback if an uploaded sprite failed to load.
+- Updated `index.html` to version the game script URL. Updated World 2 panorama and snow-enemy image URLs with a shared version query so browsers request the current files rather than stale cached assets.
+- Updated `game.js` to draw original snowman, penguin, and owl fallback artwork if an uploaded sprite cannot be loaded. The uploaded sprites remain the preferred artwork when available. Enemy AI and controls are unchanged.
+- JavaScript syntax validation passed using `new Function(game.js)` before commit. No browser/device playtest has been performed. Exact invisible platform alignment with the painted ice cubes remains outstanding; this cache/render fix does not claim to solve that alignment.
+- Code and HTML commit SHAs: pending. GitHub Pages deployment: pending verification.
+- Reversibility: revert this game/index change to restore unversioned asset URLs and sprite-only rendering. No other world is intentionally changed.

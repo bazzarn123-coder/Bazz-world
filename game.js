@@ -357,7 +357,7 @@ function drawGem(g){
 }function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1){
  if(!img.complete||!img.naturalWidth)return false;
  const inferredCount=Math.max(1,Math.round(img.naturalWidth/img.naturalHeight));
- const count=frameCount===99?inferredCount:Math.max(1,Math.min(frameCount,Math.floor(img.naturalWidth/(img.naturalHeight/frameCount))));
+ const count=frameCount===99?inferredCount:Math.max(1,Math.min(frameCount,Math.floor(img.naturalWidth)));
  const fw=img.naturalWidth/count,fh=img.naturalHeight;
  ctx.save();ctx.translate(x,y);ctx.scale(flip,1);ctx.drawImage(img,(frame%count)*fw,0,fw,fh,-w/2,-h/2,w,h);ctx.restore();return true;
 }

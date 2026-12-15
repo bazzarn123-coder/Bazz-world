@@ -211,7 +211,7 @@ function buildLevel(index){
   // World 2 has a guaranteed, deliberate snow-enemy roster; never fall back to the old generic critters.
   if(info.world===1 ? segment%2===0 : (segment%enemyEvery===0||difficulty>=12&&segment%3===1)){
    const speed=58+ difficulty*3.1;
-   if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower'][(Math.floor(segment/2)+info.stage)%3];enemies.push({type:kind,x:x+width*.52,y:y-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:kind==='penguin'?-speed*.55:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
+   if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower'][(Math.floor(segment/2)+info.stage)%3];enemies.push({type:kind,x:x+width*.52,y:GROUND-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:kind==='penguin'?-speed*.55:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
   }
   decor.push({x:x+width*.18,y,kind:(segment+info.stage+info.world)%4});
   // Desert ruins get isolated pillars and short stepping-stones; meadow gets wider turf shelves.
@@ -384,7 +384,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='penguin'){
-  const drawn=drawSheetSprite(penguinSprite,6,Math.floor(elapsed*10+(e.phase||0)),x,y-102,90,210,e.v>=0?1:-1);
+  const drawn=drawSheetSprite(penguinSprite,6,Math.floor(elapsed*10+(e.phase||0)),x,y-112,108,224,e.v>=0?1:-1);
   if(!drawn){ctx.save();ctx.translate(x,y-25);ctx.fillStyle='#253c53';ctx.beginPath();ctx.ellipse(0,0,19,27,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f7fbff';ctx.beginPath();ctx.ellipse(0,5,12,19,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0a43e';ctx.beginPath();ctx.moveTo(4,-4);ctx.lineTo(19,1);ctx.lineTo(4,5);ctx.fill();ctx.fillRect(-12,24,11,5);ctx.fillRect(3,24,11,5);ctx.restore();}
   return;
  }

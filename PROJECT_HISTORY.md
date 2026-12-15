@@ -819,3 +819,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No live browser/device playtest has been performed; user confirmation is required for jump reachability, coin pickup height, and owl direction/activation.
 - Game commits: `c518300e97e6f332a21e5bb29e47e479af9ff117` (stepping stones, coins, four owls), `7e3170c2e9bd016997b65c2827484c1b58cdadea` (owl direction/speed and off-screen cleanup). Index cache-bust and history are follow-up commits.
 - Reversible by reverting those two game commits.
+
+
+## Correct Frostbound owl direction — 15 December 2026
+
+- User clarified that World 2 owls must fly from right to left, not left to right.
+- Reversed owl horizontal velocity to `-360`, mirrored the six-frame owl sprite, and changed despawn logic so owls leave at the left edge of the scene.
+- Four-owl count and viewport-triggered activation remain unchanged.
+- JavaScript syntax validation passed. No live gameplay test performed.
+- Game commit: `b0d68b30d231e46fc225a5fd8a027a6ab61091be`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

@@ -30,7 +30,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261215-w2penguins5';
+const WORLD2_ASSET_VERSION='20261215-w2snowmen1';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -228,14 +228,30 @@ function buildLevel(index){
  if(info.world===1){
   platforms=[[0,FROST_GROUND,len,90]];
   addFrostIcePlatforms(info.stage,len);
-  // Four owls wait off-screen and launch right-to-left when BAZ enters their scene.
-  for(let n=0;n<4;n++){const x=Math.round(len*(n+1)/5),y=205+(n%2)*48;enemies.push({type:'snowOwl',x,y,baseY:y,state:'waiting',vx:-360,phase:n*.8,diveOnPass:n%2===0,alive:true});}
-  // Four ground penguins per Frostbound stage. They keep walking left and
-  // leave behind the camera; they never reverse at patrol boundaries.
+  // Four walking snowmen patrol separate sections of the snow floor.
+  // Each turns around at its own pair of bounds instead of roaming the full stage.
+  for(let n=0;n<4;n++){
+   const x=Math.round(len*(n+1)/5),range=118;
+   enemies.push({type:'snowmanWalker',x,y:FROST_GROUND,min:Math.max(140,x-range),max:Math.min(len-140,x+range),v:n%2===0?48:-48,phase:n*.9,alive:true});
+  }
+  // Two snowball throwers stand on separate raised ice platforms in each stage.
+  // Choose existing main blocks (not the small stepping stones) and anchor
+  // their feet to the exact platform top/collision height.
+  const throwerPlatforms=frostPlatforms.filter(p=>!p.step&&p.x>500&&p.x<len-500).sort((a,b)=>a.x-b.x);
+  [0.28,0.72].forEach((fraction,n)=>{
+   if(!throwerPlatforms.length)return;
+   const targetX=len*fraction;
+   const platform=throwerPlatforms.reduce((best,p)=>Math.abs((p.x+p.w/2)-targetX)<Math.abs((best.x+best.w/2)-targetX)?p:best,throwerPlatforms[0]);
+   if(enemies.some(e=>e.type==='snowmanThrower'&&Math.abs(e.x-(platform.x+platform.w/2))<80))return;
+   enemies.push({type:'snowmanThrower',x:platform.x+platform.w/2,y:platform.y,throwCooldown:1.25+n*.8,phase:n*1.4,alive:true});
+  });
+  // Four penguins per Frostbound stage continue walking right-to-left.
   for(let n=0;n<4;n++){
    const x=Math.round(len*(n+1)/5+180);
    enemies.push({type:'penguin',x,y:FROST_GROUND,v:-86,phase:n*1.3,alive:true});
   }
+  // Four owls wait off-screen and launch right-to-left when BAZ enters their scene.
+  for(let n=0;n<4;n++){const x=Math.round(len*(n+1)/5),y=205+(n%2)*48;enemies.push({type:'snowOwl',x,y,baseY:y,state:'waiting',vx:-360,phase:n*.8,diveOnPass:n%2===0,alive:true});}
  }else{platforms.push([len-470,GROUND,470,90]);for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);}
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:92};
  if(info.world!==1){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
@@ -423,8 +439,8 @@ function drawEnemy(e){
  if(e.type==='snowmanWalker'||e.type==='snowmanThrower'){
   const img=e.type==='snowmanThrower'?snowmanThrowingSprite:snowmanWalkingSprite;
   const drawn=e.type==='snowmanThrower'
-    ?drawSheetSprite(img,6,Math.floor(elapsed*7+(e.phase||0)),x,y-112,96,112,player.x<e.x?-1:1)
-    :drawSheetSprite(img,6,Math.floor(elapsed*9+(e.phase||0)),x,y-112,96,112,e.v>=0?1:-1,132,170);
+    ?drawSheetSprite(img,6,Math.floor(elapsed*7+(e.phase||0)),x,y-56,96,112,player.x<e.x?-1:1)
+    :drawSheetSprite(img,6,Math.floor(elapsed*9+(e.phase||0)),x,y-56,96,112,e.v>=0?1:-1,132,170);
   if(!drawn){ctx.save();ctx.translate(x,y-29);ctx.fillStyle='#f8fdff';ctx.strokeStyle='#6b9eb4';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-17,15,0,Math.PI*2);ctx.arc(0,5,22,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#263b4b';ctx.beginPath();ctx.arc(-5,-20,2.5,0,Math.PI*2);ctx.arc(5,-20,2.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f39a39';ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(13,-11);ctx.lineTo(0,-8);ctx.fill();ctx.strokeStyle='#42677c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-17,2);ctx.lineTo(-28,-7);ctx.moveTo(17,2);ctx.lineTo(28,-7);ctx.stroke();ctx.restore();}
   return;
  }

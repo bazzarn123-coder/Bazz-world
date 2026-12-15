@@ -581,3 +581,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `23f8e2c97fe1fe9c3042bb3fb7925cce21efc5ca`.
 - GitHub Pages deployment must be verified before asking the user to test the live change.
 - Reversibility: revert the game commit to restore the previous elevated World 1-4 finish position. The adjustment is scoped to the finish-position branch for levels 1-1 through 1-4.
+
+
+## World 1-4 Wasp Queen arena boundary and persistence correction — 15 December 2026
+
+- User confirmed the Wasp Queen disappeared while still alive after BAZ retreated off-screen and returned; she had damaged BAZ but had not been defeated. User also reported that the Queen was pursuing BAZ outside the intended boss battle area.
+- Root cause: the Queen's rise position was bounded near her home position, but the committed dive used the unbounded telegraph target captured from BAZ's world position. If BAZ retreated far away, the Queen could dive out of the arena; the existing off-screen visibility gate then paused her at that displaced position, making her appear to have vanished when BAZ returned to the battle area.
+- Updated only the World 1-4 boss branch in `game.js`: clamp the telegraphed target and dive target to 135 game units either side of the Queen's home position, and enforce a 150-unit horizontal arena boundary during boss state updates. The existing off-screen pause remains, but the Queen can no longer follow BAZ across the level and should remain in/return within the encounter area when BAZ comes back.
+- JavaScript syntax validation passed using `new Function(game.js)`. Source inspection confirms the dive target is bounded and the Queen remains an alive enemy unless defeated by projectiles. No browser/gameplay/phone playtest has been performed.
+- Game commit: `8988586685ab57996e0f0339e8ec92c1043d62bf`.
+- Project history update and GitHub Pages deployment verification are pending. Do not describe this fix as live until the latest Actions run's deployment job succeeds.
+- Reversibility: revert the game commit to restore the prior unbounded dive target. The change is isolated to the World 1-4 `bossWasp` update branch; other enemies, levels, damage, boss health, and controls are unchanged.

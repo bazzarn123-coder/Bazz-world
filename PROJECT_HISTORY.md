@@ -726,3 +726,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `919d9df537c0e8d80a5759a9bc81491c66717027`. Index cache-bust update and this history entry are committed separately.
 - Outstanding: ground/collider alignment, BAZ vertical offset, snowman rendering, and visual verification of all enemy sprites remain open. Do not call World 2 ready until those are fixed, deployed, and playtested.
 - Reversibility: revert the game commit to restore the previous periodically oscillating owl placement and remove the four-owl-per-level perch/launch behaviour.
+
+
+## World 2 enemy grounding and full-body sprite correction — 15 December 2026
+
+- User reported penguins and walking snowmen floating, with only part of a penguin visible.
+- Found the cause of floating enemies: World 2 enemy instances inherited the procedural shelf height `y`, even though World 2 also has a continuous snow-floor collider. All World 2 snowman and penguin spawn Y positions now use the actual continuous floor baseline (`GROUND-3`), not the unrelated generated shelf height.
+- Found the walking snowman source crop ended at source row 218, cutting off the lower half of the 302-pixel-tall sheet. Corrected it to source rows 132–302 and increased its render box to 96 × 112. Throwing snowman render box increased to 96 × 104.
+- Increased penguin render box from 90 × 210 to 108 × 224 and anchored its bottom to the World 2 floor. Six-frame horizontal animation remains intact.
+- JavaScript syntax validation passed. No browser/device playtest performed; visual grounding and full-body display still require confirmation in the deployed build.
+- Game commit: `dac30d2dff08239b87c43c795d720d2a7877d0fa`. Index cache-bust update and this history entry are committed separately.
+- Outstanding: BAZ's own apparent vertical alignment and ice-block collider mapping remain unverified/unfixed. Do not call World 2 ready until deployment and live testing confirm all alignments.
+- Reversibility: revert this game commit to restore procedural-height enemy spawns, truncated walking-snowman crop, and previous snowman/penguin dimensions.

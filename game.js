@@ -354,12 +354,11 @@ function drawGem(g){
  ctx.strokeStyle='#fff2a1';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-1,7,0,Math.PI*2);ctx.stroke();
  ctx.fillStyle='#9b642a';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('B',0,0);
  ctx.restore();
-}function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1){
+}function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null){
  if(!img.complete||!img.naturalWidth)return false;
- const inferredCount=Math.max(1,Math.round(img.naturalWidth/img.naturalHeight));
- const count=frameCount===99?inferredCount:Math.max(1,Math.min(frameCount,Math.floor(img.naturalWidth)));
- const fw=img.naturalWidth/count,fh=img.naturalHeight;
- ctx.save();ctx.translate(x,y);ctx.scale(flip,1);ctx.drawImage(img,(frame%count)*fw,0,fw,fh,-w/2,-h/2,w,h);ctx.restore();return true;
+ const count=Math.max(1,Math.min(frameCount,Math.floor(img.naturalWidth)));
+ const fw=img.naturalWidth/count,sourceY=Math.max(0,Math.min(img.naturalHeight-1,cropY)),sourceH=cropH===null?img.naturalHeight-sourceY:Math.max(1,Math.min(cropH,img.naturalHeight-sourceY));
+ ctx.save();ctx.translate(x,y);ctx.scale(flip,1);ctx.drawImage(img,(frame%count)*fw,sourceY,fw,sourceH,-w/2,-h/2,w,h);ctx.restore();return true;
 }
 function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
@@ -390,7 +389,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='snowOwl'){
-  const drawn=drawSheetSprite(snowOwlSprite,99,Math.floor(elapsed*10+(e.phase||0)),x,y,66,58,Math.cos(elapsed+(e.phase||0))>=0?1:-1);
+  const drawn=drawSheetSprite(snowOwlSprite,6,Math.floor(elapsed*9+(e.phase||0)),x,y,104,100,Math.cos(elapsed+(e.phase||0))>=0?1:-1,88,166);
   if(!drawn){ctx.save();ctx.translate(x,y);ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,0,24,18,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(-10,-11,12,0,Math.PI*2);ctx.arc(10,-11,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263a50';ctx.beginPath();ctx.arc(-10,-11,3,0,Math.PI*2);ctx.arc(10,-11,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e9a33c';ctx.beginPath();ctx.moveTo(-3,-6);ctx.lineTo(3,-6);ctx.lineTo(0,1);ctx.fill();ctx.restore();}
   return;
  }

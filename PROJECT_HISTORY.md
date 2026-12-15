@@ -760,3 +760,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax check passed. No browser/device playtest yet; ice-top collider coordinates and owl tree-perch positions remain to be visually verified. The recording still shows the prior build's ice/collision alignment needs further validation; do not mark World 2 complete.
 - Game commit: `74661fb4aa1be15aaf56ed230137e7f37c846501`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## Frostbound BAZ-only ground alignment test — 15 December 2026
+
+- User explicitly requested pausing enemy work and making BAZ stand on the ground as the first isolated correction.
+- Temporarily disabled all World 2 enemy spawns (snowmen, penguins and owls) in all four Frostbound stages. Other worlds' enemy rosters are unchanged.
+- Reset the Frostbound continuous snow-floor collision baseline to the shared game ground coordinate Y=468 rather than the previous experimental 490. BAZ's existing player renderer anchors the bottom of its 76px sprite to the player collision-box bottom, so this isolates the floor coordinate without changing BAZ art, size, animation, movement or jump mechanics.
+- Ice-block platforms are left untouched for this test; no enemy or ice-platform alignment claims are made.
+- JavaScript syntax check passed. No live browser/device playtest has yet been performed.
+- Game commit: `bd51c95a4b58f31acd984dfef3e6b4941d9659be`; index cache-bust and history are separate commits.
+- Next validation is only whether BAZ's feet align with the painted snow floor on all four World 2 levels. Enemy work stays paused until that is confirmed.
+- Reversible by reverting the game commit; World 2 enemy spawning and the previous floor coordinate return.

@@ -603,3 +603,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `742a5f37c50a166c5114efbc08364b4ef787c072`; CSS commit: `038949614c44b009e08d5324faa0702c6597b462`.
 - GitHub Pages deployment verification is pending. Do not describe these changes as live until the latest Actions run's deployment job succeeds.
 - Reversibility: revert the game commit to restore firepower loss without a recovery drop; revert the CSS commit to restore the previous smaller heart-counter styling. No enemy AI, boss damage, movement, or level layouts were changed.
+
+
+## World 2-1 through 2-4 uploaded background integration — 15 December 2026
+
+- User uploaded four Sunscorch Sands background images to the repository for World 2 levels 2-1 through 2-4 and asked whether they could be used before creating enemies.
+- Confirmed the repository contains `w2.1.jpg`, `w2.2.jpg`, `w2.3.jpg`, and `w2.4.jpg` at the repository root. All four files are present and have non-zero file sizes.
+- Updated `game.js` to load those four assets and render the matching image only for level indices 4-7 (World 2-1 through 2-4). Each panorama is fitted to the game canvas height, tiled horizontally as the camera scrolls, and drawn with the same 30px vertical offset used by the existing World 1 panoramas. Until an image finishes loading, the existing generated desert background remains as fallback.
+- Suppressed procedural foreground scenery for level indices 4-7 so the uploaded desert scenes are not covered by duplicate generated cactus/prop scenery. Existing generated platforms, collision, gems, firepower pickups, enemy generation, world labels, and progression are unchanged; no new enemies were added. User plans to create enemies separately.
+- JavaScript syntax validation passed using `new Function(game.js)`. Repository presence and filenames were confirmed; image dimensions, visual fit/seams, and live rendering have not been visually tested in a browser or on a phone.
+- Game commit: `5871693dc37363bf4db4235e9ab395d2eb95828c`.
+- Project history update and GitHub Pages deployment verification are pending. Do not describe the new backgrounds as live until the latest Actions run's deployment job succeeds.
+- Reversibility: revert this game commit to restore the generated Sunscorch Sands backgrounds and procedural scenery for World 2-1 through 2-4. Uploaded image files are retained in the repository.

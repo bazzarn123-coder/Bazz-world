@@ -241,3 +241,10 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   .touch-controls .movement-buttons{gap:8px;}
   .touch-controls .movement-buttons .move-button{width:clamp(58px,11vh,72px);height:clamp(58px,11vh,72px);}
 }
+
+
+/* Make the three-heart life counter unmistakable in the top HUD, including phone fullscreen. */
+#lives{display:block;color:#ff6678;font-size:16px!important;font-weight:900;letter-spacing:.08em;line-height:1.1;white-space:nowrap;text-shadow:0 2px 0 #672b3c,0 0 8px #ff526655;}
+.hud-item:has(#lives){min-width:100px;}
+@media(max-width:700px){#lives{font-size:13px!important;letter-spacing:.04em;}}
+#game-shell.phone-fullscreen #lives{font-size:13px!important;letter-spacing:.04em;}

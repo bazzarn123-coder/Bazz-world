@@ -429,7 +429,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='snowOwl'){
-  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='waiting'?0:Math.floor(elapsed*9+(e.phase||0)),x,y,132,122,1,88,166);
+  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='waiting'?0:Math.floor(elapsed*9+(e.phase||0)),x,y,132,122,-1,88,166);
   if(!drawn){ctx.save();ctx.translate(x,y);ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,0,24,18,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(-10,-11,12,0,Math.PI*2);ctx.arc(10,-11,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263a50';ctx.beginPath();ctx.arc(-10,-11,3,0,Math.PI*2);ctx.arc(10,-11,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e9a33c';ctx.beginPath();ctx.moveTo(-3,-6);ctx.lineTo(3,-6);ctx.lineTo(0,1);ctx.fill();ctx.restore();}
   return;
  }
@@ -481,10 +481,10 @@ function update(dt){
   else if(e.type==='snowmanThrower'){e.throwCooldown-=dt;if(e.throwCooldown<=0){const dir=Math.sign(player.x+player.w/2-e.x)||1;snowballs.push({x:e.x+dir*24,y:e.y-42,vx:dir*225,vy:-135,life:3.2});e.throwCooldown=2.4;}}
   else if(e.type==='snowOwl'){
     if(e.state==='waiting'){
-     if(e.x>=camera-30&&e.x<=camera+VIEW_W+30){e.state='flying';e.flightClock=0;e.vx=360;}
+     if(e.x>=camera-30&&e.x<=camera+VIEW_W+30){e.state='flying';e.flightClock=0;e.vx=-360;}
     }else{
      e.flightClock+=dt;e.x+=e.vx*dt;e.y=e.baseY+Math.sin(e.flightClock*4+e.phase)*9;
-     if(e.x>camera+VIEW_W+155||e.x<camera-155)e.alive=false;
+     if(e.x<camera-155)e.alive=false;
     }
    }
   else if(e.type==='bossWasp'){

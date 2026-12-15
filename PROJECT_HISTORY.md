@@ -916,3 +916,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No browser/device playtest performed; verify the new visual scale and contact distance in World 1.
 - Game commit: `2e3e489d94a2de9abf2c8491e03b691cc73e5d6c`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## World 1 hedgehog collision tightened for raised ledges — 15 December 2026
+
+- User reported that BAZ was still taking damage while standing on a ledge approximately four pixels above a hedgehog. The visible sprite size was not requested to change in this pass; this is a collision-only adjustment.
+- Reduced the hedgehog damage hitbox half-width from 34 to 26 game pixels (68px to 52px total). Reduced its vertical span from 70px to 48px and raised its bottom edge 4px above the ground line (`top=GROUND-52`, `bottom=GROUND-4`). The visible 76×76 sprite, two-frame animation, patrol speed, enemy placement, and count remain unchanged.
+- JavaScript syntax validation passed. No browser/device playtest performed. User must verify that standing on the nearby raised ledge no longer causes damage, while genuine contact with the hedgehog's body still does.
+- Game commit: `eff3f81595296fbb7b666105f5cfed5e640b6278`; index cache-bust and history are follow-up commits.
+- Reversible by reverting the game commit.

@@ -925,3 +925,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed. No browser/device playtest performed. User must verify that standing on the nearby raised ledge no longer causes damage, while genuine contact with the hedgehog's body still does.
 - Game commit: `eff3f81595296fbb7b666105f5cfed5e640b6278`; index cache-bust and history are follow-up commits.
 - Reversible by reverting the game commit.
+
+
+## Frostbound penguins re-enabled — 15 December 2026
+
+- User confirmed the owl behaviour is now correct and requested that penguins be added next.
+- Re-enabled only the penguin enemy type in all four Frostbound Expanse stages (2-1 through 2-4): four penguins per stage, 16 total across World 2. They spawn on the continuous snow-floor baseline, use the existing six-frame penguin sprite renderer and collision handling, and walk continuously right-to-left at 86 world units/second until they pass behind the camera. They do not patrol or reverse direction.
+- Kept the four existing owls per stage and their current scene-triggered, right-to-left flight/swoop behaviour unchanged. Snowmen and snowball throwers remain disabled. Ice backgrounds, platforms, gems, BAZ's floor alignment, and all other worlds are unchanged.
+- Updated the World 2 asset cache key and index.html game-script query so browsers request the new build and penguin asset.
+- JavaScript syntax validation passed with new Function(game.js). Source checks confirmed the new penguin spawn branch is limited to info.world===1; no browser/device playtest has been performed yet.
+- Game commit: 172bd0b7dbe6f5b4922f190e3a3d04090dee766c. Index cache-bust commit: caf7d7da17985bc781d000565e1ad78b345d832a.
+- GitHub Pages deployment status: pending; verify the latest Actions run and its Deploy site job before calling the change live.
+- Reversible by reverting the game commit and the cache-bust commit. The owl setup and all non-Frostbound levels remain unchanged.

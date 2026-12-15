@@ -639,3 +639,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed using `new Function(game.js)` before commit. No browser/device playtest has been performed. Exact invisible platform alignment with the painted ice cubes remains outstanding; this cache/render fix does not claim to solve that alignment.
 - Code and HTML commit SHAs: pending. GitHub Pages deployment: pending verification.
 - Reversibility: revert this game/index change to restore unversioned asset URLs and sprite-only rendering. No other world is intentionally changed.
+
+
+## World 2 guaranteed snow roster and ice-only fallback — 15 December 2026
+
+- Follow-up source correction after the user reported that World 2 still showed legacy terrain and generic enemies.
+- World 2 now spawns a guaranteed snow enemy every second generated platform segment, cycling through the four supplied enemy types with stage variation. It no longer relies on the lower-frequency generic enemy chance for World 2; other worlds retain their existing spawn logic.
+- If an ice panorama has not loaded, World 2 now displays only an icy fallback sky rather than falling through to the old desert mountain/cactus background. Procedural platform artwork remains suppressed for all four World 2 stages.
+- Bumped the cache version on the game script, four ice panoramas, and four snow enemy images so clients request the newest assets.
+- JavaScript syntax validation passed using `new Function(game.js)`. Browser/device playtest and exact ice-cube collider alignment remain unverified.
+- Game commit: 9001017acaf5d3381e6f8adb5bf6527058b49bf4; HTML commit: cd482eefc657a73098a96845c7787f8bc30eb456. Deployment status pending GitHub Actions verification.
+- Reversibility: revert this change to restore the previous probabilistic World 2 enemy spawning and desert fallback behavior. Other worlds' enemy spawning is unchanged.

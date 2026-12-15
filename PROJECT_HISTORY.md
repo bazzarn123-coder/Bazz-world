@@ -714,3 +714,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `c1b8371faffd38360231c5e51009bb9a5de5bcfa`. Index cache-bust update and this history note are being committed separately.
 - Outstanding: World 2 ground/platform alignment and BAZ's apparent vertical offset are not addressed by this sprite-sheet change. Penguin movement behaviour remains as in the previous commit and still needs an in-game check. Do not mark World 2 ready until those issues are resolved and deployment/playtest are confirmed.
 - Reversibility: revert this game commit to restore the previous inferred sprite-frame count, ignored crop arguments, and small owl rendering.
+
+
+## World 2 perched owl behaviour — 15 December 2026
+
+- User requested approximately four owls per Frostbound level, perched in trees until BAZ approaches; each then flies continuously from right to left and leaves the level. Some, but not all, should dive toward BAZ.
+- Removed owls from the procedural repeating enemy-type cycle. Added exactly four owl entities to each World 2 level (levels 2-1 through 2-4), spaced across the level and initially stationary at a treeline perch height.
+- On BAZ approaching the owl's viewport, it launches left at a steady speed. Alternating owls perform a brief downward tracking dive toward BAZ's position at launch; the others maintain their flight height. Owls are removed after passing behind the camera.
+- Perched owls hold a single sprite frame; flying owls animate through the six horizontal frames. Render size increased slightly to 112 × 108 game pixels. The owl sprite crop remains the configured source region pending visual playtest.
+- JavaScript syntax validation passed. No browser/device playtest performed. The exact visual perch positions and dive timing need confirmation in the live level.
+- Game commit: `919d9df537c0e8d80a5759a9bc81491c66717027`. Index cache-bust update and this history entry are committed separately.
+- Outstanding: ground/collider alignment, BAZ vertical offset, snowman rendering, and visual verification of all enemy sprites remain open. Do not call World 2 ready until those are fixed, deployed, and playtested.
+- Reversibility: revert the game commit to restore the previous periodically oscillating owl placement and remove the four-owl-per-level perch/launch behaviour.

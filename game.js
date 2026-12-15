@@ -30,12 +30,16 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261215-w2fix4';
+const WORLD2_ASSET_VERSION='20261215-w2platformsprites1';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
 const snowOwlSprite=new Image();snowOwlSprite.src='owl.png?v='+WORLD2_ASSET_VERSION;
 const penguinSprite=new Image();penguinSprite.src='penguin.png?v='+WORLD2_ASSET_VERSION;
+const ice2PlatformSprite=new Image();ice2PlatformSprite.src='ice%202%20block.png?v='+WORLD2_ASSET_VERSION;
+const ice3PlatformSprite=new Image();ice3PlatformSprite.src='ice%203%20block.png?v='+WORLD2_ASSET_VERSION;
+const ice4PlatformSprite=new Image();ice4PlatformSprite.src='ice%204%20block.png?v='+WORLD2_ASSET_VERSION;
+let frostPlatforms=[];
 // W 1-1 uses the replacement panorama as scenery only. Its ground collision
 // is a fixed horizontal line; no image sampling or terrain-following is used.
 // Fit the panorama to the visible game height instead of magnifying it.
@@ -271,36 +275,34 @@ function buildLevel(index){
 }
 function addFrostIcePlatforms(stage,len){
  const layouts=[
-  [[245,286,204],[435,475,236],[475,515,204],[515,545,236],[1140,1215,236],[1595,1636,204],[1815,1895,236]],
-  [[164,198,236],[198,235,204],[235,268,236],[370,405,236],[405,440,204],[440,475,236],[855,890,236],[890,925,204],[925,960,236],[1080,1115,236],[1115,1150,204],[1790,1860,236]],
-  [[150,183,225],[183,215,225],[445,480,225],[480,515,180],[515,550,225],[900,935,180],[935,970,180],[1500,1535,225],[1535,1570,225]],
-  [[377,410,236],[410,445,204],[870,905,236],[905,940,170],[940,975,236],[1530,1565,236],[1565,1600,204],[1600,1635,236]]
+  [[435,204,3],[1140,236,2],[1815,236,2]],
+  [[164,204,3],[370,204,3],[850,204,3],[1060,204,3],[1790,204,2]],
+  [[150,177,3],[150,240,2],[445,177,4],[900,204,2],[1500,177,3],[1535,240,2]],
+  [[377,204,2],[870,170,3],[1530,204,3],[1775,204,2]]
  ];
- const scale=H/416,tileW=2496*scale;
- for(let tile=0;tile*tileW<len;tile++)for(const [left,right,top] of layouts[stage]||layouts[0]){
-  platforms.push([tile*tileW+left*scale,30+top*scale,(right-left)*scale,12]);
+ // Panorama layout coordinates were measured on its 2048 x 341 preview.
+ const previewScale=H/(416*2048/2496),blockH=42*previewScale;
+ const sprites={2:ice2PlatformSprite,3:ice3PlatformSprite,4:ice4PlatformSprite};
+ frostPlatforms=[];
+ for(let tile=0;tile*2496*H/416<len;tile++){
+  for(const [left,top,count] of layouts[stage]||layouts[0]){
+   const sprite=sprites[count],ratio=count===2?1028/504:count===3?742/250:844/220;
+   const x=tile*2496*H/416+left*previewScale,y=30+top*previewScale,w=blockH*ratio;
+   platforms.push([x+w*.025,y,w*.95,12]);
+   frostPlatforms.push({x,y,w,h:blockH,sprite});
+  }
  }
 }
 function drawPlatforms(){
  if(level>=4&&level<=7){
-  // Visible ice cubes share the exact x/y/width geometry used by the invisible colliders.
-  const iceScale=H/416,blockH=42*iceScale;
-  platforms.slice(1).forEach(([wx,wy,ww])=>{
-   const sx=wx-camera;
-   if(sx+ww< -24||sx>W+24)return;
-   const h=blockH;
-   ctx.save();
-   const grad=ctx.createLinearGradient(sx,wy,sx+ww,wy+h);
-   grad.addColorStop(0,'#c8f7ff');grad.addColorStop(.42,'#75d5e8');grad.addColorStop(1,'#269bbd');
-   rounded(sx,wy,ww,h,Math.min(7,ww*.12),grad);
-   ctx.strokeStyle='#e8fcff';ctx.lineWidth=2.5;ctx.stroke();
-   // The top edge is flush with the invisible collision surface.
-   rounded(sx+2,wy+1,ww-4,Math.max(7,7*iceScale/2.1),3,'#d9fbff');
-   ctx.fillStyle='#a4eaf5';ctx.fillRect(sx+5,wy+11,Math.max(4,ww*.18),h-17);
-   ctx.fillStyle='#eaffff';ctx.globalAlpha=.8;
-   ctx.beginPath();ctx.moveTo(sx+ww*.22,wy+14);ctx.lineTo(sx+ww*.42,wy+14);ctx.lineTo(sx+ww*.22,wy+h*.55);ctx.closePath();ctx.fill();
-   ctx.globalAlpha=.55;ctx.fillStyle='#197f9f';ctx.fillRect(sx+ww*.72,wy+h*.58,Math.max(2,ww*.12),h*.28);
-   ctx.restore();
+  frostPlatforms.forEach(p=>{
+   const sx=p.x-camera;
+   if(sx+p.w< -24||sx>W+24)return;
+   if(p.sprite.complete&&p.sprite.naturalWidth){
+    // Transparent headroom in each supplied sprite is ~12%; the visible
+    // ice top aligns with the invisible collision strip at p.y.
+    ctx.drawImage(p.sprite,sx,p.y-p.h*.12,p.w,p.h);
+   }
   });
   return;
  }

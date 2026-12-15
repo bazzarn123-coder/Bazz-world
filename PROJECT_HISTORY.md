@@ -1,8 +1,12 @@
 # BAZWORLD — Project Conversation History
 
-_Last updated: 14 December 2026 — World 1-4 Wasp Queen screen-visibility gating_
+_Last updated: 15 December 2026 — mandatory full-history read before every development task_
 
 This file is the persistent handover for future development chats. Read it at the start of a new chat before making changes.
+
+## Mandatory rule for every development task
+
+**Before starting any task, resuming interrupted work, or making any repository change, fetch and read the entire current `PROJECT_HISTORY.md` from beginning to end. Do this every time—not only at the start of a new chat, and not by relying on a previous summary, remembered context, or the most recent entry.** Then inspect the current relevant source files and assets in the repository before editing. Follow the documented constraints, preserve unrelated working features, and record completed changes, validation, deployment status, and outstanding work in this history. Never claim a change is deployed or tested unless the current workflow or actual test confirms it.
 
 ## Project identity
 

@@ -5,7 +5,7 @@ ctx.imageSmoothingEnabled=false;
 const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');
 const startScreen=document.querySelector('#start-screen'),winScreen=document.querySelector('#win-screen'),gameOver=document.querySelector('#game-over'),mapScreen=document.querySelector('#map-screen');
 // Slightly tighter framing keeps BAZ and nearby hazards readable on phones.
-const W=960,H=540,GROUND=468,FROST_GROUND=510,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/ZOOM,VIEW_H=H/ZOOM;
+const W=960,H=540,GROUND=468,FROST_GROUND=490,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/ZOOM,VIEW_H=H/ZOOM;
  const floorY=()=>level>=4&&level<=7?FROST_GROUND:GROUND;
 const worlds=[
 {name:'Lost Meadows',short:'MEADOW',sky:['#71c9ed','#b5e8d8','#e3f4c4'],far:'#82c9a8',ground:'#4d9c5c',soil:'#a96d43',accent:'#ffcf5a'},
@@ -392,13 +392,13 @@ function drawEnemy(e){
  if(e.type==='snowmanWalker'||e.type==='snowmanThrower'){
   const img=e.type==='snowmanThrower'?snowmanThrowingSprite:snowmanWalkingSprite;
   const drawn=e.type==='snowmanThrower'
-    ?drawSheetSprite(img,6,Math.floor(elapsed*7+(e.phase||0)),x,y-56,96,112,player.x<e.x?-1:1)
-    :drawSheetSprite(img,6,Math.floor(elapsed*9+(e.phase||0)),x,y-56,96,112,e.v>=0?1:-1,132,170);
+    ?drawSheetSprite(img,6,Math.floor(elapsed*7+(e.phase||0)),x,y-112,96,112,player.x<e.x?-1:1)
+    :drawSheetSprite(img,6,Math.floor(elapsed*9+(e.phase||0)),x,y-112,96,112,e.v>=0?1:-1,132,170);
   if(!drawn){ctx.save();ctx.translate(x,y-29);ctx.fillStyle='#f8fdff';ctx.strokeStyle='#6b9eb4';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-17,15,0,Math.PI*2);ctx.arc(0,5,22,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#263b4b';ctx.beginPath();ctx.arc(-5,-20,2.5,0,Math.PI*2);ctx.arc(5,-20,2.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f39a39';ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(13,-11);ctx.lineTo(0,-8);ctx.fill();ctx.strokeStyle='#42677c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-17,2);ctx.lineTo(-28,-7);ctx.moveTo(17,2);ctx.lineTo(28,-7);ctx.stroke();ctx.restore();}
   return;
  }
  if(e.type==='penguin'){
-  const drawn=drawSheetSprite(penguinSprite,6,Math.floor(elapsed*10+(e.phase||0)),x,y-90,104,180,e.v>=0?1:-1,90,212);
+  const drawn=drawSheetSprite(penguinSprite,6,Math.floor(elapsed*10+(e.phase||0)),x,y-180,104,180,e.v>=0?1:-1,90,212);
   if(!drawn){ctx.save();ctx.translate(x,y-25);ctx.fillStyle='#253c53';ctx.beginPath();ctx.ellipse(0,0,19,27,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f7fbff';ctx.beginPath();ctx.ellipse(0,5,12,19,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0a43e';ctx.beginPath();ctx.moveTo(4,-4);ctx.lineTo(19,1);ctx.lineTo(4,5);ctx.fill();ctx.fillRect(-12,24,11,5);ctx.fillRect(3,24,11,5);ctx.restore();}
   return;
  }

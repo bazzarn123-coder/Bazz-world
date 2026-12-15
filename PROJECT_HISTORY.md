@@ -592,3 +592,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `8988586685ab57996e0f0339e8ec92c1043d62bf`.
 - Project history update and GitHub Pages deployment verification are pending. Do not describe this fix as live until the latest Actions run's deployment job succeeds.
 - Reversibility: revert the game commit to restore the prior unbounded dive target. The change is isolated to the World 1-4 `bossWasp` update branch; other enemies, levels, damage, boss health, and controls are unchanged.
+
+
+## Recoverable firepower drops and visible heart HUD — 15 December 2026
+
+- User reported that losing firepower to a Wasp Queen hit left no clear way to regain it, and that the three-heart display was not visible at the top of the screen.
+- Updated `game.js`: when BAZ is hit while powered and survives the hit, the lost firepower now drops as a glowing pickup near his knockback position on the ground. Collecting it restores firing. This also works if the original level pickups have already been collected; it does not grant firepower automatically. Existing lives decrement, invulnerability, restart reset, and zero-hearts game-over behavior remain intact.
+- Updated `style.css`: strengthened the top HUD heart counter with larger, red, high-contrast, non-wrapping hearts and a wider HEARTS item; added phone/fullscreen sizing so the three heart slots remain readable.
+- JavaScript syntax validation passed using `new Function(game.js)`. Source inspection confirms a dropped pickup is created only when firepower is lost and BAZ survives the hit; lives are still decremented on every accepted hit and the HUD continues to show filled hearts plus hollow lost-heart slots. No browser/gameplay/phone playtest has been performed.
+- Game commit: `742a5f37c50a166c5114efbc08364b4ef787c072`; CSS commit: `038949614c44b009e08d5324faa0702c6597b462`.
+- GitHub Pages deployment verification is pending. Do not describe these changes as live until the latest Actions run's deployment job succeeds.
+- Reversibility: revert the game commit to restore firepower loss without a recovery drop; revert the CSS commit to restore the previous smaller heart-counter styling. No enemy AI, boss damage, movement, or level layouts were changed.

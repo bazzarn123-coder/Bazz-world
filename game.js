@@ -455,8 +455,8 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:e.type==='snowOwl'?32:29;
-  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-28:e.y-62;
+  const halfW=e.type==='bossWasp'?54:e.type==='wasp'?18:e.type==='hedgehog'?24:e.type==='snowOwl'?32:e.type==='penguin'?37:29;
+  const top=e.type==='bossWasp'?e.y-45:e.type==='wasp'?e.y-17:e.type==='hedgehog'?GROUND-43:e.type==='snowOwl'?e.y-28:e.type==='penguin'?e.y-91:e.y-62;
   const bottom=e.type==='bossWasp'?e.y+43:e.type==='wasp'?e.y+17:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+25:e.y+2;
   let hit;
   if(e.type==='bossWasp'){

@@ -61,6 +61,7 @@ function placeFirepowerPickups(index,len){
   }
   return;
  }
+ if(index>=4&&index<=7){powerups.push({x:Math.min(900,len-300),y:FROST_GROUND-72,taken:false},{x:Math.min(2300,len-180),y:FROST_GROUND-72,taken:false});return;}
  const candidates=platforms.filter(p=>p[0]>450&&p[2]>=125&&p[0]+p[2]<len-400);
  for(let n=0;n<2;n++){const pool=candidates.filter(p=>!powerups.some(q=>q.platformX===p[0]));const p=pool[Math.floor(Math.random()*pool.length)]||platforms[platforms.length-1];const x=p[0]+Math.min(p[2]-26,Math.max(26,p[2]*(.25+Math.random()*.5)));powerups.push({x,y:p[1]-30,taken:false,platformX:p[0]});}
 }
@@ -275,7 +276,7 @@ function addFrostIcePlatforms(stage,len){
   [[150,183,225],[183,215,225],[445,480,225],[480,515,180],[515,550,225],[900,935,180],[935,970,180],[1500,1535,225],[1535,1570,225]],
   [[377,410,236],[410,445,204],[870,905,236],[905,940,170],[940,975,236],[1530,1565,236],[1565,1600,204],[1600,1635,236]]
  ];
- const scale=H/256,tileW=2048*scale;
+ const scale=H/416,tileW=2496*scale;
  for(let tile=0;tile*tileW<len;tile++)for(const [left,right,top] of layouts[stage]||layouts[0]){
   platforms.push([tile*tileW+left*scale,30+top*scale,(right-left)*scale,12]);
  }
@@ -283,7 +284,7 @@ function addFrostIcePlatforms(stage,len){
 function drawPlatforms(){
  if(level>=4&&level<=7){
   // Visible ice cubes share the exact x/y/width geometry used by the invisible colliders.
-  const iceScale=H/256,blockH=36*iceScale;
+  const iceScale=H/416,blockH=42*iceScale;
   platforms.slice(1).forEach(([wx,wy,ww])=>{
    const sx=wx-camera;
    if(sx+ww< -24||sx>W+24)return;

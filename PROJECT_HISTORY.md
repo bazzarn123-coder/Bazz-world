@@ -937,3 +937,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: 172bd0b7dbe6f5b4922f190e3a3d04090dee766c. Index cache-bust commit: caf7d7da17985bc781d000565e1ad78b345d832a.
 - GitHub Pages deployment status: pending; verify the latest Actions run and its Deploy site job before calling the change live.
 - Reversible by reverting the game commit and the cache-bust commit. The owl setup and all non-Frostbound levels remain unchanged.
+
+
+## Frostbound penguin size and ground alignment — 15 December 2026
+
+- User requested that the penguin be smaller and stand at the same ground height as BAZ.
+- Updated only the penguin draw dimensions and vertical anchor in `game.js`: changed its render box from 104×180 to 68×160 game pixels, making it substantially narrower and smaller while preserving a taller silhouette. Corrected the draw centre so the bottom of the sprite now aligns with the penguin's ground anchor (`FROST_GROUND-3`) instead of floating above it.
+- Reduced the penguin collision half-width from 45 to 29 and adjusted its collision top to match the new 160px sprite height. Penguin count, movement speed/direction, six-frame animation, source crop, owl setup, snow floor, and all other enemy/world behaviour remain unchanged.
+- Bumped the World 2 asset/script cache version to `20261215-w2penguins2` and updated the script query in `index.html`.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser/device visual playtest has been performed; confirm the smaller silhouette and foot-to-ground alignment in the live game after deployment.
+- Game commit: `ccd9a716574477a7e8313489c30590d44764a247`; index cache-bust commit: `eb48e3d36b0ac2fcdc7a1dfbe8d5214bc64fffaf`.
+- GitHub Pages deployment status: pending verification for the history commit. Do not describe this update as live until the latest Actions run's Deploy site step succeeds.
+- Reversible by reverting the game and index commits. The owl code and all non-penguin behaviour are unchanged.

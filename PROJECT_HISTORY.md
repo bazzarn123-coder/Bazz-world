@@ -783,3 +783,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `f2cd1d21f60cce5088e800b8bfdc4277eef08b15`; index cache-bust and history are follow-up commits.
 - Outstanding: verify all four stages; adjust any per-level block coordinates or widths if the visible cubes do not sit exactly over the panorama's ice formations. Enemy work remains paused.
 - Reversible by reverting the game commit; this restores invisible-only Frostbound platforms.
+
+
+## Corrected Frostbound platform coordinate scale and pickup height — 15 December 2026
+
+- User reported no visible or collision platforms and firepower pickups buried in snow. Root cause found: the supplied panorama asset is 2496 × 416 pixels, but platform geometry had been scaled as if it were 2048 × 256. This made platform X positions, tile repeat width and Y positions inconsistent with the actual background render scale.
+- Corrected the platform layout scale to `H/416` and panorama tile width to `2496*scale`, matching `drawBackground()` which uses the image's actual natural dimensions and height-fit scale. Visible ice blocks continue to be drawn from the same collision-platform coordinates, so their top edges and collision surfaces coincide.
+- Increased visible ice block height from 36 to 42 source pixels at the corrected scale.
+- World 2 firepower pickups now have two fixed, clearly raised positions at Y=`FROST_GROUND-72` rather than being selected from the full-width snow-floor collider and rendered partly inside the painted snow.
+- World 2 enemies remain disabled. BAZ ground baseline remains unchanged.
+- JavaScript syntax validation passed. No live browser/device test has yet been performed; user confirmation is still required for platform overlap and jumpability on all four stages.
+- Game commit: `74ff51eec514721c3b393722add33d71791b964a`; index cache-bust and history are separate commits.
+- Reversible by reverting the game commit.

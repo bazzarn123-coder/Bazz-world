@@ -5,7 +5,7 @@ ctx.imageSmoothingEnabled=false;
 const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');
 const startScreen=document.querySelector('#start-screen'),winScreen=document.querySelector('#win-screen'),gameOver=document.querySelector('#game-over'),mapScreen=document.querySelector('#map-screen');
 // Slightly tighter framing keeps BAZ and nearby hazards readable on phones.
-const W=960,H=540,GROUND=468,FROST_GROUND=490,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/ZOOM,VIEW_H=H/ZOOM;
+const W=960,H=540,GROUND=468,FROST_GROUND=468,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/ZOOM,VIEW_H=H/ZOOM;
  const floorY=()=>level>=4&&level<=7?FROST_GROUND:GROUND;
 const worlds=[
 {name:'Lost Meadows',short:'MEADOW',sky:['#71c9ed','#b5e8d8','#e3f4c4'],far:'#82c9a8',ground:'#4d9c5c',soil:'#a96d43',accent:'#ffcf5a'},
@@ -210,7 +210,7 @@ function buildLevel(index){
   gems.push({x:x+width*.28,y:y-48,taken:false},{x:x+width*.72,y:y-48,taken:false});
   const enemyEvery=Math.max(1,Math.round(4-p.enemy*2-difficulty*.035));
   // World 2 has a guaranteed, deliberate snow-enemy roster; never fall back to the old generic critters.
-  if(info.world===1 ? segment%2===0 : (segment%enemyEvery===0||difficulty>=12&&segment%3===1)){
+  if(info.world!==1&&(segment%enemyEvery===0||difficulty>=12&&segment%3===1)){
    const speed=58+ difficulty*3.1;
    if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower'][(Math.floor(segment/2)+info.stage)%3];enemies.push({type:kind,x:x+width*.52,y:(info.world===1?FROST_GROUND:GROUND)-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:kind==='penguin'?-speed*.55:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
   }
@@ -223,7 +223,7 @@ function buildLevel(index){
  if(info.world===1){
   platforms=[[0,FROST_GROUND,len,90]];
   addFrostIcePlatforms(info.stage,len);
-  for(let i=0;i<4;i++){const ox=Math.round(len*(.20+i*.20));enemies.push({type:'snowOwl',x:ox,y:252,baseY:252,phase:i*.8,alive:true,state:'perched',dive:i%2===1,diveClock:0,flightClock:0});}
+  // World 2 enemy roster temporarily disabled while BAZ ground alignment is isolated.
  }else{platforms.push([len-470,GROUND,470,90]);for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);}
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:92};
  for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});

@@ -5,7 +5,8 @@ ctx.imageSmoothingEnabled=false;
 const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');
 const startScreen=document.querySelector('#start-screen'),winScreen=document.querySelector('#win-screen'),gameOver=document.querySelector('#game-over'),mapScreen=document.querySelector('#map-screen');
 // Slightly tighter framing keeps BAZ and nearby hazards readable on phones.
-const W=960,H=540,GROUND=468,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/ZOOM,VIEW_H=H/ZOOM;
+const W=960,H=540,GROUND=468,FROST_GROUND=510,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/ZOOM,VIEW_H=H/ZOOM;
+ const floorY=()=>level>=4&&level<=7?FROST_GROUND:GROUND;
 const worlds=[
 {name:'Lost Meadows',short:'MEADOW',sky:['#71c9ed','#b5e8d8','#e3f4c4'],far:'#82c9a8',ground:'#4d9c5c',soil:'#a96d43',accent:'#ffcf5a'},
 {name:'Frostbound Expanse',short:'ICE',sky:['#a7def2','#d9f2fb','#f5fcff'],far:'#a8cfdf',ground:'#b8e5f1',soil:'#62899d',accent:'#e9fbff'},
@@ -184,7 +185,7 @@ function buildLevel(index){
   {gap:92,width:195,base:365,amp:76,ledge:0.78,enemy:0.66}
  ];
  const p=profiles[info.world],gapExtra=Math.min(42,difficulty*1.35),widthLoss=Math.min(105,difficulty*3.1);
- let x=560,segment=0,previousY=GROUND;
+ let x=560,segment=0,previousY=info.world===1?FROST_GROUND:GROUND;
  while(x<len-560){
   const wave=Math.sin((segment+info.stage*.7)*1.17);
   const gap=p.gap+gapExtra+((segment*17+info.stage*11)%25);
@@ -193,39 +194,40 @@ function buildLevel(index){
   y=Math.max(330,Math.min(445,y));
   // Meadows use rolling, forgiving ground; the desert switches to broken ruin terraces.
   if(info.world===0)y=Math.max(390,Math.min(445,y));
-  if(info.world===1)y=Math.max(350,Math.min(432, y+(segment%3===1?-22:segment%3===2?15:0)));
+  if(info.world===1)y=FROST_GROUND;
   // Later stages introduce more abrupt but still jumpable height changes.
   const maxStep= difficulty<4?42: difficulty<12?62:78;
   y=Math.max(previousY-maxStep,Math.min(previousY+maxStep,y));
   x+=gap;
-  platforms.push([x,y,width,GROUND-y+90]);
+  if(info.world!==1)platforms.push([x,y,width,GROUND-y+90]);
   const ledgeChance=p.ledge+difficulty*.006;
-  if(((segment+info.world)%4)/4<ledgeChance){
+  if(info.world!==1&&((segment+info.world)%4)/4<ledgeChance){
    const lift=info.world===1?112:88;
    platforms.push([x+Math.max(18,width*.18),Math.max(285,y-lift-(info.stage*5)),Math.max(76,Math.min(112,width*.48)),18]);
   }
-  if(difficulty>=5&&segment%3===1)platforms.push([x+width*.58,Math.max(292,y-72-difficulty*.45),Math.max(78,Math.min(108,width*.38)),18]);
+  if(info.world!==1&&difficulty>=5&&segment%3===1)platforms.push([x+width*.58,Math.max(292,y-72-difficulty*.45),Math.max(78,Math.min(108,width*.38)),18]);
   if(difficulty>=13&&segment%4===2)platforms.push([x+width*.34,Math.max(275,y-132),84,16]);
   gems.push({x:x+width*.28,y:y-48,taken:false},{x:x+width*.72,y:y-48,taken:false});
   const enemyEvery=Math.max(1,Math.round(4-p.enemy*2-difficulty*.035));
   // World 2 has a guaranteed, deliberate snow-enemy roster; never fall back to the old generic critters.
   if(info.world===1 ? segment%2===0 : (segment%enemyEvery===0||difficulty>=12&&segment%3===1)){
    const speed=58+ difficulty*3.1;
-   if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower'][(Math.floor(segment/2)+info.stage)%3];enemies.push({type:kind,x:x+width*.52,y:GROUND-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:kind==='penguin'?-speed*.55:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
+   if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower'][(Math.floor(segment/2)+info.stage)%3];enemies.push({type:kind,x:x+width*.52,y:(info.world===1?FROST_GROUND:GROUND)-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:kind==='penguin'?-speed*.55:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
   }
   decor.push({x:x+width*.18,y,kind:(segment+info.stage+info.world)%4});
   // Desert ruins get isolated pillars and short stepping-stones; meadow gets wider turf shelves.
-  if(info.world===1&&segment%2===0)platforms.push([x+width*.38,Math.max(300,y-154),Math.min(92,width*.34),16]);
+  // World 2 stepping surfaces are generated from the panorama's visible ice blocks.
   if(info.world===0&&segment%3===2)platforms.push([x+width*.42,Math.max(340,y-76),Math.min(105,width*.42),18]);
   previousY=y;x+=width;segment++;
  }
- // World 2's painted snow floor is continuous: keep one full-length invisible ground collider beneath every generated shelf and apparent snow gap.
- if(info.world===1)platforms.push([0,GROUND,len,90]);
- platforms.push([len-470,GROUND,470,90]);
- for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);
- goal={x:len-105,y:92};
+ if(info.world===1){
+  platforms=[[0,FROST_GROUND,len,90]];
+  addFrostIcePlatforms(info.stage,len);
+  for(let i=0;i<4;i++){const ox=Math.round(len*(.20+i*.20));enemies.push({type:'snowOwl',x:ox,y:252,baseY:252,phase:i*.8,alive:true,state:'perched',dive:i%2===1,diveClock:0,flightClock:0});}
+ }else{platforms.push([len-470,GROUND,470,90]);for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);}
+ goal={x:len-105,y:info.world===1?FROST_GROUND-142:92};
  for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});
- gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});
+ gems.push({x:len-700,y:(info.world===1?FROST_GROUND:GROUND)-120,taken:false},{x:len-490,y:(info.world===1?FROST_GROUND:GROUND)-90,taken:false});
  decor.push({x:len-300,y:GROUND,kind:3});
  camera=0;cameraY=0;score=0;bullets.length=0;
  scoreEl.textContent='0 / '+gems.length;
@@ -265,6 +267,18 @@ function buildLevel(index){
  else if(theme===6){for(let i=0;i<8;i++){let x=i*180-camera*.18,peak=205+(i%2)*55;ctx.fillStyle='#704657';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+90,peak);ctx.lineTo(x+180,GROUND);ctx.fill();ctx.fillStyle='#ffbd70';ctx.beginPath();ctx.moveTo(x+90,peak);ctx.lineTo(x+78,peak+43);ctx.lineTo(x+105,peak+35);ctx.closePath();ctx.fill()}}
  else{for(let i=0;i<8;i++){let x=i*210-camera*.18;ctx.fillStyle='#242f53';ctx.fillRect(x+20,260,150,210);ctx.fillStyle='#475475';ctx.fillRect(x+40,220,110,250);ctx.fillStyle='#202a49';ctx.fillRect(x+65,285,60,185);ctx.fillStyle='#ff777c';ctx.fillRect(x+88,320,18,70)}}
  if(theme!==1){for(let i=0;i<7;i++){let x=((i*230-camera*.13)%(W+300)+W+300)%(W+300)-100;ctx.fillStyle=theme===4?'#8be9dc':'#ffffffaa';ctx.beginPath();ctx.ellipse(x,65+(i*43)%120,38,13,0,0,Math.PI*2);ctx.fill()}}
+}
+function addFrostIcePlatforms(stage,len){
+ const layouts=[
+  [[245,286,204],[435,475,236],[475,515,204],[515,545,236],[1140,1215,236],[1595,1636,204],[1815,1895,236]],
+  [[164,198,236],[198,235,204],[235,268,236],[370,405,236],[405,440,204],[440,475,236],[855,890,236],[890,925,204],[925,960,236],[1080,1115,236],[1115,1150,204],[1790,1860,236]],
+  [[150,183,225],[183,215,225],[445,480,225],[480,515,180],[515,550,225],[900,935,180],[935,970,180],[1500,1535,225],[1535,1570,225]],
+  [[377,410,236],[410,445,204],[870,905,236],[905,940,170],[940,975,236],[1530,1565,236],[1565,1600,204],[1600,1635,236]]
+ ];
+ const scale=H/256,tileW=2048*scale;
+ for(let tile=0;tile*tileW<len;tile++)for(const [left,right,top] of layouts[stage]||layouts[0]){
+  platforms.push([tile*tileW+left*scale,30+top*scale,(right-left)*scale,12]);
+ }
 }
 function drawPlatforms(){
  if(level>=4&&level<=7)return; // The World 2 panoramas already contain visible ice blocks; retain invisible collision surfaces.
@@ -378,13 +392,13 @@ function drawEnemy(e){
  if(e.type==='snowmanWalker'||e.type==='snowmanThrower'){
   const img=e.type==='snowmanThrower'?snowmanThrowingSprite:snowmanWalkingSprite;
   const drawn=e.type==='snowmanThrower'
-    ?drawSheetSprite(img,6,Math.floor(elapsed*7+(e.phase||0)),x,y-38,76,76,player.x<e.x?-1:1)
-    :drawSheetSprite(img,6,Math.floor(elapsed*9+(e.phase||0)),x,y-42,76,84,e.v>=0?1:-1,98,120);
+    ?drawSheetSprite(img,6,Math.floor(elapsed*7+(e.phase||0)),x,y-56,96,112,player.x<e.x?-1:1)
+    :drawSheetSprite(img,6,Math.floor(elapsed*9+(e.phase||0)),x,y-56,96,112,e.v>=0?1:-1,132,170);
   if(!drawn){ctx.save();ctx.translate(x,y-29);ctx.fillStyle='#f8fdff';ctx.strokeStyle='#6b9eb4';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-17,15,0,Math.PI*2);ctx.arc(0,5,22,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#263b4b';ctx.beginPath();ctx.arc(-5,-20,2.5,0,Math.PI*2);ctx.arc(5,-20,2.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f39a39';ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(13,-11);ctx.lineTo(0,-8);ctx.fill();ctx.strokeStyle='#42677c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-17,2);ctx.lineTo(-28,-7);ctx.moveTo(17,2);ctx.lineTo(28,-7);ctx.stroke();ctx.restore();}
   return;
  }
  if(e.type==='penguin'){
-  const drawn=drawSheetSprite(penguinSprite,6,Math.floor(elapsed*10+(e.phase||0)),x,y-112,108,224,e.v>=0?1:-1);
+  const drawn=drawSheetSprite(penguinSprite,6,Math.floor(elapsed*10+(e.phase||0)),x,y-90,104,180,e.v>=0?1:-1,90,212);
   if(!drawn){ctx.save();ctx.translate(x,y-25);ctx.fillStyle='#253c53';ctx.beginPath();ctx.ellipse(0,0,19,27,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f7fbff';ctx.beginPath();ctx.ellipse(0,5,12,19,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f0a43e';ctx.beginPath();ctx.moveTo(4,-4);ctx.lineTo(19,1);ctx.lineTo(4,5);ctx.fill();ctx.fillRect(-12,24,11,5);ctx.fillRect(3,24,11,5);ctx.restore();}
   return;
  }
@@ -410,10 +424,10 @@ function drawEnemy(e){
  else{ctx.fillStyle='#9ba7c7';ctx.beginPath();ctx.arc(0,-8,18,Math.PI,0);ctx.lineTo(18,5);ctx.quadraticCurveTo(0,17,-18,5);ctx.closePath();ctx.fill();rect(-9,-11,5,7,'#ff777c');rect(5,-11,5,7,'#ff777c')}
  ctx.restore();
 }function drawPlayer(){const x=player.x-camera,y=player.y;if(bazSprite.complete&&bazSprite.naturalWidth>=6){const fw=bazSprite.naturalWidth/6,fh=bazSprite.naturalHeight;const moving=Math.abs(player.vx)>8;const frame=player.onGround?(moving?1+Math.floor(elapsed*10)%5:0):1;const size=76;ctx.save();ctx.translate(x+player.w/2,y+player.h-size+player.h/2+16);ctx.scale(player.face,1);ctx.drawImage(bazSprite,frame*fw,0,fw,fh,-size/2,-size/2,size,size);ctx.restore();return;}const step=Math.sin(player.anim*12)*3;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');rounded(-13,-25,26,23,7,'#f6c99a');rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');ctx.restore();}
-function drawGoal(){const x=goal.x-camera;rect(x,goal.y,9,GROUND-goal.y,'#e8e4d5');rect(x+2,goal.y,3,GROUND-goal.y,'#fff');
+function drawGoal(){const base=floorY(),x=goal.x-camera;rect(x,goal.y,9,base-goal.y,'#e8e4d5');rect(x+2,goal.y,3,base-goal.y,'#fff');
  // Every level ends with the same clear black-and-white chequered finish flag.
  const cell=11,cols=6,rows=4;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)rect(x+9+c*cell,goal.y+7+r*cell,cell,cell,(r+c)%2?'#fff':'#171923');
- rect(x-17,GROUND-5,43,7,world.soil);rect(x-14,GROUND-2,37,4,'#c18a55');
+ rect(x-17,base-5,43,7,world.soil);rect(x-14,base-2,37,4,'#c18a55');
 }
 function drawTinyWasps(){
  tinyWasps.forEach((w)=>{const t=elapsed*1.45+w.phase,x=w.cx+Math.sin(t)*w.r,y=w.cy+Math.sin(t*2)*w.a;drawSheetSprite(waspSprite,99,Math.floor(elapsed*16+w.phase*3),x-camera,y,w.size,w.size*.82,Math.cos(t)>=0?1:-1);});
@@ -422,7 +436,7 @@ function drawPowerupStatus(){ctx.save();rounded(14,12,176,30,8,'#182b3dcc');ctx.
 function drawBullets(){bullets.forEach(b=>{ctx.fillStyle='#fff0a0';ctx.beginPath();ctx.ellipse(b.x-camera,b.y,9,5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff9945';ctx.beginPath();ctx.arc(b.x-camera-b.dir*5,b.y,3,0,Math.PI*2);ctx.fill()})}
 function drawSnowballs(){snowballs.forEach(b=>{const x=b.x-camera;ctx.fillStyle='#f7fdff';ctx.beginPath();ctx.arc(x,b.y,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#7ebbd2';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x-3,b.y-3,3,0,Math.PI*2);ctx.fill()})}
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);if(level===0)drawTinyWasps();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawGoal();drawPlayer();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
-function hurt(){if(invuln>0)return;const lostFirepower=hasFirepower;hasFirepower=false;bullets.length=0;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;if(lostFirepower){const dropX=Math.max(50,Math.min(levels[level].length-50,player.x+player.w/2+player.face*58));powerups.push({x:dropX,y:GROUND-28,taken:false,dropped:true});}message.textContent=lostFirepower?'Hit! Firepower dropped — collect the glowing pickup to restore it.':'Ouch! Watch your step.'}
+function hurt(){if(invuln>0)return;const lostFirepower=hasFirepower;hasFirepower=false;bullets.length=0;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;if(lostFirepower){const dropX=Math.max(50,Math.min(levels[level].length-50,player.x+player.w/2+player.face*58));powerups.push({x:dropX,y:floorY()-28,taken:false,dropped:true});}message.textContent=lostFirepower?'Hit! Firepower dropped — collect the glowing pickup to restore it.':'Ouch! Watch your step.'}
 function update(dt){
  if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
@@ -436,7 +450,7 @@ function update(dt){
  }
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  enemies.forEach(e=>{if(!e.alive)return;
-  if(e.type==='penguin'){e.x+=e.v*dt;}
+  if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}
    else if(e.type==='hedgehog'||e.type==='snowmanWalker'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
   else if(e.type==='snowmanThrower'){e.throwCooldown-=dt;if(e.throwCooldown<=0){const dir=Math.sign(player.x+player.w/2-e.x)||1;snowballs.push({x:e.x+dir*24,y:e.y-42,vx:dir*225,vy:-135,life:3.2});e.throwCooldown=2.4;}}
   else if(e.type==='snowOwl'){
@@ -485,15 +499,15 @@ function update(dt){
   if(hit&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&player.vy>80&&oldY+player.h<top+9){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt();
  });
  if(level===3){const boss=enemies.find(e=>e.type==='bossWasp'&&e.alive);if(boss&&player.x>boss.cx-155){player.x=boss.cx-155;player.vx=0;}}
- for(let i=snowballs.length-1;i>=0;i--){const b=snowballs[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=360*dt;b.life-=dt;const hit=player.x+player.w>b.x-9&&player.x<b.x+9&&player.y+player.h>b.y-9&&player.y<b.y+9;if(hit&&invuln<=0){snowballs.splice(i,1);hurt();continue}if(b.life<=0||b.x<camera-100||b.x>levels[level].length||b.y>GROUND+40)snowballs.splice(i,1)}
+ for(let i=snowballs.length-1;i>=0;i--){const b=snowballs[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=360*dt;b.life-=dt;const hit=player.x+player.w>b.x-9&&player.x<b.x+9&&player.y+player.h>b.y-9&&player.y<b.y+9;if(hit&&invuln<=0){snowballs.splice(i,1);hurt();continue}if(b.life<=0||b.x<camera-100||b.x>levels[level].length||b.y>floorY()+40)snowballs.splice(i,1)}
  powerups.forEach(p=>{if(p.taken)return;const dx=player.x+player.w/2-p.x,dy=player.y+player.h/2-p.y;if(dx*dx+dy*dy<38*38){p.taken=true;hasFirepower=true;message.textContent='FIREPOWER ACQUIRED — press F or X to fire.'}});
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='bossWasp'?64:e.type==='wasp'?24:e.type==='snowOwl'?35:32)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.y-28))<(e.type==='bossWasp'?58:38)){if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
- if(player.y>GROUND+190)hurt();
- if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&player.x+player.w>goal.x-12&&player.x<goal.x+78&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;if(level<=3){player.x=goal.x-player.w;player.y=GROUND-player.h;player.onGround=true;}else{player.x=goal.x-27;player.y=goal.y+58;}player.vx=player.vy=0;player.face=1;message.textContent=level===0?'BAZ reached the finish!':'You grabbed the flag!'}
+ if(player.y>floorY()+190)hurt();
+ if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&player.x+player.w>goal.x-12&&player.x<goal.x+78&&player.y+player.h>goal.y){grabbed=true;grabTimer=0;if(level<=3){player.x=goal.x-player.w;player.y=floorY()-player.h;player.onGround=true;}else{player.x=goal.x-27;player.y=goal.y+58;}player.vx=player.vy=0;player.face=1;message.textContent=level===0?'BAZ reached the finish!':'You grabbed the flag!'}
  camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level<=7?0:Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
 }
-function startLevel(index){buildLevel(index);jumpBuffer=0;hasFirepower=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;player.x=70;player.y=(index<=3||(index>=4&&index<=7))?GROUND-player.h:390;player.vx=player.vy=0;player.onGround=(index<=3||(index>=4&&index<=7));player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
+function startLevel(index){buildLevel(index);jumpBuffer=0;hasFirepower=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;player.x=70;player.y=index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:390;player.vx=player.vy=0;player.onGround=(index<=3||(index>=4&&index<=7));player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent='Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=!TEST_LEVEL_SELECT&&n>unlocked;btn.className=n===level?'current':'';btn.title=TEST_LEVEL_SELECT?'Temporary test access':'Complete earlier levels to unlock';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}
 function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}

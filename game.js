@@ -281,7 +281,28 @@ function addFrostIcePlatforms(stage,len){
  }
 }
 function drawPlatforms(){
- if(level>=4&&level<=7)return; // The World 2 panoramas already contain visible ice blocks; retain invisible collision surfaces.
+ if(level>=4&&level<=7){
+  // Visible ice cubes share the exact x/y/width geometry used by the invisible colliders.
+  const iceScale=H/256,blockH=36*iceScale;
+  platforms.slice(1).forEach(([wx,wy,ww])=>{
+   const sx=wx-camera;
+   if(sx+ww< -24||sx>W+24)return;
+   const h=blockH;
+   ctx.save();
+   const grad=ctx.createLinearGradient(sx,wy,sx+ww,wy+h);
+   grad.addColorStop(0,'#c8f7ff');grad.addColorStop(.42,'#75d5e8');grad.addColorStop(1,'#269bbd');
+   rounded(sx,wy,ww,h,Math.min(7,ww*.12),grad);
+   ctx.strokeStyle='#e8fcff';ctx.lineWidth=2.5;ctx.stroke();
+   // The top edge is flush with the invisible collision surface.
+   rounded(sx+2,wy+1,ww-4,Math.max(7,7*iceScale/2.1),3,'#d9fbff');
+   ctx.fillStyle='#a4eaf5';ctx.fillRect(sx+5,wy+11,Math.max(4,ww*.18),h-17);
+   ctx.fillStyle='#eaffff';ctx.globalAlpha=.8;
+   ctx.beginPath();ctx.moveTo(sx+ww*.22,wy+14);ctx.lineTo(sx+ww*.42,wy+14);ctx.lineTo(sx+ww*.22,wy+h*.55);ctx.closePath();ctx.fill();
+   ctx.globalAlpha=.55;ctx.fillStyle='#197f9f';ctx.fillRect(sx+ww*.72,wy+h*.58,Math.max(2,ww*.12),h*.28);
+   ctx.restore();
+  });
+  return;
+ }
  const theme=level>>2;
  platforms.forEach(([x,y,w,h])=>{if(level<=3&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
  const base=world.soil,top=world.ground;

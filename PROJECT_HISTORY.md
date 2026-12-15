@@ -971,3 +971,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed using `new Function(game.js)`. No browser/device visual playtest has been performed; verify that penguin feet now meet the snow surface.
 - Game and index commits are recorded in GitHub. Pages deployment must be verified before describing this correction as live.
 - Reversible by restoring the previous penguin draw/spawn/collision offsets and cache version. Owl code and all non-penguin behaviour are unchanged.
+
+
+## Frostbound penguin lowered by BAZ's rendered height — 15 December 2026
+
+- User clarified the visual reference: the penguin's feet were level with the top of BAZ's head, so the required downward adjustment is BAZ's full rendered sprite height, not the penguin's height.
+- BAZ is rendered in a 76×76 game-pixel sprite box in `drawPlayer()`. Lowered the penguin draw centre by exactly 76 game pixels, from `y-80` to `y-4`. Shifted its collision rectangle down by the same 76 pixels to retain visual/collision alignment. Penguin size, animation, movement, spawn count, and floor coordinates are unchanged.
+- Bumped the World 2 asset/script cache version to `20261215-w2penguins5` in `game.js` and `index.html`.
+- JavaScript syntax validation passed using `new Function(game.js)`. No browser/device visual playtest has been performed; verify that the penguin's feet now meet the snow surface. The collision rectangle follows the full shifted render box and may need trimming if the transparent sprite margins make it larger than the visible body.
+- Game and index commits recorded in GitHub. GitHub Pages deployment must be verified before describing this as live.
+- Reversible by restoring the previous penguin draw/collision offsets and cache version. Owl code, BAZ rendering, floor geometry, and other worlds are unchanged.

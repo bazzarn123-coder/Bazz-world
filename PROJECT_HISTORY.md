@@ -559,3 +559,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game fix commit: `a3ccedd5c0a4f2d86539e541fc2e897f14180261`.
 - No browser or phone playtest has been performed. GitHub Pages deployment for this correction must be verified before calling the fixed version live.
 - Reversibility: revert the game fix commit to restore the obsolete listener (not recommended); the intended automatic progression implementation is otherwise unchanged.
+
+
+## BAZ sprite run-off level transition — 15 December 2026
+
+- User clarified that the actual BAZ PNG sprite (`Bazz.png`) should run off the right side after each level, rather than showing a level-complete/next-level screen.
+- Updated `game.js`: after the finish sequence, hide the win overlay, face BAZ right, set horizontal run speed to 420, advance the run animation, and move him right until he is fully beyond the viewport. Then automatically load the next level; level 8-4 loops to level 1-1.
+- The run-off phase bypasses normal player movement/collision updates so the exit animation is uninterrupted. Existing sprite animation uses the running frames while horizontal velocity is nonzero.
+- Game commit: `b76d29f5858f5d4cf4866ad14a02b47cd2f8183b`.
+- JavaScript syntax validated with `new Function(game.js)`. No browser, gameplay, or phone playtest performed.
+- GitHub Pages deployment for this change must be checked before calling it live.
+- Reversibility: revert the game commit to restore the prior timed transition/completion overlay.

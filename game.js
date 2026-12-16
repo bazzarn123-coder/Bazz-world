@@ -31,7 +31,7 @@ const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
-const WORLD3_ASSET_VERSION='20261216-coyote-inset50pct1';
+const WORLD3_ASSET_VERSION='20261216-coyote-down4';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
@@ -585,8 +585,8 @@ function drawEnemy(e){
  }
  if(e.type==='coyote'){
   const frame=Math.floor(elapsed*14+(e.phase||0))%COYOTE_FRAME_COUNT;
-  if(!drawCoyoteFrame(coyoteSprite,frame,x,y-51,138,102,-1)){
-   ctx.fillStyle='#a96d3f';ctx.beginPath();ctx.ellipse(x,y-24,34,18,0,0,Math.PI*2);ctx.fill();
+  if(!drawCoyoteFrame(coyoteSprite,frame,x,y-47,138,102,-1)){
+   ctx.fillStyle='#a96d3f';ctx.beginPath();ctx.ellipse(x,y-20,34,18,0,0,Math.PI*2);ctx.fill();
   }
   return;
  }

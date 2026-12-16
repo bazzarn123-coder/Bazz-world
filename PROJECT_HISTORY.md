@@ -1470,3 +1470,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Applied a three-pixel downward render-only offset to BAZ, enemies, and ambient flying characters so their feet/visual contact sit lower against the existing ground and platform artwork.
 - Left world geometry, collision, movement physics, pickups, projectiles, and BAZ's restored 76-pixel sprite size unchanged. Retained the existing six-pixel grounded-on-raised-platform visual adjustment in Worlds 2 and 3.
 - Updated the game cache key. JavaScript syntax validation passed; no browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Lower World 3 coyote sprite by four pixels
+
+- Lowered the coyote's six-frame sprite artwork by four additional pixels, including its fallback drawing, without changing its movement, collision bounds, hit detection, or animation.
+- Updated the World 3 asset cache version and game script cache key. JavaScript syntax validation passed; no browser/device playtest is claimed.

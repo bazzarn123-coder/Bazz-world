@@ -633,10 +633,10 @@ function drawWorld3Vultures(){
  ctx.drawImage(img,sx,0,right-sx,img.naturalHeight,-w/2,-h/2,w,h);
  ctx.restore();return true;
 }
-function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null){
+function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null,insetFraction=0){
  if(!img.complete||!img.naturalWidth)return false;
  const count=Math.max(1,Math.min(frameCount,Math.floor(img.naturalWidth)));
- const frameIndex=((frame%count)+count)%count,sourceX=Math.round(frameIndex*img.naturalWidth/count),sourceRight=Math.round((frameIndex+1)*img.naturalWidth/count),fw=sourceRight-sourceX,sourceY=Math.max(0,Math.min(img.naturalHeight-1,cropY)),sourceH=cropH===null?img.naturalHeight-sourceY:Math.max(1,Math.min(cropH,img.naturalHeight-sourceY));
+ const frameIndex=((frame%count)+count)%count,frameLeft=Math.round(frameIndex*img.naturalWidth/count),frameRight=Math.round((frameIndex+1)*img.naturalWidth/count),inset=Math.round((frameRight-frameLeft)*insetFraction),sourceX=frameLeft+inset,sourceRight=frameRight-inset,fw=sourceRight-sourceX,sourceY=Math.max(0,Math.min(img.naturalHeight-1,cropY)),sourceH=cropH===null?img.naturalHeight-sourceY:Math.max(1,Math.min(cropH,img.naturalHeight-sourceY));
  ctx.save();ctx.translate(x,y);ctx.scale(flip,1);ctx.drawImage(img,sourceX,sourceY,fw,sourceH,-w/2,-h/2,w,h);ctx.restore();return true;
 }
 function drawWorld3BossFrame(frame,x,y){
@@ -664,7 +664,7 @@ function drawEnemy(e){
  }
  if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){
   const frame=Math.floor(elapsed*8+(e.phase||0))%6;
-  if(!drawSheetSprite(world4RockMonsterSprite,6,frame,x,y-57,129,114,e.v>=0?1:-1)){
+  if(!drawSheetSprite(world4RockMonsterSprite,6,frame,x,y-57,129,114,e.v>=0?1:-1,0,null,.045)){
    ctx.fillStyle='#756d68';ctx.beginPath();ctx.ellipse(x,y-38,43.5,37.5,0,0,Math.PI*2);ctx.fill();
    ctx.fillStyle='#d6b36d';ctx.fillRect(x-19.5,y-48,10.5,9);ctx.fillRect(x+9,y-48,10.5,9);
   }

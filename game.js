@@ -296,12 +296,6 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
  placeFirepowerPickups(index,len);
- // World 4-4 introduces a one-use mid-air double-jump ability.
- if(index===15){
-  powerups=powerups.filter(p=>p.type!=='doubleJump');
-  const pickupPlatform=world4Platforms.find(p=>p.y<GROUND-110&&p.x>len*.35&&p.x<len*.8)||world4Platforms[world4Platforms.length-1];
-  if(pickupPlatform)powerups.push({x:pickupPlatform.x+pickupPlatform.w/2,y:pickupPlatform.y-36,taken:false,type:'doubleJump'});
- }
  // Final World 3 test-level guard: run after ALL generic level setup so no
  // later setup step can reintroduce enemies, raised platforms, pickups or props.
  if(info.world===2){
@@ -402,6 +396,12 @@ function buildLevel(index){
     world4Platforms.push({x:stepX,y:stepY,w:190,h:48});
    }
   });
+ }
+ // World 4-4 introduces a one-use mid-air double-jump ability.
+ if(index===15){
+  powerups=powerups.filter(p=>p.type!=='doubleJump');
+  const pickupPlatform=world4Platforms.find(p=>p.y<GROUND-110&&p.x>len*.35&&p.x<len*.8)||world4Platforms[world4Platforms.length-1];
+  if(pickupPlatform)powerups.push({x:pickupPlatform.x+pickupPlatform.w/2,y:pickupPlatform.y-36,taken:false,type:'doubleJump'});
  }
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}

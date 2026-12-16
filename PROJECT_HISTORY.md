@@ -1654,3 +1654,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: game change bbdbd24da72f80fd875b8aa8fede781bc72cf758; cache key ec1055d15367fb0685c82491fae648ce22c8a972.
 - Reversal: restore game.js from the parent of the game change commit and restore the previous index.html game.js cache key 20261216-world4-platforms-enemies-raise1.
 - Deployment: awaiting GitHub Pages workflow verification.
+
+
+## 2026-12-16 — Raise World 4 floor-walking rock monsters
+
+- Raised the three World 4 floor-patrol rock monsters by 50px, changing their foot baseline from the ground line to 50px above it, matching the elevated visual level of the platform-patrol monsters.
+- Platform-patrol rock monsters, platform positions/artwork, enemy size, movement speed, and all other worlds remain unchanged. The floor monsters' collision bounds move with their updated vertical position.
+- Updated the game-script cache key in `index.html`.
+- JavaScript syntax validation passed with `new Function(game.js)`; no browser/device gameplay test is claimed.
+- Reversibility: change the World 4 floor patrol spawn from `y:GROUND-50` back to `y:GROUND` and restore the previous cache key `20261216-world4-rock-monsters-150pct-grounded1`.
+- Deployment: awaiting GitHub Pages workflow verification.

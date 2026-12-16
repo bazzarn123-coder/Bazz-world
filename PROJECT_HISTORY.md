@@ -1221,3 +1221,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - World 1 and World 2 were not changed.
 - JavaScript syntax validation passed; deployment pending.
 - Game commit: 766a6565a4e78fa9ffef52a3578d57a6ec3180a5.
+
+## BAZ feet-height reference rule — 16 December 2026
+
+- User's standing rule for future level development: use the established BAZ feet/ground alignment from World 1 and World 2 as the canonical vertical-height reference for every level starting with World 3 and continuing through all later worlds.
+- BAZ's visible feet/boot baseline must meet the intended walkable ground or platform surface at the same relative height as in the established World 1 and World 2 presentation. Match the feet, not the top of the sprite or an arbitrary player-body coordinate.
+- Apply this rule whenever creating or adjusting a level, spawn position, ground collider, platform collider, or player rendering offset. Check both the visible feet and the collision/landing surface so BAZ does not appear to float or sink.
+- Do not change World 1 or World 2 to achieve alignment; treat their existing feet height as the reference standard. Any later-world correction must be scoped to the affected later world/level.
+- This is a persistent design constraint for future work, not a request to alter the current World 1 or World 2 levels.
+

@@ -1213,3 +1213,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - World 1 and World 2 level layouts and assets were not changed.
 - JavaScript syntax validation passed. GitHub Pages deployment and in-browser playtest still require verification.
 - Game commit: f2ed3a5c8d4ae3c0152cd6dfd39dfcfdb554b85f.
+
+
+## World 3 empty test-level reset
+- World 3 (levels 3-1 through 3-4) explicitly clears every generated enemy, raised platform, pickup, gem, and decorative prop after generic level generation.
+- The only remaining collision platform is the continuous ground strip at y=468; Baz starts at the same ground-relative position as World 2.
+- World 1 and World 2 were not changed.
+- JavaScript syntax validation passed; deployment pending.
+- Game commit: 766a6565a4e78fa9ffef52a3578d57a6ec3180a5.

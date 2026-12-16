@@ -1526,3 +1526,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added per-level vertical render offsets to align each painted bridge walkway with BAZ's existing foot line. The images retain their aspect ratio and horizontal camera tiling; only the World 4 background draw position changes.
 - Kept BAZ's existing four-pixel World 4–5 render-only drop, player coordinates, collision, ground physics, movement, and all gameplay unchanged. Worlds 1–3 and 5–8 are otherwise unchanged.
 - Updated the World 4/5 asset cache version and `index.html` game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Fit World 4 replacement backgrounds to full game height
+
+- Kept the replacement `w4.1.jpg`–`w4.4.jpg` backgrounds for World 4 and rendered each image from y=0 to the full 540px game-view height, preserving its aspect ratio.
+- Repeated each panorama horizontally as the camera advances so the background continues across the level. Removed the per-image walkway alignment offsets; BAZ's position and all player, collision, and ground physics remain unchanged for the user to position during play.
+- World 5 backgrounds and Worlds 1–3, 6–8 remain unchanged. Updated the asset version and game-script cache key.
+- JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

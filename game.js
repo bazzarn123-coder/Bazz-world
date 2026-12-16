@@ -32,7 +32,7 @@ const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
-const WORLD45_ASSET_VERSION='20261216-world4-jpg-walkway1';
+const WORLD45_ASSET_VERSION='20261216-world4-jpg-fullheight1';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
@@ -377,11 +377,11 @@ function buildLevel(index){
  if(level>=12&&level<=15){
   const bg=whisperingWoodsBackgrounds[level-12];
   if(bg.complete&&bg.naturalWidth){
-   const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale;
-   // Per-image vertical offsets bring each painted bridge deck to BAZ's existing foot line.
-   const walkwayOffsets=[134,144,119,99],walkwayY=walkwayOffsets[level-12];
+   // Fit each World 4 panorama exactly from the top to the bottom of the game view.
+   // Repeat horizontally as the camera advances; BAZ's position is independent.
+   const iw=bg.naturalWidth,ih=bg.naturalHeight,drawW=iw*(H/ih);
    ctx.fillStyle='#527f70';ctx.fillRect(0,0,W,H);
-   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,walkwayY,drawW,H);
+   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,0,drawW,H);
    return;
   }
  }

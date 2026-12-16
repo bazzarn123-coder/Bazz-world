@@ -1495,3 +1495,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 ## 2026-12-16 — Make World 3.4 boss stairs visible
 - Fixed the World 3.4 boss stair setup to add each step to both the collision platform list and the separate World 3 artwork-render list. The three ascending steps now use the supplied desert platform sprites and remain solid at their matching top edges.
 - Kept the stair positions, boss, firepower pickup, and other levels unchanged. Updated the game-script cache key. JavaScript syntax validation passed; no browser/device playtest is claimed.
+
+
+## 2026-12-16 — Integrate World 4 and World 5 background images
+
+- Connected the uploaded `w4.1.png`–`w4.4.png` images to World 4 levels 4.1–4.4 (internal level indices 12–15), and `w5.1.png`–`w5.4.png` to World 5 levels 5.1–5.4 (indices 16–19).
+- Added separate background image arrays and panorama rendering for each level, using the existing horizontal camera tiling and height-fit approach. Kept the uploaded PNG filenames and added a dedicated asset cache version.
+- Disabled procedural foreground scenery only for levels 12–19 because the uploaded panoramas provide those scenes. Worlds 6–8 retain their procedural scenery. Existing no-platform artwork behavior for Worlds 4–8 remains unchanged.
+- No changes to World 1–3, player controls, collision, ground physics, or platform behaviour. Updated the game-script cache key in `index.html`.
+- JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed; deployment status is checked against the exact commit separately.

@@ -32,6 +32,7 @@ const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
+const WORLD45_ASSET_VERSION='20261216-world45-panorama1';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
@@ -43,6 +44,8 @@ const desert5PlatformSprite=new Image();desert5PlatformSprite.src='w3%205%20bloc
 let world3Platforms=[];
 const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD3_ASSET_VERSION;return img;});
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
+const whisperingWoodsBackgrounds=['w4.1.png','w4.2.png','w4.3.png','w4.4.png'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
+const crystalCavernsBackgrounds=['w5.1.png','w5.2.png','w5.3.png','w5.4.png'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
 const snowOwlSprite=new Image();snowOwlSprite.src='owl.png?v='+WORLD2_ASSET_VERSION;
@@ -360,6 +363,24 @@ function buildLevel(index){
   }
  }
 }function drawBackground(){
+ if(level>=16&&level<=19){
+  const bg=crystalCavernsBackgrounds[level-16];
+  if(bg.complete&&bg.naturalWidth){
+   const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;
+   ctx.fillStyle='#171b43';ctx.fillRect(0,0,W,H);
+   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);
+   return;
+  }
+ }
+ if(level>=12&&level<=15){
+  const bg=whisperingWoodsBackgrounds[level-12];
+  if(bg.complete&&bg.naturalWidth){
+   const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;
+   ctx.fillStyle='#527f70';ctx.fillRect(0,0,W,H);
+   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);
+   return;
+  }
+ }
  if(level>=8&&level<=11){
   const bg=frostpeakBackgrounds[level-8];
   if(bg.complete&&bg.naturalWidth){
@@ -466,7 +487,7 @@ function drawPlatforms(){
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });
 }function drawScenery(){
- if(level<=11)return; // Uploaded meadow, Frostbound and Frostpeak panoramas supply the level scenery.
+ if(level<=19)return; // Uploaded panoramas supply scenery through World 5; later worlds retain procedural scenery.
  const theme=level>>2;
  // Repeating props use deterministic size and spacing so every stage has a composed, distinct backdrop.
  for(let i=0;i<34;i++){

@@ -1128,3 +1128,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `92c46830948698deb32eb8e1ee9e9d3fbe7d36f9`; index cache-bust commit: `8f5d1bdb95c5b860297574f699719fee2b1c6a49`.
 - GitHub Pages deployment: pending verification for this history update. Do not describe the fix as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the game and index commits. The collision adjustment is isolated to the Frost King branch in World 2-4; regular penguins, other enemies, other levels, and global player damage remain unchanged.
+
+
+## Frost King upper-side collision clearance — 16 December 2026
+
+- User reported that BAZ still appears to lose a heart by touching the Frost King's outer collision box while attempting to land on his back. The requested adjustment is to lower the side-damage collision area without moving the sprite or weakening top-down stomp detection.
+- In the World 2-4 Frost King collision branch, retained the full-height swept top-landing test at the visible sprite top (e.y-176) and its existing bounce/stomp counter. Reduced only the side-damage rectangle's vertical span: its top now starts at e.y-148, 28 game pixels lower than before. This gives BAZ clearance around the upper back while preserving the beak-side damage check lower on the body.
+- Bumped the World 2 script/cache key to 20261216-w2boss12 in game.js and index.html.
+- Validation: JavaScript syntax parsed successfully with new Function(game.js); static inspection confirmed the stomp surface and swept landing test are unchanged, while only the side-damage top moved down by 28px. No browser/device playtest has been performed. The user must verify upper-back contact no longer removes a heart, top landings still count, and lower beak-first contact remains damaging.
+- Game commit: 9cf1f3946cfc6a15e5dd3b0d3b28d08ce148781b; index cache-bust commit: 6f06a22060749872fa182a4ac921ea1be1fa9842. Project history commit follows.
+- GitHub Pages deployment: pending verification. Do not describe this change as live until the latest Actions run's Deploy site step succeeds.
+- Reversible by restoring the Frost King bodyOverlap top from e.y-148 to stompSurface and reverting the cache-key update. Regular penguins, other enemies, and other levels are unchanged.

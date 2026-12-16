@@ -1358,3 +1358,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the six-frame running animation and made the frame count explicit in the renderer so each pose is sampled from its own cell, not adjacent frames.
 - Bumped the World 3 asset cache version so browsers request the replacement image rather than a cached copy. No other world gameplay was changed.
 - JavaScript syntax parsing passed; no browser/device playtest is claimed.
+
+
+## World 3 coyote frame-edge cleanup and enlarged wildlife — 16 December 2026
+
+- Added a dedicated coyote frame renderer with a 10-pixel inset on both sides of each 184-pixel frame cell. This trims adjacent-frame bleed at the frame boundaries while retaining the six-frame strip; a replacement sprite sheet should only be needed if the artwork itself still overlaps inside those inset boundaries.
+- Increased the coyote render size by 50%, from 92 × 68 to 138 × 102 pixels.
+- Increased both the main flying vultures (76 × 54 to 114 × 81) and the tiny distant circling vultures (17 × 12 to 25.5 × 18) by 50%.
+- Bumped the World 3 asset cache version. JavaScript syntax parsing passed; no browser/device playtest is claimed.

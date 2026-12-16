@@ -381,6 +381,8 @@ function buildLevel(index){
   // A clear three-step staircase gives BAZ a route above the bat flights.
   const stairX=Math.round(len*.16),stairGap=226;
   [GROUND-88,GROUND-145,GROUND-202].forEach((topY,i)=>addWoodlandPlatform(stairX+i*stairGap,topY));
+  // World 4-1: recolor the existing coin on the first raised platform.
+  if(index===12){const first=world4Platforms[0];const coin=gems.find(g=>g.x===first.x+first.w/2&&g.y===first.y-first.h/2-24);if(coin)coin.blue=true;}
   // Separate platforms at irregular intervals and heights across the rest of the stage.
   [
    [len*.43,GROUND-126],
@@ -634,10 +636,10 @@ function drawFirepowerPickup(p){
 function drawGem(g){
  const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob+(level>=12&&level<=15?-39:0),spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
  ctx.save();ctx.translate(x,y);ctx.scale(spin,1);
- ctx.fillStyle='#a75a24';ctx.beginPath();ctx.arc(0,1,13,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#ffdb55';ctx.beginPath();ctx.arc(0,-1,11,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#fff2a1';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-1,7,0,Math.PI*2);ctx.stroke();
- ctx.fillStyle='#9b642a';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('B',0,0);
+ ctx.fillStyle=g.blue?'#145d9c':'#a75a24';ctx.beginPath();ctx.arc(0,1,13,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=g.blue?'#49c8ff':'#ffdb55';ctx.beginPath();ctx.arc(0,-1,11,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle=g.blue?'#c7f3ff':'#fff2a1';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-1,7,0,Math.PI*2);ctx.stroke();
+ ctx.fillStyle=g.blue?'#07518a':'#9b642a';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('B',0,0);
  ctx.restore();
 }function drawDistantVultures(){
  if(level<8||level>11||!vultureSprite.complete||!vultureSprite.naturalWidth)return;

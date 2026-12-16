@@ -520,7 +520,7 @@ function update(dt){
  // Lock World 2-4 to its final 842-world-pixel viewport as soon as the
  // camera reaches the end of its scroll. The fight cannot retreat into the level.
  if(level===7){
-  const frostBoss=enemies.find(e=>e.type==='frostBoss'&&e.alive&&!e.defeated);
+  const frostBoss=enemies.find(e=>e.type==='frostBoss'&&e.alive);
   if(frostBoss){
    const arenaLeft=Math.max(0,levels[level].length-VIEW_W);
    const cameraLockTrigger=arenaLeft+VIEW_W*.38;

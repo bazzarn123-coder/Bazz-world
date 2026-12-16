@@ -31,9 +31,10 @@ const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
-const WORLD3_ASSET_VERSION='20261216-desertplains-platforms2';
+const WORLD3_ASSET_VERSION='20261216-coyote-6frames-recut1';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
+const COYOTE_FRAME_COUNT=6;
 const coyoteSprite=new Image();coyoteSprite.src='coyote.png?v='+WORLD3_ASSET_VERSION;
 let world3Vultures=[];
 const desert4PlatformSprite=new Image();desert4PlatformSprite.src='w3%204%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
@@ -528,8 +529,8 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='coyote'){
-  const frame=Math.floor(elapsed*14+(e.phase||0))%6;
-  if(!drawSheetSprite(coyoteSprite,6,frame,x,y-34,92,68,-1)){
+  const frame=Math.floor(elapsed*14+(e.phase||0))%COYOTE_FRAME_COUNT;
+  if(!drawSheetSprite(coyoteSprite,COYOTE_FRAME_COUNT,frame,x,y-34,92,68,-1)){
    ctx.fillStyle='#a96d3f';ctx.beginPath();ctx.ellipse(x,y-24,34,18,0,0,Math.PI*2);ctx.fill();
   }
   return;

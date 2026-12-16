@@ -34,6 +34,7 @@ const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-desertplains-platforms2';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
+const coyoteSprite=new Image();coyoteSprite.src='coyote.png?v='+WORLD3_ASSET_VERSION;
 let world3Vultures=[];
 const desert4PlatformSprite=new Image();desert4PlatformSprite.src='w3%204%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
 const desert5PlatformSprite=new Image();desert5PlatformSprite.src='w3%205%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
@@ -300,7 +301,7 @@ function buildLevel(index){
   const cactusCount=info.stage===0?2:1;
   for(let n=0;n<cactusCount;n++){
    const x=Math.round(len*(n+1)/(cactusCount+1)),range=92;
-   enemies.push({type:'cactus',x,y:GROUND,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
+   enemies.push({type:'cactus',x,y:GROUND+6,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
    // Four raised stepping platforms flank each cactus; none is positioned over it.
    // Collision Y is the artwork's TOP edge, not its lower edge.
    const placements=[-580,-310,130,410];
@@ -313,6 +314,11 @@ function buildLevel(index){
     platforms.push([px,surfaceY,width,12]);
     world3Platforms.push({x:px,y:surfaceY+50,w:width,h:50,sprite});
    });
+  }
+  // Two fast coyotes run continuously from right to left in every Desert Plains level.
+  for(let n=0;n<2;n++){
+   const x=Math.round(len*(.58+n*.28));
+   enemies.push({type:'coyote',x,y:GROUND,v:-84,phase:n*1.9,alive:true});
   }
  }
 }function drawBackground(){
@@ -521,6 +527,13 @@ function drawEnemy(e){
   else{ctx.save();ctx.translate(x,y);ctx.scale(2.15,2.15);ctx.fillStyle='#368b48';ctx.fillRect(-13,-72,26,72);ctx.fillRect(-31,-55,18,9);ctx.fillRect(-31,-55,9,28);ctx.fillRect(13,-43,18,9);ctx.fillRect(22,-43,9,25);ctx.restore();}
   return;
  }
+ if(e.type==='coyote'){
+  const frame=Math.floor(elapsed*14+(e.phase||0))%6;
+  if(!drawSheetSprite(coyoteSprite,6,frame,x,y-34,92,68,-1)){
+   ctx.fillStyle='#a96d3f';ctx.beginPath();ctx.ellipse(x,y-24,34,18,0,0,Math.PI*2);ctx.fill();
+  }
+  return;
+ }
  if(e.type==='hedgehog'){
   const frame=Math.floor(elapsed*9+(e.phase||0))%2;
   if(!drawSheetSprite(hedgehogSprite,2,frame,x,y-35,76,76,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,y-25,34,23,0,0,Math.PI*2);ctx.fill();}
@@ -644,6 +657,10 @@ function update(dt){
    if(e.pauseTimer>0)e.pauseTimer-=dt;
    else{e.x+=e.v*dt;if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;e.pauseTimer=.55+(Math.floor(e.x/100)%3)*.18;}}
   }
+  else if(e.type==='coyote'){
+   e.x+=e.v*dt;
+   if(e.x< -110)e.x=levels[level].length+110;
+  }
   else if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}
    else if(e.type==='frostBoss'){
     if(!e.defeated&&e.phase==='shoot'&&e.stompAnim<=0&&e.fightStarted){
@@ -711,9 +728,9 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='cactus'?47:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:29;
-  const top=e.type==='cactus'?e.y-168:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.y-112;
-  const bottom=e.type==='cactus'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.y+2;
+  const halfW=e.type==='cactus'?47:e.type==='coyote'?39:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:29;
+  const top=e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-58:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.y-112;
+  const bottom=e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.y+2;
   let hit;
   if(e.type==='frostBoss'){
     const previousBossX=Number.isFinite(e.prevX)?e.prevX:e.x;

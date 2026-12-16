@@ -31,7 +31,7 @@ const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
-const WORLD3_ASSET_VERSION='20261216-coyote-6frames-recut1';
+const WORLD3_ASSET_VERSION='20261216-coyote-inset50pct1';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
@@ -504,7 +504,7 @@ function drawGem(g){
   for(let i=0;i<3;i++){
    const angle=cycle*.72+i*Math.PI*2/3,radius=15+i*8;
    const x=760+Math.cos(angle)*radius,y=128+Math.sin(angle)*radius*.52;
-   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*5+i*1.8),x,y,17,12,Math.sin(angle)>=0?1:-1);
+   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*5+i*1.8),x,y,25.5,18,Math.sin(angle)>=0?1:-1);
   }
   ctx.restore();
  }
@@ -512,10 +512,20 @@ function drawGem(g){
   if(level<8||level>11)return;
   world3Vultures.forEach(v=>{
    if(v.x-camera< -90||v.x-camera>W+90)return;
-   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*9+v.phase),v.x-camera,v.y+Math.sin(elapsed*2.3+v.phase)*5,76,54,v.dir);
+   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*9+v.phase),v.x-camera,v.y+Math.sin(elapsed*2.3+v.phase)*5,114,81,v.dir);
   });
  }
- function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null){
+ function drawCoyoteFrame(img,frame,x,y,w,h,flip=-1){
+ if(!img.complete||!img.naturalWidth)return false;
+ const cellWidth=img.naturalWidth/COYOTE_FRAME_COUNT;
+ const inset=Math.min(10,cellWidth*.08);
+ const frameIndex=((frame%COYOTE_FRAME_COUNT)+COYOTE_FRAME_COUNT)%COYOTE_FRAME_COUNT;
+ const sx=Math.round(frameIndex*cellWidth+inset),right=Math.round((frameIndex+1)*cellWidth-inset);
+ ctx.save();ctx.translate(x,y);ctx.scale(flip,1);
+ ctx.drawImage(img,sx,0,right-sx,img.naturalHeight,-w/2,-h/2,w,h);
+ ctx.restore();return true;
+}
+function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null){
  if(!img.complete||!img.naturalWidth)return false;
  const count=Math.max(1,Math.min(frameCount,Math.floor(img.naturalWidth)));
  const frameIndex=((frame%count)+count)%count,sourceX=Math.round(frameIndex*img.naturalWidth/count),sourceRight=Math.round((frameIndex+1)*img.naturalWidth/count),fw=sourceRight-sourceX,sourceY=Math.max(0,Math.min(img.naturalHeight-1,cropY)),sourceH=cropH===null?img.naturalHeight-sourceY:Math.max(1,Math.min(cropH,img.naturalHeight-sourceY));
@@ -530,7 +540,7 @@ function drawEnemy(e){
  }
  if(e.type==='coyote'){
   const frame=Math.floor(elapsed*14+(e.phase||0))%COYOTE_FRAME_COUNT;
-  if(!drawSheetSprite(coyoteSprite,COYOTE_FRAME_COUNT,frame,x,y-34,92,68,-1)){
+  if(!drawCoyoteFrame(coyoteSprite,frame,x,y-51,138,102,-1)){
    ctx.fillStyle='#a96d3f';ctx.beginPath();ctx.ellipse(x,y-24,34,18,0,0,Math.PI*2);ctx.fill();
   }
   return;

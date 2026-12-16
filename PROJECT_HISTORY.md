@@ -1417,3 +1417,6 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## 2026-12-16 — Fix upward fire
 - Fixed vertical projectile movement to scale by frame delta time, matching horizontal projectile movement. Upward shots now travel smoothly instead of moving hundreds of pixels in a single frame and immediately leaving the play area.
+
+## 2026-12-16 — BAZ 2 eight-frame sprite
+- Switched the player sprite to `Bazz 2.png` and divided it into eight equal frames. Frames 1–6 retain the existing idle, running, and jumping animation mapping; frame 7 is used while aiming and firing upwards; frame 8 is used while ducking with the joystick.

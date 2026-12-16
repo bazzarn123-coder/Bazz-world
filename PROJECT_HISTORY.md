@@ -1491,3 +1491,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 ## 2026-12-16 — Add ascending World 3.4 boss stairs
 - Replaced the two widely spaced World 3.4 boss-approach platforms with three fixed ascending platforms, stepping up by 70 pixels each toward the boss.
 - Kept the boss position, stomp mechanic, guaranteed firepower pickup, collision physics, and all other levels unchanged. Updated game cache key. JavaScript syntax validation passed; no browser/device playtest is claimed.
+
+## 2026-12-16 — Make World 3.4 boss stairs visible
+- Fixed the World 3.4 boss stair setup to add each step to both the collision platform list and the separate World 3 artwork-render list. The three ascending steps now use the supplied desert platform sprites and remain solid at their matching top edges.
+- Kept the stair positions, boss, firepower pickup, and other levels unchanged. Updated the game-script cache key. JavaScript syntax validation passed; no browser/device playtest is claimed.

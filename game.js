@@ -348,7 +348,12 @@ function buildLevel(index){
     [bossX-290,GROUND-230,190,18]
    ];
    platforms.push(...stairPlatforms);
-   stairPlatforms.forEach(([sx,sy,sw])=>gems.push({x:sx+sw/2,y:sy-30,taken:false}));
+   stairPlatforms.forEach(([sx,sy,sw],i)=>{
+    gems.push({x:sx+sw/2,y:sy-30,taken:false});
+    // World 3 renders supplied platform artwork from this separate list.
+    const sprite=i%2===0?desert4PlatformSprite:desert5PlatformSprite;
+    world3Platforms.push({x:sx,y:sy+50,w:sw,h:50,sprite});
+   });
    // Guaranteed firepower immediately before the boss arena.
    powerups.push({x:bossX-470,y:GROUND-34,taken:false,bossApproach:true});
    enemies.push({type:'world3Boss',x:bossX,y:220,hoverY:220,phase:0,hp:10,maxHp:10,stompHits:0,stompReady:true,active:false,alive:true});

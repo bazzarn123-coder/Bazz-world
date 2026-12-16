@@ -1022,3 +1022,6 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commits: `a05613d0b665c1c9baf9f97ef6a9ddcf239431b9` (attack sequence and bounce logic) and `d06e2dbd369aeb204f095d5b049183c386bfcec0` (recovery pose timing). Index cache-bust commit: `36ceb454dbcbe16cd410531fe3d559b1879eb4bc`.
 - GitHub Pages deployment: pending verification for this update. Do not describe it as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the two game commits and the index cache-bust commit. The change is limited to the Frost King branch and World 2 asset version; other enemy/world behaviour is unchanged.
+
+
+- Follow-up: added an explicit facing direction to the Frost King so each slide sprite faces the direction of BAZ rather than remaining fixed facing right. Bumped the cache version to `20261215-w2boss3`. JavaScript syntax and facing/cache source checks passed. Game commit: `aaf144d2d4adbb86b0947efd44cfaf91f717ede8`; index commit: `9a5e8c0083b1405d56112d82aa182a159dba9485`. Deployment verification remains pending.

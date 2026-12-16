@@ -301,7 +301,7 @@ function buildLevel(index){
   const cactusCount=info.stage===0?2:1;
   for(let n=0;n<cactusCount;n++){
    const x=Math.round(len*(n+1)/(cactusCount+1)),range=92;
-   enemies.push({type:'cactus',x,y:GROUND+6,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
+   enemies.push({type:'cactus',x,y:GROUND+12,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
    // Four raised stepping platforms flank each cactus; none is positioned over it.
    // Collision Y is the artwork's TOP edge, not its lower edge.
    const placements=[-580,-310,130,410];
@@ -318,7 +318,7 @@ function buildLevel(index){
   // Two fast coyotes run continuously from right to left in every Desert Plains level.
   for(let n=0;n<2;n++){
    const x=Math.round(len*(.58+n*.28));
-   enemies.push({type:'coyote',x,y:GROUND,v:-84,phase:n*1.9,alive:true});
+   enemies.push({type:'coyote',x,y:GROUND,v:-126,phase:n*1.9,alive:true});
   }
  }
 }function drawBackground(){

@@ -401,7 +401,7 @@ function buildLevel(index){
   });
   const bonusTop=bonusSteps[2][1],bonusX=bonusSteps[2][0]+bonusSteps[2][2]/2;
   // Keep the mega coin well above the final ledge: double-jump is required.
-  gems.push({x:bonusX,y:bonusTop-118,taken:false,value:20});
+  gems.push({x:bonusX,y:bonusTop-205,taken:false,value:20});
   // Ordinary coins trace the high-jump route around the bonus coin.
   [[bonusX-92,bonusTop-48],[bonusX-48,bonusTop-88],[bonusX+48,bonusTop-88],[bonusX+92,bonusTop-48]].forEach(([x,y])=>gems.push({x,y,taken:false}));
   // Separate platforms at irregular intervals and heights across the rest of the stage.

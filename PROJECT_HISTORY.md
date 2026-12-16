@@ -1302,3 +1302,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Scaled the fallback drawing by the same factor and enlarged cactus collision and projectile-hit bounds to match the visible artwork.
 - Limited the change to cactus rendering and interactions; World 1 and World 2 remain untouched. Updated the game script cache key.
 - JavaScript syntax parsing and static checks passed. No browser/device playtest is claimed.
+
+
+## World 3 cactus-jump platforms — 16 December 2026
+
+- Integrated the uploaded `w3 4 block platform.png` and `w3 5 block platform.png` assets into World 3 only.
+- Added two raised platforms around each of the five moving cactus hazards: one on the approach side and one beyond the cactus. Their positions are offset to the sides, never directly above a cactus, providing jump-up and jump-across footholds while keeping the cactus hazard meaningful.
+- Added matching collision surfaces so BAZ can land and jump from the supplied artwork. The existing flat floor remains intact.
+- World 1 and World 2 are unchanged; World 4 onward remains without platform artwork. Updated the World 3 asset version and game-script cache key.
+- JavaScript syntax parsing passed. No browser/device playtest is claimed.

@@ -1139,3 +1139,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: 9cf1f3946cfc6a15e5dd3b0d3b28d08ce148781b; index cache-bust commit: 6f06a22060749872fa182a4ac921ea1be1fa9842. Project history commit follows.
 - GitHub Pages deployment: pending verification. Do not describe this change as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by restoring the Frost King bodyOverlap top from e.y-148 to stompSurface and reverting the cache-key update. Regular penguins, other enemies, and other levels are unchanged.
+
+
+## Frost King defeated belly-slide pose and dazed stars — 16 December 2026
+
+- User requested that after the third successful stomp, the Frost King should remain lying in his belly-slide position, unable to move, with a small sprinkling/orbit of stars above his head to show he is defeated and dazed. The previous upright red-faced pose was not wanted. Apply the same persistent defeated presentation to the 50-shot route for consistency.
+- Updated the World 2-4 Frost King renderer: the permanent defeated state now selects sprite frame 2 (the horizontal belly-slide pose) instead of frame 5 (upright red-faced reaction). The brief red-faced reaction still plays during the 0.42-second stomp response before the third-stomp defeat settles into the prone pose.
+- Added three small animated star sprites orbiting/sprinkling above the defeated boss. Removed the remaining stomp-count HUD after defeat. Existing update logic already stops Frost King movement when `e.defeated` is true; defeated collision remains disabled, the body stays in the scene, and the finish gate remains released.
+- Updated the World 2 asset/script cache key to `20261216-w2boss13` in `game.js` and `index.html`.
+- Validation: JavaScript syntax parsed successfully with `new Function(game.js)`. Source inspection confirms the defeated state selects slide frame 2, the star animation is only drawn after defeat, the defeat HUD is hidden, and the existing defeated-state update/collision handling leaves the boss stationary and harmless. No browser/device playtest has been performed.
+- Game commit: `d63a7d17ae727abcb5610ac3b38e7443db799901`; index cache-bust commit: `a2eeaaf53cafe568b44cecd946204f87016d3cce`.
+- GitHub Pages deployment status: pending verification. Do not describe this change as live until the latest Actions run's Deploy site step succeeds.
+- Reversible by reverting the game and index commits. The change is limited to Frost King defeat rendering/cache version; slide timing, stomp counting, boss movement before defeat, collisions, regular penguins, and other levels remain unchanged.

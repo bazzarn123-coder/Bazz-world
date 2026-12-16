@@ -1412,3 +1412,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Adjusted the W3.4 vulture trigger so it remains in its still frame after the final scene locks, and only starts attacking when BAZ approaches the bird.
 
 - Corrected projectile movement to use frame time and improved the falling cactus trajectory so it can reach BAZ from the vulture's claws.
+
+- Position the vulture's sixth, knocked-down frame on the ground beside the finish flag rather than leaving the harmless bird hovering.

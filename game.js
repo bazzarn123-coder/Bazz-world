@@ -427,17 +427,17 @@ function buildLevel(index){
   const stage=index-12;
   // Six ground patrols are distributed from the opening through the final stretch.
   const rockFractions=[
-   [.12,.27,.43,.59,.75,.91],
-   [.10,.25,.42,.58,.76,.92],
-   [.14,.30,.46,.63,.79,.93],
-   [.11,.29,.45,.61,.78,.92]
+   [.22,.35,.49,.63,.77,.92],
+   [.22,.36,.50,.64,.79,.93],
+   [.23,.37,.51,.65,.80,.94],
+   [.22,.36,.50,.65,.80,.93]
   ][stage];
   rockFractions.forEach((fraction,n)=>{
    const x=Math.round(len*fraction);
    enemies.push({type:'w4RockFloor',x,y:GROUND-34,v:n%2===0?-72:72,phase:stage*.9+n*.8,alive:true});
   });
   // Six platform patrols walk back and forth on six separated raised platforms.
-  const raised=[...world4Platforms].sort((a,b)=>a.x-b.x);
+  const raised=world4Platforms.filter(p=>p.x>=1100).sort((a,b)=>a.x-b.x);
   for(let n=0;n<6;n++){
    const p=raised[Math.round((n+0.5)*(raised.length-1)/6)];
    if(!p)continue;

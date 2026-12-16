@@ -401,7 +401,7 @@ function buildLevel(index){
  if(index===15){
   powerups=powerups.filter(p=>p.type!=='doubleJump');
   const pickupPlatform=world4Platforms.find(p=>p.y<GROUND-110&&p.x>len*.35&&p.x<len*.8)||world4Platforms[world4Platforms.length-1];
-  if(pickupPlatform)powerups.push({x:pickupPlatform.x+pickupPlatform.w/2,y:pickupPlatform.y-36,taken:false,type:'doubleJump'});
+  if(pickupPlatform)powerups.push({x:pickupPlatform.x+pickupPlatform.w/2,y:pickupPlatform.y-pickupPlatform.h/2-36,taken:false,type:'doubleJump'});
  }
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}
@@ -618,7 +618,7 @@ function drawPlatforms(){
  }
 }
 function drawFirepowerPickup(p){
- const bob=Math.sin(elapsed*5+p.x)*4,x=p.x-camera,y=p.y+bob+(level>=12&&level<=15?-39:0);ctx.save();ctx.translate(x,y);
+ const bob=Math.sin(elapsed*5+p.x)*4,x=p.x-camera,y=p.y+bob+(p.type!=='doubleJump'&&level>=12&&level<=15?-39:0);ctx.save();ctx.translate(x,y);
  if(p.type==='doubleJump'){
   ctx.globalAlpha=.3;ctx.fillStyle='#70f4ff';ctx.beginPath();ctx.arc(0,0,27,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
   ctx.fillStyle='#16b9cf';ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#d9ffff';ctx.lineWidth=3;ctx.stroke();

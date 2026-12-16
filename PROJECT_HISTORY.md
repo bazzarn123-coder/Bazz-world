@@ -1344,3 +1344,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Lowered the World 3 cactus position by a further 6 pixels (12 pixels total from its original ground reference); artwork and collision position remain aligned.
 - Increased coyote running speed from 84 to 126 pixels/second. Coyotes now run three times as fast as the unchanged 42-pixel/second cactus patrol speed.
 - World 1, World 2 and Worlds 4–8 remain unchanged. Updated the game script cache key. JavaScript syntax validation passed; no browser/device playtest is claimed.
+
+
+## World 3 coyote running speed adjustment — 16 December 2026
+
+- Increased the running coyotes' speed from 126 to 150 pixels/second (about 19% faster). Their running animation, direction, and wraparound behavior are unchanged.
+- World 1, World 2 and Worlds 4–8 remain unchanged. JavaScript syntax parsing passed; no browser/device playtest is claimed.

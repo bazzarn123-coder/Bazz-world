@@ -1605,3 +1605,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - The published game URL remains https://bazzarn123-coder.github.io/Bazz-world/.
 - Verification boundary: the GitHub Pages deployment workflow succeeded, but a separate direct browser/HTTP load of the public page could not be completed in this session. No gameplay or device playtest is claimed.
 - Reversibility: the World 4-specific changes are isolated by the `WORLD4_ASSET_VERSION` and World 4 level checks (indices 12–15). To reject this pass, revert the World 4 code and `index.html` cache-key changes from the merge commit while retaining the uploaded assets if desired; do not revert unrelated later changes or Worlds 1–3 and 5–8.
+
+
+## 2026-12-16 — Correct World 4 BAZ platform alignment
+
+- User reported that BAZ visibly floated above the thin World 4 platforms.
+- Root cause: the World 4 player-render offset was set to `-39` pixels, moving the sprite upward independently of the player's collision body and platform top surface. The platform collider itself was already aligned to the top ledge.
+- Removed the World 4-only `-39px` player sprite offset so the rendered feet use the same baseline as the physics body's feet. Removed the matching World 4 projectile-origin offset so shots continue to originate from the rendered player position.
+- Updated the `index.html` game-script cache key to `20261216-world4-platforms-enemies2-alignment1`.
+- Files changed: `game.js`, `index.html`. Worlds 1–3 and 5–8, platform positions/thickness, collision geometry, and movement physics were not changed.
+- JavaScript syntax validation passed with `new Function(gameJs)`. No browser/device playtest is claimed.
+- Commits: game fix `ef006be051412b330ff87f8b618737ef63e05841`; cache-key update `66fcac2ac9e4d9afb36bd8facd0499101582c2cc`.
+- Reversibility: restore the two World 4-only `world4VisualDrop` expressions to `level>=12&&level<=15?-39:0` in `game.js`, and restore the prior cache key in `index.html`. This restores the previous floating visual offset without changing platform geometry.
+- Deployment status: awaiting GitHub Pages workflow verification; do not ask the user to test until deployment succeeds.

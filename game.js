@@ -423,6 +423,7 @@ function buildLevel(index){
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}
  if(info.world===3){
+  const stage=index-12;
   // Rock monsters patrol the continuous floor from right to left, looping
   // around at the far edge, while others pace on selected platform tops.
   const rockLayouts=[[.27,.59,.86],[.35,.68,.91],[.22,.53,.78],[.41,.64,.88]];

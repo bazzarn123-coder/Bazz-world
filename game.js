@@ -33,6 +33,11 @@ const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
 const WORLD45_ASSET_VERSION='20261216-world4-platforms1';
+const WORLD4_ASSET_VERSION='20261216-world4-platforms-enemies1';
+const world4PlatformSprite=new Image();world4PlatformSprite.src='w4%20platform.png?v='+WORLD4_ASSET_VERSION;
+const world4BatSprite=new Image();world4BatSprite.src='w4%20bat.png?v='+WORLD4_ASSET_VERSION;
+const world4RockMonsterSprite=new Image();world4RockMonsterSprite.src='w4%20rock%20monster.png?v='+WORLD4_ASSET_VERSION;
+let world4Platforms=[];
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
@@ -366,16 +371,38 @@ function buildLevel(index){
  // Level 4.2 is sparse; 4.1 and 4.3 have intermediate routes; 4.4 builds
  // toward a higher final stepping path. These are collision surfaces and artwork.
  if(info.world===3){
-  const woodlandRoutes=[
-   [[760,GROUND-92,170],[1120,GROUND-150,160],[1580,GROUND-104,185],[2140,GROUND-174,170],[2760,GROUND-112,190],[3420,GROUND-188,175],[4110,GROUND-126,190],[4800,GROUND-194,175],[5480,GROUND-118,190]],
-   [[1180,GROUND-112,190],[2380,GROUND-164,180],[3820,GROUND-108,200],[5200,GROUND-158,180]],
-   [[650,GROUND-82,175],[1010,GROUND-142,170],[1510,GROUND-202,180],[2050,GROUND-132,190],[2630,GROUND-192,180],[3260,GROUND-250,170],[3890,GROUND-174,190],[4550,GROUND-232,175],[5220,GROUND-164,190],[5860,GROUND-220,180]],
-   [[760,GROUND-88,175],[1110,GROUND-148,175],[1540,GROUND-208,180],[2020,GROUND-268,175],[2550,GROUND-208,185],[3100,GROUND-148,180],[3650,GROUND-208,185],[4200,GROUND-268,180],[4750,GROUND-328,175],[5310,GROUND-268,190],[5880,GROUND-208,185]]
-  ];
-  (woodlandRoutes[info.stage]||[]).forEach(([px,py,pw])=>platforms.push([px,py,pw,14]));
+  // A compact, continuous stepping route: short gaps and gentle height changes
+  // keep every jump within BAZ's normal jump arc. The floor remains continuous.
+  world4Platforms=[];
+  const heightSteps=[78,52,30,58,38,70,46,26];
+  for(let n=0,px=430;px<len-250;n++,px+=232){
+   const width=166,y=GROUND-heightSteps[(n+info.stage*2)%heightSteps.length];
+   platforms.push([px,y,width,14]);
+   world4Platforms.push({x:px,y,w:width,h:27});
+  }
  }
- // Worlds 4–8 are enemy-free; clear separate World 3 ambient hazards as well.
+ // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}
+ if(info.world===3){
+  // Rock monsters patrol the continuous floor from right to left, looping
+  // around at the far edge, while others pace on selected platform tops.
+  for(let n=0;n<3;n++){
+   const x=Math.round(len*(.32+n*.29));
+   enemies.push({type:'w4RockFloor',x,y:GROUND,v:-66-n*5,phase:n*.8,alive:true});
+  }
+  world4Platforms.filter((p,i)=>i%5===2).forEach((p,i)=>{
+   enemies.push({type:'w4RockPlatform',x:p.x+p.w/2,y:p.y,min:p.x+25,max:p.x+p.w-25,v:i%2?-42:42,phase:i*.9,alive:true});
+  });
+  // Four bat flights per stage; each flight is a group of three that crosses
+  // the route from right to left at staggered heights.
+  for(let wave=0;wave<4;wave++){
+   const startX=Math.round(len*(.22+wave*.19));
+   for(let n=0;n<3;n++){
+    const y=164+((n+wave)%3)*48;
+    enemies.push({type:'w4Bat',x:startX+n*42,y,baseY:y,v:-158,phase:wave*1.7+n*.55,alive:true});
+   }
+  }
+ }
 }function drawBackground(){
  if(level>=16&&level<=19){
   const bg=crystalCavernsBackgrounds[level-16];
@@ -466,13 +493,14 @@ function addFrostIcePlatforms(stage,len){
 function drawPlatforms(){
  // World 4 woodland ledges are painted as moss-covered timber shelves.
  if(level>=12&&level<=15){
-  platforms.forEach(([x,y,w,h])=>{
-   if(y>=GROUND||h>24)return;
-   const sx=x-camera;if(sx+w< -24||sx>W+24)return;
-   rounded(sx,y,w,h,5,'#654b36');
-   rounded(sx+2,y,w-4,7,4,'#47764b');
-   rect(sx+7,y+7,w-14,3,'#9b7950');
-   for(let k=18;k<w-12;k+=42){rect(sx+k,y+9,5,4,'#d0aa72');rect(sx+k+2,y+12,2,3,'#3f5e3c')}
+  world4Platforms.forEach(p=>{
+   const sx=p.x-camera;if(sx+p.w< -24||sx>W+24)return;
+   if(world4PlatformSprite.complete&&world4PlatformSprite.naturalWidth){
+    // The collision Y is the top ledge; the thin artwork sits directly below it.
+    ctx.drawImage(world4PlatformSprite,sx,p.y-2,p.w,p.h);
+   }else{
+    rounded(sx,p.y,p.w,14,3,'#654b36');rounded(sx+2,p.y-2,p.w-4,6,3,'#47764b');
+   }
   });
   return;
  }
@@ -649,6 +677,21 @@ function drawEnemy(e){
   }
   return;
  }
+ if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){
+  const frame=Math.floor(elapsed*8+(e.phase||0))%6;
+  if(!drawSheetSprite(world4RockMonsterSprite,6,frame,x,y-38,86,76,e.v>=0?1:-1)){
+   ctx.fillStyle='#756d68';ctx.beginPath();ctx.ellipse(x,y-25,29,25,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#d6b36d';ctx.fillRect(x-13,y-32,7,6);ctx.fillRect(x+6,y-32,7,6);
+  }
+  return;
+ }
+ if(e.type==='w4Bat'){
+  const frame=Math.floor(elapsed*12+(e.phase||0))%6;
+  if(!drawSheetSprite(world4BatSprite,6,frame,x,y,70,62,e.v>=0?1:-1)){
+   ctx.fillStyle='#292b3d';ctx.beginPath();ctx.ellipse(x,y,13,9,0,0,Math.PI*2);ctx.moveTo(x-7,y);ctx.lineTo(x-34,y-17);ctx.lineTo(x-25,y+9);ctx.lineTo(x,y+5);ctx.lineTo(x+25,y+9);ctx.lineTo(x+34,y-17);ctx.lineTo(x+7,y);ctx.fill();
+  }
+  return;
+ }
  if(e.type==='hedgehog'){
   const frame=Math.floor(elapsed*9+(e.phase||0))%2;
   if(!drawSheetSprite(hedgehogSprite,2,frame,x,y-35,76,76,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,y-25,34,23,0,0,Math.PI*2);ctx.fill();}
@@ -788,6 +831,17 @@ function update(dt){
    e.x+=e.v*dt;
    if(e.x< -110)e.x=levels[level].length+110;
   }
+  else if(e.type==='w4RockFloor'){
+   e.x+=e.v*dt;if(e.x< -95)e.x=levels[level].length+85;
+  }
+  else if(e.type==='w4RockPlatform'){
+   e.x+=e.v*dt;
+   if(e.x<e.min||e.x>e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
+  }
+  else if(e.type==='w4Bat'){
+   e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*4+e.phase)*12;
+   if(e.x<camera-110)e.alive=false;
+  }
   else if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}
    else if(e.type==='frostBoss'){
     if(!e.defeated&&e.phase==='shoot'&&e.stompAnim<=0&&e.fightStarted){
@@ -855,9 +909,9 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:29;
-  const top=e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.y-112;
-  const bottom=e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.y+2;
+  const halfW=e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?34:e.type==='w4Bat'?29:29;
+  const top=e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?e.y-70:e.type==='w4Bat'?e.y-29:e.y-112;
+  const bottom=e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?e.y+2:e.type==='w4Bat'?e.y+29:e.y+2;
   let hit;
   if(e.type==='world3Boss'){
    const stompSurface=e.y-82,oldBottom=oldY+player.h,newBottom=player.y+player.h;

@@ -1683,3 +1683,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Restored the complete script element and closing `body` / `html` tags. No game logic or level content changed.
 - Verified the repaired HTML ends with the correctly closed game script element and document tags. GitHub Pages deployment status to be verified before calling the fix live.
 - Reversibility: restore the previous truncated final line of `index.html` (not recommended).
+
+
+## 2026-12-16 — Lower World 4 walking rock monsters by 4 pixels
+
+- Lowered the three World 4 floor-walking rock monsters by 4 pixels by changing their spawn Y from `GROUND-50` to `GROUND-46`. Their sprite and collision positions move together; no other enemy or world is changed.
+- Updated the game-script cache key in `index.html`.
+- JavaScript syntax validation passed with `new Function(game.js)`; no browser/device gameplay test is claimed.
+- Reversibility: restore the spawn Y to `GROUND-50` and the previous cache key `20261216-world4-no-platforms-floor-rocks1`.
+- Deployment: pending GitHub Pages verification.

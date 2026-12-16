@@ -1375,3 +1375,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept coyote contact damage active and expanded its collision bounds to reflect the 50% larger running sprite.
 - Increased coyote running speed by 10%, from 150 to 165 pixels/second.
 - JavaScript syntax parsing passed. No changes to Worlds 1, 2 or 4–8; no browser/device playtest is claimed.
+
+
+## Desert circling vultures and cactus shadow — 16 December 2026
+
+- Repositioned the small circling vultures into two world-anchored appearances per Desert Plains level. They fade in as BAZ approaches each location and leave the viewport as the camera moves on, rather than remaining fixed to the screen.
+- Added a soft ground shadow beneath each moving cactus so it remains visually grounded while patrolling.
+- JavaScript syntax parsing passed; no browser/device playtest is claimed.

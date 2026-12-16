@@ -1777,3 +1777,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Moved each platform's associated coin upward by the same 10 px to preserve its position relative to the platform.
 - Kept platform width/height, drawing overlap, spacing, enemy positions, confirmed walking rock-monster height, and all other worlds unchanged.
 - Updated the game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. GitHub Pages deployment verification is pending.
+
+
+## 2026-12-16 — Restore World 4 platform hitboxes beneath raised artwork
+
+- Reverted the 10px upward movement of World 4 platform landing hitboxes: collision Y is restored to its prior coordinate.
+- Kept the platform artwork at the raised visual position by decoupling its draw coordinate from the restored hitbox coordinate.
+- Coin positions remain at their prior coordinates; platform dimensions, spacing, enemies, and other worlds are unchanged.
+- Updated the game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

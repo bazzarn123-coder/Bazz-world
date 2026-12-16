@@ -1350,3 +1350,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Increased the running coyotes' speed from 126 to 150 pixels/second (about 19% faster). Their running animation, direction, and wraparound behavior are unchanged.
 - World 1, World 2 and Worlds 4–8 remain unchanged. JavaScript syntax parsing passed; no browser/device playtest is claimed.
+
+
+## Replacement coyote sprite sheet recut — 16 December 2026
+
+- Inspected the replacement `coyote.png`: it is a single horizontal strip measuring 1104 × 190 pixels, containing 6 frames. Each frame is sliced at an exact 184 × 190 pixel boundary.
+- Kept the six-frame running animation and made the frame count explicit in the renderer so each pose is sampled from its own cell, not adjacent frames.
+- Bumped the World 3 asset cache version so browsers request the replacement image rather than a cached copy. No other world gameplay was changed.
+- JavaScript syntax parsing passed; no browser/device playtest is claimed.

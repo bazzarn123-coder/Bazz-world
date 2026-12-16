@@ -378,19 +378,23 @@ function buildLevel(index){
    world4Platforms.push({x,y,w:platformWidth,h:platformHeight});
    gems.push({x:x+platformWidth/2,y:topY-24,taken:false});
   };
-  // A clear three-step staircase gives BAZ a route above the bat flights.
-  const stairX=Math.round(len*.16),stairGap=226;
-  [GROUND-88,GROUND-145,GROUND-202].forEach((topY,i)=>addWoodlandPlatform(stairX+i*stairGap,topY));
+  // Stage-specific staircase geometry; the first raised ledge carries the blue coin.
+  const stage=index-12;
+  const stairLayouts=[{x:.12,gap:226,rise:[88,145,202]},{x:.19,gap:188,rise:[112,178,238]},{x:.10,gap:252,rise:[76,158,220]},{x:.22,gap:204,rise:[96,166,252]}];
+  const stair=stairLayouts[stage]||stairLayouts[0],stairX=Math.round(len*stair.x);
+  stair.rise.forEach((rise,i)=>addWoodlandPlatform(stairX+i*stair.gap,GROUND-rise));
   // Every World 4 stage starts with a blue coin on the first raised platform.
   // Collecting it unlocks the double jump for the rest of that stage.
   if(index>=12&&index<=15){const first=world4Platforms[0];const coin=gems.find(g=>g.x===first.x+first.w/2&&g.y===first.y-first.h/2-24);if(coin)coin.blue=true;}
   // A mid-level double-jump route climbs to a large 20-point coin.
   // The staggered ledges make the height gain deliberate and reachable.
-  const bonusSteps=[
-   [Math.round(len*.47),GROUND-125,190],
-   [Math.round(len*.50),GROUND-185,190],
-   [Math.round(len*.53),GROUND-245,220]
+  const bonusLayouts=[
+   [[.47,125,190],[.50,185,190],[.53,245,220]],
+   [[.43,145,190],[.475,210,190],[.52,275,220]],
+   [[.49,112,190],[.535,178,190],[.58,238,220]],
+   [[.44,132,190],[.49,202,190],[.55,268,220]]
   ];
+  const bonusSteps=bonusLayouts[stage].map(([x,rise,w])=>[Math.round(len*x),GROUND-rise,w]);
   bonusSteps.forEach(([x,topY,w],i)=>{
    world4Platforms.push({x,y:topY+platformHeight/2,w,h:platformHeight});
    if(i<2)gems.push({x:x+w/2,y:topY-25,taken:false});
@@ -400,12 +404,13 @@ function buildLevel(index){
   // Ordinary coins trace the high-jump route around the bonus coin.
   [[bonusX-92,bonusTop-48],[bonusX-48,bonusTop-88],[bonusX+48,bonusTop-88],[bonusX+92,bonusTop-48]].forEach(([x,y])=>gems.push({x,y,taken:false}));
   // Separate platforms at irregular intervals and heights across the rest of the stage.
-  [
-   [len*.43,GROUND-126],
-   [len*.59,GROUND-72],
-   [len*.73,GROUND-174],
-   [len*.88,GROUND-108]
-  ].forEach(([x,topY])=>addWoodlandPlatform(Math.round(x),topY));
+  const ledgeLayouts=[
+   [[.39,126],[.62,72],[.75,174],[.88,108]],
+   [[.34,92],[.60,188],[.72,112],[.86,210]],
+   [[.42,178],[.65,96],[.78,220],[.90,132]],
+   [[.36,150],[.63,214],[.76,84],[.89,186]]
+  ];
+  ledgeLayouts[stage].forEach(([x,rise])=>addWoodlandPlatform(Math.round(x),GROUND-rise));
   // Add reachable intermediate footholds beneath the higher woodland ledges.
   world4Platforms.filter(p=>p.y<GROUND-125).forEach((p,i)=>{
    const stepX=p.x>len*.72?p.x-178:p.x+p.w+18;
@@ -415,30 +420,30 @@ function buildLevel(index){
    }
   });
  }
- // World 4-4: put the double-jump pickup on the main ground route near the start.
- // This makes it visible and reachable without requiring an optional platform route.
- if(index===15){
-  powerups=powerups.filter(p=>p.type!=='doubleJump');
-  powerups.push({x:900,y:GROUND-40,taken:false,type:'doubleJump'});
- }
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}
  if(info.world===3){
   // Rock monsters patrol the continuous floor from right to left, looping
   // around at the far edge, while others pace on selected platform tops.
-  for(let n=0;n<3;n++){
-   const x=Math.round(len*(.32+n*.29));
-   enemies.push({type:'w4RockFloor',x,y:GROUND-34,v:-66-n*5,phase:n*.8,alive:true});
-  }
-  // Four bat flights per stage; each flight is a group of three that crosses
-  // the route from right to left at staggered heights.
-  for(let wave=0;wave<4;wave++){
-   const startX=Math.round(len*(.22+wave*.19));
+  const rockLayouts=[[.27,.59,.86],[.35,.68,.91],[.22,.53,.78],[.41,.64,.88]];
+  rockLayouts[stage].forEach((fraction,n)=>{
+   const x=Math.round(len*fraction);
+   enemies.push({type:'w4RockFloor',x,y:GROUND-34,v:-62-n*9,phase:stage*.9+n*.8,alive:true});
+  });
+  // Each stage has different bat start points, flight lanes and phases.
+  const batLayouts=[
+   [[.22,164],[.41,212],[.60,260],[.79,188]],
+   [[.18,236],[.39,172],[.63,284],[.82,204]],
+   [[.27,188],[.48,268],[.69,156],[.87,232]],
+   [[.16,276],[.36,196],[.58,240],[.80,164]]
+  ];
+  batLayouts[stage].forEach(([fraction,baseY],wave)=>{
+   const startX=Math.round(len*fraction);
    for(let n=0;n<3;n++){
-    const y=164+((n+wave)%3)*48;
-    enemies.push({type:'w4Bat',x:startX+n*42,y,baseY:y,v:-158,phase:wave*1.7+n*.55,alive:true});
+    const y=baseY+((n+stage)%2)*28;
+    enemies.push({type:'w4Bat',x:startX+n*(34+stage*5),y,baseY:y,v:-142-stage*9,phase:stage*1.9+wave*1.3+n*.55,alive:true});
    }
-  }
+  });
  }
 }function drawBackground(){
  if(level>=16&&level<=19){

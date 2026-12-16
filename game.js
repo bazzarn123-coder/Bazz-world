@@ -31,8 +31,11 @@ const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
-const WORLD3_ASSET_VERSION='20261216-desertplains4';
+const WORLD3_ASSET_VERSION='20261216-desertplains-platforms1';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
+const desert4PlatformSprite=new Image();desert4PlatformSprite.src='w3%204%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
+const desert5PlatformSprite=new Image();desert5PlatformSprite.src='w3%205%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
+let world3Platforms=[];
 const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD3_ASSET_VERSION;return img;});
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
@@ -288,11 +291,21 @@ function buildLevel(index){
   gems.length=0;
   decor.length=0;
   frostPlatforms.length=0;
+  world3Platforms=[];
   // Five cactuses across World 3: two in the first stage and one in each later stage.
   const cactusCount=info.stage===0?2:1;
   for(let n=0;n<cactusCount;n++){
    const x=Math.round(len*(n+1)/(cactusCount+1)),range=92;
    enemies.push({type:'cactus',x,y:GROUND,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
+   // Raised approach and exit footholds; neither platform sits over the cactus.
+   const leftSprite=(info.stage+n)%2===0?desert4PlatformSprite:desert5PlatformSprite;
+   const rightSprite=leftSprite===desert4PlatformSprite?desert5PlatformSprite:desert4PlatformSprite;
+   const leftW=leftSprite===desert4PlatformSprite?203:253;
+   const rightW=rightSprite===desert4PlatformSprite?203:253;
+   const leftX=Math.max(90,x-330),rightX=Math.min(len-rightW-90,x+125);
+   const leftY=GROUND-106-(n%2)*8,rightY=GROUND-116+(n%2)*8;
+   platforms.push([leftX,leftY,leftW,12],[rightX,rightY,rightW,12]);
+   world3Platforms.push({x:leftX,y:leftY,w:leftW,h:50,sprite:leftSprite},{x:rightX,y:rightY,w:rightW,h:50,sprite:rightSprite});
   }
  }
 }function drawBackground(){
@@ -360,10 +373,16 @@ function addFrostIcePlatforms(stage,len){
  }
 }
 function drawPlatforms(){
- // World 3 and every later world: render no generated platform artwork.
- // Keep the single ground collider from level setup for walking and landing.
- // World 1 and World 2 (indices 0-7) retain their existing platform rendering.
- if(level>=8)return;
+ // World 3 uses its supplied platform art as raised cactus-jump footholds.
+ // Worlds 4-8 keep their no-platform layout; Worlds 1 and 2 are unchanged.
+ if(level>=8){
+  if(level<=11)world3Platforms.forEach(p=>{
+   const sx=p.x-camera;
+   if(sx+p.w< -24||sx>W+24)return;
+   if(p.sprite.complete&&p.sprite.naturalWidth)ctx.drawImage(p.sprite,sx,p.y-p.h,p.w,p.h);
+  });
+  return;
+ }
  if(level>=4&&level<=7){
   frostPlatforms.forEach(p=>{
    const sx=p.x-camera;

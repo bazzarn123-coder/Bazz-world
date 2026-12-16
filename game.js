@@ -339,7 +339,14 @@ function buildLevel(index){
    enemies.push({type:'coyote',x,y:GROUND,v:-165,phase:n*1.9,alive:true});
   }
   // W3.4 finale: the vulture waits above the finish flag and drops round cacti.
-  if(index===11)enemies.push({type:'world3Boss',x:len-205,y:190,hoverY:190,phase:0,hp:10,maxHp:10,active:false,alive:true});
+  if(index===11){
+   const bossX=len-205,launchX=bossX-340,launchY=GROUND-220;
+   platforms.push([launchX,launchY,180,18]);
+   gems.push({x:launchX+90,y:launchY-30,taken:false});
+   // Guaranteed firepower immediately before the boss arena.
+   powerups.push({x:bossX-470,y:GROUND-34,taken:false,bossApproach:true});
+   enemies.push({type:'world3Boss',x:bossX,y:220,hoverY:220,phase:0,hp:10,maxHp:10,stompHits:0,stompReady:true,active:false,alive:true});
+  }
  }
 }function drawBackground(){
  if(level>=8&&level<=11){
@@ -559,9 +566,17 @@ function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null)
  const frameIndex=((frame%count)+count)%count,sourceX=Math.round(frameIndex*img.naturalWidth/count),sourceRight=Math.round((frameIndex+1)*img.naturalWidth/count),fw=sourceRight-sourceX,sourceY=Math.max(0,Math.min(img.naturalHeight-1,cropY)),sourceH=cropH===null?img.naturalHeight-sourceY:Math.max(1,Math.min(cropH,img.naturalHeight-sourceY));
  ctx.save();ctx.translate(x,y);ctx.scale(flip,1);ctx.drawImage(img,sourceX,sourceY,fw,sourceH,-w/2,-h/2,w,h);ctx.restore();return true;
 }
+function drawWorld3BossFrame(frame,x,y){
+ if(!world3BossSprite.complete||!world3BossSprite.naturalWidth)return;
+ const count=6,fw=world3BossSprite.naturalWidth/count,index=Math.max(0,Math.min(count-1,frame));
+ // Trim the transparent/inter-frame edge margin so a neighbouring wing
+ // cannot bleed into the displayed animation cel.
+ const inset=Math.min(12,Math.round(fw*.045)),sx=Math.round(index*fw)+inset,sw=Math.max(1,Math.round((index+1)*fw)-sx);
+ ctx.drawImage(world3BossSprite,sx,0,sw,world3BossSprite.naturalHeight,x-110,y-118,220,236);
+}
 function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
- if(e.type==='world3Boss'){const frame=e.defeated?5:Math.floor(elapsed*7)%5;drawSheetSprite(world3BossSprite,6,frame,x,e.defeated?GROUND-118:y,220,236,-1);if(e.active&&!e.defeated){rounded(x-60,y-132,120,9,4,'#26313a');rect(x-58,y-130,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
+ if(e.type==='world3Boss'){const frame=e.defeated?5:Math.floor(elapsed*7)%5;drawWorld3BossFrame(frame,x,e.defeated?GROUND-118:y);if(e.active&&!e.defeated){rounded(x-60,y-132,120,9,4,'#26313a');rect(x-58,y-130,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
  if(e.type==='cactus'){
   if(cactusSprite.complete&&cactusSprite.naturalWidth){ctx.drawImage(cactusSprite,x-73,y-185,146,185);}
   else{ctx.save();ctx.translate(x,y);ctx.scale(2.15,2.15);ctx.fillStyle='#368b48';ctx.fillRect(-13,-72,26,72);ctx.fillRect(-31,-55,18,9);ctx.fillRect(-31,-55,9,28);ctx.fillRect(13,-43,18,9);ctx.fillRect(22,-43,9,25);ctx.restore();}
@@ -645,7 +660,7 @@ function drawEnemy(e){
  else if(theme===6){rounded(-19,-16,38,24,8,'#b75a42');ctx.fillStyle='#ffb45f';ctx.beginPath();ctx.moveTo(-12,-15);ctx.lineTo(-5,-29);ctx.lineTo(0,-15);ctx.lineTo(7,-29);ctx.lineTo(13,-14);ctx.fill();rect(-9,-9,5,6,'#fff');rect(5,-9,5,6,'#fff');rect(-7,-7,2,3,'#422d3c');rect(7,-7,2,3,'#422d3c')}
  else{ctx.fillStyle='#9ba7c7';ctx.beginPath();ctx.arc(0,-8,18,Math.PI,0);ctx.lineTo(18,5);ctx.quadraticCurveTo(0,17,-18,5);ctx.closePath();ctx.fill();rect(-9,-11,5,7,'#ff777c');rect(5,-11,5,7,'#ff777c')}
  ctx.restore();
-}function drawPlayer(){const x=player.x-camera,platformVisualDrop=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,y=player.y+platformVisualDrop;if(bazSprite.complete&&bazSprite.naturalWidth>=8){const fw=bazSprite.naturalWidth/8,fh=bazSprite.naturalHeight;const moving=Math.abs(player.vx)>8;const firingUp=hasFirepower&&!!keys.KeyAimUp&&(keys.KeyF||keys.KeyX);const frame=player.ducking?7:firingUp?6:(player.onGround?(moving?1+Math.floor(elapsed*10)%5:0):1);const size=player.ducking?60:76;ctx.save();ctx.translate(x+player.w/2,y+player.h-size+player.h/2+16);ctx.scale(player.face,1);ctx.drawImage(bazSprite,frame*fw,0,fw,fh,-size/2,-size/2,size,size);ctx.restore();return;}const step=Math.sin(player.anim*12)*3;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');rounded(-13,-25,26,23,7,'#f6c99a');rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');ctx.restore();}
+}function drawPlayer(){const x=player.x-camera,platformVisualDrop=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,y=player.y+platformVisualDrop;if(bazSprite.complete&&bazSprite.naturalWidth>=8){const fw=bazSprite.naturalWidth/8,fh=bazSprite.naturalHeight;const moving=Math.abs(player.vx)>8;const firingUp=hasFirepower&&!!keys.KeyAimUp&&(keys.KeyF||keys.KeyX);const frame=player.ducking?7:firingUp?6:(player.onGround?(moving?1+Math.floor(elapsed*10)%5:0):1);const size=player.ducking?60:81;ctx.save();ctx.translate(x+player.w/2,y+player.h-size+player.h/2+16-(size-76)/2);ctx.scale(player.face,1);ctx.drawImage(bazSprite,frame*fw,0,fw,fh,-size/2,-size/2,size,size);ctx.restore();return;}const step=Math.sin(player.anim*12)*3;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');rounded(-13,-25,26,23,7,'#f6c99a');rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');ctx.restore();}
 function drawGoal(){const base=floorY(),x=goal.x-camera;rect(x,goal.y,9,base-goal.y,'#e8e4d5');rect(x+2,goal.y,3,base-goal.y,'#fff');
  // Every level ends with the same clear black-and-white chequered finish flag.
  const cell=11,cols=6,rows=4;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)rect(x+9+c*cell,goal.y+7+r*cell,cell,cell,(r+c)%2?'#fff':'#171923');
@@ -695,7 +710,8 @@ function update(dt){
  enemies.forEach(e=>{if(!e.alive)return;
   if(e.type==='frostBoss'){e.prevX=e.x;if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;}
   if(e.type==='world3Boss'){
-   if(!e.defeated&&!e.active&&player.x>e.x-250){e.active=true;message.textContent='THE DESERT VULTURE — it is hovering above you. Aim upwards and fire!';}
+   if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;
+   if(!e.defeated&&!e.active&&player.x>e.x-250){e.active=true;message.textContent='DESERT VULTURE — use the firepower pickup, or jump on it three times!';}
    if(e.active&&!e.defeated){
     // Gentle horizontal tracking and a small vertical bob keep the boss
     // hovering above BAZ. It never dives, swoops, or drops hazards.
@@ -783,7 +799,18 @@ function update(dt){
   const top=e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.y-112;
   const bottom=e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.y+2;
   let hit;
-  if(e.type==='world3Boss'){hit=false;}
+  if(e.type==='world3Boss'){
+   const stompSurface=e.y-82,oldBottom=oldY+player.h,newBottom=player.y+player.h;
+   const overlapsBoss=player.x+player.w>e.x-104&&player.x<e.x+104;
+   const landedOnBoss=overlapsBoss&&player.vy>0&&oldBottom<=stompSurface+8&&newBottom>=stompSurface;
+   if(!e.defeated&&landedOnBoss&&e.stompReady){
+    player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;
+    e.stompReady=false;e.stompHits++;
+    if(e.stompHits>=3){e.defeated=true;e.active=false;message.textContent='DESERT VULTURE DEFEATED — THE FLAG IS CLEAR!';}
+    else message.textContent='VULTURE STOMPED! '+(3-e.stompHits)+' more jump'+(3-e.stompHits===1?'':'s')+' to defeat it.';
+   }
+   hit=false;
+  }
   else if(e.type==='frostBoss'){
     const previousBossX=Number.isFinite(e.prevX)?e.prevX:e.x;
     const sweptLeft=Math.min(previousBossX,e.x)-halfW,sweptRight=Math.max(previousBossX,e.x)+halfW;
@@ -835,7 +862,7 @@ function update(dt){
  for(let i=world3FallingCacti.length-1;i>=0;i--){const c=world3FallingCacti[i];c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy+=720*dt;c.spin+=dt*2.8;c.life-=dt;const hit=player.x+player.w>c.x-15&&player.x<c.x+15&&player.y+player.h>c.y-13&&player.y<c.y+13;if(hit&&invuln<=0){world3FallingCacti.splice(i,1);hurt();continue}if(c.y>GROUND+25||c.life<=0)world3FallingCacti.splice(i,1);}
  for(let i=snowballs.length-1;i>=0;i--){const b=snowballs[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=360*dt;b.life-=dt;const hit=player.x+player.w>b.x-9&&player.x<b.x+9&&player.y+player.h>b.y-9&&player.y<b.y+9;if(hit&&invuln<=0){snowballs.splice(i,1);hurt();continue}if(b.life<=0||b.x<camera-100||b.x>levels[level].length||b.y>floorY()+40)snowballs.splice(i,1)}
  powerups.forEach(p=>{if(p.taken)return;const dx=player.x+player.w/2-p.x,dy=player.y+player.h/2-p.y;if(dx*dx+dy*dy<38*38){p.taken=true;hasFirepower=true;message.textContent='FIREPOWER ACQUIRED — hold FIRE to shoot; push the joystick UP to aim upwards.'}});
- for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=(b.vx??(b.dir*590))*dt;b.y+=(b.vy||0)*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length||b.y<0;for(const e of enemies){if(!spent&&e.alive&&!e.defeated&&Math.abs(b.x-e.x)<(e.type==='world3Boss'?92:e.type==='cactus'?65:e.type==='bossWasp'?64:e.type==='frostBoss'?76:e.type==='wasp'?38:e.type==='snowOwl'?52:32)&&Math.abs(b.y-(e.type==='world3Boss'?e.y-35:e.type==='cactus'?e.y-92:e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.type==='frostBoss'?e.y-80:e.y-28))<(e.type==='world3Boss'?100:e.type==='bossWasp'?58:e.type==='frostBoss'?84:38)){if(e.type==='world3Boss'){if(b.vy<0&&e.active){e.hp--;if(e.hp<=0){e.defeated=true;e.active=false;world3FallingCacti.length=0;message.textContent='DESERT VULTURE KNOCKED DOWN — THE FLAG IS CLEAR!';}}}else if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else if(e.type==='frostBoss'){if(e.phase==='shoot'&&!e.defeated){e.shotsLeft=Math.max(0,e.shotsLeft-1);if(e.shotsLeft===0){e.defeated=true;e.stompAnim=0;e.attackState='defeated';message.textContent='FROST KING DEFEATED BY FIREPOWER!';}}}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
+ for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=(b.vx??(b.dir*590))*dt;b.y+=(b.vy||0)*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length||b.y<0;for(const e of enemies){if(!spent&&e.alive&&!e.defeated&&Math.abs(b.x-e.x)<(e.type==='world3Boss'?104:e.type==='cactus'?65:e.type==='bossWasp'?64:e.type==='frostBoss'?76:e.type==='wasp'?38:e.type==='snowOwl'?52:32)&&Math.abs(b.y-(e.type==='world3Boss'?e.y-35:e.type==='cactus'?e.y-92:e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.type==='frostBoss'?e.y-80:e.y-28))<(e.type==='world3Boss'?100:e.type==='bossWasp'?58:e.type==='frostBoss'?84:38)){if(e.type==='world3Boss'){if(b.vy<0&&e.active){e.hp--;if(e.hp<=0){e.defeated=true;e.active=false;world3FallingCacti.length=0;message.textContent='DESERT VULTURE KNOCKED DOWN — THE FLAG IS CLEAR!';}}}else if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else if(e.type==='frostBoss'){if(e.phase==='shoot'&&!e.defeated){e.shotsLeft=Math.max(0,e.shotsLeft-1);if(e.shotsLeft===0){e.defeated=true;e.stompAnim=0;e.attackState='defeated';message.textContent='FROST KING DEFEATED BY FIREPOWER!';}}}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>floorY()+190)hurt();
  if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive&&!e.defeated))&&!(level===11&&enemies.some(e=>e.type==='world3Boss'&&e.alive&&!e.defeated))&&player.x+player.w>=goal.x+80){won=true;player.vx=420;player.face=1;message.textContent='Level complete!';const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}}

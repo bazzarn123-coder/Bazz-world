@@ -1448,3 +1448,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed the Desert Vulture to activate near BAZ and gently track horizontally above him with a small vertical hover. Removed its swooping/dive behavior and falling-cactus attack; BAZ can defeat it by aiming and firing upwards as before.
 - Kept the boss in the World 3.4 finale and retained its health-based defeat and finish-gate progression. Updated the game script cache key.
 - JavaScript syntax check passed; no browser/device playtest is claimed.
+
+
+## 2026-12-16 — World 3.4 boss frame isolation, firepower and stomp route
+- Tightened the World 3 boss sprite-sheet source crop by 4.5% per frame edge (capped at 12 source pixels) to prevent adjacent-frame wing artwork bleeding into the displayed cel.
+- Added a guaranteed firepower pickup on the approach to the World 3.4 boss arena, plus a fixed raised launch platform directly before the boss for the alternative stomp route.
+- Added a three-stomp boss defeat path with a bounce after each successful landing; the existing upward-fire defeat path remains available.
+- Increased BAZ's non-ducking rendered sprite height from 76 to 81 pixels while preserving the existing foot baseline and player collision dimensions.
+- Updated the game script cache key. JavaScript syntax check passed; no browser/device gameplay test is claimed.

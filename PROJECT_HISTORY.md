@@ -1328,3 +1328,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a distant trio that periodically appears and circles high in the background, using small versions of the same sprite sheet.
 - Limited both effects to World 3. World 1, World 2, and Worlds 4–8 are unchanged.
 - Updated the game-script cache key. JavaScript syntax parsing passed; no browser/device playtest is claimed.
+
+
+## World 3 coyotes and cactus vertical adjustment — 16 December 2026
+
+- Lowered the World 3 cactus artwork and matching collision position by 6 pixels; its enlarged dimensions and patrol speed remain unchanged.
+- Added the existing six-frame `coyote.png` sprite sheet to all four Desert Plains levels. Two coyotes per level run continuously from right to left at 84 pixels/second, exactly twice the cactus patrol speed of 42 pixels/second. They wrap at the far-left edge to remain in circulation.
+- Added six-frame animation and coyote-specific contact bounds. A downward stomp defeats a coyote through the existing enemy stomp behavior.
+- World 1, World 2 and Worlds 4–8 are unchanged. Updated the game script cache key.
+- JavaScript syntax validation passed. No browser/device playtest is claimed.

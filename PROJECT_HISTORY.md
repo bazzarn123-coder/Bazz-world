@@ -1241,3 +1241,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - GitHub Pages deployment: pending verification. Do not claim the fix is live until the latest Actions deployment succeeds.
 - Reversible by reverting the World 3 final cleanup and restoring the previous script cache key. World 1 and World 2 remain untouched.
 
+
+
+## World 3 platform artwork removed at renderer level — 16 December 2026
+
+- User reported that the old raised platforms were still visible after the prior World 3 level-data cleanup.
+- Added an explicit World 3-only early return to `drawPlatforms()` for level indices 8–11. No generated platform art or platform sprites are rendered in World 3. The single continuous ground collider remains in level setup for movement and landing; the uploaded desert panorama supplies the visible ground.
+- World 1 and World 2 platform rendering is unchanged.
+- Bumped the script URL cache key in `index.html` to `20261216-w3platforms-hidden1`.
+- Validation: JavaScript syntax parsed with `new Function(game.js)`; static check confirms the World 3 render guard precedes all platform drawing branches and is limited to indices 8–11. Browser/device playtest not performed.
+- Game commit: c3ddc97fac8c328deef9128f145082acde5bd757; index cache-bust commit: d3894440aa8d52b4740648fb286a280f39d7762d.

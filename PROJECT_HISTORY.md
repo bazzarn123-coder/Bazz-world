@@ -1406,3 +1406,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added the uploaded `w3 boss.png` six-frame vulture to the end of W3.4. It waits in a still pose until BAZ reaches its scene, then cycles only through the first five attack frames and drops round cactus hazards aimed toward BAZ. Upward fire damages the vulture; the sixth sprite frame is its knocked-down, harmless state. The finish scene locks the camera and prevents BAZ retreating into earlier scenery.
 - Added falling-cactus rendering and collision, and prevented boss contact damage; the boss attacks only by dropping cacti.
 - No changes to Worlds 1 or 2 gameplay.
+
+- Finalized the vulture's sixth-frame knocked-down pose as its harmless defeated state; the boss remains visible and BAZ can pass to the flag. Down-joystick ducking now reduces BAZ's collision height as well as his movement speed.

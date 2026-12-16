@@ -1760,3 +1760,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Set each landing/collision height to the exact vertical centreline of the artwork (24 px below its top); platform drawing and physics use the same coordinate.
 - Kept the existing bat and rock-monster rosters, and preserved the confirmed walking rock-monster height and collision geometry.
 
+
+
+## World 4 platform artwork overlap alignment
+- Kept the World 4 platform landing/collision line unchanged.
+- Shifted only the World 4 platform artwork so its bottom edge extends 10 px below the top edge of the landing hitbox reference.
+- Updated the game script cache key; all other worlds and World 4 enemy collision geometry remain unchanged.
+- JavaScript syntax validation passed; no browser gameplay test is claimed.
+- Reversibility: restore the platform draw Y expression to `p.y-p.h/2` and the previous cache key `20261216-world4-centreline-steps1`.
+- Deployment: verify GitHub Pages before calling the change live.

@@ -1151,3 +1151,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `d63a7d17ae727abcb5610ac3b38e7443db799901`; index cache-bust commit: `a2eeaaf53cafe568b44cecd946204f87016d3cce`.
 - GitHub Pages deployment status: pending verification. Do not describe this change as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the game and index commits. The change is limited to Frost King defeat rendering/cache version; slide timing, stomp counting, boss movement before defeat, collisions, regular penguins, and other levels remain unchanged.
+
+
+## BAZ larger, more visible fire projectiles — 16 December 2026
+
+- User requested that BAZ's fired projectiles be a little larger and more visually distinctive, rather than looking like thin/plain bullets.
+- Updated only `drawBullets()` in `game.js`: each existing projectile now renders as a larger, glowing, orange-and-gold energy/fireball shape with a bright centre and pointed trailing tail. The shape mirrors with firing direction.
+- Projectile creation, muzzle position, horizontal speed, cooldown/fire rate, lifetime, collision detection/radius, and damage are unchanged. No enemy, level, player, or boss gameplay logic was modified.
+- Bumped the shared script/World 2 asset cache key to `20261216-shotfx1` in `game.js` and `index.html`.
+- Validation: JavaScript syntax parsed successfully with `new Function(game.js)`. Source inspection confirms the change is restricted to projectile rendering and cache busting. No browser/device visual playtest has been performed.
+- Game commit: `7da3dfb877e3e69ec672d4f3f7c1c78589b03c26`; index cache-bust commit: `2f9e538bdd846b6fe9d6346808a7bcfbd39e7dd6`.
+- GitHub Pages deployment status: pending verification. Do not describe this change as live until the latest Actions run's Deploy site step succeeds.
+- Reversible by reverting the projectile renderer change and restoring the prior cache key. Frost King behaviour, enemy collisions, firing mechanics, and all 32 level layouts remain unchanged.

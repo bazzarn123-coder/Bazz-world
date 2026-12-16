@@ -65,7 +65,7 @@ let frostPlatforms=[];
 // Fit the panorama to the visible game height instead of magnifying it.
 const meadowBackgroundScale=()=>meadowBackground.naturalHeight?H/meadowBackground.naturalHeight:1;
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
-let platforms=[],gems=[],enemies=[],powerups=[],hasFirepower=false,goal={x:6000,y:180},decor=[];
+let platforms=[],gems=[],enemies=[],powerups=[],hasFirepower=false,hasDoubleJump=false,doubleJumpAvailable=false,goal={x:6000,y:180},decor=[];
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r)}else{const rr=Math.min(r,w/2,h/2);ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath()}ctx.fill()}
@@ -296,6 +296,12 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
  placeFirepowerPickups(index,len);
+ // World 4-4 introduces a one-use mid-air double-jump ability.
+ if(index===15){
+  powerups=powerups.filter(p=>p.type!=='doubleJump');
+  const pickupPlatform=world4Platforms.find(p=>p.y<GROUND-110&&p.x>len*.35&&p.x<len*.8)||world4Platforms[world4Platforms.length-1];
+  if(pickupPlatform)powerups.push({x:pickupPlatform.x+pickupPlatform.w/2,y:pickupPlatform.y-36,taken:false,type:'doubleJump'});
+ }
  // Final World 3 test-level guard: run after ALL generic level setup so no
  // later setup step can reintroduce enemies, raised platforms, pickups or props.
  if(info.world===2){
@@ -388,6 +394,14 @@ function buildLevel(index){
    [len*.73,GROUND-174],
    [len*.88,GROUND-108]
   ].forEach(([x,topY])=>addWoodlandPlatform(Math.round(x),topY));
+  // Add reachable intermediate footholds beneath the higher woodland ledges.
+  world4Platforms.filter(p=>p.y<GROUND-125).forEach((p,i)=>{
+   const stepX=p.x>len*.72?p.x-178:p.x+p.w+18;
+   const stepY=Math.min(GROUND-55,p.y+70);
+   if(stepX>=80&&stepX+190<=len-80&&!world4Platforms.some(q=>Math.abs(q.x-stepX)<145&&Math.abs(q.y-stepY)<34)){
+    world4Platforms.push({x:stepX,y:stepY,w:190,h:48});
+   }
+  });
  }
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}
@@ -605,6 +619,11 @@ function drawPlatforms(){
 }
 function drawFirepowerPickup(p){
  const bob=Math.sin(elapsed*5+p.x)*4,x=p.x-camera,y=p.y+bob+(level>=12&&level<=15?-39:0);ctx.save();ctx.translate(x,y);
+ if(p.type==='doubleJump'){
+  ctx.globalAlpha=.3;ctx.fillStyle='#70f4ff';ctx.beginPath();ctx.arc(0,0,27,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
+  ctx.fillStyle='#16b9cf';ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#d9ffff';ctx.lineWidth=3;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='bold 21px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('↑↑',0,1);ctx.restore();return;
+ }
  ctx.globalAlpha=.28;ctx.fillStyle='#fff16b';ctx.beginPath();ctx.arc(0,0,24,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
  ctx.fillStyle='#f4a52e';ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff4a5';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,11,0,Math.PI*2);ctx.stroke();
  ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(3,-11);ctx.lineTo(-6,2);ctx.lineTo(0,2);ctx.lineTo(-3,12);ctx.lineTo(8,-2);ctx.lineTo(2,-2);ctx.closePath();ctx.fill();ctx.restore();
@@ -782,7 +801,7 @@ function drawBullets(){bullets.forEach(b=>{const x=b.x-camera,y=b.y;ctx.save();c
 function drawSnowballs(){snowballs.forEach(b=>{const x=b.x-camera;ctx.fillStyle='#f7fdff';ctx.beginPath();ctx.arc(x,b.y,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#7ebbd2';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x-3,b.y-3,3,0,Math.PI*2);ctx.fill()})}
 function drawWorld3FallingCacti(){world3FallingCacti.forEach(c=>{ctx.save();ctx.translate(c.x-camera,c.y);ctx.rotate(c.spin);ctx.fillStyle='#4d9d48';ctx.strokeStyle='#236b37';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,17,15,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.strokeStyle='#b5d66a';ctx.lineWidth=2;for(let n=-2;n<=2;n++){ctx.beginPath();ctx.moveTo(n*6,-12);ctx.lineTo(n*6+2,-17);ctx.moveTo(n*6,12);ctx.lineTo(n*6-2,17);ctx.stroke();}ctx.fillStyle='#d5e98a';ctx.beginPath();ctx.ellipse(-5,-4,3,5,-.3,0,Math.PI*2);ctx.fill();ctx.restore();});}
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
-function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostFirepower=hasFirepower;hasFirepower=false;bullets.length=0;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;if(lostFirepower){const dropX=Math.max(50,Math.min(levels[level].length-50,player.x+player.w/2+player.face*58));powerups.push({x:dropX,y:floorY()-28,taken:false,dropped:true});}message.textContent=lostFirepower?'Hit! Firepower dropped — collect the glowing pickup to restore it.':'Ouch! Watch your step.'}
+function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostFirepower=hasFirepower;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;if(lostFirepower){const dropX=Math.max(50,Math.min(levels[level].length-50,player.x+player.w/2+player.face*58));powerups.push({x:dropX,y:floorY()-28,taken:false,dropped:true});}message.textContent=lostFirepower?'Hit! Firepower dropped — collect the glowing pickup to restore it.':'Ouch! Watch your step.'}
 function update(dt){
  if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
@@ -790,6 +809,7 @@ function update(dt){
  if(firePressed){if(hasFirepower&&fireCooldown<=0){const up=!!keys.KeyAimUp,playerVisualOffset=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,world4VisualDrop=level>=12&&level<=15?-39:0,world5VisualDrop=level>=16&&level<=19?4:0,fireY=player.y+playerVisualOffset+world4VisualDrop+world5VisualDrop;bullets.push({x:up?player.x+player.w/2:(player.face>0?player.x+player.w+7:player.x-7),y:up?fireY+4:fireY+player.h*.48,dir:up?1:player.face,vx:up?0:player.face*590,vy:up?-590:0,angle:up?-Math.PI/2:0,life:1.25});fireCooldown=.24;}firePressed=false;}
  const wasGrounded=player.onGround;let jumped=false;
  if((jumpBuffer>0||keys.Space||keys.ArrowUp||keys.KeyW)&&player.onGround){const frostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;const closeToFrostKing=!!frostBoss&&Math.abs(player.x+player.w/2-frostBoss.x)<360;player.vy=closeToFrostKing?-770:-610;player.onGround=false;jumped=true;jumpBuffer=0;keys.Space=keys.ArrowUp=keys.KeyW=false}
+ else if(jumpBuffer>0&&hasDoubleJump&&doubleJumpAvailable&&!player.onGround){player.vy=-790;player.onGround=false;doubleJumpAvailable=false;jumped=true;jumpBuffer=0;keys.Space=keys.ArrowUp=keys.KeyW=false;message.textContent='DOUBLE JUMP!'}
  const oldY=player.y;player.vy=Math.min(950,player.vy+1550*dt);player.y+=player.vy*dt;player.onGround=false;
  if(player.vy>=0){
   for(const [x,y,w] of platforms){if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=y+9&&player.y+player.h>=y){player.y=y-player.h;player.vy=0;player.onGround=true}}
@@ -983,14 +1003,14 @@ function update(dt){
 
  for(let i=world3FallingCacti.length-1;i>=0;i--){const c=world3FallingCacti[i];c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy+=720*dt;c.spin+=dt*2.8;c.life-=dt;const hit=player.x+player.w>c.x-15&&player.x<c.x+15&&player.y+player.h>c.y-13&&player.y<c.y+13;if(hit&&invuln<=0){world3FallingCacti.splice(i,1);hurt();continue}if(c.y>GROUND+25||c.life<=0)world3FallingCacti.splice(i,1);}
  for(let i=snowballs.length-1;i>=0;i--){const b=snowballs[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=360*dt;b.life-=dt;const hit=player.x+player.w>b.x-9&&player.x<b.x+9&&player.y+player.h>b.y-9&&player.y<b.y+9;if(hit&&invuln<=0){snowballs.splice(i,1);hurt();continue}if(b.life<=0||b.x<camera-100||b.x>levels[level].length||b.y>floorY()+40)snowballs.splice(i,1)}
- powerups.forEach(p=>{if(p.taken)return;const dx=player.x+player.w/2-p.x,dy=player.y+player.h/2-p.y;if(dx*dx+dy*dy<38*38){p.taken=true;hasFirepower=true;message.textContent='FIREPOWER ACQUIRED — hold FIRE to shoot; push the joystick UP to aim upwards.'}});
+ powerups.forEach(p=>{if(p.taken)return;const dx=player.x+player.w/2-p.x,dy=player.y+player.h/2-p.y;if(dx*dx+dy*dy<38*38){p.taken=true;if(p.type==='doubleJump'){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='DOUBLE JUMP ACQUIRED — tap JUMP again in mid-air for a higher second jump.'}else{hasFirepower=true;message.textContent='FIREPOWER ACQUIRED — hold FIRE to shoot; push the joystick UP to aim upwards.'}}});
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=(b.vx??(b.dir*590))*dt;b.y+=(b.vy||0)*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length||b.y<0;for(const e of enemies){if(!spent&&e.alive&&!e.defeated&&Math.abs(b.x-e.x)<(e.type==='world3Boss'?104:e.type==='cactus'?65:e.type==='bossWasp'?64:e.type==='frostBoss'?76:e.type==='wasp'?38:e.type==='snowOwl'?52:32)&&Math.abs(b.y-(e.type==='world3Boss'?e.y-35:e.type==='cactus'?e.y-92:e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.type==='frostBoss'?e.y-80:e.y-28))<(e.type==='world3Boss'?100:e.type==='bossWasp'?58:e.type==='frostBoss'?84:38)){if(e.type==='world3Boss'){if(b.vy<0&&e.active){e.hp--;if(e.hp<=0){e.defeated=true;e.active=false;world3FallingCacti.length=0;message.textContent='DESERT VULTURE KNOCKED DOWN — THE FLAG IS CLEAR!';}}}else if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else if(e.type==='frostBoss'){if(e.phase==='shoot'&&!e.defeated){e.shotsLeft=Math.max(0,e.shotsLeft-1);if(e.shotsLeft===0){e.defeated=true;e.stompAnim=0;e.attackState='defeated';message.textContent='FROST KING DEFEATED BY FIREPOWER!';}}}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>floorY()+190)hurt();
  if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive&&!e.defeated))&&!(level===11&&enemies.some(e=>e.type==='world3Boss'&&e.alive&&!e.defeated))&&player.x+player.w>=goal.x+80){won=true;player.vx=420;player.face=1;message.textContent='Level complete!';const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}}
  const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;if(level===11&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.34){world3BossSceneLocked=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(world3BossSceneLocked&&level===11){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=0;
 }
-function startLevel(index){buildLevel(index);jumpBuffer=0;hasFirepower=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;world3BossSceneLocked=false;world3FallingCacti.length=0;player.ducking=false;player.h=44;player.x=70;player.y=index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:GROUND-player.h;player.vx=player.vy=0;player.onGround=true;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent=index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
+function startLevel(index){buildLevel(index);jumpBuffer=0;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;world3BossSceneLocked=false;world3FallingCacti.length=0;player.ducking=false;player.h=44;player.x=70;player.y=index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:GROUND-player.h;player.vx=player.vy=0;player.onGround=true;player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent=index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=!TEST_LEVEL_SELECT&&n>unlocked;btn.className=n===level?'current':'';btn.title=TEST_LEVEL_SELECT?'Temporary test access':'Complete earlier levels to unlock';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}
 function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}

@@ -1414,3 +1414,6 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Corrected projectile movement to use frame time and improved the falling cactus trajectory so it can reach BAZ from the vulture's claws.
 
 - Position the vulture's sixth, knocked-down frame on the ground beside the finish flag rather than leaving the harmless bird hovering.
+
+## 2026-12-16 — Fix upward fire
+- Fixed vertical projectile movement to scale by frame delta time, matching horizontal projectile movement. Upward shots now travel smoothly instead of moving hundreds of pixels in a single frame and immediately leaving the play area.

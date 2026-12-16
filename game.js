@@ -353,10 +353,10 @@ function addFrostIcePlatforms(stage,len){
  }
 }
 function drawPlatforms(){
- // World 3's uploaded desert panoramas include their own ground artwork.
- // Do not render ANY generated platform sprites/shapes in these four levels;
- // the single ground collider remains in buildLevel() for walking and landing.
- if(level>=8&&level<=11)return;
+ // World 3 and every later world: render no generated platform artwork.
+ // Keep the single ground collider from level setup for walking and landing.
+ // World 1 and World 2 (indices 0-7) retain their existing platform rendering.
+ if(level>=8)return;
  if(level>=4&&level<=7){
   frostPlatforms.forEach(p=>{
    const sx=p.x-camera;

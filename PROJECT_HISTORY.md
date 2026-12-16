@@ -1230,3 +1230,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Do not change World 1 or World 2 to achieve alignment; treat their existing feet height as the reference standard. Any later-world correction must be scoped to the affected later world/level.
 - This is a persistent design constraint for future work, not a request to alter the current World 1 or World 2 levels.
 
+## World 3 empty-level fix and browser cache correction — 16 December 2026
+
+- User reported that World 3 still showed old raised platforms and enemies after the earlier cleanup. Investigation found the published HTML still referenced the stale script URL `game.js?v=20261216-desertplains2`, so browsers could continue using an older cached game script. The earlier World 3 cleanup also ran before the final generic setup steps, which could re-add pickups, gems, and decorative props after the cleanup.
+- Added a final World 3-only cleanup at the very end of `buildLevel()`, after all generic setup and pickup placement. For World 3 (level indices 8–11), it now resets platforms to one continuous ground collider at `GROUND`, and clears all enemies, powerups, gems, decorations, and any frost-platform records.
+- Updated the `index.html` script URL to `game.js?v=20261216-w3empty2` to force browsers to request the corrected script rather than reuse the stale cached version.
+- Scope: World 3 only. World 1 and World 2 code and level layouts were not changed. The shared player rendering and feet-height reference were not changed.
+- Validation: `game.js` passed JavaScript syntax parsing with `new Function()`. Static checks confirmed the final cleanup occurs after `placeFirepowerPickups()`, clears every generated object category, leaves only the continuous floor collider, and the HTML references the new cache key. No browser/device playtest has been performed.
+- Game commit: `7d8bae259f54624ff2d214fb759efbcf90731b8a`; index cache-bust commit: `8bc442edb56441d498407e380e74ccf154e506dc`.
+- GitHub Pages deployment: pending verification. Do not claim the fix is live until the latest Actions deployment succeeds.
+- Reversible by reverting the World 3 final cleanup and restoring the previous script cache key. World 1 and World 2 remain untouched.
+

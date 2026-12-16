@@ -1581,3 +1581,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added fixed, climbable platforms across all four World 4 stages, with different densities and heights: a moderate route in 4.1, a sparse route in 4.2, a fuller stepping route in 4.3, and a higher finale route in 4.4.
 - Added matching moss-and-timber artwork and collision surfaces. World 4 only; Worlds 1–3 and 5–8 remain unchanged. Existing player movement, jump physics, ground collision, and BAZ's visual offset are unchanged.
 - Updated the World 4/5 asset version and game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — World 4 platform, rock monster, and bat pass
+
+- Replaced the previous procedural World 4 ledge artwork with the uploaded `w4 platform.png` asset. The collision surface is aligned to the top ledge of each thin platform, not halfway down the artwork.
+- Reworked the fixed platform route in all four World 4 stages into a closer sequence of 166px-wide ledges, spaced 232px apart, with gentle height changes. The continuous floor remains available beneath the route so BAZ can always continue along the ground.
+- Added the uploaded `w4 rock monster.png` as an animated enemy. Three rock monsters per stage walk right-to-left along the floor and loop back at the far end; additional monsters patrol back and forth on selected platform tops.
+- Added the uploaded `w4 bat.png` as animated flying enemies. Four separate flights per stage each contain three bats, travelling right-to-left across the route at staggered heights. Bats and rock monsters use the existing enemy damage, stomp, and firepower-hit handling.
+- Added a World 4-only asset cache version and refreshed the game script URL. Other worlds' enemy rosters, platform artwork, and gameplay are not intentionally changed.
+- JavaScript syntax validation passed with `new Function(game.js)`. Source-level route spacing and enemy counts were checked. No browser/device gameplay test is claimed; visual sprite framing, platform-art alignment, and difficulty still need live playtesting.
+- Implementation is on branch `world4-platforms-and-enemies`; it has not been merged into `main`. GitHub Actions deployment status is pending verification.
+- Reversibility: revert the World 4-only game/index changes to restore the prior procedural ledges and enemy-free World 4. Uploaded image assets are retained.

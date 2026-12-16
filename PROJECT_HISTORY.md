@@ -1285,3 +1285,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the canonical player start and ground coordinates unchanged; did not modify World 1 or World 2 gameplay or rendering.
 - Updated the game script cache key so browsers load the corrected camera behavior.
 - Static validation confirms the World 3+ vertical camera-follow offset is removed. Deployment and in-browser visual verification are pending.
+
+
+## World 3 moving cactus hazards — 16 December 2026
+
+- Added five cactus hazards to each of the four World 3 levels, using the existing `cactus.png` asset. Each patrols left and right over a short lane and pauses briefly at each end before reversing.
+- Added a fallback cactus drawing, cactus-specific collision bounds, and projectile targeting. A top-down landing or a shot defeats a cactus; side contact is hazardous.
+- Cactus placement is applied after the World 3 cleanup. World 1, World 2, and all later worlds are unchanged. Existing World 3 floor and player vertical alignment are unchanged.
+- The requested platform assets, `w3 5 block platform` and `w3 4 block platform`, are not present in the current repository tree. They have not been substituted with other artwork; integration is pending the image uploads.
+- Updated the game script cache key to `20261216-w3-cactus-patrol1`. JavaScript syntax parsing and static checks passed; no browser/device playtest is claimed.

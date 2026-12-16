@@ -1397,3 +1397,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Expanded the cactus-side platform routes into six-step sequences, including high lookout platforms above the flying vultures. The intermediate platforms provide a climbable route to the upper level; no platform is placed directly over a cactus.
 - Kept the cactus size, lowered ground anchor, patrol behavior, and shadow removal unchanged. Worlds 1, 2 and 4–8 are unchanged.
 - JavaScript syntax parsing passed; no browser/device playtest is claimed.
+
+
+## 2026-12-16 — World 3 joystick, vertical fire and Desert Vulture finale
+- Replaced the separate mobile left/right buttons with an analogue joystick: horizontal movement, upward aiming and downward ducking; the existing jump and fire controls remain separate.
+- Added vertical fire direction so holding joystick up while firing sends shots upwards. Ducking slows BAZ and changes the player sprite pose.
+- Added two firepower pickups to each of the four Desert Plains stages.
+- Added the uploaded `w3 boss.png` six-frame vulture to the end of W3.4. It waits in a still pose until BAZ reaches its scene, then cycles only through the first five attack frames and drops round cactus hazards aimed toward BAZ. Upward fire damages the vulture; the sixth sprite frame is its knocked-down, harmless state. The finish scene locks the camera and prevents BAZ retreating into earlier scenery.
+- Added falling-cactus rendering and collision, and prevented boss contact damage; the boss attacks only by dropping cacti.
+- No changes to Worlds 1 or 2 gameplay.

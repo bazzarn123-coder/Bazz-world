@@ -373,7 +373,7 @@ function buildLevel(index){
   world4Platforms=[];
   const platformWidth=304,platformHeight=48;
   const addWoodlandPlatform=(x,topY)=>{
-   topY-=10; // Raise the platform artwork, landing surface, and its coin together.
+   // Keep the landing hitbox at its original height; only the artwork is raised.
    const y=topY+platformHeight/2;
    world4Platforms.push({x,y,w:platformWidth,h:platformHeight});
    gems.push({x:x+platformWidth/2,y:topY-24,taken:false});
@@ -501,10 +501,10 @@ function drawPlatforms(){
   world4Platforms.forEach(p=>{
    const sx=p.x-camera;if(sx+p.w< -24||sx>W+24)return;
    if(world4PlatformSprite.complete&&world4PlatformSprite.naturalWidth){
-    // Keep the landing line fixed; extend the artwork 10px below the hitbox top.
-    ctx.drawImage(world4PlatformSprite,sx,p.y-p.h+10,p.w,p.h);
+    // Keep the artwork at its raised position while the landing hitbox stays 10px lower.
+    ctx.drawImage(world4PlatformSprite,sx,p.y-p.h,p.w,p.h);
    }else{
-    rounded(sx,p.y-2,p.w,4,2,'#47764b');rounded(sx,p.y,p.w,3,1,'#654b36');
+    rounded(sx,p.y-12,p.w,4,2,'#47764b');rounded(sx,p.y-10,p.w,3,1,'#654b36');
    }
   });
   return;

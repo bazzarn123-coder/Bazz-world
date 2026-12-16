@@ -1458,3 +1458,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game script cache key. JavaScript syntax check passed; no browser/device gameplay test is claimed.
 
 - Preserved the boss's existing horizontal sprite orientation while applying the isolated frame crop.
+
+
+## 2026-12-16 — Restore BAZ height and add two World 3.4 boss platforms
+- Restored BAZ's non-ducking rendered sprite size to 76 pixels and removed the added height-centering adjustment. Existing player collision dimensions and ground-level baseline are unchanged.
+- Added a two-step fixed platform approach at the end of World 3.4: a lower platform followed by the upper launch platform, supporting the alternative three-stomp vulture route when BAZ has no firepower.
+- Kept the guaranteed boss-approach firepower pickup and all other worlds unchanged. Updated the game cache key. JavaScript syntax validation passed; no browser/device gameplay test is claimed.

@@ -1476,3 +1476,8 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Lowered the coyote's six-frame sprite artwork by four additional pixels, including its fallback drawing, without changing its movement, collision bounds, hit detection, or animation.
 - Updated the World 3 asset cache version and game script cache key. JavaScript syntax validation passed; no browser/device playtest is claimed.
+
+
+## 2026-12-16 — Replace BAZ sprite with Baz Fox
+- Replaced the image content served as `Bazz3.png` with the uploaded `bazz fox.png` sprite sheet, retaining the existing eight-frame animation and drawing logic.
+- Updated the game script cache key. JavaScript syntax validation passed; no browser/device gameplay test is claimed.

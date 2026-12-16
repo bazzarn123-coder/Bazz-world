@@ -32,7 +32,7 @@ const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
-const WORLD45_ASSET_VERSION='20261216-world45-panorama1';
+const WORLD45_ASSET_VERSION='20261216-world4-jpg-walkway1';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
@@ -44,7 +44,7 @@ const desert5PlatformSprite=new Image();desert5PlatformSprite.src='w3%205%20bloc
 let world3Platforms=[];
 const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD3_ASSET_VERSION;return img;});
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
-const whisperingWoodsBackgrounds=['w4.1.png','w4.2.png','w4.3.png','w4.4.png'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
+const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const crystalCavernsBackgrounds=['w5.1.png','w5.2.png','w5.3.png','w5.4.png'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -377,9 +377,11 @@ function buildLevel(index){
  if(level>=12&&level<=15){
   const bg=whisperingWoodsBackgrounds[level-12];
   if(bg.complete&&bg.naturalWidth){
-   const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;
+   const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale;
+   // Per-image vertical offsets bring each painted bridge deck to BAZ's existing foot line.
+   const walkwayOffsets=[134,144,119,99],walkwayY=walkwayOffsets[level-12];
    ctx.fillStyle='#527f70';ctx.fillRect(0,0,W,H);
-   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,0,drawW,H);
+   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,walkwayY,drawW,H);
    return;
   }
  }

@@ -1518,3 +1518,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a final level-setup guard that clears the enemy roster for Worlds 4–8 (level indices 12–31), after procedural setup has completed. It also clears the separate World 3 vulture and falling-cactus effects so none carry into later worlds.
 - Applied a 4px render-only downward offset to BAZ in Worlds 4–5 (level indices 12–19). No player coordinates, collision, movement, ground physics, or other worlds were changed.
 - Updated the `game.js` cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser gameplay test is claimed.
+
+
+## 2026-12-16 — Use replacement World 4 bridge panoramas
+
+- Switched World 4 levels 4.1–4.4 to the newly uploaded `w4.1.jpg`–`w4.4.jpg` assets; World 5 continues using its existing PNG backgrounds.
+- Added per-level vertical render offsets to align each painted bridge walkway with BAZ's existing foot line. The images retain their aspect ratio and horizontal camera tiling; only the World 4 background draw position changes.
+- Kept BAZ's existing four-pixel World 4–5 render-only drop, player coordinates, collision, ground physics, movement, and all gameplay unchanged. Worlds 1–3 and 5–8 are otherwise unchanged.
+- Updated the World 4/5 asset cache version and `index.html` game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

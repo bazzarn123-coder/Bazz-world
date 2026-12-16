@@ -367,20 +367,8 @@ function buildLevel(index){
    enemies.push({type:'world3Boss',x:bossX,y:220,hoverY:220,phase:0,hp:10,maxHp:10,stompHits:0,stompReady:true,active:false,alive:true});
   }
  }
- // World 4 gets a deliberately varied set of fixed, climbable woodland ledges.
- // Level 4.2 is sparse; 4.1 and 4.3 have intermediate routes; 4.4 builds
- // toward a higher final stepping path. These are collision surfaces and artwork.
- if(info.world===3){
-  // A compact, continuous stepping route: short gaps and gentle height changes
-  // keep every jump within BAZ's normal jump arc. The floor remains continuous.
-  world4Platforms=[];
-  const heightSteps=[78,52,30,58,38,70,46,26];
-  for(let n=0,px=430;px<len-250;n++,px+=232){
-   const width=166,y=GROUND-heightSteps[(n+info.stage*2)%heightSteps.length];
-   platforms.push([px,y,width,14]);
-   world4Platforms.push({x:px,y,w:width,h:27});
-  }
- }
+ // World 4 has no platforms; keep the route on the continuous ground.
+ if(info.world===3)world4Platforms=[];
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}
  if(info.world===3){
@@ -390,9 +378,6 @@ function buildLevel(index){
    const x=Math.round(len*(.32+n*.29));
    enemies.push({type:'w4RockFloor',x,y:GROUND-50,v:-66-n*5,phase:n*.8,alive:true});
   }
-  world4Platforms.filter((p,i)=>i%5===2).forEach((p,i)=>{
-   enemies.push({type:'w4RockPlatform',x:p.x+p.w/2,y:p.y,min:p.x+25,max:p.x+p.w-25,v:i%2?-42:42,phase:i*.9,alive:true});
-  });
   // Four bat flights per stage; each flight is a group of three that crosses
   // the route from right to left at staggered heights.
   for(let wave=0;wave<4;wave++){

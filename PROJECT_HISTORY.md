@@ -1262,3 +1262,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Bumped the script URL cache key to `20261216-w3plus-platforms-hidden2`.
 - Validation: JavaScript syntax parsed successfully; static check confirms the `level>=8` early return occurs before platform rendering branches. No browser/device playtest performed.
 - Game commit: 2a48909dd8bb1a698cfde1832981d1b5e769e893; cache-bust commit: 8a34c5855c873282c3d4aaac388d0d54fecf372b.
+
+
+## World 3 onward: BAZ feet alignment and buffered jump input
+- Lowered BAZ's rendered sprite by 22 pixels in World 3 and every later world so the visible boot soles align with the established World 1/2 ground-height reference. This is conditional on level index 8+, leaving Worlds 1 and 2 unchanged.
+- Fixed short jump presses being lost between animation frames. Keyboard and touch jump presses are buffered briefly and consumed when BAZ is grounded; existing jump strength and the World 2 boss-specific jump are preserved.
+- Updated the game script cache key. JavaScript syntax validation passed; live deployment still requires verification.

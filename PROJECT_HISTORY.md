@@ -1410,3 +1410,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Finalized the vulture's sixth-frame knocked-down pose as its harmless defeated state; the boss remains visible and BAZ can pass to the flag. Down-joystick ducking now reduces BAZ's collision height as well as his movement speed.
 
 - Adjusted the W3.4 vulture trigger so it remains in its still frame after the final scene locks, and only starts attacking when BAZ approaches the bird.
+
+- Corrected projectile movement to use frame time and improved the falling cactus trajectory so it can reach BAZ from the vulture's claws.

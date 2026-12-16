@@ -1268,3 +1268,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Lowered BAZ's rendered sprite by 22 pixels in World 3 and every later world so the visible boot soles align with the established World 1/2 ground-height reference. This is conditional on level index 8+, leaving Worlds 1 and 2 unchanged.
 - Fixed short jump presses being lost between animation frames. Keyboard and touch jump presses are buffered briefly and consumed when BAZ is grounded; existing jump strength and the World 2 boss-specific jump are preserved.
 - Updated the game script cache key. JavaScript syntax validation passed; live deployment still requires verification.
+
+
+## World 3 ground contact and sprite alignment follow-up — 16 December 2026
+
+- Matched the World 3+ BAZ sprite anchor to the exact same rendering offset used in Worlds 1 and 2; no additional world-specific vertical sprite offset remains.
+- Added an explicit World 3+ continuous-floor snap after normal platform collision. When BAZ is descending and reaches the canonical ground line, the physics body is placed on the floor and marked grounded, preserving jump readiness.
+- Kept the direct World 3+ keyboard/touch jump handler from the preceding change. Worlds 1 and 2 retain their original input and collision paths.
+- Updated the game script cache key to force clients to load the corrected JavaScript.
+- JavaScript syntax validation passed with new Function(game.js). Deployment status is checked separately; no browser/device playtest is available in this workflow.

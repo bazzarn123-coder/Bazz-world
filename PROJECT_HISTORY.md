@@ -1065,3 +1065,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `c4854b677753f820c8d402f81c81099a608c59a9`; index cache-bust commit: `57be5acbc608358f1803590af1a88b9f867346c1`.
 - GitHub Pages deployment: pending verification for the latest history commit. Do not describe this update as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the game and index commits. Changes are limited to the Frost King encounter in World 2-4; other penguins, snowmen, owls, platforms, and the other 31 levels remain unchanged.
+
+
+## Frost King final-screen arena lock — 16 December 2026
+
+- User clarified that the World 2-4 fight begins only when BAZ reaches the final visible screen (approximately 842 game-world pixels wide at the current 1.14 zoom). At that point the camera must lock to the end of the level; BAZ must not retreat back through the stage, and the Frost King must remain at the finish flag within that final viewport.
+- Reworked the World 2-4 encounter in `game.js`: the boss now spawns centred on the finish-flag X coordinate, with its full 150px sprite inside the level's right edge. The fight activates when the camera reaches its final 842-unit viewport. The camera then remains fixed on that final screen, and BAZ is clamped between its left and right arena boundaries while the boss remains alive.
+- Replaced the boss's player-tracking slide with a left-only, fixed-distance 110-unit belly-slide. It triggers only when BAZ approaches from the left within 270 units; the Frost King never turns to chase BAZ after he passes. After each slide, the boss returns to its fixed flagpole position. The boss's horizontal bounds remain inside the final screen. Stomping now sends him through the same return-to-home recovery, while preserving the red reaction pose, clean bounce, three-stomp defeat, 50-shot alternative, and finish lock.
+- Corrected the enlarged boss's remaining side-collision top edge to match the 176px rendered height. Other enemies, stages, and worlds were not intentionally changed.
+- Updated the World 2 asset/script cache key to `20261216-w2boss7` in `game.js` and `index.html`.
+- Validation: JavaScript syntax parsed successfully with `new Function(game.js)`. Static checks passed for final viewport activation/lock, player arena clamp, boss flagpole spawn, left-only fixed slide, return-to-home movement, matching enlarged collision surface, and HTML cache-bust. No browser/device gameplay test has been performed; final-screen transition, arena edges, boss alignment at the flag, slide distance, stomp/shot defeat routes, and progression still require live playtesting.
+- Game commit: `ffd1b7c49d7cb0cb02d8647c682926c3d80121b1`; index cache-bust commit: `cabeca3b7f8ae2eca02abc9dd09b9ef3b1a63455`.
+- GitHub Pages deployment: pending verification. Do not describe this update as live until the latest Actions run's Deploy site step succeeds.
+- Reversible by reverting the game and index commits. Changes are isolated to the World 2-4 Frost King encounter and its cache key; the other 31 levels and other Frostbound enemies remain unchanged.

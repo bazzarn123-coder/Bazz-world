@@ -30,7 +30,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261216-w2boss7';
+const WORLD2_ASSET_VERSION='20261216-w2boss8';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -547,15 +547,16 @@ function update(dt){
      }else if(e.attackState==='crouch'){
       e.attackTimer-=dt;
       if(e.attackTimer<=0){
-       e.attackState='slide';e.attackTimer=.72;e.slideFrom=e.x;e.slideDir=-1;e.face=-1;
-       e.slideTo=Math.max(e.minX,e.homeX-110);
+       // Commit to a full-arena belly slide from the flag end to the opposite boundary.
+       e.attackState='slide';e.attackTimer=1.25;e.slideFrom=e.homeX;e.x=e.homeX;e.slideDir=-1;e.face=-1;
+       e.slideTo=e.minX;
       }
      }else if(e.attackState==='slide'){
-      e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.72;
+      e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/1.25;
       e.x=e.slideFrom+(e.slideTo-e.slideFrom)*p;
-      if(e.attackTimer<=0){e.x=e.slideTo;e.recoverFrom=e.x;e.attackState='recover';e.attackTimer=.48;}
+      if(e.attackTimer<=0){e.x=e.slideTo;e.recoverFrom=e.x;e.attackState='recover';e.attackTimer=.6;}
      }else if(e.attackState==='recover'){
-      e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.48;
+      e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.6;
       e.x=e.recoverFrom+(e.homeX-e.recoverFrom)*p;
       if(e.attackTimer<=0){e.x=e.homeX;e.attackState='waiting';e.attackCooldown=1.15;}
      }
@@ -604,11 +605,11 @@ function update(dt){
    const crossedBossTop=overlapsX&&player.vy>0&&oldY+player.h<=stompSurface+36&&player.y+player.h>=stompSurface-28;
    if(crossedBossTop){
     player.y=stompSurface-player.h;player.vy=-470;player.onGround=false;
-    e.stompHits++;e.stompAnim=.42;e.recoverFrom=e.x;e.attackState='recover';e.attackTimer=.35;e.attackCooldown=1.15;
+    e.stompHits++;e.stompAnim=.42;e.recoverFrom=e.x;e.attackState='recover';e.attackTimer=.6;e.attackCooldown=1.15;
     if(e.stompHits>=3){e.defeatPending=true;message.textContent='FROST KING DEFEATED!';}
     else message.textContent='Frost King stunned! '+(3-e.stompHits)+' more stomp'+(3-e.stompHits===1?'':'s')+' OR keep shooting.';
     hit=false;
-   }else hit=player.onGround&&overlapsX&&player.y<e.y&&player.y+player.h>e.y-176;
+   }else hit=false; // Frost King contact is harmless; only a top landing bounces/counts.
   }else if(e.type==='bossWasp'){
    // The Queen's sprite is oval, not a full rectangular hazard. Only its
    // patrol and committed dive can hurt BAZ; telegraph/rise/recovery are safe.

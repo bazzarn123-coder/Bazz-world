@@ -1618,3 +1618,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: game fix `ef006be051412b330ff87f8b618737ef63e05841`; cache-key update `66fcac2ac9e4d9afb36bd8facd0499101582c2cc`.
 - Reversibility: restore the two World 4-only `world4VisualDrop` expressions to `level>=12&&level<=15?-39:0` in `game.js`, and restore the prior cache key in `index.html`. This restores the previous floating visual offset without changing platform geometry.
 - Deployment status: awaiting GitHub Pages workflow verification; do not ask the user to test until deployment succeeds.
+
+
+
+## 2026-12-16 — Revert the last World 4 alignment attempt at user's request
+
+- User asked to put the game back exactly as it was immediately before the latest attempt to remove BAZ's floating offset.
+- Restored the previous World 4-only `-39px` render offset for both BAZ and the projectile origin in `game.js`; this intentionally undoes the alignment attempt recorded immediately above.
+- Restored the previous `index.html` game-script cache key: `20261216-world4-platforms-enemies1`.
+- No platform positions, platform artwork, collision surfaces, jump physics, enemies, or other worlds were changed.
+- JavaScript syntax validation passed with `new Function(game.js)`.
+- Reversibility: reapply the previous alignment attempt by changing both `world4VisualDrop` expressions back to `0` and updating the script cache key. This revert is isolated to World 4 rendering/projectile origin.
+- Commits: game restore `697d2428812d637bc713fbc03b69effe98d4f34a`; cache-key restore `eef9a0f944365b6bad8961d92a645b472c17ca45`.
+- Deployment: awaiting GitHub Pages workflow verification; do not ask the user to test until deployment succeeds.

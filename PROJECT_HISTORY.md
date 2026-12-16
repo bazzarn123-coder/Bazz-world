@@ -1441,3 +1441,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed the low intermediate ice-step blocks from all four Frostbound Expanse stages; the main raised ice platforms remain in their existing authored positions. BAZ's position, collision and movement are unchanged.
 - Reset World 2 coin generation before adding the stage's fixed-layout coins, so coins now appear only at deterministic positions above the retained main ice blocks. Platform and coin positions are identical on every reload; power-up behavior is unchanged.
 - Updated the game script cache key. JavaScript syntax and static World 2 layout checks passed; no browser/device playtest is claimed.
+
+
+## 2026-12-16 — Replace World 3.4 boss sprite and hover behavior
+- Switched the World 3.4 boss to the newly uploaded `world 3 boss.png` six-frame sprite sheet; removed the reference to the deleted `w3 boss.png` asset.
+- Changed the Desert Vulture to activate near BAZ and gently track horizontally above him with a small vertical hover. Removed its swooping/dive behavior and falling-cactus attack; BAZ can defeat it by aiming and firing upwards as before.
+- Kept the boss in the World 3.4 finale and retained its health-based defeat and finish-gate progression. Updated the game script cache key.
+- JavaScript syntax check passed; no browser/device playtest is claimed.

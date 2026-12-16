@@ -37,7 +37,7 @@ const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_
 const COYOTE_FRAME_COUNT=6;
 const coyoteSprite=new Image();coyoteSprite.src='coyote.png?v='+WORLD3_ASSET_VERSION;
 let world3Vultures=[],world3BossSceneLocked=false;
-const world3BossSprite=new Image();world3BossSprite.src='w3%20boss.png?v=20261216-world3-boss-cactus-drop';
+const world3BossSprite=new Image();world3BossSprite.src='world%203%20boss.png?v=20261216-world3-boss-hover1';
 const desert4PlatformSprite=new Image();desert4PlatformSprite.src='w3%204%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
 const desert5PlatformSprite=new Image();desert5PlatformSprite.src='w3%205%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
 let world3Platforms=[];
@@ -339,7 +339,7 @@ function buildLevel(index){
    enemies.push({type:'coyote',x,y:GROUND,v:-165,phase:n*1.9,alive:true});
   }
   // W3.4 finale: the vulture waits above the finish flag and drops round cacti.
-  if(index===11)enemies.push({type:'world3Boss',x:len-205,y:205,hp:10,maxHp:10,active:false,dropTimer:1.35,alive:true});
+  if(index===11)enemies.push({type:'world3Boss',x:len-205,y:190,hoverY:190,phase:0,hp:10,maxHp:10,active:false,alive:true});
  }
 }function drawBackground(){
  if(level>=8&&level<=11){
@@ -561,7 +561,7 @@ function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null)
 }
 function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
- if(e.type==='world3Boss'){const frame=e.defeated?5:e.active?Math.floor(elapsed*7)%5:0;drawSheetSprite(world3BossSprite,6,frame,x,e.defeated?GROUND-88:y,184,176,-1);if(e.active&&!e.defeated){rounded(x-60,y-112,120,9,4,'#26313a');rect(x-58,y-110,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
+ if(e.type==='world3Boss'){const frame=e.defeated?5:Math.floor(elapsed*7)%5;drawSheetSprite(world3BossSprite,6,frame,x,e.defeated?GROUND-118:y,220,236,-1);if(e.active&&!e.defeated){rounded(x-60,y-132,120,9,4,'#26313a');rect(x-58,y-130,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
  if(e.type==='cactus'){
   if(cactusSprite.complete&&cactusSprite.naturalWidth){ctx.drawImage(cactusSprite,x-73,y-185,146,185);}
   else{ctx.save();ctx.translate(x,y);ctx.scale(2.15,2.15);ctx.fillStyle='#368b48';ctx.fillRect(-13,-72,26,72);ctx.fillRect(-31,-55,18,9);ctx.fillRect(-31,-55,9,28);ctx.fillRect(13,-43,18,9);ctx.fillRect(22,-43,9,25);ctx.restore();}
@@ -695,8 +695,14 @@ function update(dt){
  enemies.forEach(e=>{if(!e.alive)return;
   if(e.type==='frostBoss'){e.prevX=e.x;if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;}
   if(e.type==='world3Boss'){
-   if(!e.defeated&&!e.active&&player.x>e.x-250){e.active=true;e.dropTimer=.7;message.textContent='THE DESERT VULTURE — dodge its falling cacti and fire upwards!';}
-   if(e.active&&!e.defeated){e.dropTimer-=dt;if(e.dropTimer<=0){const startX=e.x-52,targetX=player.x+player.w/2;world3FallingCacti.push({x:startX,y:e.y+62,vx:Math.max(-320,Math.min(320,(targetX-startX)*.95)),vy:105,spin:0,life:4});e.dropTimer=2.15;}}
+   if(!e.defeated&&!e.active&&player.x>e.x-250){e.active=true;message.textContent='THE DESERT VULTURE — it is hovering above you. Aim upwards and fire!';}
+   if(e.active&&!e.defeated){
+    // Gentle horizontal tracking and a small vertical bob keep the boss
+    // hovering above BAZ. It never dives, swoops, or drops hazards.
+    const targetX=Math.max(camera+125,Math.min(camera+VIEW_W-125,player.x+player.w/2+92));
+    e.x+=(targetX-e.x)*Math.min(1,dt*2.8);
+    e.y=e.hoverY+Math.sin(elapsed*2.4+e.phase)*13;
+   }
   }
   else if(e.type==='cactus'){
    if(e.pauseTimer>0)e.pauseTimer-=dt;

@@ -30,7 +30,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261215-w2boss3';
+const WORLD2_ASSET_VERSION='20261216-w2boss4';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -434,7 +434,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='frostBoss'){
-  const reacting=e.stompAnim>0;let frame=0;if(reacting)frame=4+Math.floor((.42-e.stompAnim)/.21)%2;else if(e.phase==='shoot'){if(e.attackState==='crouch')frame=1;else if(e.attackState==='slide')frame=2;else if(e.attackState==='recover'&&e.attackTimer>.42)frame=3;}
+  const reacting=e.stompAnim>0;let frame=0;if(reacting)frame=5;else if(e.phase==='shoot'){if(e.attackState==='crouch')frame=1;else if(e.attackState==='slide')frame=2;else if(e.attackState==='recover'&&e.attackTimer>.42)frame=3;}
   const size=160,width=136;
   if(!drawSheetSprite(frostBossSprite,6,frame,x,y-size/2,width,size,e.face||1)){
    ctx.save();ctx.translate(x,y-size/2);ctx.fillStyle='#24394e';ctx.beginPath();ctx.ellipse(0,0,48,65,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,12,30,43,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e6a13e';ctx.beginPath();ctx.moveTo(12,-18);ctx.lineTo(48,-8);ctx.lineTo(12,0);ctx.fill();ctx.restore();
@@ -522,7 +522,7 @@ function update(dt){
     if(e.phase==='shoot'){
      e.attackTimer-=dt;
      if(e.attackState==='waiting'&&e.attackTimer<=0){
-      e.attackState='crouch';e.attackTimer=.22;e.slideDir=Math.sign(player.x+player.w/2-e.x)||1;e.face=e.slideDir;e.face=e.slideDir;
+      e.attackState='crouch';e.attackTimer=.22;e.slideDir=Math.sign(player.x+player.w/2-e.x)||1;e.face=e.slideDir;
      }else if(e.attackState==='crouch'&&e.attackTimer<=0){
       e.attackState='slide';e.attackTimer=.72;e.slideFrom=e.x;e.slideDir=Math.sign(player.x+player.w/2-e.x)||e.slideDir;e.face=e.slideDir;
       e.slideTo=Math.max(e.minX,Math.min(e.maxX,player.x+player.w/2+e.slideDir*90));
@@ -535,7 +535,7 @@ function update(dt){
       else{e.attackState='waiting';e.attackTimer=1.0;}
      }
     }
-    if(e.stompAnim>0)e.stompAnim=Math.max(0,e.stompAnim-dt);
+    if(e.stompAnim>0){e.stompAnim=Math.max(0,e.stompAnim-dt);if(e.defeatPending&&e.stompAnim<=0)e.alive=false;}
    }
    else if(e.type==='hedgehog'||e.type==='snowmanWalker'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
   else if(e.type==='snowmanThrower'){e.throwCooldown-=dt;if(e.throwCooldown<=0){const dir=Math.sign(player.x+player.w/2-e.x)||1;snowballs.push({x:e.x+dir*24,y:e.y-42,vx:dir*225,vy:-135,life:3.2});e.throwCooldown=2.4;}}
@@ -580,8 +580,8 @@ function update(dt){
     player.y=stompSurface-player.h;player.vy=-470;player.onGround=false;
     if(e.phase==='stomp'){
      e.stompHits++;e.stompAnim=.42;
-     if(e.stompHits>=3){e.alive=false;message.textContent='FROST KING DEFEATED — reach the flag for World 3!';}
-     else message.textContent='Direct hit! '+(3-e.stompHits)+' more stomp'+(3-e.stompHits===1?'':'s')+' to go.';
+     if(e.stompHits>=3){e.defeatPending=true;message.textContent='FROST KING DEFEATED!';}
+     else message.textContent='Frost King stunned! '+(3-e.stompHits)+' more stomp'+(3-e.stompHits===1?'':'s')+' to go.';
     }else message.textContent='BOUNCED! Keep firing at the Frost King.';
     hit=false;
    }else hit=overlapsX&&player.y<e.y&&player.y+player.h>e.y-160;

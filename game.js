@@ -32,10 +32,11 @@ const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
-const WORLD45_ASSET_VERSION='20261216-world4-platforms-enemies1';
-const world4PlatformSprite=new Image();world4PlatformSprite.src='w4%20platform.png?v='+WORLD45_ASSET_VERSION;
-const world4BatSprite=new Image();world4BatSprite.src='w4%20bat.png?v='+WORLD45_ASSET_VERSION;
-const world4RockMonsterSprite=new Image();world4RockMonsterSprite.src='w4%20rock%20monster.png?v='+WORLD45_ASSET_VERSION;
+const WORLD45_ASSET_VERSION='20261216-world4-platforms1';
+const WORLD4_ASSET_VERSION='20261216-world4-platforms-enemies1';
+const world4PlatformSprite=new Image();world4PlatformSprite.src='w4%20platform.png?v='+WORLD4_ASSET_VERSION;
+const world4BatSprite=new Image();world4BatSprite.src='w4%20bat.png?v='+WORLD4_ASSET_VERSION;
+const world4RockMonsterSprite=new Image();world4RockMonsterSprite.src='w4%20rock%20monster.png?v='+WORLD4_ASSET_VERSION;
 let world4Platforms=[];
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
@@ -397,7 +398,8 @@ function buildLevel(index){
   for(let wave=0;wave<4;wave++){
    const startX=Math.round(len*(.22+wave*.19));
    for(let n=0;n<3;n++){
-    enemies.push({type:'w4Bat',x:startX+n*42,y:164+((n+wave)%3)*48,v:-158,phase:wave*1.7+n*.55,alive:true});
+    const y=164+((n+wave)%3)*48;
+    enemies.push({type:'w4Bat',x:startX+n*42,y,baseY:y,v:-158,phase:wave*1.7+n*.55,alive:true});
    }
   }
  }
@@ -837,7 +839,7 @@ function update(dt){
    if(e.x<e.min||e.x>e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
   }
   else if(e.type==='w4Bat'){
-   e.x+=e.v*dt;e.y+=Math.sin(elapsed*4+e.phase)*12*dt;
+   e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*4+e.phase)*12;
    if(e.x<camera-110)e.alive=false;
   }
   else if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}

@@ -1785,3 +1785,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the platform artwork at the raised visual position by decoupling its draw coordinate from the restored hitbox coordinate.
 - Coin positions remain at their prior coordinates; platform dimensions, spacing, enemies, and other worlds are unchanged.
 - Updated the game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Raise World 4 platform artwork another 10 pixels
+
+- Shifted only the World 4 platform sprite artwork and fallback artwork upward by a further 10 px.
+- Kept the platform collision/landing coordinates unchanged, along with coin positions, platform dimensions, spacing, enemies, and all other worlds.
+- Updated World 4 asset and game-script cache keys. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

@@ -1464,3 +1464,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Restored BAZ's non-ducking rendered sprite size to 76 pixels and removed the added height-centering adjustment. Existing player collision dimensions and ground-level baseline are unchanged.
 - Added a two-step fixed platform approach at the end of World 3.4: a lower platform followed by the upper launch platform, supporting the alternative three-stomp vulture route when BAZ has no firepower.
 - Kept the guaranteed boss-approach firepower pickup and all other worlds unchanged. Updated the game cache key. JavaScript syntax validation passed; no browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Lower character rendering by three pixels
+- Applied a three-pixel downward render-only offset to BAZ, enemies, and ambient flying characters so their feet/visual contact sit lower against the existing ground and platform artwork.
+- Left world geometry, collision, movement physics, pickups, projectiles, and BAZ's restored 76-pixel sprite size unchanged. Retained the existing six-pixel grounded-on-raised-platform visual adjustment in Worlds 2 and 3.
+- Updated the game cache key. JavaScript syntax validation passed; no browser/device gameplay test is claimed.

@@ -1712,3 +1712,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed; no browser/device gameplay test is claimed.
 - Reversibility: restore `GROUND-42` and cache key `20261216-world4-floor-rocks-lowered8px`.
 - Deployment: pending GitHub Pages verification.
+
+
+## 2026-12-16 — Revert latest World 4 rock monster lowering at user's request
+
+- Reverted only the immediately preceding 4px spawn-position adjustment: World 4 floor-walking rock monsters are restored from `GROUND-38` to `GROUND-42`.
+- Restored the matching game-script cache key to `20261216-world4-floor-rocks-lowered8px`.
+- Rock monster sprite drawing dimensions and offsets (129×114, draw Y offset -57), animation, and collision sizing were not changed by this revert. No other enemy or world was changed.
+- JavaScript syntax validation passed with `new Function(gameJs)`. No browser/device gameplay test is claimed.
+- Reversal: reapply the reverted spawn expression `y:GROUND-38` and cache key `20261216-world4-floor-rocks-lowered12px`.
+- Deployment: verify the GitHub Pages workflow before calling the revert live.

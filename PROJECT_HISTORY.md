@@ -1163,3 +1163,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `7da3dfb877e3e69ec672d4f3f7c1c78589b03c26`; index cache-bust commit: `2f9e538bdd846b6fe9d6346808a7bcfbd39e7dd6`.
 - GitHub Pages deployment status: pending verification. Do not describe this change as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the projectile renderer change and restoring the prior cache key. Frost King behaviour, enemy collisions, firing mechanics, and all 32 level layouts remain unchanged.
+
+
+## World 3 uploaded backgrounds and cactus enemy — 16 December 2026
+
+- User requested that the four uploaded World 3 backgrounds be assigned in order: `w3.1.jpg` to World 3-1, `w3.2.jpg` to World 3-2, `w3.3.jpg` to World 3-3, and `w3.4.jpg` to World 3-4. User also identified the uploaded `cactus.png` as one of the World 3 enemies.
+- Confirmed all five assets already exist in the repository root. Added a dedicated World 3 asset cache key and image objects without changing the World 2 asset cache key.
+- Updated `drawBackground()` to select the matching panorama for level indices 8–11, repeating the selected image horizontally using the existing panorama approach. The background canvas is white behind the image. Uploaded World 3 panoramas now supply their own scenery, so procedural scenery is not drawn over them.
+- Added the cactus sprite as a stationary World 3 enemy on generated platforms. It uses the uploaded image with an original procedural fallback, has a dedicated collision footprint, and follows the game's normal enemy stomp/fire defeat behaviour. Other worlds' enemy rosters and World 2's Frost King encounter were left unchanged.
+- Updated the script cache key in `index.html` to `20261216-w3backgrounds1`.
+- Validation: `game.js` passed a JavaScript syntax parse using `new Function(game.js)`; source inspection confirmed the four-level background mapping, white fallback fill, cactus sprite/collision, and unchanged World 2 background selection. No browser/device playtest has been performed.
+- Game commit: `8a37cdcf89cbfad2670e1baa8c65acf489864113`; index cache-bust commit: `76985fcab68f0db2a5aa43c3212c79a785a33a74`.
+- GitHub Pages deployment: pending verification. Do not describe this change as live until the latest Actions run's Deploy site step succeeds.
+- Reversible by reverting the game and index commits. The implementation is limited to World 3 background selection, World 3 scenery layering, World 3 cactus enemy placement/rendering/collision, and the script cache key.

@@ -1078,3 +1078,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `ffd1b7c49d7cb0cb02d8647c682926c3d80121b1`; index cache-bust commit: `cabeca3b7f8ae2eca02abc9dd09b9ef3b1a63455`.
 - GitHub Pages deployment: pending verification. Do not describe this update as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the game and index commits. Changes are isolated to the World 2-4 Frost King encounter and its cache key; the other 31 levels and other Frostbound enemies remain unchanged.
+
+
+## Frost King full-arena belly slide and harmless stomp contact — 16 December 2026
+
+- User clarified the battle action: the Frost King must travel all the way from the flagpole end to the opposite side of the locked final-screen arena, sliding underneath BAZ so BAZ can jump onto him as he passes. A successful top landing must bounce BAZ without costing any hearts.
+- Updated only the World 2-4 Frost King state machine in `game.js`. On approach from BAZ's left, the boss now commits to a 1.25-second belly slide from his flagpole home position to the arena's left boundary (`e.minX`), covering the full battle width rather than the previous 110-unit short slide. He then returns to the flagpole position over 0.6 seconds and waits before another attack. The camera/player arena lock and boss horizontal bounds remain in place; he does not pursue BAZ outside the final viewport.
+- Changed Frost King non-top contact to be harmless. The swept downward top-landing check remains active: it snaps BAZ onto the 176px-high boss surface, applies the upward bounce, and increments the three-stomp counter. The red reaction pose and either 3-stomp or 50-shot defeat routes remain intact.
+- Updated World 2 script/asset cache key to `20261216-w2boss8` in `game.js` and `index.html`.
+- Validation: JavaScript syntax parsed with `new Function(game.js)`; static checks passed for full-arena target, 1.25-second slide interpolation, return to flagpole, harmless non-top contact, upward stomp bounce, stomp counting, and HTML cache-bust. No browser/device gameplay test has been performed; verify the slide spans the complete visible arena, BAZ can land while the boss passes beneath, no hearts are lost on boss contact, and both defeat routes still work.
+- Game commit: `c5bf8c52818e3bfd5fbfaa5e20d11d46f9783377`; index cache-bust commit: `3c4507695c762990c34e48fbbb0bcf472074f43c`.
+- GitHub Pages deployment: pending Actions verification. Do not describe this revision as live until the latest run's Deploy site step succeeds.
+- Reversible by reverting the game and index commits. Changes are isolated to the World 2-4 Frost King attack/collision and its cache key; the other penguins, enemies, and 31 levels are unchanged.

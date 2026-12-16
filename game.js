@@ -497,18 +497,25 @@ function drawGem(g){
  ctx.fillStyle='#9b642a';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('B',0,0);
  ctx.restore();
 }function drawDistantVultures(){
-  if(level<8||level>11||!vultureSprite.complete||!vultureSprite.naturalWidth)return;
-  const cycle=elapsed%19;if(cycle>8)return;
-  const fade=cycle<1?cycle:cycle>7?8-cycle:1;
-  ctx.save();ctx.globalAlpha=.48*Math.max(0,fade);
+ if(level<8||level>11||!vultureSprite.complete||!vultureSprite.naturalWidth)return;
+ // Two circling flocks are anchored to level coordinates, not the screen.
+ const len=levels[level].length;
+ [len*.34,len*.72].forEach((center,index)=>{
+  const screenX=center-camera;
+  if(screenX< -150||screenX>W+150)return;
+  const proximity=Math.max(0,Math.min(1,(player.x-(center-430))/180,(center+430-player.x)/180));
+  if(proximity<=0)return;
+  const angle=elapsed*.72+index*1.35;
+  ctx.save();ctx.globalAlpha=.48*proximity;
   for(let i=0;i<3;i++){
-   const angle=cycle*.72+i*Math.PI*2/3,radius=15+i*8;
-   const x=760+Math.cos(angle)*radius,y=128+Math.sin(angle)*radius*.52;
-   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*5+i*1.8),x,y,25.5,18,Math.sin(angle)>=0?1:-1);
+   const a=angle+i*Math.PI*2/3,radius=15+i*8;
+   const x=screenX+Math.cos(a)*radius,y=128+Math.sin(a)*radius*.52;
+   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*5+i*1.8),x,y,25.5,18,Math.sin(a)>=0?1:-1);
   }
   ctx.restore();
- }
- function drawWorld3Vultures(){
+ });
+}
+function drawWorld3Vultures(){
   if(level<8||level>11)return;
   world3Vultures.forEach(v=>{
    if(v.x-camera< -90||v.x-camera>W+90)return;
@@ -534,6 +541,8 @@ function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null)
 function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
  if(e.type==='cactus'){
+  // Soft ground shadow keeps the cactus visually anchored as it patrols.
+  ctx.save();ctx.globalAlpha=.28;ctx.fillStyle='#211b12';ctx.beginPath();ctx.ellipse(x,y-1,54,9,0,0,Math.PI*2);ctx.fill();ctx.restore();
   if(cactusSprite.complete&&cactusSprite.naturalWidth){ctx.drawImage(cactusSprite,x-73,y-185,146,185);}
   else{ctx.save();ctx.translate(x,y);ctx.scale(2.15,2.15);ctx.fillStyle='#368b48';ctx.fillRect(-13,-72,26,72);ctx.fillRect(-31,-55,18,9);ctx.fillRect(-31,-55,9,28);ctx.fillRect(13,-43,18,9);ctx.fillRect(22,-43,9,25);ctx.restore();}
   return;

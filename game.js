@@ -400,7 +400,8 @@ function buildLevel(index){
    if(i<2)gems.push({x:x+w/2,y:topY-25,taken:false});
   });
   const bonusTop=bonusSteps[2][1],bonusX=bonusSteps[2][0]+bonusSteps[2][2]/2;
-  gems.push({x:bonusX,y:bonusTop-55,taken:false,value:20});
+  // Keep the mega coin well above the final ledge: double-jump is required.
+  gems.push({x:bonusX,y:bonusTop-118,taken:false,value:20});
   // Ordinary coins trace the high-jump route around the bonus coin.
   [[bonusX-92,bonusTop-48],[bonusX-48,bonusTop-88],[bonusX+48,bonusTop-88],[bonusX+92,bonusTop-48]].forEach(([x,y])=>gems.push({x,y,taken:false}));
   // Separate platforms at irregular intervals and heights across the rest of the stage.
@@ -424,25 +425,40 @@ function buildLevel(index){
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}
  if(info.world===3){
   const stage=index-12;
-  // Rock monsters patrol the continuous floor from right to left, looping
-  // around at the far edge, while others pace on selected platform tops.
-  const rockLayouts=[[.27,.59,.86],[.35,.68,.91],[.22,.53,.78],[.41,.64,.88]];
-  rockLayouts[stage].forEach((fraction,n)=>{
+  // Six ground patrols are distributed from the opening through the final stretch.
+  const rockFractions=[
+   [.12,.27,.43,.59,.75,.91],
+   [.10,.25,.42,.58,.76,.92],
+   [.14,.30,.46,.63,.79,.93],
+   [.11,.29,.45,.61,.78,.92]
+  ][stage];
+  rockFractions.forEach((fraction,n)=>{
    const x=Math.round(len*fraction);
-   enemies.push({type:'w4RockFloor',x,y:GROUND-34,v:-62-n*9,phase:stage*.9+n*.8,alive:true});
+   enemies.push({type:'w4RockFloor',x,y:GROUND-34,v:n%2===0?-72:72,phase:stage*.9+n*.8,alive:true});
   });
-  // Each stage has different bat start points, flight lanes and phases.
-  const batLayouts=[
-   [[.22,164],[.41,212],[.60,260],[.79,188]],
-   [[.18,236],[.39,172],[.63,284],[.82,204]],
-   [[.27,188],[.48,268],[.69,156],[.87,232]],
-   [[.16,276],[.36,196],[.58,240],[.80,164]]
-  ];
-  batLayouts[stage].forEach(([fraction,baseY],wave)=>{
-   const startX=Math.round(len*fraction);
+  // Six platform patrols walk back and forth on six separated raised platforms.
+  const raised=[...world4Platforms].sort((a,b)=>a.x-b.x);
+  for(let n=0;n<6;n++){
+   const p=raised[Math.round((n+0.5)*(raised.length-1)/6)];
+   if(!p)continue;
+   const min=p.x+48,max=p.x+p.w-48;
+   enemies.push({type:'w4RockPlatform',x:min+((n+stage)%3)*Math.max(1,(max-min)/2),y:p.y-p.h/2,v:n%2===0?48:-48,min,max,phase:stage*1.1+n*.7,alive:true});
+  }
+  // Eighteen bats per level, in six groups spread across the entire stage.
+  // Each patrol reverses at its bounds so bats fly in both directions.
+  const batLanes=[
+   [[.14,164],[.29,212],[.44,260],[.59,188],[.74,236],[.89,176]],
+   [[.12,236],[.28,172],[.45,284],[.61,204],[.77,252],[.91,188]],
+   [[.15,188],[.31,268],[.47,156],[.63,232],[.79,180],[.92,260]],
+   [[.13,276],[.29,196],[.46,240],[.62,164],[.78,284],[.91,212]]
+  ][stage];
+  batLanes.forEach(([fraction,baseY],wave)=>{
+   const center=Math.round(len*fraction);
    for(let n=0;n<3;n++){
-    const y=baseY+((n+stage)%2)*28;
-    enemies.push({type:'w4Bat',x:startX+n*(34+stage*5),y,baseY:y,v:-142-stage*9,phase:stage*1.9+wave*1.3+n*.55,alive:true});
+    const x=center+(n-1)*34;
+    const y=baseY+((n+stage)%2)*24;
+    const span=105+stage*8;
+    enemies.push({type:'w4Bat',x,y,baseY:y,v:(wave+n+stage)%2===0?150+stage*8:-(150+stage*8),min:Math.max(55,center-span),max:Math.min(len-55,center+span),phase:stage*1.9+wave*1.3+n*.55,alive:true});
    }
   });
  }
@@ -834,7 +850,7 @@ function drawBullets(){bullets.forEach(b=>{const x=b.x-camera,y=b.y;ctx.save();c
 function drawSnowballs(){snowballs.forEach(b=>{const x=b.x-camera;ctx.fillStyle='#f7fdff';ctx.beginPath();ctx.arc(x,b.y,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#7ebbd2';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x-3,b.y-3,3,0,Math.PI*2);ctx.fill()})}
 function drawWorld3FallingCacti(){world3FallingCacti.forEach(c=>{ctx.save();ctx.translate(c.x-camera,c.y);ctx.rotate(c.spin);ctx.fillStyle='#4d9d48';ctx.strokeStyle='#236b37';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,17,15,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.strokeStyle='#b5d66a';ctx.lineWidth=2;for(let n=-2;n<=2;n++){ctx.beginPath();ctx.moveTo(n*6,-12);ctx.lineTo(n*6+2,-17);ctx.moveTo(n*6,12);ctx.lineTo(n*6-2,17);ctx.stroke();}ctx.fillStyle='#d5e98a';ctx.beginPath();ctx.ellipse(-5,-4,3,5,-.3,0,Math.PI*2);ctx.fill();ctx.restore();});}
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
-function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostFirepower=hasFirepower;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower?'Hit! Firepower lost.':'Ouch! Watch your step.'}
+function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
  if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
@@ -901,7 +917,7 @@ function update(dt){
   }
   else if(e.type==='w4Bat'){
    e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*4+e.phase)*12;
-   if(e.x<camera-110)e.alive=false;
+   if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
   }
   else if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}
    else if(e.type==='frostBoss'){

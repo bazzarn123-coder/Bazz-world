@@ -288,10 +288,11 @@ function buildLevel(index){
   gems.length=0;
   decor.length=0;
   frostPlatforms.length=0;
-  // Five desert cactus hazards patrol short lanes and pause at each end.
-  for(let n=0;n<5;n++){
-   const x=Math.round(len*(n+1)/6),range=92;
-   enemies.push({type:'cactus',x,y:GROUND,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:n%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
+  // Five cactuses across World 3: two in the first stage and one in each later stage.
+  const cactusCount=info.stage===0?2:1;
+  for(let n=0;n<cactusCount;n++){
+   const x=Math.round(len*(n+1)/(cactusCount+1)),range=92;
+   enemies.push({type:'cactus',x,y:GROUND,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
   }
  }
 }function drawBackground(){

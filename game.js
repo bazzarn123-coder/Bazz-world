@@ -33,6 +33,8 @@ const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-desertplains-platforms2';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
+const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
+let world3Vultures=[];
 const desert4PlatformSprite=new Image();desert4PlatformSprite.src='w3%204%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
 const desert5PlatformSprite=new Image();desert5PlatformSprite.src='w3%205%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
 let world3Platforms=[];
@@ -292,6 +294,8 @@ function buildLevel(index){
   decor.length=0;
   frostPlatforms.length=0;
   world3Platforms=[];
+  // Four animated vultures cross the desert at varied heights in alternating directions.
+  world3Vultures=Array.from({length:4},(_,i)=>({x:len*(i+1)/5,y:[178,238,202,270][i],vx:i%2===0?92:-108,dir:i%2===0?1:-1,phase:i*1.7}));
   // Five cactuses across World 3: two in the first stage and one in each later stage.
   const cactusCount=info.stage===0?2:1;
   for(let n=0;n<cactusCount;n++){
@@ -318,6 +322,7 @@ function buildLevel(index){
    const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;
    ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
    for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);
+   drawDistantVultures();
    return;
   }
  }
@@ -484,7 +489,26 @@ function drawGem(g){
  ctx.strokeStyle='#fff2a1';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-1,7,0,Math.PI*2);ctx.stroke();
  ctx.fillStyle='#9b642a';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('B',0,0);
  ctx.restore();
-}function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null){
+}function drawDistantVultures(){
+  if(level<8||level>11||!vultureSprite.complete||!vultureSprite.naturalWidth)return;
+  const cycle=elapsed%19;if(cycle>8)return;
+  const fade=cycle<1?cycle:cycle>7?8-cycle:1;
+  ctx.save();ctx.globalAlpha=.48*Math.max(0,fade);
+  for(let i=0;i<3;i++){
+   const angle=cycle*.72+i*Math.PI*2/3,radius=15+i*8;
+   const x=760+Math.cos(angle)*radius,y=128+Math.sin(angle)*radius*.52;
+   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*5+i*1.8),x,y,17,12,Math.sin(angle)>=0?1:-1);
+  }
+  ctx.restore();
+ }
+ function drawWorld3Vultures(){
+  if(level<8||level>11)return;
+  world3Vultures.forEach(v=>{
+   if(v.x-camera< -90||v.x-camera>W+90)return;
+   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*9+v.phase),v.x-camera,v.y+Math.sin(elapsed*2.3+v.phase)*5,76,54,v.dir);
+  });
+ }
+ function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null){
  if(!img.complete||!img.naturalWidth)return false;
  const count=Math.max(1,Math.min(frameCount,Math.floor(img.naturalWidth)));
  const frameIndex=((frame%count)+count)%count,sourceX=Math.round(frameIndex*img.naturalWidth/count),sourceRight=Math.round((frameIndex+1)*img.naturalWidth/count),fw=sourceRight-sourceX,sourceY=Math.max(0,Math.min(img.naturalHeight-1,cropY)),sourceH=cropH===null?img.naturalHeight-sourceY:Math.max(1,Math.min(cropH,img.naturalHeight-sourceY));
@@ -580,10 +604,10 @@ function drawTinyWasps(){
 function drawPowerupStatus(){ctx.save();rounded(14,12,176,30,8,'#182b3dcc');ctx.fillStyle=hasFirepower?'#ffe27a':'#c7d4dc';ctx.font='bold 14px sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(hasFirepower?'FIREPOWER READY':'NO FIREPOWER',25,27);ctx.restore();}
 function drawBullets(){bullets.forEach(b=>{const x=b.x-camera,y=b.y;ctx.save();ctx.translate(x,y);ctx.scale(b.dir,1);ctx.shadowColor='#ff9a35';ctx.shadowBlur=11;ctx.fillStyle='#ff8b32';ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(-6,-8);ctx.quadraticCurveTo(8,-10,15,0);ctx.quadraticCurveTo(8,10,-6,8);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#ffd45f';ctx.beginPath();ctx.ellipse(3,0,10,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff9cf';ctx.beginPath();ctx.ellipse(6,-1,5,3.5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(7,-2,1.8,0,Math.PI*2);ctx.fill();ctx.restore()})}
 function drawSnowballs(){snowballs.forEach(b=>{const x=b.x-camera;ctx.fillStyle='#f7fdff';ctx.beginPath();ctx.arc(x,b.y,9,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#7ebbd2';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(x-3,b.y-3,3,0,Math.PI*2);ctx.fill()})}
-function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);if(level===0)drawTinyWasps();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawGoal();drawPlayer();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawGoal();drawPlayer();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurt(){if(invuln>0)return;const lostFirepower=hasFirepower;hasFirepower=false;bullets.length=0;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;if(lostFirepower){const dropX=Math.max(50,Math.min(levels[level].length-50,player.x+player.w/2+player.face*58));powerups.push({x:dropX,y:floorY()-28,taken:false,dropped:true});}message.textContent=lostFirepower?'Hit! Firepower dropped — collect the glowing pickup to restore it.':'Ouch! Watch your step.'}
 function update(dt){
- if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
+ if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
  const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);player.vx=dir*285;if(dir)player.face=dir;player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));
  if(hasFirepower&&(keys.KeyF||keys.KeyX)&&fireCooldown<=0){bullets.push({x:player.face>0?player.x+player.w+7:player.x-7,y:player.y+player.h*.48,dir:player.face,life:1.25});fireCooldown=.24}

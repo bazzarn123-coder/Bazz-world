@@ -1424,3 +1424,6 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 ## 2026-12-16 — Fire press and joystick direction controls
 - Fire now launches one shot per press rather than repeating while the button is held. Releasing and pressing again is required for another shot.
 - Joystick up/down actions now activate only when the stick is moved vertically without a left/right component. Diagonal directions continue to control movement only and do not trigger the raised-arm or duck poses.
+
+## 2026-12-16 — Stop movement while crouching
+- Crouching now sets BAZ's horizontal velocity to zero, preventing any sliding while the joystick is held down. Horizontal movement resumes when the joystick is released from down.

@@ -31,7 +31,7 @@ const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
-const WORLD3_ASSET_VERSION='20261216-desertplains-platforms1';
+const WORLD3_ASSET_VERSION='20261216-desertplains-platforms2';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const desert4PlatformSprite=new Image();desert4PlatformSprite.src='w3%204%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
 const desert5PlatformSprite=new Image();desert5PlatformSprite.src='w3%205%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
@@ -297,15 +297,18 @@ function buildLevel(index){
   for(let n=0;n<cactusCount;n++){
    const x=Math.round(len*(n+1)/(cactusCount+1)),range=92;
    enemies.push({type:'cactus',x,y:GROUND,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
-   // Raised approach and exit footholds; neither platform sits over the cactus.
-   const leftSprite=(info.stage+n)%2===0?desert4PlatformSprite:desert5PlatformSprite;
-   const rightSprite=leftSprite===desert4PlatformSprite?desert5PlatformSprite:desert4PlatformSprite;
-   const leftW=leftSprite===desert4PlatformSprite?203:253;
-   const rightW=rightSprite===desert4PlatformSprite?203:253;
-   const leftX=Math.max(90,x-330),rightX=Math.min(len-rightW-90,x+125);
-   const leftY=GROUND-106-(n%2)*8,rightY=GROUND-116+(n%2)*8;
-   platforms.push([leftX,leftY,leftW,12],[rightX,rightY,rightW,12]);
-   world3Platforms.push({x:leftX,y:leftY,w:leftW,h:50,sprite:leftSprite},{x:rightX,y:rightY,w:rightW,h:50,sprite:rightSprite});
+   // Four raised stepping platforms flank each cactus; none is positioned over it.
+   // Collision Y is the artwork's TOP edge, not its lower edge.
+   const placements=[-580,-310,130,410];
+   placements.forEach((offset,j)=>{
+    const sprite=(info.stage+n+j)%2===0?desert4PlatformSprite:desert5PlatformSprite;
+    const width=sprite===desert4PlatformSprite?203:253;
+    const px=Math.max(90,Math.min(len-width-90,x+offset));
+    const lift=(j===1||j===2)?138:92;
+    const surfaceY=GROUND-lift-(n%2)*5;
+    platforms.push([px,surfaceY,width,12]);
+    world3Platforms.push({x:px,y:surfaceY+50,w:width,h:50,sprite});
+   });
   }
  }
 }function drawBackground(){

@@ -442,7 +442,8 @@ function drawEnemy(e){
   rounded(x-72,y-182,144,11,4,'#203346');
   if(e.phase==='shoot'){
    rect(x-70,y-180,140*(e.shotsLeft/e.maxShots),7,'#e65a4d');
-   ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('FROST KING · '+e.shotsLeft+' SHOTS',x,y-190);
+   ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('FROST KING · '+e.shotsLeft+' SHOTS OR '+(3-e.stompHits)+' STOMPS',x,y-190);
+   for(let n=0;n<3;n++){ctx.fillStyle=n<e.stompHits?'#ffcf62':'#eaf7ff';ctx.beginPath();ctx.arc(x-13+n*13,y-166,4,0,Math.PI*2);ctx.fill();}
   }else{
    ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('STOMP '+e.stompHits+'/3',x,y-190);
    for(let n=0;n<3;n++){ctx.fillStyle=n<e.stompHits?'#ffcf62':'#eaf7ff';ctx.beginPath();ctx.arc(x-13+n*13,y-176,4,0,Math.PI*2);ctx.fill();}
@@ -582,7 +583,7 @@ function update(dt){
     if(e.stompHits>=3){e.defeatPending=true;message.textContent='FROST KING DEFEATED!';}
     else message.textContent='Frost King stunned! '+(3-e.stompHits)+' more stomp'+(3-e.stompHits===1?'':'s')+' OR keep shooting.';
     hit=false;
-   }else hit=overlapsX&&player.y<e.y&&player.y+player.h>e.y-160;
+   }else hit=player.onGround&&overlapsX&&player.y<e.y&&player.y+player.h>e.y-160;
   }else if(e.type==='bossWasp'){
    // The Queen's sprite is oval, not a full rectangular hazard. Only its
    // patrol and committed dive can hurt BAZ; telegraph/rise/recovery are safe.
@@ -606,7 +607,7 @@ function update(dt){
  if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive))&&player.x+player.w>=goal.x+80){won=true;player.vx=420;player.face=1;message.textContent='Level complete!';const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}}
  camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level<=7?0:Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
 }
-function startLevel(index){buildLevel(index);jumpBuffer=0;hasFirepower=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;player.x=70;player.y=index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:390;player.vx=player.vy=0;player.onGround=(index<=3||(index>=4&&index<=7));player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent=index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps.':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
+function startLevel(index){buildLevel(index);jumpBuffer=0;hasFirepower=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;player.x=70;player.y=index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:390;player.vx=player.vy=0;player.onGround=(index<=3||(index>=4&&index<=7));player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent=index===7?'Icebound Gate: beat the Frost King with 50 shots OR three stomps. Jump onto his belly slide to stomp!':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=!TEST_LEVEL_SELECT&&n>unlocked;btn.className=n===level?'current':'';btn.title=TEST_LEVEL_SELECT?'Temporary test access':'Complete earlier levels to unlock';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}
 function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}

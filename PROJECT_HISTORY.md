@@ -1593,3 +1593,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed with `new Function(game.js)`. Source-level route spacing and enemy counts were checked. No browser/device gameplay test is claimed; visual sprite framing, platform-art alignment, and difficulty still need live playtesting.
 - Implementation is on branch `world4-platforms-and-enemies`; it has not been merged into `main`. GitHub Actions deployment status is pending verification.
 - Reversibility: revert the World 4-only game/index changes to restore the prior procedural ledges and enemy-free World 4. Uploaded image assets are retained.
+
+
+
+## 2026-12-16 — World 4 platform/enemy changes merged and Pages deployment confirmed
+
+- Correction to the preceding World 4 entry: the changes were subsequently merged into `main` via PR #1 (squash merge), commit `bfe8e026180ae93f7ee40e9c30d53e9f8e965285`. The earlier statement that the work remained on branch `world4-platforms-and-enemies` is superseded.
+- Confirmed the current `main` version of `index.html` references `game.js?v=20261216-world4-platforms-enemies1`.
+- Confirmed `.github/workflows/deploy-pages.yml` deploys the repository root to GitHub Pages on pushes to `main`.
+- GitHub Actions Pages deployment run **#493**, run ID `49850960337`, for the merge commit completed with conclusion `success`; the deploy job and its final **Deploy site** step both completed successfully.
+- The published game URL remains https://bazzarn123-coder.github.io/Bazz-world/.
+- Verification boundary: the GitHub Pages deployment workflow succeeded, but a separate direct browser/HTTP load of the public page could not be completed in this session. No gameplay or device playtest is claimed.
+- Reversibility: the World 4-specific changes are isolated by the `WORLD4_ASSET_VERSION` and World 4 level checks (indices 12–15). To reject this pass, revert the World 4 code and `index.html` cache-key changes from the merge commit while retaining the uploaded assets if desired; do not revert unrelated later changes or Worlds 1–3 and 5–8.

@@ -1481,3 +1481,8 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 ## 2026-12-16 — Replace BAZ sprite with Baz Fox
 - Replaced the image content served as `Bazz3.png` with the uploaded `bazz fox.png` sprite sheet, retaining the existing eight-frame animation and drawing logic.
 - Updated the game script cache key. JavaScript syntax validation passed; no browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Enlarge Baz Fox by five percent
+- Increased the rendered BAZ sprite size by five percent in standing and ducking poses, keeping the sprite's bottom/foot anchor at the same screen position.
+- Left player collision dimensions, movement, ground physics, and platform geometry unchanged. Updated the game cache key. JavaScript syntax validation passed; no browser/device gameplay test is claimed.

@@ -1631,3 +1631,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Reversibility: reapply the previous alignment attempt by changing both `world4VisualDrop` expressions back to `0` and updating the script cache key. This revert is isolated to World 4 rendering/projectile origin.
 - Commits: game restore `697d2428812d637bc713fbc03b69effe98d4f34a`; cache-key restore `eef9a0f944365b6bad8961d92a645b472c17ca45`.
 - Deployment: awaiting GitHub Pages workflow verification; do not ask the user to test until deployment succeeds.
+
+
+## 2026-12-16 — Raise World 4 platforms and walking rock monsters
+
+- Raised the rendered World 4 platform artwork by 80px (draw position changed from y-2 to y-82) for every platform in levels 4.1–4.4. The platform arrays and collision top coordinates are unchanged; collision remains at the original y value.
+- Raised the rendered World 4 walking rock monsters by 50px (sprite draw position changed from y-38 to y-88), covering both floor-patrol and platform-patrol rock monsters. Their world positions, movement, and collision/damage handling are unchanged.
+- No bat, player, projectile, platform collision, jump physics, or other-world code was intentionally changed.
+- Updated the game.js cache key to 20261216-world4-platforms-enemies-raise1.
+- JavaScript syntax validation passed with new Function(game.js). This is source-level validation only; no browser/device playtest is claimed.
+- Commits: game artwork adjustment fcfcf6788d3c103e51f34250c5ec712f0a3a1391; cache-key update e2bd789015f4f1439962ab11904a6bb1c4c79d97.
+- Reversibility: in game.js, restore the platform draw y-offset from p.y-82 to p.y-2, and restore the rock-monster draw y-offset from y-88 to y-38. Restore the previous index.html game-script cache key 20261216-world4-platforms-enemies1. These changes affect rendering only; collision remains unchanged.
+- Deployment: awaiting GitHub Pages workflow verification; do not ask the user to test until deployment succeeds.

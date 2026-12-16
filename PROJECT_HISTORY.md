@@ -1366,3 +1366,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Increased the coyote render size by 50%, from 92 × 68 to 138 × 102 pixels.
 - Increased both the main flying vultures (76 × 54 to 114 × 81) and the tiny distant circling vultures (17 × 12 to 25.5 × 18) by 50%.
 - Bumped the World 3 asset cache version. JavaScript syntax parsing passed; no browser/device playtest is claimed.
+
+
+## World 3 hazard contact and movement tuning — 16 December 2026
+
+- Added contact-damage collision for the four large flying vultures in Desert Plains, using an ellipse matched to their enlarged 114 × 81 pixel render size.
+- Kept cactus contact damage active and lowered the cactus anchor by a further 4 pixels (from GROUND + 12 to GROUND + 8).
+- Kept coyote contact damage active and expanded its collision bounds to reflect the 50% larger running sprite.
+- Increased coyote running speed by 10%, from 150 to 165 pixels/second.
+- JavaScript syntax parsing passed. No changes to Worlds 1, 2 or 4–8; no browser/device playtest is claimed.

@@ -1389,3 +1389,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed the added ground-shadow ellipse beneath moving World 3 cactuses so the cactus artwork sits visually on the ground without a detached dark oval.
 - Left cactus size, position, patrol movement, collision, platforms, and all other worlds unchanged.
 - JavaScript syntax parsing passed; no browser/device playtest is claimed.
+
+
+## Desert Plains coins and elevated routes — 16 December 2026
+
+- Added collectible coins throughout all four Desert Plains levels, with a ground-level trail and additional coins above each raised platform.
+- Expanded the cactus-side platform routes into six-step sequences, including high lookout platforms above the flying vultures. The intermediate platforms provide a climbable route to the upper level; no platform is placed directly over a cactus.
+- Kept the cactus size, lowered ground anchor, patrol behavior, and shadow removal unchanged. Worlds 1, 2 and 4–8 are unchanged.
+- JavaScript syntax parsing passed; no browser/device playtest is claimed.

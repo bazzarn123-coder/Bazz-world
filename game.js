@@ -376,7 +376,7 @@ function buildLevel(index){
   // around at the far edge, while others pace on selected platform tops.
   for(let n=0;n<3;n++){
    const x=Math.round(len*(.32+n*.29));
-   enemies.push({type:'w4RockFloor',x,y:GROUND-46,v:-66-n*5,phase:n*.8,alive:true});
+   enemies.push({type:'w4RockFloor',x,y:GROUND-42,v:-66-n*5,phase:n*.8,alive:true});
   }
   // Four bat flights per stage; each flight is a group of three that crosses
   // the route from right to left at staggered heights.

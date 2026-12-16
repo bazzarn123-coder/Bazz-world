@@ -388,7 +388,7 @@ function buildLevel(index){
   // around at the far edge, while others pace on selected platform tops.
   for(let n=0;n<3;n++){
    const x=Math.round(len*(.32+n*.29));
-   enemies.push({type:'w4RockFloor',x,y:GROUND,v:-66-n*5,phase:n*.8,alive:true});
+   enemies.push({type:'w4RockFloor',x,y:GROUND-50,v:-66-n*5,phase:n*.8,alive:true});
   }
   world4Platforms.filter((p,i)=>i%5===2).forEach((p,i)=>{
    enemies.push({type:'w4RockPlatform',x:p.x+p.w/2,y:p.y,min:p.x+25,max:p.x+p.w-25,v:i%2?-42:42,phase:i*.9,alive:true});

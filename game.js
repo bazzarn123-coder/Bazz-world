@@ -33,7 +33,7 @@ const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
 const WORLD45_ASSET_VERSION='20261216-world4-platforms1';
-const WORLD4_ASSET_VERSION='20261216-world4-platforms-enemies1';
+const WORLD4_ASSET_VERSION='20261216-world4-centreline-steps1';
 const world4PlatformSprite=new Image();world4PlatformSprite.src='w4%20platform.png?v='+WORLD4_ASSET_VERSION;
 const world4BatSprite=new Image();world4BatSprite.src='w4%20bat.png?v='+WORLD4_ASSET_VERSION;
 const world4RockMonsterSprite=new Image();world4RockMonsterSprite.src='w4%20rock%20monster.png?v='+WORLD4_ASSET_VERSION;
@@ -367,8 +367,27 @@ function buildLevel(index){
    enemies.push({type:'world3Boss',x:bossX,y:220,hoverY:220,phase:0,hp:10,maxHp:10,stompHits:0,stompReady:true,active:false,alive:true});
   }
  }
- // World 4 has no platforms; keep the route on the continuous ground.
- if(info.world===3)world4Platforms=[];
+ // World 4 woodland platforms: three rising steps, then isolated ledges.
+ // The collision line is the exact vertical centreline of each 304x48 image.
+ if(info.world===3){
+  world4Platforms=[];
+  const platformWidth=304,platformHeight=48;
+  const addWoodlandPlatform=(x,topY)=>{
+   const y=topY+platformHeight/2;
+   world4Platforms.push({x,y,w:platformWidth,h:platformHeight});
+   gems.push({x:x+platformWidth/2,y:topY-24,taken:false});
+  };
+  // A clear three-step staircase gives BAZ a route above the bat flights.
+  const stairX=Math.round(len*.16),stairGap=226;
+  [GROUND-88,GROUND-145,GROUND-202].forEach((topY,i)=>addWoodlandPlatform(stairX+i*stairGap,topY));
+  // Separate platforms at irregular intervals and heights across the rest of the stage.
+  [
+   [len*.43,GROUND-126],
+   [len*.59,GROUND-72],
+   [len*.73,GROUND-174],
+   [len*.88,GROUND-108]
+  ].forEach(([x,topY])=>addWoodlandPlatform(Math.round(x),topY));
+ }
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}
  if(info.world===3){
@@ -481,10 +500,10 @@ function drawPlatforms(){
   world4Platforms.forEach(p=>{
    const sx=p.x-camera;if(sx+p.w< -24||sx>W+24)return;
    if(world4PlatformSprite.complete&&world4PlatformSprite.naturalWidth){
-    // The collision Y is the top ledge; the thin artwork sits directly below it.
-    ctx.drawImage(world4PlatformSprite,sx,p.y-82,p.w,p.h);
+    // Artwork is 304x48; its centreline is the landing/collision height.
+    ctx.drawImage(world4PlatformSprite,sx,p.y-p.h/2,p.w,p.h);
    }else{
-    rounded(sx,p.y,p.w,14,3,'#654b36');rounded(sx+2,p.y-2,p.w-4,6,3,'#47764b');
+    rounded(sx,p.y-2,p.w,4,2,'#47764b');rounded(sx,p.y,p.w,3,1,'#654b36');
    }
   });
   return;
@@ -773,6 +792,9 @@ function update(dt){
  const oldY=player.y;player.vy=Math.min(950,player.vy+1550*dt);player.y+=player.vy*dt;player.onGround=false;
  if(player.vy>=0){
   for(const [x,y,w] of platforms){if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=y+9&&player.y+player.h>=y){player.y=y-player.h;player.vy=0;player.onGround=true}}
+  if(level>=12&&level<=15){
+   for(const p of world4Platforms){if(player.x+player.w>p.x&&player.x<p.x+p.w&&oldY+player.h<=p.y+9&&player.y+player.h>=p.y){player.y=p.y-player.h;player.vy=0;player.onGround=true}}
+  }
   // World 3 onward has a continuous flat floor: keep its physics body snapped
   // to that floor so the jump-ready state cannot be lost between frames.
   if(level>=8&&player.y+player.h>=GROUND){player.y=GROUND-player.h;player.vy=0;player.onGround=true;}

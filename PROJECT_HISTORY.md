@@ -1702,3 +1702,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed; no browser/device gameplay test is claimed.
 - Reversibility: restore `GROUND-46` and cache key `20261216-world4-floor-rocks-lowered4px`.
 - Deployment: pending GitHub Pages verification.
+
+
+## 2026-12-16 — Lower World 4 walking rock monsters by another 4 pixels
+
+- Lowered the three World 4 floor-walking rock monsters by a further 4 pixels, changing their spawn Y from `GROUND-42` to `GROUND-38`. Sprite and collision bounds use the same entity Y coordinate.
+- Their feet are now at Y=430; Baz's standard ground baseline remains Y=468.
+- Updated the game-script cache key. No other enemies or worlds changed.
+- JavaScript syntax validation passed; no browser/device gameplay test is claimed.
+- Reversibility: restore `GROUND-42` and cache key `20261216-world4-floor-rocks-lowered8px`.
+- Deployment: pending GitHub Pages verification.

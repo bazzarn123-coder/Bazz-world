@@ -558,7 +558,7 @@ function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null)
 }
 function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
- if(e.type==='world3Boss'){const frame=e.defeated?5:e.active?Math.floor(elapsed*7)%5:0;drawSheetSprite(world3BossSprite,6,frame,x,y,184,176,-1);if(e.active&&!e.defeated){rounded(x-60,y-112,120,9,4,'#26313a');rect(x-58,y-110,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
+ if(e.type==='world3Boss'){const frame=e.defeated?5:e.active?Math.floor(elapsed*7)%5:0;drawSheetSprite(world3BossSprite,6,frame,x,e.defeated?GROUND-88:y,184,176,-1);if(e.active&&!e.defeated){rounded(x-60,y-112,120,9,4,'#26313a');rect(x-58,y-110,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
  if(e.type==='cactus'){
   if(cactusSprite.complete&&cactusSprite.naturalWidth){ctx.drawImage(cactusSprite,x-73,y-185,146,185);}
   else{ctx.save();ctx.translate(x,y);ctx.scale(2.15,2.15);ctx.fillStyle='#368b48';ctx.fillRect(-13,-72,26,72);ctx.fillRect(-31,-55,18,9);ctx.fillRect(-31,-55,9,28);ctx.fillRect(13,-43,18,9);ctx.fillRect(22,-43,9,25);ctx.restore();}

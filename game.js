@@ -302,7 +302,7 @@ function buildLevel(index){
   const cactusCount=info.stage===0?2:1;
   for(let n=0;n<cactusCount;n++){
    const x=Math.round(len*(n+1)/(cactusCount+1)),range=92;
-   enemies.push({type:'cactus',x,y:GROUND+12,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
+   enemies.push({type:'cactus',x,y:GROUND+8,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
    // Four raised stepping platforms flank each cactus; none is positioned over it.
    // Collision Y is the artwork's TOP edge, not its lower edge.
    const placements=[-580,-310,130,410];
@@ -319,7 +319,7 @@ function buildLevel(index){
   // Two fast coyotes run continuously from right to left in every Desert Plains level.
   for(let n=0;n<2;n++){
    const x=Math.round(len*(.58+n*.28));
-   enemies.push({type:'coyote',x,y:GROUND,v:-150,phase:n*1.9,alive:true});
+   enemies.push({type:'coyote',x,y:GROUND,v:-165,phase:n*1.9,alive:true});
   }
  }
 }function drawBackground(){
@@ -739,8 +739,8 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='cactus'?47:e.type==='coyote'?39:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:29;
-  const top=e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-58:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.y-112;
+  const halfW=e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:29;
+  const top=e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.y-112;
   const bottom=e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.y+2;
   let hit;
   if(e.type==='frostBoss'){
@@ -778,6 +778,17 @@ function update(dt){
   }
   if(hit&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&player.vy>80&&oldY+player.h<top+9){e.alive=false;player.vy=-370}else if(hit&&invuln<=0)hurt();
  });
+ // Large flying vultures are independent of the ground-enemy list.
+ // Use an ellipse matching their enlarged 114 x 81 pixel sprite for contact damage.
+ if(level>=8&&level<=11){
+  for(const v of world3Vultures){
+   const vx=v.x,vy=v.y+Math.sin(elapsed*2.3+v.phase)*5;
+   const nearX=Math.max(player.x,Math.min(vx,player.x+player.w));
+   const nearY=Math.max(player.y,Math.min(vy,player.y+player.h));
+   const nx=(nearX-vx)/57,ny=(nearY-vy)/40.5;
+   if(nx*nx+ny*ny<1&&invuln<=0){hurt();break;}
+  }
+ }
  if(level===3){const boss=enemies.find(e=>e.type==='bossWasp'&&e.alive);if(boss&&player.x>boss.cx-155){player.x=boss.cx-155;player.vx=0;}}
 
  for(let i=snowballs.length-1;i>=0;i--){const b=snowballs[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=360*dt;b.life-=dt;const hit=player.x+player.w>b.x-9&&player.x<b.x+9&&player.y+player.h>b.y-9&&player.y<b.y+9;if(hit&&invuln<=0){snowballs.splice(i,1);hurt();continue}if(b.life<=0||b.x<camera-100||b.x>levels[level].length||b.y>floorY()+40)snowballs.splice(i,1)}

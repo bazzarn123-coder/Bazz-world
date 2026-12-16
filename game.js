@@ -239,6 +239,7 @@ function buildLevel(index){
  }
  if(info.world===1){
   platforms=[[0,FROST_GROUND,len,90]];
+  gems=[]; // World 2 coins come only from the fixed ice-block layout below.
   addFrostIcePlatforms(info.stage,len);
   // Four walking snowmen patrol separate sections of the snow floor.
   // Each turns around at its own pair of bounds instead of roaming the full stage.
@@ -384,6 +385,9 @@ function buildLevel(index){
  if(theme!==1){for(let i=0;i<7;i++){let x=((i*230-camera*.13)%(W+300)+W+300)%(W+300)-100;ctx.fillStyle=theme===4?'#8be9dc':'#ffffffaa';ctx.beginPath();ctx.ellipse(x,65+(i*43)%120,38,13,0,0,Math.PI*2);ctx.fill()}}
 }
 function addFrostIcePlatforms(stage,len){
+ // Fixed, stage-specific ice-block coordinates. No random platform placement.
+ // Only the main raised blocks remain; the low intermediate ice steps have
+ // been removed throughout World 2 so none sit close to the snow floor.
  const layouts=[
   [[435,204,3],[1140,236,2],[1815,236,2]],
   [[164,204,3],[370,204,3],[850,204,3],[1060,204,3],[1790,204,2]],
@@ -397,10 +401,9 @@ function addFrostIcePlatforms(stage,len){
   for(const [left,top,count] of layouts[stage]||layouts[0]){
    const sprite=sprites[count],ratio=count===2?1028/504:count===3?742/250:844/220;
    const x=tile*2496*H/416+left*previewScale,y=30+top*previewScale,w=blockH*ratio;
-   platforms.push([x+w*.025,y,w*.95,12]);frostPlatforms.push({x,y,w,h:blockH,sprite});
-   const stepW=112,stepH=54,stepX=x>150?x-stepW-24:x+w+24,stepY=y+(FROST_GROUND-y)*.5;
-   platforms.push([stepX,stepY,stepW,12]);
-   frostPlatforms.push({x:stepX,y:stepY,w:stepW,h:stepH,sprite:ice2PlatformSprite,step:true});
+   platforms.push([x+w*.025,y,w*.95,12]);
+   frostPlatforms.push({x,y,w,h:blockH,sprite});
+   // One coin at each main block: fixed with the platform layout.
    gems.push({x:x+w/2,y:y-24,taken:false});
   }
  }

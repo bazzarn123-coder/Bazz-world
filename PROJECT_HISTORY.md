@@ -1435,3 +1435,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## 2026-12-16 — Align BAZ on World 2 and World 3 platforms
 - Lowered BAZ's rendered position by six pixels only while grounded on raised platforms in World 2 and World 3 (levels 5–12). Ground-level positioning is unchanged, and the adjustment is visual only; platform collision and jump physics are untouched. World 1 and Worlds 4–8 are unchanged.
+
+
+## 2026-12-16 — World 2 low ice-block removal and fixed layout
+- Removed the low intermediate ice-step blocks from all four Frostbound Expanse stages; the main raised ice platforms remain in their existing authored positions. BAZ's position, collision and movement are unchanged.
+- Reset World 2 coin generation before adding the stage's fixed-layout coins, so coins now appear only at deterministic positions above the retained main ice blocks. Platform and coin positions are identical on every reload; power-up behavior is unchanged.
+- Updated the game script cache key. JavaScript syntax and static World 2 layout checks passed; no browser/device playtest is claimed.

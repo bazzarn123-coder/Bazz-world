@@ -296,6 +296,11 @@ function buildLevel(index){
   decor.length=0;
   frostPlatforms.length=0;
   world3Platforms=[];
+  // Desert Plains has a visible coin trail in all four levels, including
+  // ground-level coins between the cactus routes and elevated stepping paths.
+  for(let coinX=420;coinX<len-260;coinX+=620){
+   gems.push({x:coinX,y:GROUND-48-(Math.floor(coinX/620)%2)*34,taken:false});
+  }
   // Four animated vultures cross the desert at varied heights in alternating directions.
   world3Vultures=Array.from({length:4},(_,i)=>({x:len*(i+1)/5,y:[178,238,202,270][i],vx:i%2===0?92:-108,dir:i%2===0?1:-1,phase:i*1.7}));
   // Five cactuses across World 3: two in the first stage and one in each later stage.
@@ -303,17 +308,20 @@ function buildLevel(index){
   for(let n=0;n<cactusCount;n++){
    const x=Math.round(len*(n+1)/(cactusCount+1)),range=92;
    enemies.push({type:'cactus',x,y:GROUND+12,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
-   // Four raised stepping platforms flank each cactus; none is positioned over it.
+   // A stepped route rises to high lookout platforms above the vultures.
+   // Every platform remains to one side of the cactus, never directly over it.
    // Collision Y is the artwork's TOP edge, not its lower edge.
-   const placements=[-580,-310,130,410];
+   const placements=[-760,-570,-380,-190,125,320];
+   const lifts=[92,142,192,252,282,222];
    placements.forEach((offset,j)=>{
     const sprite=(info.stage+n+j)%2===0?desert4PlatformSprite:desert5PlatformSprite;
     const width=sprite===desert4PlatformSprite?203:253;
     const px=Math.max(90,Math.min(len-width-90,x+offset));
-    const lift=(j===1||j===2)?138:92;
-    const surfaceY=GROUND-lift-(n%2)*5;
+    const surfaceY=GROUND-lifts[j]-(n%2)*5;
     platforms.push([px,surfaceY,width,12]);
     world3Platforms.push({x:px,y:surfaceY+50,w:width,h:50,sprite});
+    // Place a collectible coin above every step and high lookout.
+    gems.push({x:px+width/2,y:surfaceY-30,taken:false});
    });
   }
   // Two fast coyotes run continuously from right to left in every Desert Plains level.

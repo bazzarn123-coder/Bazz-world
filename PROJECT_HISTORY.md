@@ -1320,3 +1320,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the enlarged cactus size unchanged.
 - World 1 and World 2 remain untouched; World 4 onward remains without platform artwork.
 - JavaScript syntax parsing passed. No browser/device playtest is claimed.
+
+
+## World 3 vulture wildlife — 16 December 2026
+
+- Added the existing six-frame `vulture.png` sprite sheet as animated flying wildlife in all four Desert Plains levels (World 3). Four vultures cross at different heights, with alternating left-to-right and right-to-left travel; they wrap around the level and do not alter player collision or hazard behavior.
+- Added a distant trio that periodically appears and circles high in the background, using small versions of the same sprite sheet.
+- Limited both effects to World 3. World 1, World 2, and Worlds 4–8 are unchanged.
+- Updated the game-script cache key. JavaScript syntax parsing passed; no browser/device playtest is claimed.

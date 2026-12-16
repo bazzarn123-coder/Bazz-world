@@ -30,7 +30,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261216-w2boss11';
+const WORLD2_ASSET_VERSION='20261216-w2boss12';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -613,7 +613,10 @@ function update(dt){
     const overlapsSweepX=player.x+player.w>sweptLeft&&player.x<sweptRight;
     const stompSurface=e.y-176,oldBottom=oldY+player.h,newBottom=player.y+player.h;
     const crossedBossTop=overlapsSweepX&&player.vy>0&&oldBottom<=e.y-12&&newBottom>=stompSurface-16;
-    const bodyOverlap=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<e.y&&player.y+player.h>stompSurface;
+    // Keep the full-height top-landing test, but start side-damage contact lower
+    // than the sprite top so BAZ can brush the upper back without taking a heart.
+    const sideDamageTop=e.y-148;
+    const bodyOverlap=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<e.y&&player.y+player.h>sideDamageTop;
     const playerOnBeakSide=e.face<0?player.x+player.w/2<e.x:player.x+player.w/2>e.x;
     if(e.defeated)hit=false;
     else if(crossedBossTop&&e.stompReady!==false){

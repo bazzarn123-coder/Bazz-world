@@ -497,7 +497,7 @@ function drawPlatforms(){
    const sx=p.x-camera;if(sx+p.w< -24||sx>W+24)return;
    if(world4PlatformSprite.complete&&world4PlatformSprite.naturalWidth){
     // The collision Y is the top ledge; the thin artwork sits directly below it.
-    ctx.drawImage(world4PlatformSprite,sx,p.y-2,p.w,p.h);
+    ctx.drawImage(world4PlatformSprite,sx,p.y-82,p.w,p.h);
    }else{
     rounded(sx,p.y,p.w,14,3,'#654b36');rounded(sx+2,p.y-2,p.w-4,6,3,'#47764b');
    }
@@ -679,7 +679,7 @@ function drawEnemy(e){
  }
  if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){
   const frame=Math.floor(elapsed*8+(e.phase||0))%6;
-  if(!drawSheetSprite(world4RockMonsterSprite,6,frame,x,y-38,86,76,e.v>=0?1:-1)){
+  if(!drawSheetSprite(world4RockMonsterSprite,6,frame,x,y-88,86,76,e.v>=0?1:-1)){
    ctx.fillStyle='#756d68';ctx.beginPath();ctx.ellipse(x,y-25,29,25,0,0,Math.PI*2);ctx.fill();
    ctx.fillStyle='#d6b36d';ctx.fillRect(x-13,y-32,7,6);ctx.fillRect(x+6,y-32,7,6);
   }

@@ -1548,3 +1548,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Replaced the previous 35px downward World 4 render offset with a -45px offset, moving BAZ upward by 80px (the rendered standing-sprite height) from the prior position. This places the bottom of the sprite at approximately the previous ear-tip line, as requested.
 - World 5 and all other worlds remain unchanged. Player coordinates, collision, movement, and ground physics are unchanged.
 - Updated the World 4/5 asset version and `game.js` cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Lower BAZ by six pixels on World 4
+
+- Adjusted the World 4 render-only vertical offset from -45px to -39px, moving BAZ down exactly 6px from the previous position.
+- World 5 and all other worlds remain unchanged. Player coordinates, collision, movement, and ground physics are unchanged.
+- Updated the World 4/5 asset version and the `game.js` cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

@@ -318,7 +318,7 @@ function buildLevel(index){
   // Two fast coyotes run continuously from right to left in every Desert Plains level.
   for(let n=0;n<2;n++){
    const x=Math.round(len*(.58+n*.28));
-   enemies.push({type:'coyote',x,y:GROUND,v:-126,phase:n*1.9,alive:true});
+   enemies.push({type:'coyote',x,y:GROUND,v:-150,phase:n*1.9,alive:true});
   }
  }
 }function drawBackground(){

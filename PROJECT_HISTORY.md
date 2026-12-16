@@ -1742,3 +1742,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed; no browser gameplay test is claimed.
 - Reversibility: restore the prior `w4RockFloor` bounds `e.y-105` and `e.y` in the collision top/bottom expressions.
 - Deployment: verify GitHub Pages before calling the change live.
+
+
+## 2026-12-16 — Stop adjacent-frame bleed in World 4 rock monster animation
+
+- Added an optional horizontal inset to the shared sprite-sheet drawing helper; default is zero, so all existing callers retain their previous source rectangles.
+- Applied a 4.5% inset on each side of each of the six World 4 rock monster animation frames to prevent pixels from neighbouring frames appearing at the frame edges.
+- Kept the monster's confirmed height (`GROUND-34`), sprite display size (`129×114`), draw offset (`y-57`), and corrected floor-monster collision bounds unchanged.
+- Updated the script cache key. JavaScript syntax validation passed; no browser visual test is claimed.
+- Reversibility: remove the final `.045` argument from the World 4 rock monster `drawSheetSprite` call and restore the prior cache key `20261216-world4-floor-rock-feet-lowered8px`.
+- Deployment: verify GitHub Pages before calling the change live.

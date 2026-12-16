@@ -32,7 +32,7 @@ const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
-const WORLD45_ASSET_VERSION='20261216-fire-from-hand1';
+const WORLD45_ASSET_VERSION='20261216-world4-coins-raised1';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
@@ -553,7 +553,7 @@ function drawFirepowerPickup(p){
  ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(3,-11);ctx.lineTo(-6,2);ctx.lineTo(0,2);ctx.lineTo(-3,12);ctx.lineTo(8,-2);ctx.lineTo(2,-2);ctx.closePath();ctx.fill();ctx.restore();
 }
 function drawGem(g){
- const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob,spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
+ const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob+(level>=12&&level<=15?-39:0),spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
  ctx.save();ctx.translate(x,y);ctx.scale(spin,1);
  ctx.fillStyle='#a75a24';ctx.beginPath();ctx.arc(0,1,13,0,Math.PI*2);ctx.fill();
  ctx.fillStyle='#ffdb55';ctx.beginPath();ctx.arc(0,-1,11,0,Math.PI*2);ctx.fill();

@@ -1562,3 +1562,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Applied BAZ's existing render-only vertical offsets to the projectile spawn position, so shots originate from the hand position on the visible sprite rather than the unshifted player collision coordinates.
 - Kept the existing horizontal/vertical aiming, projectile speed, firing cadence, and collision behavior unchanged. No player movement, collision, or ground physics changes.
 - Updated the game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Raise World 4 coins with BAZ
+
+- Applied the same 39px upward render-only adjustment to World 4 coin artwork, matching BAZ's current World 4 visual offset. Coin world coordinates, collection range, and gameplay remain unchanged.
+- Other worlds are unchanged. Updated the game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

@@ -10,7 +10,7 @@ const W=960,H=540,GROUND=468,FROST_GROUND=468,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/
 const worlds=[
 {name:'Lost Meadows',short:'MEADOW',sky:['#71c9ed','#b5e8d8','#e3f4c4'],far:'#82c9a8',ground:'#4d9c5c',soil:'#a96d43',accent:'#ffcf5a'},
 {name:'Frostbound Expanse',short:'ICE',sky:['#a7def2','#d9f2fb','#f5fcff'],far:'#a8cfdf',ground:'#b8e5f1',soil:'#62899d',accent:'#e9fbff'},
-{name:'Frostpeak Ridge',short:'FROST',sky:['#9bd7ee','#d8f0fa','#f5fbff'],far:'#9dbed0',ground:'#75b9c9',soil:'#628a9d',accent:'#c8f7ff'},
+{name:'Desert Plains',short:'DESERT',sky:['#f4c77d','#f6dfa5','#fff0cf'],far:'#c99a62',ground:'#d8b06c',soil:'#9b6740',accent:'#f6df9b'},
 {name:'Whispering Woods',short:'WOODS',sky:['#527f8a','#a6c9a1','#d4d8a0'],far:'#507d6a',ground:'#477e50',soil:'#654d3c',accent:'#f1d27b'},
 {name:'Crystal Caverns',short:'CAVERNS',sky:['#282f67','#495c9a','#7c83b2'],far:'#394b7b',ground:'#4e8c91',soil:'#4d4b70',accent:'#71f0e0'},
 {name:'Cloudbreak Isles',short:'CLOUDS',sky:['#72b9ee','#d2eaff','#f8fbff'],far:'#a1cde7',ground:'#75b98e',soil:'#8d8bb5',accent:'#fff1a8'},
@@ -31,7 +31,7 @@ const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
-const WORLD3_ASSET_VERSION='20261216-w3backgrounds1';
+const WORLD3_ASSET_VERSION='20261216-desertplains1';
 const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD3_ASSET_VERSION;return img;});
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});

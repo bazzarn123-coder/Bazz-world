@@ -30,7 +30,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261216-w2boss9';
+const WORLD2_ASSET_VERSION='20261216-w2boss10';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -255,7 +255,7 @@ function buildLevel(index){
   for(let n=0;n<4;n++){const x=Math.round(len*(n+1)/5),y=205+(n%2)*48;enemies.push({type:'snowOwl',x,y,baseY:y,state:'waiting',vx:-360,phase:n*.8,diveOnPass:n%2===0,alive:true});}
   // Icebound Gate finale: either 50 successful shots OR three clean top-down stomps defeat the Frost King;
   // three top-down stomps defeat the roaming boss and release the finish gate.
-  if(index===7){const arenaLeft=len-VIEW_W,bossHomeX=len-105,bossMin=arenaLeft+100;enemies.push({type:'frostBoss',x:bossHomeX,homeX:bossHomeX,y:FROST_GROUND,minX:bossMin,maxX:bossHomeX,v:0,phase:'shoot',shotsLeft:50,maxShots:50,stompHits:0,stompAnim:0,attackState:'waiting',attackTimer:0,slideFrom:bossHomeX,slideTo:bossHomeX,slideDuration:1.7,prevX:bossHomeX,face:-1,fightStarted:false,alive:true});}
+  if(index===7){const arenaLeft=len-VIEW_W,bossHomeX=len-105,bossMin=arenaLeft+100;enemies.push({type:'frostBoss',x:bossHomeX,homeX:bossHomeX,y:FROST_GROUND,minX:bossMin,maxX:bossHomeX,v:0,phase:'shoot',shotsLeft:50,maxShots:50,stompHits:0,stompAnim:0,stompReady:true,defeated:false,attackState:'waiting',attackTimer:0,slideFrom:bossHomeX,slideTo:bossHomeX,slideDuration:1.7,prevX:bossHomeX,face:-1,fightStarted:false,alive:true});}
  }else{platforms.push([len-470,GROUND,470,90]);for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);}
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:92};
  if(info.world!==1){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
@@ -434,13 +434,13 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='frostBoss'){
-  const reacting=e.stompAnim>0;let frame=0;if(reacting)frame=5;else if(e.phase==='shoot'){if(e.attackState==='crouch')frame=1;else if(e.attackState==='slideLeft'||e.attackState==='slideRight')frame=2;else if(e.attackState==='pauseLeft'||e.attackState==='pauseRight')frame=3;}
+  const reacting=e.stompAnim>0||e.defeated;let frame=0;if(reacting)frame=5;else if(e.phase==='shoot'){if(e.attackState==='crouch')frame=1;else if(e.attackState==='slideLeft'||e.attackState==='slideRight')frame=2;else if(e.attackState==='pauseLeft'||e.attackState==='pauseRight')frame=3;}
   const size=176,width=150;
   if(!drawSheetSprite(frostBossSprite,6,frame,x,y-size/2,width,size,e.face||1)){
    ctx.save();ctx.translate(x,y-size/2);ctx.fillStyle='#24394e';ctx.beginPath();ctx.ellipse(0,0,48,65,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,12,30,43,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e6a13e';ctx.beginPath();ctx.moveTo(12,-18);ctx.lineTo(48,-8);ctx.lineTo(12,0);ctx.fill();ctx.restore();
   }
-  rounded(x-79,y-198,158,11,4,'#203346');
-  if(e.phase==='shoot'){
+  if(!e.defeated)rounded(x-79,y-198,158,11,4,'#203346');
+  if(e.phase==='shoot'&&!e.defeated){
    rect(x-77,y-196,154*(e.shotsLeft/e.maxShots),7,'#e65a4d');
    ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('FROST KING · '+e.shotsLeft+' SHOTS OR '+(3-e.stompHits)+' STOMPS',x,y-207);
    for(let n=0;n<3;n++){ctx.fillStyle=n<e.stompHits?'#ffcf62':'#eaf7ff';ctx.beginPath();ctx.arc(x-13+n*13,y-181,4,0,Math.PI*2);ctx.fill();}
@@ -520,7 +520,7 @@ function update(dt){
  // Lock World 2-4 to its final 842-world-pixel viewport as soon as the
  // camera reaches the end of its scroll. The fight cannot retreat into the level.
  if(level===7){
-  const frostBoss=enemies.find(e=>e.type==='frostBoss'&&e.alive);
+  const frostBoss=enemies.find(e=>e.type==='frostBoss'&&e.alive&&!e.defeated);
   if(frostBoss){
    const arenaLeft=Math.max(0,levels[level].length-VIEW_W);
    const cameraLockTrigger=arenaLeft+VIEW_W*.38;
@@ -535,10 +535,10 @@ function update(dt){
   }
  }
  enemies.forEach(e=>{if(!e.alive)return;
-  if(e.type==='frostBoss')e.prevX=e.x;
+  if(e.type==='frostBoss'){e.prevX=e.x;if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;}
   if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}
    else if(e.type==='frostBoss'){
-    if(e.phase==='shoot'&&e.stompAnim<=0&&e.fightStarted){
+    if(!e.defeated&&e.phase==='shoot'&&e.stompAnim<=0&&e.fightStarted){
      const playerCenter=player.x+player.w/2,distance=e.x-playerCenter,duration=e.slideDuration||1.7;
      // Start once BAZ approaches from the left. Then repeat a deliberate
      // full-arena left slide, two-second pause, right slide, and pause.
@@ -567,7 +567,7 @@ function update(dt){
     if(e.stompAnim>0){
      e.stompAnim=Math.max(0,e.stompAnim-dt);
      if(e.stompAnim<=0){
-      if(e.defeatPending)e.alive=false;
+      if(e.defeatPending){e.defeated=true;e.defeatPending=false;e.attackState='defeated';message.textContent='FROST KING DEFEATED!';}
       else{e.attackState=e.x<=(e.minX+e.homeX)/2?'pauseLeft':'pauseRight';e.attackTimer=1.2;}
      }
     }
@@ -615,13 +615,17 @@ function update(dt){
     const crossedBossTop=overlapsSweepX&&player.vy>0&&oldBottom<=stompSurface+48&&newBottom>=stompSurface-16;
     const bodyOverlap=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<e.y&&player.y+player.h>stompSurface;
     const playerOnBeakSide=e.face<0?player.x+player.w/2<e.x:player.x+player.w/2>e.x;
-    if(crossedBossTop){
-     player.y=stompSurface-player.h;player.vy=-470;player.onGround=false;
-     e.stompHits++;e.stompAnim=.42;e.stompResumeState=e.x<=(e.minX+e.homeX)/2?'pauseLeft':'pauseRight';e.attackState='stunned';e.attackTimer=.42;
+    if(e.defeated)hit=false;
+    else if(crossedBossTop&&e.stompReady!==false){
+     const stompSide=player.x+player.w/2<e.x?-1:1;
+     player.x=Math.max(camera+24,Math.min(levels[level].length-player.w-24,e.x+stompSide*116-player.w/2));
+     player.vx=stompSide*220;player.y=stompSurface-player.h;player.vy=-590;player.onGround=false;
+     e.stompReady=false;e.stompHits++;e.stompAnim=.42;e.attackState='stunned';e.attackTimer=.42;
      if(e.stompHits>=3){e.defeatPending=true;message.textContent='FROST KING DEFEATED!';}
-     else message.textContent='Frost King stomped! '+(3-e.stompHits)+' more stomp'+(3-e.stompHits===1?'':'s')+' OR keep shooting.';
+     else message.textContent='Frost King stomped! '+(3-e.stompHits)+' more stomp'+(3-e.stompHits===1?'':'s')+' — land and jump again.';
      hit=false;
-    }else hit=bodyOverlap&&playerOnBeakSide; // Back contact is safe; the beak/front side damages BAZ.
+    }else if(crossedBossTop)hit=false;
+    else hit=bodyOverlap&&playerOnBeakSide; // Back contact is safe; beak/front contact damages BAZ.
   }else if(e.type==='bossWasp'){
    // The Queen's sprite is oval, not a full rectangular hazard. Only its
    // patrol and committed dive can hurt BAZ; telegraph/rise/recovery are safe.
@@ -639,10 +643,10 @@ function update(dt){
 
  for(let i=snowballs.length-1;i>=0;i--){const b=snowballs[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=360*dt;b.life-=dt;const hit=player.x+player.w>b.x-9&&player.x<b.x+9&&player.y+player.h>b.y-9&&player.y<b.y+9;if(hit&&invuln<=0){snowballs.splice(i,1);hurt();continue}if(b.life<=0||b.x<camera-100||b.x>levels[level].length||b.y>floorY()+40)snowballs.splice(i,1)}
  powerups.forEach(p=>{if(p.taken)return;const dx=player.x+player.w/2-p.x,dy=player.y+player.h/2-p.y;if(dx*dx+dy*dy<38*38){p.taken=true;hasFirepower=true;message.textContent='FIREPOWER ACQUIRED — press F or X to fire.'}});
- for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&Math.abs(b.x-e.x)<(e.type==='bossWasp'?64:e.type==='frostBoss'?76:e.type==='wasp'?38:e.type==='snowOwl'?52:32)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.type==='frostBoss'?e.y-80:e.y-28))<(e.type==='bossWasp'?58:e.type==='frostBoss'?84:38)){if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else if(e.type==='frostBoss'){if(e.phase==='shoot'){e.shotsLeft=Math.max(0,e.shotsLeft-1);if(e.shotsLeft===0){e.alive=false;message.textContent='FROST KING DEFEATED BY FIREPOWER!';}}}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
+ for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=b.dir*590*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length;for(const e of enemies){if(!spent&&e.alive&&!e.defeated&&Math.abs(b.x-e.x)<(e.type==='bossWasp'?64:e.type==='frostBoss'?76:e.type==='wasp'?38:e.type==='snowOwl'?52:32)&&Math.abs(b.y-(e.type==='hedgehog'?GROUND-22:e.type==='snowOwl'?e.y:e.type==='frostBoss'?e.y-80:e.y-28))<(e.type==='bossWasp'?58:e.type==='frostBoss'?84:38)){if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else if(e.type==='frostBoss'){if(e.phase==='shoot'&&!e.defeated){e.shotsLeft=Math.max(0,e.shotsLeft-1);if(e.shotsLeft===0){e.defeated=true;e.stompAnim=0;e.attackState='defeated';message.textContent='FROST KING DEFEATED BY FIREPOWER!';}}}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y;if(dx*dx+dy*dy<32*32){g.taken=true;score++;scoreEl.textContent=score+' / '+gems.length}});
  if(player.y>floorY()+190)hurt();
- if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive))&&player.x+player.w>=goal.x+80){won=true;player.vx=420;player.face=1;message.textContent='Level complete!';const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}}
+ if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive&&!e.defeated))&&player.x+player.w>=goal.x+80){won=true;player.vx=420;player.face=1;message.textContent='Level complete!';const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}}
  const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level<=7?0:Math.max(-170,Math.min(205,player.y-VIEW_H*.48));
 }
 function startLevel(index){buildLevel(index);jumpBuffer=0;hasFirepower=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;player.x=70;player.y=index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:390;player.vx=player.vy=0;player.onGround=(index<=3||(index>=4&&index<=7));player.face=1;scoreEl.textContent='0 / '+gems.length;livesEl.textContent='♥ ♥ ♥';message.textContent=index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}

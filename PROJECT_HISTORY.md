@@ -1204,3 +1204,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed the World 3 platform top highlight from ice-white to sandstone.
 - World 1 and World 2 assets and level behavior remain unchanged.
 - JavaScript syntax validation passed; deployment status pending.
+
+
+## World 3 floor reset and cactus removal
+- Removed the cactus asset, spawn logic, renderer, and cactus-specific collision handling. Cactus enemies are deferred until the level is stable.
+- World 3 and later now use one continuous ground platform instead of the previous procedural raised platforms and extra end platforms.
+- World 3 onward starts BAZ at the same ground/feet height used by World 2 (feet at the shared ground line, y=468); World 3 generic ground enemies and gem rows are aligned to that floor.
+- World 1 and World 2 level layouts and assets were not changed.
+- JavaScript syntax validation passed. GitHub Pages deployment and in-browser playtest still require verification.
+- Game commit: f2ed3a5c8d4ae3c0152cd6dfd39dfcfdb554b85f.

@@ -1117,3 +1117,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commits: 2589c124bfb457f63aeeb8b655943d8377f3d4e1 (stomp spacing and defeat state) and 056069a98847e0e45d3e3d2303fa688f71e8fc2e (retain arena bounds after victory). Index cache-bust commit: bdae5a8056e88df062a29c593bb9645ab7cb82ec.
 - GitHub Pages deployment: pending verification for this history update. Do not describe this revision as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the two game commits and index cache-bust commit. Changes are limited to the World 2-4 Frost King encounter; regular penguins, owls, snowmen, other levels, and the global player damage system are unchanged.
+
+
+## Frost King moving-under stomp landing correction — 16 December 2026
+
+- User reported that when BAZ jumps as the Frost King slides underneath him, BAZ is knocked back and loses a heart instead of landing on the boss. The issue was isolated to the swept stomp collision window: it required BAZ's feet on the previous frame to be no more than 48px below the boss's top, so the moving boss could overlap BAZ horizontally only after that narrow vertical window had passed. The collision then fell through to beak-side contact damage.
+- Widened the World 2-4 Frost King swept top-landing test to accept BAZ descending through the boss's body while the boss's previous-to-current horizontal sweep overlaps him. A successful descending contact snaps BAZ onto the visible top, applies the existing upward/lateral bounce, and counts one stomp. Grounded/front contact remains damaging; upward side contact and the safe back side are otherwise unchanged. The one-stomp-per-ground-landing lock, three-stomp/50-shot defeat routes, persistent defeated pose, arena lock, and all other enemy/world logic are retained.
+- Bumped the World 2 asset/script cache key to `20261216-w2boss11` in `game.js` and `index.html`.
+- Validation: full JavaScript syntax parsed with `new Function(game.js)`. Static source inspection confirmed the swept horizontal overlap, descending-only body-crossing stomp window, top snap, bounce, stomp counter, and unchanged beak-side damage branch. No browser/device playtest has been performed for this revision; the user must verify that BAZ now lands safely when the boss slides underneath, and that beak-first contact still costs a heart.
+- Game commit: `92c46830948698deb32eb8e1ee9e9d3fbe7d36f9`; index cache-bust commit: `8f5d1bdb95c5b860297574f699719fee2b1c6a49`.
+- GitHub Pages deployment: pending verification for this history update. Do not describe the fix as live until the latest Actions run's Deploy site step succeeds.
+- Reversible by reverting the game and index commits. The collision adjustment is isolated to the Frost King branch in World 2-4; regular penguins, other enemies, other levels, and global player damage remain unchanged.

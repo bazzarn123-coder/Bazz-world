@@ -1187,3 +1187,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax parsed successfully with `new Function(game.js)`; source inspection confirms World 3 name/short label/palette and cache key. No browser/device playtest performed.
 - Game commit: `70fbac13761e33d8e9df372a1fffd6518a196be5`; index cache-bust commit: `699d2f377da4b805263451c1410434003fefcbae`.
 - GitHub Pages deployment: pending verification.
+
+
+## World 3 Desert Plains runtime and platform correction
+- Fixed the World 3 cactus enemy renderer: its drawing code had accidentally been placed inside the update loop, where its canvas coordinates were undefined. That raised a runtime error as soon as a cactus was present and stopped the animation/gameplay loop.
+- Moved cactus drawing into the enemy rendering function, leaving update logic to handle movement and collisions.
+- Corrected World 3's generated platform surface styling from the icy palette to desert sandstone. World 2's dedicated ice platform renderer is unchanged.
+- Updated the game.js cache key to `20261216-desertplains2`.
+- Scope: World 3 only; World 1 and World 2 level logic, backgrounds, and assets are unchanged.
+- Validation: JavaScript syntax parsing passed; GitHub Pages deployment status to be checked after commit. Browser playtest not performed.

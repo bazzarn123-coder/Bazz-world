@@ -1752,3 +1752,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the script cache key. JavaScript syntax validation passed; no browser visual test is claimed.
 - Reversibility: remove the final `.045` argument from the World 4 rock monster `drawSheetSprite` call and restore the prior cache key `20261216-world4-floor-rock-feet-lowered8px`.
 - Deployment: verify GitHub Pages before calling the change live.
+
+## World 4 woodland platforms and centreline collision
+- Restored World 4 platforms for levels 12–15 using the 304 × 48 px `w4 platform.png` artwork.
+- Added a three-platform ascending staircase early in each level, followed by four isolated platforms at varied intervals and heights.
+- Added one coin above every platform.
+- Set each landing/collision height to the exact vertical centreline of the artwork (24 px below its top); platform drawing and physics use the same coordinate.
+- Kept the existing bat and rock-monster rosters, and preserved the confirmed walking rock-monster height and collision geometry.
+

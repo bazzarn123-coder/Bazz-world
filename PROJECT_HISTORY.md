@@ -1090,3 +1090,17 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `c5bf8c52818e3bfd5fbfaa5e20d11d46f9783377`; index cache-bust commit: `3c4507695c762990c34e48fbbb0bcf472074f43c`.
 - GitHub Pages deployment: pending Actions verification. Do not describe this revision as live until the latest run's Deploy site step succeeds.
 - Reversible by reverting the game and index commits. Changes are isolated to the World 2-4 Frost King attack/collision and its cache key; the other penguins, enemies, and 31 levels are unchanged.
+
+
+## Frost King repeat-slide cycle, working stomp, and directional contact damage — 16 December 2026
+
+- User reported that the Frost King only made one full-arena slide before reversing immediately, BAZ's jump-on-back stomp did not register, and contact damage was missing. User specified the intended loop: slide to the left end, wait about two seconds, slide back to the flag end, wait about two seconds, and repeat. BAZ must be safe on the penguin's back but lose a heart when struck beak-first. The Frost King slide should also be slower.
+- Replaced the old quick return interpolation with a repeating, endpoint-to-endpoint cycle: 1.7-second slide left, 2-second pause, 1.7-second slide right, 2-second pause, then repeat. The first cycle still begins when BAZ approaches the boss. The boss no longer snaps or glides back immediately after the first pass.
+- Fixed stomp reachability: the Frost King top is 176 pixels above the snow floor, while the normal jump only reaches about 120 pixels. During the active World 2-4 boss fight, BAZ now gets a local jump boost when within 360 pixels of the Frost King, sufficient to reach his back without changing jump physics in other levels.
+- Fixed moving-target stomp detection by checking the boss's previous and current horizontal positions, then applying a swept downward top-landing test against the visible 176px sprite top. A successful stomp snaps BAZ onto the back, bounces him upward, increments the three-stomp counter, and shows the red reaction pose.
+- Restored directional contact damage: collision on the Frost King's back is safe; collision on the beak/front side damages BAZ through the normal heart/invulnerability system. The boss faces the direction of travel, so the front/back side changes correctly on the return slide. The 50-shot alternative, three-stomp defeat, arena lock, and finish gate remain.
+- Updated game.js cache version and index.html script query to 20261216-w2boss9.
+- Validation: JavaScript syntax parsed with new Function(game.js); source checks confirmed the repeating two-second pause/slide cycle, 1.7-second travel in both directions, local boss-jump boost, swept stomp collision, safe back contact, damaging beak-side contact, and matching HTML cache-bust. No browser/device gameplay test has been performed; verify the cycle, three stomp registrations, heart loss from front contact, safe back contact, and both defeat routes in a live playthrough.
+- Game commit: 3fb07570e29729a81a88a1dded1681deabf15912; index cache-bust commit: d2deb2ec2580a2596ded889d8e781ed38f89a239.
+- GitHub Pages deployment: pending verification for this history update. Do not describe the changes as live until the latest Actions run's Deploy site step succeeds.
+- Reversible by reverting the game and index commits. Changes are limited to the Frost King encounter and World 2 cache key; the regular penguins, owls, snowmen, other 31 levels, and their jump/damage rules are unchanged.

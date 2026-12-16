@@ -31,7 +31,7 @@
           <p>Run, leap, explore. Eight worlds stand between you and the final beacon.</p>
           <button id="start-button">START WORLD 1-1</button>
           <button id="map-button" class="secondary">WORLD MAP</button>
-          <small>MOVE: A / D OR ← → &nbsp; JUMP: SPACE / W / ↑ &nbsp; FIRE: F / X</small>
+          <small>MOVE: JOYSTICK / A / D &nbsp; JUMP: SPACE &nbsp; AIM UP / DUCK: JOYSTICK &nbsp; FIRE: F / X</small>
         </div>
       </div>
       <div id="win-screen" class="overlay hidden">
@@ -44,11 +44,11 @@
         <div class="panel map-panel"><div class="eyebrow">YOUR ADVENTURE</div><h2>WORLD MAP</h2><p>TEST ACCESS: all 32 stages are open. Choosing a stage here does not change your saved unlock progress.</p><div id="level-grid"></div><button id="map-close" class="secondary">BACK TO GAME</button></div>
       </div>
       <div class="touch-controls" aria-label="Touch controls">
-        <div class="movement-buttons" role="group" aria-label="Movement"><button class="move-button" data-key="ArrowLeft" aria-label="Move left">◀</button><button class="move-button" data-key="ArrowRight" aria-label="Move right">▶</button></div>
+        <div id="move-joystick" class="move-joystick" role="group" aria-label="Movement joystick: left and right move, up aims, down ducks"><span class="joystick-arrow joystick-left">◀</span><span class="joystick-arrow joystick-right">▶</span><span class="joystick-ring"></span><span id="joystick-knob" class="joystick-center"></span></div>
         <div class="action-buttons"><button class="jump" data-key="Space" aria-label="Jump">JUMP</button><button class="fire" data-key="KeyF" aria-label="Fire">FIRE</button></div>
       </div>
     </section>
-    <footer><span><i>MOVE</i> A / D · ← →</span><span><i>JUMP</i> SPACE · W · ↑</span><span><i>FIRE</i> F · X</span><span><i>RESTART</i> R</span><span>32 LEVELS · REACH EACH FLAG</span></footer>
+    <footer><span><i>MOVE</i> JOYSTICK · A / D</span><span><i>JUMP</i> SPACE · W</span><span><i>FIRE</i> F · X</span><span><i>RESTART</i> R</span><span>32 LEVELS · REACH EACH FLAG</span></footer>
   </main>
   <div id="rotate-screen" role="status" aria-live="polite">
     <div class="rotate-card">
@@ -56,6 +56,6 @@
       <strong>ROTATE TO PLAY</strong>
     </div>
   </div>
-  <script src="./game.js?v=20261216-w3-coins-high-platform-steps"></script>
+  <script src="./game.js?v=20261216-w3-joystick-vertical-fire-boss"></script>
 </body>
 </html>

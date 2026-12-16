@@ -278,6 +278,16 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
  placeFirepowerPickups(index,len);
+ // Final World 3 test-level guard: run after ALL generic level setup so no
+ // later setup step can reintroduce enemies, raised platforms, pickups or props.
+ if(info.world===2){
+  platforms=[[0,GROUND,len,90]];
+  enemies.length=0;
+  powerups.length=0;
+  gems.length=0;
+  decor.length=0;
+  frostPlatforms.length=0;
+ }
 }function drawBackground(){
  if(level>=8&&level<=11){
   const bg=frostpeakBackgrounds[level-8];

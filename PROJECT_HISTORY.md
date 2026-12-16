@@ -1722,3 +1722,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed with `new Function(gameJs)`. No browser/device gameplay test is claimed.
 - Reversal: reapply the reverted spawn expression `y:GROUND-38` and cache key `20261216-world4-floor-rocks-lowered12px`.
 - Deployment: verify the GitHub Pages workflow before calling the revert live.
+
+
+## 2026-12-16 — Lower World 4 walking rock monster feet by 8 pixels
+
+- Lowered the three World 4 floor-walking rock monsters by 8 pixels by changing only their spawn Y from `GROUND-42` to `GROUND-34`.
+- The existing sprite draw size remains exactly `129×114` with the existing `y-57` draw offset. No sprite scaling or frame sizing was changed. The entity collision bounds move with the entity Y; their dimensions are unchanged.
+- Updated the game-script cache key. No other enemies or worlds changed.
+- JavaScript syntax validation passed with `new Function(gameJs)`; no browser/device gameplay test is claimed.
+- Reversibility: restore `GROUND-42` and the previous cache key `20261216-world4-floor-rocks-lowered8px`.
+- Deployment: verify GitHub Pages before calling the change live.

@@ -259,8 +259,16 @@ function buildLevel(index){
   // three top-down stomps defeat the roaming boss and release the finish gate.
   if(index===7){const arenaLeft=len-VIEW_W,bossHomeX=len-105,bossMin=arenaLeft+100;enemies.push({type:'frostBoss',x:bossHomeX,homeX:bossHomeX,y:FROST_GROUND,minX:bossMin,maxX:bossHomeX,v:0,phase:'shoot',shotsLeft:50,maxShots:50,stompHits:0,stompAnim:0,stompReady:true,defeated:false,attackState:'waiting',attackTimer:0,slideFrom:bossHomeX,slideTo:bossHomeX,slideDuration:1.7,prevX:bossHomeX,face:-1,fightStarted:false,alive:true});}
  }else{platforms.push([len-470,GROUND,470,90]);for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);}
- // World 3 onward starts on a single continuous floor; remove legacy procedural ledges and end platforms.
- if(info.world>=2)platforms=[[0,GROUND,len,90]];
+ // World 3 is an empty test level: discard all generic procedural hazards,
+ // raised platforms, pickups, gems, and decorative props after generation.
+ if(info.world===2){
+  platforms=[[0,GROUND,len,90]];
+  enemies.length=0;
+  powerups.length=0;
+  gems.length=0;
+  decor.length=0;
+ }
+ if(info.world>2)platforms=[[0,GROUND,len,90]];
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:92};
  if(info.world!==1){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});

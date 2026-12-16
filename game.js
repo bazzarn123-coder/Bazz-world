@@ -572,7 +572,7 @@ function drawWorld3BossFrame(frame,x,y){
  // Trim the transparent/inter-frame edge margin so a neighbouring wing
  // cannot bleed into the displayed animation cel.
  const inset=Math.min(12,Math.round(fw*.045)),sx=Math.round(index*fw)+inset,sw=Math.max(1,Math.round((index+1)*fw)-sx);
- ctx.drawImage(world3BossSprite,sx,0,sw,world3BossSprite.naturalHeight,x-110,y-118,220,236);
+ ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(world3BossSprite,sx,0,sw,world3BossSprite.naturalHeight,-110,-118,220,236);ctx.restore();
 }
 function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;

@@ -1456,3 +1456,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a three-stomp boss defeat path with a bounce after each successful landing; the existing upward-fire defeat path remains available.
 - Increased BAZ's non-ducking rendered sprite height from 76 to 81 pixels while preserving the existing foot baseline and player collision dimensions.
 - Updated the game script cache key. JavaScript syntax check passed; no browser/device gameplay test is claimed.
+
+- Preserved the boss's existing horizontal sprite orientation while applying the isolated frame crop.

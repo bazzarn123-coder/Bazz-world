@@ -1289,7 +1289,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## World 3 moving cactus hazards — 16 December 2026
 
-- Added five cactus hazards to each of the four World 3 levels, using the existing `cactus.png` asset. Each patrols left and right over a short lane and pauses briefly at each end before reversing.
+- Added five cactus hazards across World 3 (two in level 3-1 and one in each of levels 3-2, 3-3 and 3-4), using the existing `cactus.png` asset. Each patrols left and right over a short lane and pauses briefly at each end before reversing.
 - Added a fallback cactus drawing, cactus-specific collision bounds, and projectile targeting. A top-down landing or a shot defeats a cactus; side contact is hazardous.
 - Cactus placement is applied after the World 3 cleanup. World 1, World 2, and all later worlds are unchanged. Existing World 3 floor and player vertical alignment are unchanged.
 - The requested platform assets, `w3 5 block platform` and `w3 4 block platform`, are not present in the current repository tree. They have not been substituted with other artwork; integration is pending the image uploads.

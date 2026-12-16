@@ -30,7 +30,7 @@ const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
-const WORLD2_ASSET_VERSION='20261215-w2boss2';
+const WORLD2_ASSET_VERSION='20261215-w2boss3';
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -255,7 +255,7 @@ function buildLevel(index){
   for(let n=0;n<4;n++){const x=Math.round(len*(n+1)/5),y=205+(n%2)*48;enemies.push({type:'snowOwl',x,y,baseY:y,state:'waiting',vx:-360,phase:n*.8,diveOnPass:n%2===0,alive:true});}
   // Icebound Gate finale: 50 successful shots unlock the stomp phase;
   // three top-down stomps defeat the roaming boss and release the finish gate.
-  if(index===7){const bossX=len-540;enemies.push({type:'frostBoss',x:bossX,y:FROST_GROUND,minX:len-760,maxX:len-360,v:0,phase:'shoot',shotsLeft:50,maxShots:50,stompHits:0,stompAnim:0,attackState:'waiting',attackTimer:3.5,slideCount:0,slideFrom:bossX,slideTo:bossX,slideDir:-1,alive:true});}
+  if(index===7){const bossX=len-540;enemies.push({type:'frostBoss',x:bossX,y:FROST_GROUND,minX:len-760,maxX:len-360,v:0,phase:'shoot',shotsLeft:50,maxShots:50,stompHits:0,stompAnim:0,attackState:'waiting',attackTimer:3.5,slideCount:0,slideFrom:bossX,slideTo:bossX,slideDir:-1,face:-1,alive:true});}
  }else{platforms.push([len-470,GROUND,470,90]);for(let j=0;j<3;j++)platforms.push([len-620+j*112,GROUND-72-(j%2)*38,92,18]);}
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:92};
  if(info.world!==1){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
@@ -522,9 +522,9 @@ function update(dt){
     if(e.phase==='shoot'){
      e.attackTimer-=dt;
      if(e.attackState==='waiting'&&e.attackTimer<=0){
-      e.attackState='crouch';e.attackTimer=.22;e.slideDir=Math.sign(player.x+player.w/2-e.x)||1;
+      e.attackState='crouch';e.attackTimer=.22;e.slideDir=Math.sign(player.x+player.w/2-e.x)||1;e.face=e.slideDir;
      }else if(e.attackState==='crouch'&&e.attackTimer<=0){
-      e.attackState='slide';e.attackTimer=.72;e.slideFrom=e.x;e.slideDir=Math.sign(player.x+player.w/2-e.x)||e.slideDir;
+      e.attackState='slide';e.attackTimer=.72;e.slideFrom=e.x;e.slideDir=Math.sign(player.x+player.w/2-e.x)||e.slideDir;e.face=e.slideDir;
       e.slideTo=Math.max(e.minX,Math.min(e.maxX,player.x+player.w/2+e.slideDir*90));
      }else if(e.attackState==='slide'){
       const p=1-Math.max(0,e.attackTimer)/.72;e.x=e.slideFrom+(e.slideTo-e.slideFrom)*p;

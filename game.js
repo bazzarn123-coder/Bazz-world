@@ -31,7 +31,7 @@ const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
-const WORLD3_ASSET_VERSION='20261216-desertplains1';
+const WORLD3_ASSET_VERSION='20261216-desertplains3';
 const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD3_ASSET_VERSION;return img;});
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
@@ -304,7 +304,7 @@ function buildLevel(index){
   // Distant saguaro silhouettes instead of woodland trees.
   for(let i=0;i<9;i++){let x=i*190+45-camera*.23,y=GROUND-42-(i%3)*13;rect(x-5,y-45,10,48,'#8d9b56');rect(x-19,y-34,14,7,'#8d9b56');rect(x-19,y-43,7,16,'#8d9b56');rect(x+5,y-25,14,7,'#8d9b56');rect(x+12,y-36,7,18,'#8d9b56')}
  }
- else if(theme===2){for(let i=0;i<7;i++){let x=i*210-camera*.18,peak=205+(i%3)*35;ctx.fillStyle='#a9cbd8';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+100,peak);ctx.lineTo(x+205,GROUND);ctx.closePath();ctx.fill();ctx.fillStyle='#f4fcff';ctx.beginPath();ctx.moveTo(x+100,peak);ctx.lineTo(x+72,peak+65);ctx.lineTo(x+126,peak+53);ctx.closePath();ctx.fill()}}
+ else if(theme===2){for(let i=0;i<8;i++){const x=i*230-camera*.16,base=GROUND,crest=300+(i%3)*34;ctx.fillStyle=i%2?'#d9ad70':'#c99458';ctx.beginPath();ctx.moveTo(x,base);ctx.quadraticCurveTo(x+65,crest-26,x+128,crest);ctx.quadraticCurveTo(x+178,crest+22,x+230,base);ctx.closePath();ctx.fill();ctx.strokeStyle='#edc98f';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+30,base-4);ctx.quadraticCurveTo(x+75,crest-24,x+128,crest+3);ctx.stroke()}}
  else if(theme===3){for(let i=0;i<12;i++){let x=i*125-camera*.19,h=185+(i*37%90);ctx.fillStyle=i%2?'#315e50':'#3c7257';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+62,GROUND-h);ctx.lineTo(x+124,GROUND);ctx.closePath();ctx.fill();ctx.fillStyle='#527f5a';ctx.beginPath();ctx.arc(x+62,GROUND-h+12,35,0,Math.PI*2);ctx.fill()}}
  else if(theme===4){for(let i=0;i<9;i++){let x=i*160-camera*.18;ctx.fillStyle='#313b78';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+80,190+(i%2)*45);ctx.lineTo(x+160,GROUND);ctx.fill();ctx.fillStyle='#70e8db';ctx.beginPath();ctx.moveTo(x+80,225);ctx.lineTo(x+65,GROUND);ctx.lineTo(x+95,GROUND);ctx.closePath();ctx.fill()}}
  else if(theme===5){for(let i=0;i<10;i++){let x=i*150-camera*.18;ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.ellipse(x+75,320+(i%3)*35,105,29,0,0,Math.PI*2);ctx.ellipse(x+35,335+(i%3)*35,50,20,0,0,Math.PI*2);ctx.fill()}}
@@ -359,7 +359,7 @@ function drawPlatforms(){
  else if(theme===6){rect(sx+2,y+10,w-4,h-10,'#75464a');for(let k=8;k<w-8;k+=28){rect(sx+k,y+18,18,5,'#d47a53');rect(sx+k+6,y+30,8,5,'#4b3544')}}
  else{rect(sx+2,y+10,w-4,h-10,'#343c59');for(let k=8;k<w-8;k+=32){rect(sx+k,y+18,22,5,'#7b87a5');rect(sx+k+7,y+28,8,12,'#202b49')}}
  rounded(sx-3,y-8,w+6,17,theme===7?1:4,top);
- rect(sx+3,y-5,w-6,5,theme===1?'#e9c27c':theme===2?'#e8fbff':theme===4?'#9af5e8':theme===6?'#ffc17a':'#b7ed83');
+ rect(sx+3,y-5,w-6,5,theme===1?'#e9c27c':theme===2?'#f0d091':theme===4?'#9af5e8':theme===6?'#ffc17a':'#b7ed83');
  if(theme===1){for(let k=20;k<w-10;k+=48){rect(sx+k,y-12,6,5,'#e5c27b')}}
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });

@@ -1025,3 +1025,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 
 - Follow-up: added an explicit facing direction to the Frost King so each slide sprite faces the direction of BAZ rather than remaining fixed facing right. Bumped the cache version to `20261215-w2boss3`. JavaScript syntax and facing/cache source checks passed. Game commit: `aaf144d2d4adbb86b0947efd44cfaf91f717ede8`; index commit: `9a5e8c0083b1405d56112d82aa182a159dba9485`. Deployment verification remains pending.
+
+
+## Frost King red-faced stomp reactions and third-stomp defeat — 16 December 2026
+
+- User clarified that every successful BAZ stomp should make the Frost King show the red-faced reaction pose from the final sprite-sheet frame. Three successful stomps must defeat the boss; after the third stomp he should vanish (the chosen defeat outcome), then BAZ continues to the next level.
+- Changed the Frost King renderer so every stomp reaction holds the red-faced final frame (frame index 5) rather than alternating between the last two frames.
+- On the third stomp, the boss now remains visible in the red-faced pose for the full 0.42-second reaction, then is removed. This avoids making the third stomp appear to skip its reaction. The existing boss gate checks whether the boss is alive, so it releases after the reaction ends; the existing finish/run-through flow then advances BAZ to World 3-1.
+- Preserved the 50-shot phase, first/second stomp counter, BAZ's upward bounce, slide attack sequence, boss position/size, and all other levels/worlds.
+- Bumped the World 2 script/cache version to `20261216-w2boss4` in `game.js` and `index.html`.
+- JavaScript syntax validation passed with `new Function(game.js)`. Static checks passed for red-frame selection, delayed third-stomp removal, upward bounce, boss-gate release condition, automatic run-through to the next level, and HTML cache-bust. No browser/device gameplay test has been performed; verify all three red-faced reactions, the final disappearance, and the run-through to World 3-1 in a real playthrough.
+- Game commit: `2755930c2fa21644a0adee5135ef53fe141cd48b`; index cache-bust commit: `1f852ed947f71ca0b974f1b6bff15d134af79057`.
+- GitHub Pages deployment: pending verification. Do not say this change is live until the latest Actions run's Deploy site step succeeds.
+- Reversible by reverting the game and index commits. The change is limited to the Frost King reaction/defeat timing and World 2 asset cache version; other enemy and level behaviour is unchanged.

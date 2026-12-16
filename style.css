@@ -248,3 +248,10 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .hud-item:has(#lives){min-width:100px;}
 @media(max-width:700px){#lives{font-size:13px!important;letter-spacing:.04em;}}
 #game-shell.phone-fullscreen #lives{font-size:13px!important;letter-spacing:.04em;}
+
+/* Analogue mobile joystick. */
+.touch-controls .move-joystick{position:absolute;left:max(18px,env(safe-area-inset-left));top:54%;transform:translateY(-50%);display:grid;place-items:center;width:clamp(112px,19vw,158px);height:clamp(112px,19vw,158px);border:3px solid #a9c5e7;border-radius:50%;background:radial-gradient(circle at 50% 48%,#1a2d49 0 48%,#101e34 49% 68%,#314c70 69% 100%);box-shadow:0 0 0 4px #0c192dcc,0 7px 18px #000a,inset 0 3px 8px #ffffff35;touch-action:none;user-select:none;-webkit-user-select:none;pointer-events:auto;}
+.touch-controls .joystick-ring{position:absolute;inset:16%;border:2px solid #a9c5e744;border-radius:50%;pointer-events:none;}
+.touch-controls .joystick-center{position:absolute;left:50%;top:50%;width:44%;height:44%;transform:translate(calc(-50% + var(--stick-x,0px)),calc(-50% + var(--stick-y,0px)));border:3px solid #d8e8f8;border-radius:50%;background:radial-gradient(circle at 34% 26%,#c6d9ef,#6686ad 58%,#344e70);box-shadow:0 5px 0 #182c48,0 7px 12px #000a;pointer-events:none;}
+.touch-controls .joystick-arrow{position:absolute;top:50%;transform:translateY(-50%);color:#fff4bd;font:900 22px 'DM Mono',monospace;pointer-events:none;text-shadow:0 2px 3px #10213b;}.touch-controls .joystick-left{left:12px}.touch-controls .joystick-right{right:12px}
+@media (orientation:landscape) and (max-height:600px){.touch-controls .move-joystick{width:clamp(104px,17vh,132px);height:clamp(104px,17vh,132px);}}

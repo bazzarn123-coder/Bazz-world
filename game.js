@@ -692,7 +692,7 @@ function update(dt){
  enemies.forEach(e=>{if(!e.alive)return;
   if(e.type==='frostBoss'){e.prevX=e.x;if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;}
   if(e.type==='world3Boss'){
-   if(!e.defeated&&!e.active&&player.x>e.x-430){e.active=true;e.dropTimer=.7;message.textContent='THE DESERT VULTURE — dodge its falling cacti and fire upwards!';}
+   if(!e.defeated&&!e.active&&player.x>e.x-250){e.active=true;e.dropTimer=.7;message.textContent='THE DESERT VULTURE — dodge its falling cacti and fire upwards!';}
    if(e.active&&!e.defeated){e.dropTimer-=dt;if(e.dropTimer<=0){const startX=e.x-52,targetX=player.x+player.w/2;world3FallingCacti.push({x:startX,y:e.y+62,vx:Math.max(-115,Math.min(115,(targetX-startX)*.52)),vy:105,spin:0,life:4});e.dropTimer=2.15;}}
   }
   else if(e.type==='cactus'){

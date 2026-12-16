@@ -1769,3 +1769,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed; no browser gameplay test is claimed.
 - Reversibility: restore the platform draw Y expression to `p.y-p.h/2` and the previous cache key `20261216-world4-centreline-steps1`.
 - Deployment: verify GitHub Pages before calling the change live.
+
+
+## 2026-12-16 — Raise World 4 platforms by 10 pixels
+
+- Raised every World 4 platform by 10 px by moving its source top coordinate upward before deriving both the visible artwork position and landing/collision line.
+- Moved each platform's associated coin upward by the same 10 px to preserve its position relative to the platform.
+- Kept platform width/height, drawing overlap, spacing, enemy positions, confirmed walking rock-monster height, and all other worlds unchanged.
+- Updated the game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. GitHub Pages deployment verification is pending.

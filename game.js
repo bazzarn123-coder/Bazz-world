@@ -33,7 +33,7 @@ const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
 const WORLD45_ASSET_VERSION='20261216-world4-platforms1';
-const WORLD4_ASSET_VERSION='20261216-world4-centreline-steps1';
+const WORLD4_ASSET_VERSION='20261216-world4-platform-overlap10';
 const world4PlatformSprite=new Image();world4PlatformSprite.src='w4%20platform.png?v='+WORLD4_ASSET_VERSION;
 const world4BatSprite=new Image();world4BatSprite.src='w4%20bat.png?v='+WORLD4_ASSET_VERSION;
 const world4RockMonsterSprite=new Image();world4RockMonsterSprite.src='w4%20rock%20monster.png?v='+WORLD4_ASSET_VERSION;
@@ -500,8 +500,8 @@ function drawPlatforms(){
   world4Platforms.forEach(p=>{
    const sx=p.x-camera;if(sx+p.w< -24||sx>W+24)return;
    if(world4PlatformSprite.complete&&world4PlatformSprite.naturalWidth){
-    // Artwork is 304x48; its centreline is the landing/collision height.
-    ctx.drawImage(world4PlatformSprite,sx,p.y-p.h/2,p.w,p.h);
+    // Keep the landing line fixed; extend the artwork 10px below the hitbox top.
+    ctx.drawImage(world4PlatformSprite,sx,p.y-p.h+10,p.w,p.h);
    }else{
     rounded(sx,p.y-2,p.w,4,2,'#47764b');rounded(sx,p.y,p.w,3,1,'#654b36');
    }

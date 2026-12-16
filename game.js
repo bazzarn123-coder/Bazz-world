@@ -33,7 +33,7 @@ const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
 const WORLD45_ASSET_VERSION='20261216-world4-platforms1';
-const WORLD4_ASSET_VERSION='20261216-world4-platform-overlap10';
+const WORLD4_ASSET_VERSION='20261216-world4-art-up20-hitbox-fixed';
 const world4PlatformSprite=new Image();world4PlatformSprite.src='w4%20platform.png?v='+WORLD4_ASSET_VERSION;
 const world4BatSprite=new Image();world4BatSprite.src='w4%20bat.png?v='+WORLD4_ASSET_VERSION;
 const world4RockMonsterSprite=new Image();world4RockMonsterSprite.src='w4%20rock%20monster.png?v='+WORLD4_ASSET_VERSION;
@@ -502,9 +502,9 @@ function drawPlatforms(){
    const sx=p.x-camera;if(sx+p.w< -24||sx>W+24)return;
    if(world4PlatformSprite.complete&&world4PlatformSprite.naturalWidth){
     // Keep the artwork at its raised position while the landing hitbox stays 10px lower.
-    ctx.drawImage(world4PlatformSprite,sx,p.y-p.h,p.w,p.h);
+    ctx.drawImage(world4PlatformSprite,sx,p.y-p.h-10,p.w,p.h);
    }else{
-    rounded(sx,p.y-12,p.w,4,2,'#47764b');rounded(sx,p.y-10,p.w,3,1,'#654b36');
+    rounded(sx,p.y-22,p.w,4,2,'#47764b');rounded(sx,p.y-20,p.w,3,1,'#654b36');
    }
   });
   return;

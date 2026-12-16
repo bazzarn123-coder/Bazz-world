@@ -1664,3 +1664,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed with `new Function(game.js)`; no browser/device gameplay test is claimed.
 - Reversibility: change the World 4 floor patrol spawn from `y:GROUND-50` back to `y:GROUND` and restore the previous cache key `20261216-world4-rock-monsters-150pct-grounded1`.
 - Deployment: awaiting GitHub Pages workflow verification.
+
+
+## 2026-12-16 — Remove World 4 platforms and platform rock monsters
+
+- Removed World 4's generated woodland platforms from all four stages, including their collision surfaces.
+- Removed the platform-patrol rock monster spawns. The three raised floor-patrol rock monsters remain.
+- Other worlds and their platforms are unchanged. World 4 remains a continuous-ground route; bat flights are unchanged.
+- Updated the game asset cache key in `index.html`.
+- JavaScript syntax validation passed with `new Function(game.js)`; no browser/device gameplay test is claimed.
+- Reversibility: restore the removed World 4 platform-generation block and platform-rock spawn block from the parent revision; restore the previous cache key `20261216-world4-floor-monsters-raised50`.
+- Deployment: awaiting GitHub Pages workflow verification.

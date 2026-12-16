@@ -1534,3 +1534,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Repeated each panorama horizontally as the camera advances so the background continues across the level. Removed the per-image walkway alignment offsets; BAZ's position and all player, collision, and ground physics remain unchanged for the user to position during play.
 - World 5 backgrounds and Worlds 1–3, 6–8 remain unchanged. Updated the asset version and game-script cache key.
 - JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Lower BAZ on World 4 to the former chin line
+
+- Applied an additional render-only 35px downward offset to BAZ in World 4 (level indices 12–15), placing the bottom of the sprite around the previous chin line as requested.
+- Kept World 5's existing 4px visual offset. Player coordinates, collision, movement, ground physics, and every other world remain unchanged.
+- Updated the World 4/5 asset version and the `game.js` cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

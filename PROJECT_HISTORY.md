@@ -1009,3 +1009,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commits: `633bb967ecc09d87cbb5391fcec4f453841ad8e4` (boss implementation) and `479f6c4227ce9231e10417fe3f8bf6f2c92158be` (render-size and stomp-collision correction). Index cache-bust commit: `f81a93f92b14ae367a32ba687f144f75d55c5e34`.
 - GitHub Pages deployment: pending verification. Do not say the boss is live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the two game commits and index cache-bust commit. The boss is isolated to level index 7; other worlds and the other three Frostbound stages are unchanged.
+
+
+## Frost King slide timing and reliable stomp bounce — 15 December 2026
+
+- User clarified the World 2-4 Frost King attack animation: hold the standing first pose for approximately 3–4 seconds, then perform one deliberate slide toward BAZ, recover upright on the other side, pause, and perform a second deliberate slide. The sprite must not rapidly cycle through the first four images continuously. Use the individual poses only for their corresponding attack/recovery moments.
+- Replaced the boss's continuous patrol/animation with a discrete attack sequence during the 50-shot phase: 3.5-second initial stand, brief crouch/anticipation, one 0.72-second slide toward BAZ, a prone recovery pose followed by standing, a short pause, then a second slide and stand. The two-slide sequence then waits 3.5 seconds before repeating. The first four sheet frames are selected by state rather than continuously cycled; the final two frames remain reserved for stomp reaction.
+- Corrected boss top-contact handling. A downward crossing of the boss's stomp surface now always positions BAZ on the surface and bounces him upward, including before the 50-shot phase; before stomp mode it does not count as a hit or cause damage. Once the 50 shots are complete, the same clean top landing increments the three-stomp counter and plays the final two reaction frames. Side/body contact remains hazardous.
+- Kept the 50-shot requirement, three-stomp defeat, boss gate, World 3 progression, sprite dimensions, enemy roster, other Frostbound levels, and all other worlds unchanged.
+- Updated the World 2 asset/script cache version to `20261215-w2boss2` and refreshed the `index.html` script query.
+- JavaScript syntax validation passed with `new Function(game.js)`. Static source checks passed for the initial pause, two-slide sequence, state-selected poses, top-contact bounce, stomp-only counting, final two reaction frames, and HTML cache-bust. No browser/device gameplay test has been performed; verify the timing, slide direction/spacing, collision fairness, and stomp count in a real World 2-4 playthrough.
+- Game commits: `a05613d0b665c1c9baf9f97ef6a9ddcf239431b9` (attack sequence and bounce logic) and `d06e2dbd369aeb204f095d5b049183c386bfcec0` (recovery pose timing). Index cache-bust commit: `36ceb454dbcbe16cd410531fe3d559b1879eb4bc`.
+- GitHub Pages deployment: pending verification for this update. Do not describe it as live until the latest Actions run's Deploy site step succeeds.
+- Reversible by reverting the two game commits and the index cache-bust commit. The change is limited to the Frost King branch and World 2 asset version; other enemy/world behaviour is unchanged.

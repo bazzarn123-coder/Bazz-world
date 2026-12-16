@@ -353,7 +353,7 @@ function drawPlatforms(){
  rounded(sx,y,w,h,theme===7?1:4,base);
  if(theme===0||theme===3){rect(sx+2,y+11,w-4,h-11,base);if(level>3||theme===3){for(let k=12;k<w-8;k+=34){rect(sx+k,y+24,18,5,'#704b39');rect(sx+k+4,y+31,10,4,'#c18a55')}}}
  else if(theme===1){rect(sx+2,y+12,w-4,h-12,'#a97843');for(let k=8;k<w-12;k+=42){rect(sx+k,y+22,30,3,'#e4bd79');rect(sx+k+12,y+36,3,8,'#815b3c')}}
- else if(theme===2){rect(sx+2,y+10,w-4,h-10,'#789aaa');for(let k=10;k<w-8;k+=30){rect(sx+k,y+20,15,4,'#c6eff6');rect(sx+k+5,y+34,8,3,'#4c7185')}}
+ else if(theme===2){rect(sx+2,y+10,w-4,h-10,'#a97843');for(let k=8;k<w-12;k+=42){rect(sx+k,y+22,30,3,'#e4bd79');rect(sx+k+12,y+36,3,8,'#815b3c')}}
  else if(theme===4){rect(sx+2,y+10,w-4,h-10,'#41466e');for(let k=10;k<w-8;k+=32){rect(sx+k,y+18,13,4,'#74e5d5');rect(sx+k+5,y+30,5,10,'#2b365d')}}
  else if(theme===5){rect(sx+2,y+10,w-4,h-10,'#8794b8');for(let k=10;k<w-8;k+=34){rect(sx+k,y+18,20,5,'#d9f5ff');rect(sx+k+7,y+28,8,4,'#697ba4')}}
  else if(theme===6){rect(sx+2,y+10,w-4,h-10,'#75464a');for(let k=8;k<w-8;k+=28){rect(sx+k,y+18,18,5,'#d47a53');rect(sx+k+6,y+30,8,5,'#4b3544')}}
@@ -441,6 +441,12 @@ function drawGem(g){
 }
 function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
+ if(e.type==='cactus'){
+  if(!drawSheetSprite(cactusSprite,1,0,x,y-36,72,72,1)){
+   ctx.save();ctx.translate(x,y);ctx.fillStyle='#4f8a4d';ctx.fillRect(-9,-66,18,66);ctx.fillRect(-29,-47,12,8);ctx.fillRect(-29,-61,8,22);ctx.fillRect(17,-36,12,8);ctx.fillRect(21,-52,8,24);ctx.fillStyle='#c7e6a0';for(let k=-56;k<-8;k+=12){ctx.fillRect(-3,k,3,3);ctx.fillRect(7,k+5,3,3)}ctx.restore();
+  }
+  return;
+ }
  if(e.type==='hedgehog'){
   const frame=Math.floor(elapsed*9+(e.phase||0))%2;
   if(!drawSheetSprite(hedgehogSprite,2,frame,x,y-35,76,76,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,y-25,34,23,0,0,Math.PI*2);ctx.fill();}
@@ -556,12 +562,6 @@ function update(dt){
   }
  }
  enemies.forEach(e=>{if(!e.alive)return;
-  if(e.type==='cactus'){
-   if(!drawSheetSprite(cactusSprite,1,0,x,y-36,72,72,1)){
-    ctx.save();ctx.translate(x,y);ctx.fillStyle='#4f8a4d';ctx.fillRect(-9,-66,18,66);ctx.fillRect(-29,-47,12,8);ctx.fillRect(-29,-61,8,22);ctx.fillRect(17,-36,12,8);ctx.fillRect(21,-52,8,24);ctx.fillStyle='#c7e6a0';for(let k=-56;k<-8;k+=12){ctx.fillRect(-3,k,3,3);ctx.fillRect(7,k+5,3,3)}ctx.restore();
-   }
-   return;
-  }
   if(e.type==='frostBoss'){e.prevX=e.x;if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;}
   if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}
    else if(e.type==='frostBoss'){

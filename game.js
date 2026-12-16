@@ -22,7 +22,7 @@ const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,
 const TEST_LEVEL_SELECT=true; // Temporary QA access: all stages selectable without changing saved progression.
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,levelTransitionTimer=0,unlocked=0,jumpBuffer=0;
 const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=false;
-const bazSprite=new Image();bazSprite.src='Bazz%202.png?v=20261216-baz2-eight-frames';
+const bazSprite=new Image();bazSprite.src='Bazz3.png?v=20261216-baz3-shadowless';
 const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
 const waspSprite=new Image();waspSprite.src='wasp.png';
 let tinyWasps=[];

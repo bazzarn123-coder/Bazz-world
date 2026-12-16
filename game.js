@@ -436,7 +436,7 @@ function drawEnemy(e){
  if(e.type==='frostBoss'){
   const reacting=e.stompAnim>0;let frame=0;if(reacting)frame=4+Math.floor((.42-e.stompAnim)/.21)%2;else if(e.phase==='shoot'){if(e.attackState==='crouch')frame=1;else if(e.attackState==='slide')frame=2;else if(e.attackState==='recover'&&e.attackTimer>.42)frame=3;}
   const size=160,width=136;
-  if(!drawSheetSprite(frostBossSprite,6,frame,x,y-size/2,width,size,e.v>=0?1:-1)){
+  if(!drawSheetSprite(frostBossSprite,6,frame,x,y-size/2,width,size,e.face||1)){
    ctx.save();ctx.translate(x,y-size/2);ctx.fillStyle='#24394e';ctx.beginPath();ctx.ellipse(0,0,48,65,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,12,30,43,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e6a13e';ctx.beginPath();ctx.moveTo(12,-18);ctx.lineTo(48,-8);ctx.lineTo(12,0);ctx.fill();ctx.restore();
   }
   rounded(x-72,y-182,144,11,4,'#203346');
@@ -522,7 +522,7 @@ function update(dt){
     if(e.phase==='shoot'){
      e.attackTimer-=dt;
      if(e.attackState==='waiting'&&e.attackTimer<=0){
-      e.attackState='crouch';e.attackTimer=.22;e.slideDir=Math.sign(player.x+player.w/2-e.x)||1;e.face=e.slideDir;
+      e.attackState='crouch';e.attackTimer=.22;e.slideDir=Math.sign(player.x+player.w/2-e.x)||1;e.face=e.slideDir;e.face=e.slideDir;
      }else if(e.attackState==='crouch'&&e.attackTimer<=0){
       e.attackState='slide';e.attackTimer=.72;e.slideFrom=e.x;e.slideDir=Math.sign(player.x+player.w/2-e.x)||e.slideDir;e.face=e.slideDir;
       e.slideTo=Math.max(e.minX,Math.min(e.maxX,player.x+player.w/2+e.slideDir*90));

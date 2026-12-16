@@ -1277,3 +1277,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the direct World 3+ keyboard/touch jump handler from the preceding change. Worlds 1 and 2 retain their original input and collision paths.
 - Updated the game script cache key to force clients to load the corrected JavaScript.
 - JavaScript syntax validation passed with new Function(game.js). Deployment status is checked separately; no browser/device playtest is available in this workflow.
+
+
+## World 3 starting screen position correction — 16 December 2026
+
+- Matched World 3 and later levels' vertical camera offset to Worlds 1 and 2 by keeping `cameraY` at zero. The previous World 3+ camera-follow calculation shifted BAZ upward immediately after the level started, despite the player physics coordinates matching.
+- Kept the canonical player start and ground coordinates unchanged; did not modify World 1 or World 2 gameplay or rendering.
+- Updated the game script cache key so browsers load the corrected camera behavior.
+- Static validation confirms the World 3+ vertical camera-follow offset is removed. Deployment and in-browser visual verification are pending.

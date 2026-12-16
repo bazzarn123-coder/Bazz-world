@@ -1555,3 +1555,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Adjusted the World 4 render-only vertical offset from -45px to -39px, moving BAZ down exactly 6px from the previous position.
 - World 5 and all other worlds remain unchanged. Player coordinates, collision, movement, and ground physics are unchanged.
 - Updated the World 4/5 asset version and the `game.js` cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Align fire projectile origin with BAZ's rendered hand
+
+- Applied BAZ's existing render-only vertical offsets to the projectile spawn position, so shots originate from the hand position on the visible sprite rather than the unshifted player collision coordinates.
+- Kept the existing horizontal/vertical aiming, projectile speed, firing cadence, and collision behavior unchanged. No player movement, collision, or ground physics changes.
+- Updated the game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

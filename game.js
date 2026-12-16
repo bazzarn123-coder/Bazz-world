@@ -373,6 +373,7 @@ function buildLevel(index){
   world4Platforms=[];
   const platformWidth=304,platformHeight=48;
   const addWoodlandPlatform=(x,topY)=>{
+   topY-=10; // Raise the platform artwork, landing surface, and its coin together.
    const y=topY+platformHeight/2;
    world4Platforms.push({x,y,w:platformWidth,h:platformHeight});
    gems.push({x:x+platformWidth/2,y:topY-24,taken:false});

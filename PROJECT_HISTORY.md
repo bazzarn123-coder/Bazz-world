@@ -1311,3 +1311,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added matching collision surfaces so BAZ can land and jump from the supplied artwork. The existing flat floor remains intact.
 - World 1 and World 2 are unchanged; World 4 onward remains without platform artwork. Updated the World 3 asset version and game-script cache key.
 - JavaScript syntax parsing passed. No browser/device playtest is claimed.
+
+
+## World 3 platform collision and layout adjustment — 16 December 2026
+
+- Corrected the collision surfaces for the supplied platform artwork: BAZ now lands on the top edge of each platform rather than its bottom edge.
+- Increased the number of raised platforms from two to four around every cactus, with staggered heights to create stepping routes on both sides. No platform is placed directly over a cactus.
+- Kept the enlarged cactus size unchanged.
+- World 1 and World 2 remain untouched; World 4 onward remains without platform artwork.
+- JavaScript syntax parsing passed. No browser/device playtest is claimed.

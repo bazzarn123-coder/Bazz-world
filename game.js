@@ -541,8 +541,6 @@ function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null)
 function drawEnemy(e){
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
  if(e.type==='cactus'){
-  // Soft ground shadow keeps the cactus visually anchored as it patrols.
-  ctx.save();ctx.globalAlpha=.28;ctx.fillStyle='#211b12';ctx.beginPath();ctx.ellipse(x,y-1,54,9,0,0,Math.PI*2);ctx.fill();ctx.restore();
   if(cactusSprite.complete&&cactusSprite.naturalWidth){ctx.drawImage(cactusSprite,x-73,y-185,146,185);}
   else{ctx.save();ctx.translate(x,y);ctx.scale(2.15,2.15);ctx.fillStyle='#368b48';ctx.fillRect(-13,-72,26,72);ctx.fillRect(-31,-55,18,9);ctx.fillRect(-31,-55,9,28);ctx.fillRect(13,-43,18,9);ctx.fillRect(22,-43,9,25);ctx.restore();}
   return;

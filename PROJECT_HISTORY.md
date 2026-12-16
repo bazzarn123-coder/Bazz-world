@@ -1408,3 +1408,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - No changes to Worlds 1 or 2 gameplay.
 
 - Finalized the vulture's sixth-frame knocked-down pose as its harmless defeated state; the boss remains visible and BAZ can pass to the flag. Down-joystick ducking now reduces BAZ's collision height as well as his movement speed.
+
+- Adjusted the W3.4 vulture trigger so it remains in its still frame after the final scene locks, and only starts attacking when BAZ approaches the bird.

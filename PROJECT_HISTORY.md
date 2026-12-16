@@ -1176,3 +1176,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `8a37cdcf89cbfad2670e1baa8c65acf489864113`; index cache-bust commit: `76985fcab68f0db2a5aa43c3212c79a785a33a74`.
 - GitHub Pages deployment: pending verification. Do not describe this change as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the game and index commits. The implementation is limited to World 3 background selection, World 3 scenery layering, World 3 cactus enemy placement/rendering/collision, and the script cache key.
+
+
+## World 3 renamed to Desert Plains — 16 December 2026
+
+- User clarified that World 3 should have a desert identity/name rather than the previous frost-themed name. Renamed the World 3 map/world heading from `Frostpeak Ridge` to `Desert Plains` and its compact HUD label from `FROST` to `DESERT`.
+- Updated World 3's biome palette to warm desert sky, distant terrain, ground, soil, and accent colours so UI/procedural elements match the uploaded desert backgrounds and cactus enemy.
+- World 3 uploaded background-to-level mapping and cactus enemy remain unchanged. World 2's Frostbound Expanse, ice assets, and Frost King encounter are unchanged.
+- Updated the World 3 asset cache key to `20261216-desertplains1` in `game.js` and `index.html`.
+- Validation: JavaScript syntax parsed successfully with `new Function(game.js)`; source inspection confirms World 3 name/short label/palette and cache key. No browser/device playtest performed.
+- Game commit: `70fbac13761e33d8e9df372a1fffd6518a196be5`; index cache-bust commit: `699d2f377da4b805263451c1410434003fefcbae`.
+- GitHub Pages deployment: pending verification.

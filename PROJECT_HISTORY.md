@@ -1337,3 +1337,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added six-frame animation and coyote-specific contact bounds. A downward stomp defeats a coyote through the existing enemy stomp behavior.
 - World 1, World 2 and Worlds 4–8 are unchanged. Updated the game script cache key.
 - JavaScript syntax validation passed. No browser/device playtest is claimed.
+
+
+## Further Desert Plains cactus and coyote adjustment — 16 December 2026
+
+- Lowered the World 3 cactus position by a further 6 pixels (12 pixels total from its original ground reference); artwork and collision position remain aligned.
+- Increased coyote running speed from 84 to 126 pixels/second. Coyotes now run three times as fast as the unchanged 42-pixel/second cactus patrol speed.
+- World 1, World 2 and Worlds 4–8 remain unchanged. Updated the game script cache key. JavaScript syntax validation passed; no browser/device playtest is claimed.

@@ -1574,3 +1574,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Applied the same 39px upward render-only adjustment to World 4 firepower pickups as BAZ and the coins. Pickup world coordinates, collection range, and gameplay remain unchanged.
 - Other worlds are unchanged. Updated the World 4/5 asset version and game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Add varied woodland platforms in World 4
+
+- Added fixed, climbable platforms across all four World 4 stages, with different densities and heights: a moderate route in 4.1, a sparse route in 4.2, a fuller stepping route in 4.3, and a higher finale route in 4.4.
+- Added matching moss-and-timber artwork and collision surfaces. World 4 only; Worlds 1–3 and 5–8 remain unchanged. Existing player movement, jump physics, ground collision, and BAZ's visual offset are unchanged.
+- Updated the World 4/5 asset version and game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

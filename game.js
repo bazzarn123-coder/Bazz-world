@@ -32,7 +32,7 @@ const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
-const WORLD45_ASSET_VERSION='20261216-world4-powerups-raised1';
+const WORLD45_ASSET_VERSION='20261216-world4-platforms1';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
@@ -362,6 +362,18 @@ function buildLevel(index){
    enemies.push({type:'world3Boss',x:bossX,y:220,hoverY:220,phase:0,hp:10,maxHp:10,stompHits:0,stompReady:true,active:false,alive:true});
   }
  }
+ // World 4 gets a deliberately varied set of fixed, climbable woodland ledges.
+ // Level 4.2 is sparse; 4.1 and 4.3 have intermediate routes; 4.4 builds
+ // toward a higher final stepping path. These are collision surfaces and artwork.
+ if(info.world===3){
+  const woodlandRoutes=[
+   [[760,GROUND-92,170],[1120,GROUND-150,160],[1580,GROUND-104,185],[2140,GROUND-174,170],[2760,GROUND-112,190],[3420,GROUND-188,175],[4110,GROUND-126,190],[4800,GROUND-194,175],[5480,GROUND-118,190]],
+   [[1180,GROUND-112,190],[2380,GROUND-164,180],[3820,GROUND-108,200],[5200,GROUND-158,180]],
+   [[650,GROUND-82,175],[1010,GROUND-142,170],[1510,GROUND-202,180],[2050,GROUND-132,190],[2630,GROUND-192,180],[3260,GROUND-250,170],[3890,GROUND-174,190],[4550,GROUND-232,175],[5220,GROUND-164,190],[5860,GROUND-220,180]],
+   [[760,GROUND-88,175],[1110,GROUND-148,175],[1540,GROUND-208,180],[2020,GROUND-268,175],[2550,GROUND-208,185],[3100,GROUND-148,180],[3650,GROUND-208,185],[4200,GROUND-268,180],[4750,GROUND-328,175],[5310,GROUND-268,190],[5880,GROUND-208,185]]
+  ];
+  (woodlandRoutes[info.stage]||[]).forEach(([px,py,pw])=>platforms.push([px,py,pw,14]));
+ }
  // Worlds 4–8 are enemy-free; clear separate World 3 ambient hazards as well.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}
 }function drawBackground(){
@@ -452,6 +464,18 @@ function addFrostIcePlatforms(stage,len){
  }
 }
 function drawPlatforms(){
+ // World 4 woodland ledges are painted as moss-covered timber shelves.
+ if(level>=12&&level<=15){
+  platforms.forEach(([x,y,w,h])=>{
+   if(y>=GROUND||h>24)return;
+   const sx=x-camera;if(sx+w< -24||sx>W+24)return;
+   rounded(sx,y,w,h,5,'#654b36');
+   rounded(sx+2,y,w-4,7,4,'#47764b');
+   rect(sx+7,y+7,w-14,3,'#9b7950');
+   for(let k=18;k<w-12;k+=42){rect(sx+k,y+9,5,4,'#d0aa72');rect(sx+k+2,y+12,2,3,'#3f5e3c')}
+  });
+  return;
+ }
  // World 3 uses its supplied platform art as raised cactus-jump footholds.
  // Worlds 4-8 keep their no-platform layout; Worlds 1 and 2 are unchanged.
  if(level>=8){

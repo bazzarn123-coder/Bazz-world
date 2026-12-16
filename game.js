@@ -31,6 +31,9 @@ const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
+const WORLD3_ASSET_VERSION='20261216-w3backgrounds1';
+const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD3_ASSET_VERSION;return img;});
+const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
@@ -220,6 +223,7 @@ function buildLevel(index){
    const speed=58+ difficulty*3.1;
    if(info.world===1){const kind=['snowmanWalker','penguin','snowmanThrower'][(Math.floor(segment/2)+info.stage)%3];enemies.push({type:kind,x:x+width*.52,y:(info.world===1?FROST_GROUND:GROUND)-3,min:x+22,max:x+width-22,v:kind==='snowmanThrower'?0:kind==='penguin'?-speed*.55:speed*.55,throwCooldown:1.5+segment%3*.35,phase:segment*.7,alive:true});}else enemies.push({x:x+width*.52,y:y-7,min:x+22,max:x+width-22,v:speed,alive:true});
   }
+  if(info.world===2&&segment%3===1){const cactusX=x+width*.74;enemies.push({type:'cactus',x:cactusX,y,min:cactusX,max:cactusX,v:0,alive:true});}
   decor.push({x:x+width*.18,y,kind:(segment+info.stage+info.world)%4});
   // Desert ruins get isolated pillars and short stepping-stones; meadow gets wider turf shelves.
   // World 2 stepping surfaces are generated from the panorama's visible ice blocks.
@@ -267,6 +271,15 @@ function buildLevel(index){
  document.querySelector('#level-name').textContent=info.name;
  placeFirepowerPickups(index,len);
 }function drawBackground(){
+ if(level>=8&&level<=11){
+  const bg=frostpeakBackgrounds[level-8];
+  if(bg.complete&&bg.naturalWidth){
+   const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);
+   return;
+  }
+ }
  if(level>=4&&level<=7){
   const bg=iceBackgrounds[level-4];
   if(bg.complete&&bg.naturalWidth){
@@ -351,7 +364,7 @@ function drawPlatforms(){
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });
 }function drawScenery(){
- if(level<=7)return; // Uploaded meadow and Sunscorch Sands panoramas supply the level scenery.
+ if(level<=11)return; // Uploaded meadow, Frostbound and Frostpeak panoramas supply the level scenery.
  const theme=level>>2;
  // Repeating props use deterministic size and spacing so every stage has a composed, distinct backdrop.
  for(let i=0;i<34;i++){
@@ -543,6 +556,12 @@ function update(dt){
   }
  }
  enemies.forEach(e=>{if(!e.alive)return;
+  if(e.type==='cactus'){
+   if(!drawSheetSprite(cactusSprite,1,0,x,y-36,72,72,1)){
+    ctx.save();ctx.translate(x,y);ctx.fillStyle='#4f8a4d';ctx.fillRect(-9,-66,18,66);ctx.fillRect(-29,-47,12,8);ctx.fillRect(-29,-61,8,22);ctx.fillRect(17,-36,12,8);ctx.fillRect(21,-52,8,24);ctx.fillStyle='#c7e6a0';for(let k=-56;k<-8;k+=12){ctx.fillRect(-3,k,3,3);ctx.fillRect(7,k+5,3,3)}ctx.restore();
+   }
+   return;
+  }
   if(e.type==='frostBoss'){e.prevX=e.x;if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;}
   if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}
    else if(e.type==='frostBoss'){
@@ -611,9 +630,9 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:29;
-  const top=e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.y-112;
-  const bottom=e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.y+2;
+  const halfW=e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='cactus'?24:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:29;
+  const top=e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='cactus'?e.y-66:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.y-112;
+  const bottom=e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='cactus'?e.y+2:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.y+2;
   let hit;
   if(e.type==='frostBoss'){
     const previousBossX=Number.isFinite(e.prevX)?e.prevX:e.x;

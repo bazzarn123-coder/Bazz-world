@@ -1294,3 +1294,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Cactus placement is applied after the World 3 cleanup. World 1, World 2, and all later worlds are unchanged. Existing World 3 floor and player vertical alignment are unchanged.
 - The requested platform assets, `w3 5 block platform` and `w3 4 block platform`, are not present in the current repository tree. They have not been substituted with other artwork; integration is pending the image uploads.
 - Updated the game script cache key to `20261216-w3-cactus-patrol1`. JavaScript syntax parsing and static checks passed; no browser/device playtest is claimed.
+
+
+## World 3 cactus size adjustment — 16 December 2026
+
+- Increased the World 3 cactus artwork to 146 × 185 pixels, just over 2.1 times its previous 68 × 86 display size, matching the larger cactus scale requested from the reference image.
+- Scaled the fallback drawing by the same factor and enlarged cactus collision and projectile-hit bounds to match the visible artwork.
+- Limited the change to cactus rendering and interactions; World 1 and World 2 remain untouched. Updated the game script cache key.
+- JavaScript syntax parsing and static checks passed. No browser/device playtest is claimed.

@@ -1568,3 +1568,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Applied the same 39px upward render-only adjustment to World 4 coin artwork, matching BAZ's current World 4 visual offset. Coin world coordinates, collection range, and gameplay remain unchanged.
 - Other worlds are unchanged. Updated the game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Raise World 4 power-up artwork
+
+- Applied the same 39px upward render-only adjustment to World 4 firepower pickups as BAZ and the coins. Pickup world coordinates, collection range, and gameplay remain unchanged.
+- Other worlds are unchanged. Updated the World 4/5 asset version and game-script cache key. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

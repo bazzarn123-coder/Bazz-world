@@ -32,7 +32,7 @@ const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
 const meadow4Background=new Image();meadow4Background.src='w1.4.jpg';
 const WORLD2_ASSET_VERSION='20261216-shotfx1';
 const WORLD3_ASSET_VERSION='20261216-coyote-down4';
-const WORLD45_ASSET_VERSION='20261216-world4-coins-raised1';
+const WORLD45_ASSET_VERSION='20261216-world4-powerups-raised1';
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
@@ -547,7 +547,7 @@ function drawPlatforms(){
  }
 }
 function drawFirepowerPickup(p){
- const bob=Math.sin(elapsed*5+p.x)*4,x=p.x-camera,y=p.y+bob;ctx.save();ctx.translate(x,y);
+ const bob=Math.sin(elapsed*5+p.x)*4,x=p.x-camera,y=p.y+bob+(level>=12&&level<=15?-39:0);ctx.save();ctx.translate(x,y);
  ctx.globalAlpha=.28;ctx.fillStyle='#fff16b';ctx.beginPath();ctx.arc(0,0,24,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
  ctx.fillStyle='#f4a52e';ctx.beginPath();ctx.arc(0,0,15,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff4a5';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,0,11,0,Math.PI*2);ctx.stroke();
  ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(3,-11);ctx.lineTo(-6,2);ctx.lineTo(0,2);ctx.lineTo(-3,12);ctx.lineTo(8,-2);ctx.lineTo(2,-2);ctx.closePath();ctx.fill();ctx.restore();

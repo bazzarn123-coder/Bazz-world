@@ -353,6 +353,10 @@ function addFrostIcePlatforms(stage,len){
  }
 }
 function drawPlatforms(){
+ // World 3's uploaded desert panoramas include their own ground artwork.
+ // Do not render ANY generated platform sprites/shapes in these four levels;
+ // the single ground collider remains in buildLevel() for walking and landing.
+ if(level>=8&&level<=11)return;
  if(level>=4&&level<=7){
   frostPlatforms.forEach(p=>{
    const sx=p.x-camera;

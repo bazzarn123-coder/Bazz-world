@@ -1675,3 +1675,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed with `new Function(game.js)`; no browser/device gameplay test is claimed.
 - Reversibility: restore the removed World 4 platform-generation block and platform-rock spawn block from the parent revision; restore the previous cache key `20261216-world4-floor-monsters-raised50`.
 - Deployment: awaiting GitHub Pages workflow verification.
+
+
+## 2026-12-16 — Repair broken game script tag
+
+- Root cause of the game failing to start and the world map not opening: the final `<script src="./game.js?..."` element in `index.html` had been truncated. The closing quote, script close tag, and document closing tags were missing, so the browser did not load `game.js` at all. This disabled both start and map handlers.
+- Restored the complete script element and closing `body` / `html` tags. No game logic or level content changed.
+- Verified the repaired HTML ends with the correctly closed game script element and document tags. GitHub Pages deployment status to be verified before calling the fix live.
+- Reversibility: restore the previous truncated final line of `index.html` (not recommended).

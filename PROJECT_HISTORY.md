@@ -1643,3 +1643,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: game artwork adjustment fcfcf6788d3c103e51f34250c5ec712f0a3a1391; cache-key update e2bd789015f4f1439962ab11904a6bb1c4c79d97.
 - Reversibility: in game.js, restore the platform draw y-offset from p.y-82 to p.y-2, and restore the rock-monster draw y-offset from y-88 to y-38. Restore the previous index.html game-script cache key 20261216-world4-platforms-enemies1. These changes affect rendering only; collision remains unchanged.
 - Deployment: awaiting GitHub Pages workflow verification; do not ask the user to test until deployment succeeds.
+
+
+## 2026-12-16 — Enlarge and ground World 4 walking rock monsters
+
+- Restored/kept the existing World 4 floor and platform walking patrol spawns.
+- Increased rock monster sprite dimensions from 86×76 to 129×114 (150%). The sprite is drawn with its bottom edge on the patrol surface: the ground for floor patrols and platform tops for platform patrols. This aligns floor-patrol feet with BAZ's feet on the ground.
+- Expanded the rock monster hitbox to match the larger sprite; other enemy collision and platform logic is unchanged.
+- JavaScript syntax validation passed with new Function(game.js); no browser playtest claimed.
+- Commits: game change bbdbd24da72f80fd875b8aa8fede781bc72cf758; cache key ec1055d15367fb0685c82491fae648ce22c8a972.
+- Reversal: restore game.js from the parent of the game change commit and restore the previous index.html game.js cache key 20261216-world4-platforms-enemies-raise1.
+- Deployment: awaiting GitHub Pages workflow verification.

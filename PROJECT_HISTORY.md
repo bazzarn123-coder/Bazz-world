@@ -1504,3 +1504,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Disabled procedural foreground scenery only for levels 12–19 because the uploaded panoramas provide those scenes. Worlds 6–8 retain their procedural scenery. Existing no-platform artwork behavior for Worlds 4–8 remains unchanged.
 - No changes to World 1–3, player controls, collision, ground physics, or platform behaviour. Updated the game-script cache key in `index.html`.
 - JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed; deployment status is checked against the exact commit separately.
+
+
+## 2026-12-16 — Align World 4 and World 5 panoramas vertically
+
+- Corrected the World 4 and World 5 panorama draw calls to fit the full 540px game canvas height from y=0 to y=540. The previous y=30 offset placed the bottom 30px outside the canvas and clipped the bottom path area.
+- Kept each source image's aspect ratio and horizontal camera tiling; no source image pixels were cropped or altered. World 4 and World 5 only; no changes to Worlds 1–3, gameplay, collision, ground physics, or platform behaviour.
+- Updated the `game.js` cache key in `index.html`. JavaScript syntax validation passed with `new Function(game.js)`. No browser gameplay test is claimed.

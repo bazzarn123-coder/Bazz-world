@@ -368,7 +368,7 @@ function buildLevel(index){
   if(bg.complete&&bg.naturalWidth){
    const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;
    ctx.fillStyle='#171b43';ctx.fillRect(0,0,W,H);
-   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);
+   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,0,drawW,H);
    return;
   }
  }
@@ -377,7 +377,7 @@ function buildLevel(index){
   if(bg.complete&&bg.naturalWidth){
    const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;
    ctx.fillStyle='#527f70';ctx.fillRect(0,0,W,H);
-   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);
+   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,0,drawW,H);
    return;
   }
  }

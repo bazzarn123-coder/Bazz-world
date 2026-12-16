@@ -1432,3 +1432,6 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Switched the player sprite source from the previous BAZ 2 asset to the newly uploaded `Bazz3.png` asset. Kept the existing eight-frame animation mapping and player positioning so the idle, movement, jump, upward-fire and duck controls retain their established behavior.
 - The player renderer does not draw a separate ground shadow; the previous shadow was part of the old sprite artwork. The new shadow-free sprite is now used directly.
 - Updated the game script cache key so browsers request the new sprite-rendering code.
+
+## 2026-12-16 — Align BAZ on World 2 and World 3 platforms
+- Lowered BAZ's rendered position by six pixels only while grounded on raised platforms in World 2 and World 3 (levels 5–12). Ground-level positioning is unchanged, and the adjustment is visual only; platform collision and jump physics are untouched. World 1 and Worlds 4–8 are unchanged.

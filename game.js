@@ -397,11 +397,11 @@ function buildLevel(index){
    }
   });
  }
- // World 4-4 introduces a one-use mid-air double-jump ability.
+ // World 4-4: put the double-jump pickup on the main ground route near the start.
+ // This makes it visible and reachable without requiring an optional platform route.
  if(index===15){
   powerups=powerups.filter(p=>p.type!=='doubleJump');
-  const pickupPlatform=world4Platforms.find(p=>p.y<GROUND-110&&p.x>len*.35&&p.x<len*.8)||world4Platforms[world4Platforms.length-1];
-  if(pickupPlatform)powerups.push({x:pickupPlatform.x+pickupPlatform.w/2,y:pickupPlatform.y-pickupPlatform.h/2-36,taken:false,type:'doubleJump'});
+  powerups.push({x:900,y:GROUND-40,taken:false,type:'doubleJump'});
  }
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}

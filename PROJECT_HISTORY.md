@@ -1732,3 +1732,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation passed with `new Function(gameJs)`; no browser/device gameplay test is claimed.
 - Reversibility: restore `GROUND-42` and the previous cache key `20261216-world4-floor-rocks-lowered8px`.
 - Deployment: verify GitHub Pages before calling the change live.
+
+
+## 2026-12-16 — Fix World 4 walking rock monster landing collision
+
+- Preserved the confirmed correct walking-monster spawn height at `GROUND-34` and preserved the `129×114` sprite draw size and `y-57` draw offset.
+- Corrected only the `w4RockFloor` collision vertical bounds to match the visible sprite: top `e.y-57`, bottom `e.y+57`. This restores a landing/stomp surface at the visible top and aligns the collision box with the drawn body.
+- Left `w4RockPlatform` collision bounds and all other enemy collision rules unchanged.
+- JavaScript syntax validation passed; no browser gameplay test is claimed.
+- Reversibility: restore the prior `w4RockFloor` bounds `e.y-105` and `e.y` in the collision top/bottom expressions.
+- Deployment: verify GitHub Pages before calling the change live.

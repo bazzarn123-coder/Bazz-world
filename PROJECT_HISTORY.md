@@ -1196,3 +1196,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game.js cache key to `20261216-desertplains2`.
 - Scope: World 3 only; World 1 and World 2 level logic, backgrounds, and assets are unchanged.
 - Validation: JavaScript syntax parsing passed; GitHub Pages deployment status to be checked after commit. Browser playtest not performed.
+
+
+## World 3 cache and fallback scenery correction
+- Updated the World 3 background/cactus asset query version to `20261216-desertplains3`; the prior runtime fix updated the script cache key but left the image asset query version at the older value, allowing stale cached scenery to persist.
+- Replaced the generic World 3 fallback's snowy mountain silhouettes with desert dunes, so failed/late image loads cannot display icy scenery.
+- Changed the World 3 platform top highlight from ice-white to sandstone.
+- World 1 and World 2 assets and level behavior remain unchanged.
+- JavaScript syntax validation passed; deployment status pending.

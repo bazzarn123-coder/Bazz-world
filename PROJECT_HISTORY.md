@@ -1486,3 +1486,8 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 ## 2026-12-16 — Enlarge Baz Fox by five percent
 - Increased the rendered BAZ sprite size by five percent in standing and ducking poses, keeping the sprite's bottom/foot anchor at the same screen position.
 - Left player collision dimensions, movement, ground physics, and platform geometry unchanged. Updated the game cache key. JavaScript syntax validation passed; no browser/device gameplay test is claimed.
+
+
+## 2026-12-16 — Add ascending World 3.4 boss stairs
+- Replaced the two widely spaced World 3.4 boss-approach platforms with three fixed ascending platforms, stepping up by 70 pixels each toward the boss.
+- Kept the boss position, stomp mechanic, guaranteed firepower pickup, collision physics, and all other levels unchanged. Updated game cache key. JavaScript syntax validation passed; no browser/device playtest is claimed.

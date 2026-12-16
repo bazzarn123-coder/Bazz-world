@@ -340,10 +340,15 @@ function buildLevel(index){
   }
   // W3.4 finale: the vulture waits above the finish flag and drops round cacti.
   if(index===11){
-   const bossX=len-205,lowerX=bossX-560,lowerY=GROUND-145,launchX=bossX-340,launchY=GROUND-220;
-   // Two fixed stepping platforms lead to the vulture's stomp height.
-   platforms.push([lowerX,lowerY,170,18],[launchX,launchY,180,18]);
-   gems.push({x:lowerX+85,y:lowerY-30,taken:false},{x:launchX+90,y:launchY-30,taken:false});
+   const bossX=len-205;
+   // Three fixed, ascending steps lead toward the vulture's stomp height.
+   const stairPlatforms=[
+    [bossX-650,GROUND-90,180,18],
+    [bossX-470,GROUND-160,180,18],
+    [bossX-290,GROUND-230,190,18]
+   ];
+   platforms.push(...stairPlatforms);
+   stairPlatforms.forEach(([sx,sy,sw])=>gems.push({x:sx+sw/2,y:sy-30,taken:false}));
    // Guaranteed firepower immediately before the boss arena.
    powerups.push({x:bossX-470,y:GROUND-34,taken:false,bossApproach:true});
    enemies.push({type:'world3Boss',x:bossX,y:220,hoverY:220,phase:0,hp:10,maxHp:10,stompHits:0,stompReady:true,active:false,alive:true});

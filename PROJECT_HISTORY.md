@@ -1382,3 +1382,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Repositioned the small circling vultures into two world-anchored appearances per Desert Plains level. They fade in as BAZ approaches each location and leave the viewport as the camera moves on, rather than remaining fixed to the screen.
 - Added a soft ground shadow beneath each moving cactus so it remains visually grounded while patrolling.
 - JavaScript syntax parsing passed; no browser/device playtest is claimed.
+
+
+## Desert cactus shadow removal — 16 December 2026
+
+- Removed the added ground-shadow ellipse beneath moving World 3 cactuses so the cactus artwork sits visually on the ground without a detached dark oval.
+- Left cactus size, position, patrol movement, collision, platforms, and all other worlds unchanged.
+- JavaScript syntax parsing passed; no browser/device playtest is claimed.

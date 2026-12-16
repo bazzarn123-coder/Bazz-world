@@ -1251,3 +1251,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Bumped the script URL cache key in `index.html` to `20261216-w3platforms-hidden1`.
 - Validation: JavaScript syntax parsed with `new Function(game.js)`; static check confirms the World 3 render guard precedes all platform drawing branches and is limited to indices 8–11. Browser/device playtest not performed.
 - Game commit: c3ddc97fac8c328deef9128f145082acde5bd757; index cache-bust commit: d3894440aa8d52b4740648fb286a280f39d7762d.
+
+
+## Platform artwork disabled from World 3 onward — 16 December 2026
+
+- Clarified scope: remove visible platform artwork in World 3 and every later world/level; preserve World 1 and World 2 exactly.
+- Updated `drawPlatforms()` to return immediately for every level index `>= 8`, rather than only World 3 indices 8–11. This suppresses all generated platform shapes and platform sprites from World 3 onward.
+- The single ground collider remains in level setup so BAZ can walk and land; this change removes visible platform artwork, not the ground collision surface.
+- World 1 and World 2 (indices 0–7) retain their previous platform rendering.
+- Bumped the script URL cache key to `20261216-w3plus-platforms-hidden2`.
+- Validation: JavaScript syntax parsed successfully; static check confirms the `level>=8` early return occurs before platform rendering branches. No browser/device playtest performed.
+- Game commit: 2a48909dd8bb1a698cfde1832981d1b5e769e893; cache-bust commit: 8a34c5855c873282c3d4aaac388d0d54fecf372b.

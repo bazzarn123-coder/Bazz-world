@@ -519,7 +519,7 @@ function buildLevel(index){
     enemies.push({type:'w5Boar',x:Math.round(len*fraction),y:GROUND,v:-144,phase:info.stage*.9+n*.7,alive:true});
    });
  }
- // Spawn the World 5.4 finale boss only after all World 5 roster setup is complete.
+ // Spawn the World 5.4 finale boss only after all World 5 roster setup is complete. (deployment trigger)
  // Earlier placement was erased by the World 5 enemy-list reset above.
  if(index===19){
   const arenaLeft=Math.max(0,len-VIEW_W),halfW=248;

@@ -2016,3 +2016,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Final game code commit: `e49af0e13b3e781e01b3593aaaa3e5b4b83944bb`. Script cache key remains `20261217-world6-flying-crows1`.
 - Validation: JavaScript syntax parsing passed; targeted checks confirmed the ten-crow initializer, World 6-only update and draw paths, existing crow asset, and exclusion from the enemy list. No browser/device visual playtest has been performed.
 - GitHub Pages deployment status is pending verification. Do not describe the change as live until the latest Actions run's Deploy site job succeeds.
+
+
+## 2026-12-17 — Move the World 6.2 finish flag right and lower Baz in frame
+
+- User requested that the World 6.2 finish flag be moved to the right side of the screen so Baz can run off-screen evenly, with an additional screen-height of visible space above him so he remains near the bottom of the frame.
+- Moved the final fixed cloud platform to the right-hand side of the single-screen-wide level and aligned its platform-state origin with the same x-coordinate. Moved the World 6.2 finish flag to the right side as well; the existing flag trigger and post-finish run-off behavior remain unchanged.
+- Adjusted only the World 6.2 vertical camera tracking target so Baz is framed at approximately 78% of the canvas height (near the bottom), and extended that level's upper camera travel bound to preserve the added visible space above him. Other World 6 stages and all other worlds retain their prior framing.
+- Updated the game-script cache key in index.html to `20261217-world62-finish-framing1`.
+- Validation: JavaScript parsed successfully with `new Function(game)`; exact source replacements and World 6.2-only scope were checked. No browser/device gameplay test has been performed.
+- Game commit: facc998aa088f1a00bdd8f190f54615bb1b18565; index cache-bust commit: 5bfaff456dd35eef1a67fcfe6c8fddb6b5de37eb.
+- GitHub Pages deployment must be checked before describing this change as live.
+- Reversible by restoring the previous final-platform x-coordinate, goal x-coordinate, World 6.2 camera target/bound, and prior script cache key. No other levels were intentionally changed.

@@ -2028,3 +2028,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: facc998aa088f1a00bdd8f190f54615bb1b18565; index cache-bust commit: 5bfaff456dd35eef1a67fcfe6c8fddb6b5de37eb.
 - GitHub Pages deployment must be checked before describing this change as live.
 - Reversible by restoring the previous final-platform x-coordinate, goal x-coordinate, World 6.2 camera target/bound, and prior script cache key. No other levels were intentionally changed.
+
+
+## 2026-12-17 — Center Baz in World 6.2 and prevent held-button repeat jumps
+
+- User clarified that Baz should be vertically centered (halfway up the screen) through most of World 6.2. Changed only level 21's camera follow target from 78% to 50% of canvas height; retained its extended upper camera travel bound and right-side finish setup.
+- Fixed jump input so the grounded jump physics responds to the buffered press event only, rather than also treating held Space/Up/W key state as a fresh jump on landing. Existing press handlers still create the jump buffer, preserving a new press and the short landing buffer while preventing a held key/button from repeatedly triggering jumps.
+- Updated the script cache key in index.html to `20261217-world62-jump-camera-fix2`.
+- Validation: JavaScript parsed successfully with `new Function(game)`; expected source replacements were verified. No browser/device gameplay test has been performed.
+- Game commit: 735708bd91a909f7e4f41df4069f83136ea5bd46; index cache-bust commit: ddf3b118ffe80912cfd808fead615247696e30f2.
+- Reversible by restoring the previous World 6.2 camera target, the prior jump condition, and the prior script cache key. No other level framing was intentionally changed.

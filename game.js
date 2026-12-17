@@ -25,7 +25,7 @@ const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=fals
 const bazSprite=new Image();bazSprite.src='Bazz3.png?v=20261216-baz-fox1';
 const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
 const waspSprite=new Image();waspSprite.src='wasp.png';
-let tinyWasps=[];let world5CrowSpawnTimer=0,world5FinaleSceneLocked=false;
+let tinyWasps=[],world6Crows=[];let world5CrowSpawnTimer=0,world5FinaleSceneLocked=false;
 const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
@@ -115,7 +115,7 @@ function addMeadowUpperPlatforms(index){
 }
 function buildLevel(index){
  level=index;const info=levels[index];world=worlds[info.world];const len=info.length;
- platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
+ platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world6Crows=[];world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
  if(index===0){
   // Test layout: one uninterrupted flat floor plus simple, separate meadow ledges.
   // The first pass is deliberately adjustable after the user's playtest.
@@ -328,6 +328,16 @@ function buildLevel(index){
     const baseY=anchor[1]-115-(n%2)*35;
     enemies.push({type:'w6Wasp',x:baseX,y:baseY,baseX,baseY,range:48+(n%3)*16,phase:n*1.41+info.stage*.7,alive:true});
    }
+   // Exactly ten decorative crows fly across each Cloudbreak Isles stage.
+   // They stay outside the enemy list, so they cannot collide with BAZ.
+   world6Crows=Array.from({length:10},(_,n)=>({
+    x:len*(n+1)/11,
+    y:350-n*155,
+    baseY:350-n*155,
+    vx:n%2===0?72:-72,
+    phase:n*1.37+info.stage*.6,
+    size:76+(n%3)*8
+   }));
   }
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?-1160:92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}

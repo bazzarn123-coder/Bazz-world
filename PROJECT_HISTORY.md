@@ -1971,3 +1971,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Disabled procedural scenery props and ground-level decorative accents on all four World 6 stages (6.1–6.4), removing the cloud-bank flower and other bottom-edge growth across the world.
 - This changes scenery rendering only; platforms, coins, enemy sprites in stages 6.2–6.4, and level progression remain unchanged. World 6.1 remains clear of enemy sprites as previously requested.
 - Refreshed the game script cache key. JavaScript syntax validation passed; no live gameplay or deployment verification is claimed.
+
+
+## 2026-12-17 — Ten existing crow.png sprites follow Baz in World 6.1
+
+- World 6.1 now spawns exactly ten crows using the existing repository asset `crow.png` and the existing six-frame sprite-sheet renderer. No new crow artwork or substitute crow shapes are generated.
+- Each crow has an individual speed, phase, horizontal drift, and vertical offset. Their positions are anchored to Baz, keeping all ten in the same camera scene as he moves through the level.
+- World 6.1 remains without wasps. Other World 6 stages retain their existing enemy setup. Cache key refreshed.
+- JavaScript syntax and targeted source checks passed; live visual gameplay and deployment are not verified.

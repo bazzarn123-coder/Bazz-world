@@ -334,6 +334,7 @@ function buildLevel(index){
      baseY,
      vx:n%2===0?88:-88,
      phase:n*1.37+info.stage*.6,
+     alive:true,
      size:114+(n%3)*12
     };
    });

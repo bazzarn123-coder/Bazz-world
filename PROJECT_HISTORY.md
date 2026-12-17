@@ -1883,3 +1883,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the World 5.4 instructions and the game-script cache key. No other worlds or enemy types were changed.
 - Validation: JavaScript syntax parsing and exact-match source replacements passed. No browser/device gameplay test has been performed; deployment is not confirmed.
 - Game commit: ea9fed65c744b8d53b190ab962950f264c4e8c76; cache-bust commit: 011f1b83111fa61405923b27541eae5fd6c64510.
+
+
+## 2026-12-17 — Restore blue-coin double jump in World 5.4
+
+- Removed the World 5.4-only restriction that prevented the blue coin's double-jump ability from being used and recharged after landing.
+- Blue coins once again grant the normal mid-air second jump, including in World 5.4. The giant boar stomp still registers hits and bounces Baz away; the double jump is now also available when the coin has been collected.
+- Updated the World 5.4 instructions and cache key. No other gameplay rules were changed.
+- Validation: JavaScript syntax parsing and exact-match source checks passed. No browser/device gameplay test has been performed; deployment is not confirmed.
+- Game commit: a141123861aed4b56b5ad6d501e86cef0ec3b2de; cache-bust commit: e492a1d2be4ddea867012583e3d434f2848a8d25.

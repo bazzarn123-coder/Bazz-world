@@ -2183,3 +2183,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Suppressed the normal Baz jump buffer while boarded so pressing JUMP controls balloon lift rather than triggering player jump physics. Other levels' jump controls are unchanged.
 - Updated the game script cache key to `20261217-world63-jump-hold-balloon-control1`.
 - Validation: JavaScript syntax parsing and targeted source checks passed. Browser/device playtest and Pages deployment verification remain outstanding.
+
+
+## World-map level selection made explicit (2026-12-17)
+- Changed each map button to carry its exact zero-based level index in `data-level`, then read and validate that index at click time before calling `startLevel`. This makes the World 6.3 button resolve explicitly to level index 22 rather than relying on an implicit loop variable.
+- Added selection error reporting in the game message area so a startup exception is visible instead of silently leaving the previous level on screen.
+- Updated the `game.js` cache key. JavaScript syntax validation passed with `new Function(game)`.

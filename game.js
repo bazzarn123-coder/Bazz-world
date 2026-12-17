@@ -1344,7 +1344,7 @@ function update(dt){
    const nearX=Math.max(player.x,Math.min(vx,player.x+player.w));
    const nearY=Math.max(player.y,Math.min(vy,player.y+player.h));
    const nx=(nearX-vx)/57,ny=(nearY-vy)/40.5;
-   if(nx*nx+ny*ny<1&&invuln<=0){hurt();break;}
+   if(nx*nx+ny*ny<1&&invuln<=0){hurtByCrow();break;}
   }
  }
  if(level===3){const boss=enemies.find(e=>e.type==='bossWasp'&&e.alive);if(boss&&player.x>boss.cx-155){player.x=boss.cx-155;player.vx=0;}}

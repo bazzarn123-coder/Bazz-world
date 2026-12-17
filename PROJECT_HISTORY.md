@@ -1843,3 +1843,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - JavaScript syntax validation and static scope checks passed. No browser/device gameplay test has been performed.
 - Game commit: 8a48173548b23444eb478fa132232e06832d76c1; index cache-bust commit: dabb60dc6e4653835080b6e09d4eb7f38d6b1503.
 - GitHub Pages deployment must be checked before describing the change as live.
+
+
+## 2026-12-17 — Add the World 5.4 giant boar flag-gate finale
+
+- Added one special wild boar boss only to World 5.4 (level index 19), rendered at exactly four times the existing boar sprite dimensions (496 × 448 instead of 124 × 112).
+- The boss patrols back and forth between the flagpole side of the arena and the left edge of the locked final viewport.
+- The flag route remains blocked until the boss is defeated by either 100 successful firepower hits or four clean top-down stomps. Added an on-screen level-start instruction and progress messages.
+- When BAZ enters the final arena, the camera locks to the end-scene viewport and the player cannot backtrack out of it. BAZ cannot pass the flag while the boss is alive; the route opens after the boss is defeated.
+- Other World Five levels, their existing boars, badgers, crows, backgrounds, and all other worlds remain unchanged.
+- Updated the game-script cache key to `20261217-world54-final-boar1`.
+- JavaScript syntax validation passed with `new Function(game.js)`. Static checks confirm the special boss spawn is restricted to level index 19 and both defeat thresholds are present. No browser/device gameplay test has been performed.
+- Deployment must be checked through GitHub Pages before describing this change as live.

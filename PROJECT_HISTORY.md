@@ -2201,3 +2201,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed the map level buttons' `pointerup` launch handler. On touch browsers, launching during `pointerup` hid the map before the synthesized `click`; that click could then activate the underlying Start World 1-1 button.
 - Level buttons now launch only from their normal `click` event, which fires once after touch and mouse activation. Kept metadata-based world/stage lookup and post-start verification.
 - Updated the `game.js` cache key. JavaScript syntax validation passed; real-device verification is still required.
+
+
+## 2026-12-17 — Repair World 6.3 world-map touch selection
+
+- User reported that selecting World 6.3 from the world map did not open level 6-3.
+- Reworked map-button selection to use an explicit world/stage index (worldIndex * 4 + stageIndex) and verify it against the level metadata before starting. Each button stores the expected level, world, and stage separately.
+- Restored a touch pointerup activation path for map-level buttons while suppressing the follow-up synthetic click and guarding the opening-screen Start button from receiving that click after the map closes. Mouse click activation remains supported.
+- Kept the change confined to world-map level selection; no level layouts, gameplay, saved progression, or controls were changed.
+- Validation: JavaScript syntax parsing passed with new Function(game.js); source checks confirm the World 6.3 button resolves to index 22 and the touch/click duplicate guards are present. Real-device playtesting is still required.
+- Game code, HTML cache key, and this history entry are committed separately. GitHub Pages deployment must be verified before describing the fix as live.
+- Reversible by restoring the previous showMap() implementation and prior script cache key.

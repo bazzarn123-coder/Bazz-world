@@ -2006,3 +2006,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game code commit: `beb63ac06fff7eeb3b21ed546a94eba20fb7aab7`. Index cache-bust and project-history commits are being recorded after the game change.
 - GitHub Pages deployment has not been verified. Do not describe this change as live until the latest Actions run's Deploy site job succeeds.
 - Reversible by removing the World 6-only `world6Crows` initialization, update, and draw layer, and restoring the prior script query. No other worlds were intentionally changed.
+
+
+## 2026-12-17 — Finalize ten decorative crow flights in World 6
+
+- Follow-up verification found the initial code commit contained the World 6 crow animation/update renderer but had not yet included the ten-bird per-stage initialization. Added the missing dedicated array setup and exact ten-crow spawn block in the World 6-only level-generation branch.
+- Each World 6 stage now initializes ten crows distributed over the horizontal length and vertical ascent. They fly horizontally with alternating directions, wrap at the level boundaries, and bob gently. The existing six-frame `crow.png` sprite sheet is used.
+- Crows remain decorative only: they are not enemy entities and have no collision, stomp, damage, or projectile interactions.
+- Final game code commit: `e49af0e13b3e781e01b3593aaaa3e5b4b83944bb`. Script cache key remains `20261217-world6-flying-crows1`.
+- Validation: JavaScript syntax parsing passed; targeted checks confirmed the ten-crow initializer, World 6-only update and draw paths, existing crow asset, and exclusion from the enemy list. No browser/device visual playtest has been performed.
+- GitHub Pages deployment status is pending verification. Do not describe the change as live until the latest Actions run's Deploy site job succeeds.

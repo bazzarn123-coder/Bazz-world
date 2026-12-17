@@ -483,6 +483,13 @@ function buildLevel(index){
   // low enough to collect from the ground if BAZ needs to backtrack for it.
   const midpoint=len/2;
   gems.push({x:midpoint,y:GROUND-110,taken:false,blue:true});
+  // World 5.1: add a raised platform directly above the hidden warp point,
+  // with a 20-point mega coin positioned above the platform.
+  if(info.stage===0){
+   const warpPlatformX=world5WarpX()-60,warpPlatformY=GROUND-160;
+   platforms.push([warpPlatformX,warpPlatformY,120,18]);
+   gems.push({x:world5WarpX(),y:warpPlatformY-38,taken:false,value:20});
+  }
  }
 }function drawBackground(){
  if(level>=16&&level<=19){

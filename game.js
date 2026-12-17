@@ -299,8 +299,7 @@ function buildLevel(index){
   // World 6.1 keeps its starting ground runway; 6.2–6.4 are floating cloud courses.
   if(info.world===5&&info.stage>0){
    platforms=[];
-   const cloudRows=[[0,420,220],[340,374,190],[650,330,176],[950,386,205],[1290,342,180],[1605,292,190],[1940,354,205],[2285,310,180],[2600,368,205],[2940,320,190],[3270,278,180],[3590,346,205],[3930,300,190],[4270,356,210],[4620,310,190],[4960,270,190],[5300,340,210],[5650,296,190],[6000,350,210]];
-   cloudRows.forEach(([px,py,pw])=>{if(px<len-260)platforms.push([px,py,pw,18]);});
+   for(let n=0,px=0;px<len-560;n++,px+=315){const py=Math.max(292,Math.min(414,360+Math.sin((n+info.stage*.8)*1.28)*48+((n*17+info.stage*13)%25)-12));const pw=190+(n%3)*10;platforms.push([px,py,pw,18]);}
    platforms.push([len-470,330,470,18]);
    gems=[];platforms.forEach(([px,py,pw],n)=>{if(n>0&&n<platforms.length-1)gems.push({x:px+pw/2,y:py-46,taken:false});});
   }

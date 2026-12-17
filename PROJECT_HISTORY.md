@@ -2167,3 +2167,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Increased only red-coin pickup radius from 48 to 88 world units to make collection more forgiving; other coin pickup rules are unchanged.
 - Kept the expanded arena dimensions and balloon movement range unchanged. Updated script cache key.
 - JavaScript syntax and coin coordinate bounds checked; browser playtest and deployment pending.
+
+
+## World 6.3 balloon and Baz finish sequence (2026-12-17)
+- Lowered the World 6.3 finish flag top to half the canvas height while retaining its existing pole base/platform height.
+- On reaching the unlocked finish, the balloon is positioned alongside the flag and its sprite is immediately mirrored to face the opposite direction. The existing six-frame sheet plays its boarding frames backward (frames 4 to 1) to represent Baz climbing out.
+- Baz stays hidden through the reverse exit animation, then reappears facing the opposite direction and runs left off-screen. The camera follows him during this short exit; the normal next-level transition follows once he leaves the frame.
+- Changes are scoped to World 6.3. Other level finish behaviour, balloon steering, and the red-coin lock are retained.
+- Validation: JavaScript syntax parsing passed; targeted source checks confirm reverse frame progression, sprite flip, mid-screen flag placement, and leftward run-off. No browser/device visual playtest or deployment verification is claimed.

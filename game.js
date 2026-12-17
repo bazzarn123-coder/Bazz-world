@@ -317,7 +317,7 @@ function buildLevel(index){
      const py=360-n*106;
      platforms.push([px,py,pw,18]);
      const travel=(VIEW_W-pw)/2;
-     world6PlatformStates.push({index:platforms.length-1,moving,originX:moving?travel:px,phase:n*.83-(moving?Math.PI/2:0),speed:0.34+((n*7)%9)*0.12,amplitude:moving?travel:0,crumble:n%4===2,vanishAt:null,hiddenUntil:0});
+     world6PlatformStates.push({index:platforms.length-1,moving,originX:moving?travel:px,phase:n*.83-(moving?Math.PI/2:0),speed:0.55+((n*7)%9)*0.05,amplitude:moving?travel:0,crumble:n%4===2,vanishAt:null,hiddenUntil:0});
     }
     // Final exit: a fixed cloud platform, one normal jump above the last climb step, with the flag planted on it.
     platforms.push([180,-12360,194,18]);

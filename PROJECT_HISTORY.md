@@ -1798,4 +1798,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Raised the World Five badger sprite rendering by 40 px by changing its vertical draw offset from `y-30` to `y-70`; raised the fallback ellipse by the same amount.
 - Left badger spawn positions, patrol movement, collision bounds, damage, and all other worlds unchanged.
+- Bumped the `index.html` game-script query from `20261217-world5-badgers2` to `20261217-world5-badgers3` to prevent browsers reusing the cached pre-change script.
 - JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

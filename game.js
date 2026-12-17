@@ -469,7 +469,14 @@ function buildLevel(index){
   if(bg.complete&&bg.naturalWidth){
    const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;
    ctx.fillStyle='#171b43';ctx.fillRect(0,0,W,H);
-   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(bg,0,0,iw,ih,tile*drawW-camera,0,drawW,H);
+   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++){
+    const tileX=tile*drawW-camera;
+    if(level===16&&Math.abs(tile%2)===1){
+     // Mirror alternate World 5.1 tiles so the panorama's left/right edges meet.
+     ctx.save();ctx.translate(tileX+drawW,0);ctx.scale(-1,1);
+     ctx.drawImage(bg,0,0,iw,ih,0,0,drawW+1,H);ctx.restore();
+    }else ctx.drawImage(bg,0,0,iw,ih,tileX,0,drawW+1,H);
+   }
    return;
   }
  }

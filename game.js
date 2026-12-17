@@ -25,7 +25,7 @@ const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=fals
 const bazSprite=new Image();bazSprite.src='Bazz3.png?v=20261216-baz-fox1';
 const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
 const waspSprite=new Image();waspSprite.src='wasp.png';
-let tinyWasps=[],world6Crows=[];let world5CrowSpawnTimer=0,world5FinaleSceneLocked=false;
+let tinyWasps=[],world6Crows=[],world6PlatformStates=[];let world5CrowSpawnTimer=0,world5FinaleSceneLocked=false;
 const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
@@ -302,16 +302,28 @@ function buildLevel(index){
   // World 6 has a cloud-platform route in every stage. Only 6.1 keeps its ground runway.
   if(info.world===5){
    const keepGround=info.stage===0,firstX=keepGround?390:300;
-   platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
-   // World 6 rises through roughly three normal screen-heights. Most
-   // ledges are reachable with one jump; every third rise is deliberately
-   // taller and requires collecting/using the blue-coin double jump.
-   for(let n=0,px=firstX;px<len-560;n++,px+=360){
-    const wave=Math.sin((n+info.stage*.9)*1.17),offset=((n*19+info.stage*23)%17)-8;
-    const py=Math.max(-1230,Math.min(414,382-n*78-Math.floor(n/3)*75+wave*10+offset)),pw=190+(n%3)*8;
-    platforms.push([px,py,pw,18]);
+   world6PlatformStates=[];
+   if(info.stage===1){
+    // World 6.2 is a single-screen-wide, eight-screen vertical climb.
+    len=VIEW_W;
+    platforms=[[0,420,245,18]];
+    for(let n=0;n<38;n++){
+     const pw=176+(n%3)*10,px=24+((n*197+n%4*53)%(VIEW_W-pw-48));
+     const py=360-n*106;
+     platforms.push([px,py,pw,18]);
+     world6PlatformStates.push({index:platforms.length-1,moving:n%3===1,originX:px,phase:n*.83,amplitude:82,crumble:n%4===2,vanishAt:null,hiddenUntil:0});
+    }
+    platforms.push([VIEW_W-218,-3690,194,18]);
+    world6PlatformStates.push({index:platforms.length-1,moving:false,originX:VIEW_W-218,phase:0,amplitude:0,crumble:false,vanishAt:null,hiddenUntil:0});
+   }else{
+    platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
+    for(let n=0,px=firstX;px<len-560;n++,px+=360){
+     const wave=Math.sin((n+info.stage*.9)*1.17),offset=((n*19+info.stage*23)%17)-8;
+     const py=Math.max(-1230,Math.min(414,382-n*78-Math.floor(n/3)*75+wave*10+offset)),pw=190+(n%3)*8;
+     platforms.push([px,py,pw,18]);
+    }
+    platforms.push([len-470,-1230,470,18]);
    }
-   platforms.push([len-470,-1230,470,18]);
    gems=[];
    // Put collectible coins along the whole ascent, on alternating ledges and
    // in the gaps between them, rather than concentrating them near the start.
@@ -337,7 +349,7 @@ function buildLevel(index){
    });
    world6Crows=[...largeCrows,...smallCrows];
   }
- goal={x:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?-1160:92};
+ goal={x:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-3790:-1160):92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
  camera=0;cameraY=0;score=0;bullets.length=0;
@@ -710,12 +722,15 @@ function drawPlatforms(){
   });
   // World 6 only: draw its cloud platforms explicitly before the legacy
   // later-world early return, using strong contrast against the sky.
-  if(level>=20&&level<=23)platforms.forEach(([x,y,w,h])=>{
+  if(level>=20&&level<=23)platforms.forEach(([x,y,w,h],platformIndex)=>{
+   const state=world6PlatformStates.find(p=>p.index===platformIndex);
+   if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))return;
    const sx=x-camera;
    if(sx+w< -24||sx>W+24)return;
    if(y>=GROUND-1&&x===0)return;
    ctx.save();
    ctx.shadowColor='rgba(12,42,76,.8)';ctx.shadowBlur=12;ctx.shadowOffsetY=7;
+   if(state?.crumble){rounded(sx+2,y-1,w-4,17,8,'#a9d9ed');rounded(sx+5,y-3,w-10,10,6,'#d9f2fa');ctx.strokeStyle='#76a9c0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx+w*.28,y-1);ctx.lineTo(sx+w*.39,y+5);ctx.lineTo(sx+w*.34,y+12);ctx.moveTo(sx+w*.39,y+5);ctx.lineTo(sx+w*.57,y+1);ctx.lineTo(sx+w*.67,y+12);ctx.stroke();ctx.restore();return;}
    rounded(sx+2,y-1,w-4,17,8,'#17618f');
    ctx.restore();
    rounded(sx+5,y-3,w-10,10,6,'#42b9e8');
@@ -1089,7 +1104,8 @@ function drawWorld6Crows(){
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawPlatforms();drawWorld5WarpTunnel();drawWorld6Crows();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
- if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;});}if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
+ if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level===21){for(const state of world6PlatformStates){const p=platforms[state.index];if(state.moving&&state.hiddenUntil<=elapsed)p[0]=state.originX+Math.sin(elapsed*.75+state.phase)*state.amplitude;if(state.vanishAt!==null&&state.vanishAt<=elapsed){state.hiddenUntil=elapsed+3;state.vanishAt=null;}else if(state.hiddenUntil>0&&state.hiddenUntil<=elapsed){state.hiddenUntil=0;}}}
+ if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;});}if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
  const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);const shouldDuck=!!keys.ArrowDown&&player.onGround;if(shouldDuck&&!player.ducking){player.y+=14;player.h=30;}else if(!shouldDuck&&player.ducking){player.y-=14;player.h=44;}player.ducking=shouldDuck;if(world5BoarBounceTimer>0){world5BoarBounceTimer=Math.max(0,world5BoarBounceTimer-dt);player.vx=player.ducking?0:(dir||world5BoarBounceAway)*430;}else player.vx=player.ducking?0:dir*285;if(dir)player.face=dir;player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));
  if(firePressed||(level===20&&(keys.KeyF||keys.KeyX))){if(hasFirepower&&fireCooldown<=0){const up=!!keys.KeyAimUp,playerVisualOffset=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,world4VisualDrop=level>=12&&level<=15?-39:0,world5VisualDrop=level>=16&&level<=19?-36:0,fireY=player.y+playerVisualOffset+world4VisualDrop+world5VisualDrop;bullets.push({x:up?player.x+player.w/2:(player.face>0?player.x+player.w+7:player.x-7),y:up?fireY+4:fireY+player.h*.48,dir:up?1:player.face,vx:up?0:player.face*590,vy:up?-590:0,angle:up?-Math.PI/2:0,life:1.25});fireCooldown=.24;}firePressed=false;}
@@ -1098,7 +1114,7 @@ function update(dt){
  else if(jumpBuffer>0&&hasDoubleJump&&doubleJumpAvailable&&!player.onGround){player.vy=-790;player.onGround=false;doubleJumpAvailable=false;jumped=true;jumpBuffer=0;keys.Space=keys.ArrowUp=keys.KeyW=false;message.textContent='DOUBLE JUMP!'}
  const oldY=player.y;player.vy=Math.min(950,player.vy+1550*dt);player.y+=player.vy*dt;player.onGround=false;
  if(player.vy>=0){
-  for(const [x,y,w] of platforms){const hitboxY=y+(level>=16&&level<=19?40:0);if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=hitboxY+9&&player.y+player.h>=hitboxY){player.y=hitboxY-player.h;player.vy=0;player.onGround=true}}
+  for(let platformIndex=0;platformIndex<platforms.length;platformIndex++){const [x,y,w]=platforms[platformIndex],state=world6PlatformStates.find(p=>p.index===platformIndex);if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))continue;const hitboxY=y+(level>=16&&level<=19?40:0);if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=hitboxY+9&&player.y+player.h>=hitboxY){player.y=hitboxY-player.h;player.vy=0;player.onGround=true;if(state?.crumble&&state.vanishAt===null)state.vanishAt=elapsed+.28;}}
   if(level>=12&&level<=15){
    for(const p of world4Platforms){if(player.x+player.w>p.x&&player.x<p.x+p.w&&oldY+player.h<=p.y+9&&player.y+player.h>=p.y){player.y=p.y-player.h;player.vy=0;player.onGround=true}}
   }
@@ -1331,7 +1347,7 @@ function update(dt){
  if(player.y>floorY()+190)hurt();
  if(level===19){const arenaLeft=Math.max(0,levels[level].length-VIEW_W);if(!world5FinaleSceneLocked&&player.x>=arenaLeft+VIEW_W*.25){world5FinaleSceneLocked=true;camera=arenaLeft;}if(world5FinaleSceneLocked){camera=arenaLeft;player.x=Math.max(arenaLeft+24,player.x);}const finalBoar=enemies.find(e=>e.type==='w5FinalBoar'&&e.alive);if(finalBoar)player.x=Math.min(player.x,goal.x-player.w-8);}
  if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive&&!e.defeated))&&!(level===11&&enemies.some(e=>e.type==='world3Boss'&&e.alive&&!e.defeated))&&!(level===19&&enemies.some(e=>e.type==='w5FinalBoar'&&e.alive))&&player.x+player.w>=goal.x+80){won=true;player.vx=420;player.face=1;message.textContent='Level complete!';const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}}
- const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;if(level===11&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.34){world3BossSceneLocked=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(world3BossSceneLocked&&level===11){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(level===19&&world5FinaleSceneLocked){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);}else camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level>=20&&level<=23?Math.max(-1320,Math.min(0,player.y-H*.5)):0;
+ const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;if(level===11&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.34){world3BossSceneLocked=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(world3BossSceneLocked&&level===11){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(level===19&&world5FinaleSceneLocked){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);}else camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level>=20&&level<=23?Math.max(level===21?-3900:-1320,Math.min(0,player.y-H*.5)):0;
 }
 function startLevel(index){buildLevel(index);jumpBuffer=0;world5BoarBounceTimer=0;world5BoarBounceAway=1;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;world3BossSceneLocked=false;world5FinaleSceneLocked=false;world3FallingCacti.length=0;player.ducking=false;player.h=44;player.x=70;player.y=index>=21&&platforms.length?platforms[0][1]-player.h:index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:GROUND-player.h;player.vx=player.vy=0;player.onGround=true;player.face=1;scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);livesEl.textContent='♥ ♥ ♥';message.textContent=index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':index===19?'Deepstone Vault: stomp the giant boar 4 times or hit it with 100 shots. Each stomp bounces Baz away; steer left or right. Blue coins grant a double jump.':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=!TEST_LEVEL_SELECT&&n>unlocked;btn.className=n===level?'current':'';btn.title=TEST_LEVEL_SELECT?'Temporary test access':'Complete earlier levels to unlock';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}

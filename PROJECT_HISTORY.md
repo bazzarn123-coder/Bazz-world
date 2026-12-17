@@ -1939,3 +1939,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - World 6 cloud platforms are drawn with a dark blue underside/shadow, bright cyan body, and white cloud silhouette. Platform coordinates and collision surfaces are unchanged.
 - JavaScript syntax parsing passed. No browser/device gameplay test has been performed; deployment is not confirmed.
 - Game commit: c4c6f239d03eb5d088447618472663b612539b28.
+
+
+## 2026-12-17 — Expand World 6 vertical platform course
+
+- Changed only World 6 (level indices 20–23): cloud platforms now have wider horizontal gaps and rise progressively across the course, extending the route to roughly twice a normal scene's vertical span.
+- Added vertical camera tracking for World 6 only so BAZ and the rising platforms remain in view; other worlds retain the original fixed vertical camera.
+- Raised the World 6 finish platform and goal to match the taller ascent. Existing blue coins and ten-crow counts per stage are retained.
+- Updated the game script cache key. No browser/device gameplay test has been performed; deployment is not confirmed.

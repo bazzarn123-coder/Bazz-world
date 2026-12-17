@@ -327,9 +327,9 @@ function buildLevel(index){
     platforms.push([finalPlatformX,-12360,260,18]);
     world6PlatformStates.push({index:platforms.length-1,moving:false,originX:finalPlatformX,phase:0,amplitude:0,crumble:false,vanishAt:null,hiddenUntil:0});
     }else if(info.stage===2){
-     // World 6.3 uses 30% of its previous eight-by-six-screen arena.
+     // World 6.3 arena is doubled in both dimensions from the previous layout.
      // Keep the existing start platform and balloon controls unchanged.
-     len=W*4.8;levels[index].length=len;
+     len=W*9.6;levels[index].length=len;
      platforms=[[0,420,1250,18]];
     }else{
      platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
@@ -371,17 +371,16 @@ function buildLevel(index){
     // Trip Balloon starts on the first raised cloud and flies to the finish ledge halfway up the expanded scene.
     const tripPlatform=platforms[0];
     if(tripPlatform){
-     const finishY=tripPlatform[1]-H*1.2;
-     world6TripBalloon={x:500,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:finishY,bottomY:tripPlatform[1]+H*.6,frame:0,mode:'idle',animationTime:0,vy:0};
-     // Keep all ten red coins distributed across the reduced arena.
+     const finishY=tripPlatform[1]-H*2.4;
+     world6TripBalloon={x:500,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:finishY,bottomY:tripPlatform[1]+H*1.2,frame:0,mode:'idle',animationTime:0,vy:0};
+     // Ten red coins are spread through the doubled arena and stay inside the balloon's travel limits.
      const redCoinPositions=[
-      [.12,.18],[.34,.12],[.58,.20],[.84,.14],
-      [.22,.48],[.48,.40],[.76,.52],
-      [.10,.78],[.42,.84],[.82,.76]
+      [.08,.12],[.29,.18],[.51,.14],[.73,.20],[.92,.26],
+      [.16,.38],[.39,.48],[.62,.58],[.84,.74],[.50,.88]
      ];
      redCoinPositions.forEach(([fx,fy])=>gems.push({
       x:len*fx,
-      y:tripPlatform[1]+H*.6-(H*1.8)*fy,
+      y:tripPlatform[1]+H*1.2-(H*3.6)*fy,
       taken:false,red:true
      }));
     }
@@ -1129,8 +1128,8 @@ function drawWorld6Balloon(){
 function drawWorld6TripClouds(){
  if(level!==22)return;
  // Clouds are fixed landmarks in the level's world coordinates, not viewport decorations.
- const top=420-H*1.2,worldWidth=levels[level].length;
- for(let row=0;row<4;row++){
+ const top=420-H*2.4,worldWidth=levels[level].length;
+ for(let row=0;row<7;row++){
   const y=top+90+row*(H*.55);
   for(let col=0;col<9;col++){
    const x=100+col*(worldWidth/8);

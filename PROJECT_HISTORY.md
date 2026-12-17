@@ -1810,3 +1810,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Existing six badgers per level remain unchanged. No other worlds were changed.
 - Updated the game-script cache key to `20261217-world5-boars1`.
 - JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-17 — Add a bounded World 5.1 badger patrol by the warp tunnel
+
+- User requested one additional badger immediately in front of the World 5.1 warp tunnel, walking left and right continuously within that local space.
+- Added one extra `w4Badger` entity only when World 5.1 (level index 16) is built. Its patrol centre is derived from the existing `world5WarpX()` tunnel position; its left/right limits form a 116px-wide bounded lane just before the tunnel. It uses the existing badger sprite, animation, movement and collision handling.
+- The spawn logic checks the six existing World Five badger patrol lanes and shifts the new lane left if needed to avoid overlapping them. The existing six badgers, five boars, tunnel, platform, and all other level content remain unchanged.
+- Updated the `index.html` script query to `20261217-world5-warp-badger1`.
+- Validation: JavaScript syntax parsing passed with `new Function(game.js)`; static checks passed for World 5.1-only spawning, use of the existing badger type, bounded patrol limits, and overlap avoidance. No browser/device gameplay test has been performed.
+- Game commit: `8b42856976ab3006d54562adf96a5fe7955fae75`; index cache-bust commit: `3010639fb4a303e3606af6508f21ecf56bea46eb`.
+- GitHub Pages deployment has not been verified. Do not describe this change as live until the latest Actions run's Deploy site step succeeds.
+- Reversible by reverting the World 5.1-only spawn block and restoring the previous script query. No other worlds were changed.

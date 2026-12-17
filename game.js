@@ -666,7 +666,7 @@ function drawPlatforms(){
  }
 }
 function drawFirepowerPickup(p){
- const bob=Math.sin(elapsed*5+p.x)*4,x=p.x-camera,y=p.y+bob-30+(p.type!=='doubleJump'&&level>=12&&level<=15?-39:0);ctx.save();ctx.translate(x,y);
+ const bob=Math.sin(elapsed*5+p.x)*4,x=p.x-camera,y=p.y+bob+(level>=16&&level<=19?-30:0)+(p.type!=='doubleJump'&&level>=12&&level<=15?-39:0);ctx.save();ctx.translate(x,y);
  if(p.type==='doubleJump'){
   ctx.globalAlpha=.3;ctx.fillStyle='#70f4ff';ctx.beginPath();ctx.arc(0,0,27,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
   ctx.fillStyle='#16b9cf';ctx.beginPath();ctx.arc(0,0,17,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#d9ffff';ctx.lineWidth=3;ctx.stroke();
@@ -677,7 +677,7 @@ function drawFirepowerPickup(p){
  ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(3,-11);ctx.lineTo(-6,2);ctx.lineTo(0,2);ctx.lineTo(-3,12);ctx.lineTo(8,-2);ctx.lineTo(2,-2);ctx.closePath();ctx.fill();ctx.restore();
 }
 function drawGem(g){
- const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob-30+(level>=12&&level<=15?-39:0),spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
+ const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob+(level>=16&&level<=19?-30:0)+(level>=12&&level<=15?-39:0),spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
  if(g.value===20){
   ctx.save();ctx.translate(x,y);ctx.scale(spin,1);
   ctx.shadowColor='#ffe47a';ctx.shadowBlur=20;

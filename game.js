@@ -321,13 +321,7 @@ function buildLevel(index){
    });
    const firstCloud=platforms.find(p=>p[0]>=firstX)||platforms[0];
    gems.push({x:keepGround?245:155,y:keepGround?GROUND-112:firstCloud[1]-65,taken:false,blue:true});
-   // Flying wasps follow the ascending course, spaced along the player's route.
-   for(let n=0;n<(info.stage===0?0:8);n++){
-    const anchor=platforms[Math.min(platforms.length-2,1+n*2)];
-    const baseX=Math.min(len-300,anchor[0]+anchor[2]+95);
-    const baseY=anchor[1]-115-(n%2)*35;
-    enemies.push({type:'w6Wasp',x:baseX,y:baseY,baseX,baseY,range:48+(n%3)*16,phase:n*1.41+info.stage*.7,alive:true});
-   }
+   // World 6 has no bats or wasps; the crows below are its only flying hazards.
    // World 6.1 has 30 large flying crows; later stages keep ten.
    // Crows are independent scenery hazards: only BAZ can be hurt by contact.
    const crowCount=info.stage===0?30:10;

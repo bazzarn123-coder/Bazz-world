@@ -336,6 +336,8 @@ function buildLevel(index){
     const baseY=anchor[1]-115-(n%2)*35;
     enemies.push({type:'w6Wasp',x:baseX,y:baseY,baseX,baseY,range:48+(n%3)*16,phase:n*1.41+info.stage*.7,alive:true});
    }
+   // Level 6.1 is intentionally clear of all enemy sprites.
+   if(info.stage===0)enemies=[];
   }
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?-1160:92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
@@ -777,7 +779,7 @@ function drawPlatforms(){
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });
 }function drawScenery(){
- if(level<=19)return; // Uploaded panoramas supply scenery through World 5; later worlds retain procedural scenery.
+ if(level<=19||level===20)return; // World 6.1 keeps its clean, open runway without decorative sprites or bottom accents.
  const theme=level>>2;
  // Repeating props use deterministic size and spacing so every stage has a composed, distinct backdrop.
  for(let i=0;i<34;i++){

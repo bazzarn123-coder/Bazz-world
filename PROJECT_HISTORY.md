@@ -2083,3 +2083,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed World 6.3 camera tracking to follow the balloon horizontally and vertically while it is boarded and moving; the camera retains the standard viewport width.
 - Expanded the balloon flight scene to two screen-heights of vertical travel (1,080 world units), with the ascent capped at that height and camera travel matched to it.
 - Updated the game-script cache key. JavaScript syntax and targeted source checks passed; no browser/device visual playtest has been performed.
+
+
+## World 6.3 finish platform (2026-12-17)
+- Placed the finish flag on the final cloud platform at the far end of the level, halfway up the expanded vertical scene.
+- Capped the balloon's ascent at that platform so the flight ends alongside the flag.
+- Updated the script cache key. JavaScript syntax validation passed; browser playtest remains outstanding.

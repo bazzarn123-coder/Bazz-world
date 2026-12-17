@@ -1955,3 +1955,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Increased the World 6 flock to 18 crows per level, with several visible in the opening stretch and the remainder distributed across the course. Crows fly with wider lateral arcs and alternating directions.
 - Enlarged the crow sprite and added a contrasting animated fallback bird drawing if the sprite sheet is unavailable. Other worlds' coin and crow behavior is unchanged.
 - Updated the game cache key. JavaScript syntax and static checks pending; live gameplay and deployment are not confirmed.
+
+
+## 2026-12-17 — Expand World 6 to a triple-height ascent and add half-size wasps
+
+- Increased the World 6 vertical route from roughly two normal scene-heights to roughly three, extending the cloud course to about 1,600 px of vertical travel and extending the World 6 camera range accordingly.
+- Made the platform route intentionally mixed: most platform rises remain single-jump friendly, while every third rise adds a larger vertical step designed to require the blue-coin double jump. The existing blue coin remains at the start of every World 6 stage.
+- Added eight flying wasps to each World 6 stage, using the existing wasp.png animated sprite at half its normal 82 × 82 display size (41 × 41). Their movement follows the ascending course.
+- Retained the existing crow.png animated sprite flock (18 per level), with each bird flying around its assigned section of the course as the camera follows BAZ. Other worlds' crow and wasp behavior is unchanged.
+- Updated the game script cache key. JavaScript syntax validation and targeted static checks are pending; no browser/device gameplay test or deployment verification is claimed.

@@ -1833,3 +1833,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax parsing passed with `new Function(game.js)`; static checks passed for World Five-only spawning, randomized direction/height/interval, sprite usage, and no player-collision handling. No browser/device gameplay test has been performed.
 - Game commit: `2925ce127c09dfdc1671a7286ad91fd150090b61`; index cache-bust commit: `01bdcce843541510ae4a4d843461d986a9f5b2c6`.
 - GitHub Pages deployment has not been verified. No other worlds were changed.
+
+
+## 2026-12-17 — Mirror alternate background tiles across World Five
+
+- Updated the Crystal Caverns background renderer so every other horizontally repeated panorama tile is flipped horizontally in all four World Five levels (5.1–5.4), rather than only in World 5.1.
+- Kept the existing tile spacing, scale, camera positioning, and background assets unchanged. No other worlds or gameplay entities were modified.
+- Bumped the game-script cache query to `20261217-world5-alt-backgrounds1`.
+- JavaScript syntax validation and static scope checks passed. No browser/device gameplay test has been performed.
+- Game commit: 8a48173548b23444eb478fa132232e06832d76c1; index cache-bust commit: dabb60dc6e4653835080b6e09d4eb7f38d6b1503.
+- GitHub Pages deployment must be checked before describing the change as live.

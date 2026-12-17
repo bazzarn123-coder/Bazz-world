@@ -422,11 +422,6 @@ function buildLevel(index){
    }
   });
  }
- // World 5: place one blue double-jump coin on the first raised platform in each stage.
- if(info.world===4){
-  const firstRaised=platforms.filter(p=>p[1]<GROUND&&p[3]===18).sort((a,b)=>a[0]-b[0])[0];
-  if(firstRaised)gems.push({x:firstRaised[0]+firstRaised[2]/2,y:firstRaised[1]-34,taken:false,blue:true});
- }
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}
  if(info.world===3){
@@ -480,8 +475,16 @@ function buildLevel(index){
   stageLayouts[info.stage].forEach(([fraction,rise,width])=>{
    const x=Math.round(len*fraction-width/2),y=GROUND-rise;
    platforms.push([x,y,width,18]);
-   gems.push({x:x+width/2,y:y-34,taken:false});
+   // High ledges carry a large coin on top as a reward for reaching them.
+   gems.push({x:x+width/2,y:y-34,taken:false,...(rise>=160?{value:20}:{})});
   });
+  // Put the blue double-jump coin near the middle of the route, on the
+  // reachable raised platform closest to halfway through this stage.
+  const midpoint=len/2;
+  const bluePlatform=platforms
+   .filter(p=>p[3]===18&&p[1]<GROUND&&GROUND-p[1]<=160)
+   .sort((a,b)=>Math.abs(a[0]+a[2]/2-midpoint)-Math.abs(b[0]+b[2]/2-midpoint))[0];
+  if(bluePlatform)gems.push({x:bluePlatform[0]+bluePlatform[2]/2,y:bluePlatform[1]-34,taken:false,blue:true});
  }
 }function drawBackground(){
  if(level>=16&&level<=19){

@@ -41,7 +41,7 @@ const WORLD5_CROW_ASSET_VERSION='20261217-crow-flights1';
 const world5CrowSprite=new Image();world5CrowSprite.src='crow.png?v='+WORLD5_CROW_ASSET_VERSION;
 const WORLD6_BALLOON_ASSET_VERSION='20261217-world6-balloon1';
 const world6BalloonSprite=new Image();world6BalloonSprite.src='baloon.png?v='+WORLD6_BALLOON_ASSET_VERSION;
-const WORLD6_TRIP_BALLOON_VERSION='20261217-world63-trip-balloon1';
+const WORLD6_TRIP_BALLOON_VERSION='20261217-world63-trip-balloon10';
 const world6TripBalloonSprite=new Image();world6TripBalloonSprite.src='trip%20baloon.png?v='+WORLD6_TRIP_BALLOON_VERSION;
 let world6TripBalloon=null,world6RedCoinsCollected=0;
 const WORLD5_ASSET_VERSION='20261217-world5-backgrounds1';
@@ -326,16 +326,21 @@ function buildLevel(index){
     const finalPlatformX=VIEW_W-260;
     platforms.push([finalPlatformX,-12360,260,18]);
     world6PlatformStates.push({index:platforms.length-1,moving:false,originX:finalPlatformX,phase:0,amplitude:0,crumble:false,vanishAt:null,hiddenUntil:0});
-   }else{
-    platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
-    for(let n=0,px=firstX;px<len-560;n++,px+=360){
-     const wave=Math.sin((n+info.stage*.9)*1.17),offset=((n*19+info.stage*23)%17)-8;
-     const py=Math.max(-1230,Math.min(414,382-n*78-Math.floor(n/3)*75+wave*10+offset)),pw=190+(n%3)*8;
-     platforms.push([px,py,pw,18]);
+    }else if(info.stage===2){
+     // World 6.3 is 1024px wide and two screen-heights tall.
+     // Keep only the boarding platform and the flag platform.
+     len=1024;levels[index].length=1024;
+     platforms=[[0,420,245,18],[0,420-H*2,1024,18]];
+    }else{
+     platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
+     for(let n=0,px=firstX;px<len-560;n++,px+=360){
+      const wave=Math.sin((n+info.stage*.9)*1.17),offset=((n*19+info.stage*23)%17)-8;
+      const py=Math.max(-1230,Math.min(414,382-n*78-Math.floor(n/3)*75+wave*10+offset)),pw=190+(n%3)*8;
+      platforms.push([px,py,pw,18]);
+     }
+     platforms.push([len-470,-1230,470,18]);
     }
-    platforms.push([len-470,-1230,470,18]);
-   }
-   gems=[];
+    gems=[];
    // Put collectible coins along the whole ascent, on alternating ledges and
    // in the gaps between them, rather than concentrating them near the start.
    platforms.forEach(([px,py,pw],n)=>{
@@ -364,10 +369,10 @@ function buildLevel(index){
    world6Crows=[...largeCrows,...smallCrows];
    if(info.stage===2){
     // Trip Balloon starts on the first raised cloud and flies to the finish ledge halfway up the expanded scene.
-    const tripPlatform=platforms[1];
+    const tripPlatform=platforms[0];
     if(tripPlatform){
      const finishPlatform=platforms[platforms.length-1];
-     const finishY=tripPlatform[1]-H;
+     const finishY=tripPlatform[1]-H*2;
      finishPlatform[1]=finishY;
      world6TripBalloon={x:tripPlatform[0]+tripPlatform[2]*.72,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:finishY,frame:0,mode:'idle',animationTime:0,vy:0};
      // Ten red collectibles are distributed from the opening platforms to the finish flag.
@@ -1156,9 +1161,7 @@ function update(dt){
     if(b.animationTime>=.48){b.frame=3;b.mode='ready';}
    }else if(b.mode==='ready'&&upHeld){b.mode='rising';b.frame=4;}
    else if(b.mode==='rising'&&!upHeld){b.mode='dropping';b.frame=5;b.vy=35;}else if(b.mode==='dropping'&&upHeld){b.mode='rising';b.frame=4;b.vy=0;}
-   if(b.mode==='rising'){b.frame=4;b.x+=steer*235*dt;b.y=Math.max(b.topY,b.y-138*dt);}
-   else if(b.mode==='dropping'){b.frame=5;b.x+=steer*235*dt;b.vy=Math.min(330,b.vy+260*dt);b.y+=b.vy*dt;}
-   else if(b.mode==='ready'){b.x+=steer*235*dt;}
+   if(b.mode==='rising'){b.frame=4;b.x=Math.max(70,Math.min(954,b.x+steer*235*dt));b.y=Math.max(b.topY,b.y-138*dt);}else if(b.mode==='dropping'){b.frame=5;b.x=Math.max(70,Math.min(954,b.x+steer*235*dt));b.vy=Math.min(330,b.vy+260*dt);b.y=Math.min(b.startY,b.y+b.vy*dt);}else if(b.mode==='ready'){b.x=Math.max(70,Math.min(954,b.x+steer*235*dt));}
   }if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
  const balloonBoarded=level===22&&world6TripBalloon&&world6TripBalloon.mode!=='idle';const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);const shouldDuck=!!keys.ArrowDown&&player.onGround;if(shouldDuck&&!player.ducking){player.y+=14;player.h=30;}else if(!shouldDuck&&player.ducking){player.y-=14;player.h=44;}player.ducking=shouldDuck;if(world5BoarBounceTimer>0){world5BoarBounceTimer=Math.max(0,world5BoarBounceTimer-dt);player.vx=player.ducking?0:(dir||world5BoarBounceAway)*430;}else player.vx=balloonBoarded?0:(player.ducking?0:dir*285);if(dir&&!balloonBoarded)player.face=dir;if(!balloonBoarded){player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));}

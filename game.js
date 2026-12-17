@@ -468,6 +468,21 @@ function buildLevel(index){
    }
   });
  }
+ // World 5: four deliberately different platform routes, with varied heights
+ // and spacing throughout each level. The ground remains continuous below them.
+ if(info.world===4){
+  const stageLayouts=[
+   [[.09,92,178],[.15,158,150],[.23,218,172],[.32,126,190],[.41,76,154],[.49,184,178],[.58,242,160],[.67,142,196],[.77,208,168],[.87,112,184],[.94,176,150]],
+   [[.08,176,190],[.17,104,160],[.26,222,178],[.35,264,150],[.44,142,198],[.54,82,160],[.63,194,176],[.72,246,158],[.81,128,190],[.91,212,172]],
+   [[.10,72,160],[.19,198,182],[.28,142,150],[.37,252,176],[.46,214,190],[.56,96,158],[.65,168,184],[.74,232,160],[.84,118,196],[.93,188,166]],
+   [[.07,132,184],[.16,224,158],[.25,88,196],[.34,178,166],[.43,258,182],[.52,116,154],[.61,206,190],[.70,72,168],[.79,242,176],[.88,152,194],[.96,214,150]]
+  ];
+  stageLayouts[info.stage].forEach(([fraction,rise,width])=>{
+   const x=Math.round(len*fraction-width/2),y=GROUND-rise;
+   platforms.push([x,y,width,18]);
+   gems.push({x:x+width/2,y:y-34,taken:false});
+  });
+ }
 }function drawBackground(){
  if(level>=16&&level<=19){
   const bg=crystalCavernsBackgrounds[level-16];

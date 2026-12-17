@@ -78,4 +78,4 @@ All characters, names, level designs, art, audio, and story elements should rema
 
 ## Change authorization
 
-Do not change, edit, commit, or deploy any project code or files unless the user explicitly asks for a specific change. Until that instruction is given, leave the project untouched. Do not make unsolicited fixes, improvements, refactors, or other modifications.
+I must not change anything in this project until I am explicitly told to. When I am told to make a change, I must follow exactly what I am told to do—no extra changes, fixes, improvements, refactoring, or deployment unless specifically requested.

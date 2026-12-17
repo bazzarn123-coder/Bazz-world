@@ -1979,3 +1979,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Each crow has an individual speed, phase, horizontal drift, and vertical offset. Their positions are anchored to Baz, keeping all ten in the same camera scene as he moves through the level.
 - World 6.1 remains without wasps. Other World 6 stages retain their existing enemy setup. Cache key refreshed.
 - JavaScript syntax and targeted source checks passed; live visual gameplay and deployment are not verified.
+
+
+## World 6.1 crow rendering correction
+- Moved the ten existing `crow.png` sprites out of the general enemy list into a dedicated World 6.1 render layer, so enemy resets, collision handling, and enemy-list logic cannot hide or remove them.
+- The ten sprites are created after Baz's World 6.1 starting position is set and are repositioned every frame relative to Baz, with individual heights, speeds, and phases.
+- World 6.1 has no wasps; other World 6 levels retain their existing enemy behavior.
+- Uses only the existing six-frame `crow.png` sprite sheet; no substitute artwork.
+- Updated the game script cache key.

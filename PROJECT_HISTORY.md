@@ -2057,3 +2057,8 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 ## World 6.3 Trip Balloon boarding controls (2026-12-17)
 - When Baz reaches the balloon, he is hidden as the boarding animation starts, giving the impression he has climbed into the basket.
 - While boarded, Baz no longer responds to movement; left/right steer the balloon, UP raises it, and releasing UP starts its descent.
+
+
+## World 6.3 Trip Balloon size adjustment (2026-12-17)
+- Increased the Trip Balloon sprite render size from 92 to 368 world units (4×), retaining the sprite sheet's original aspect ratio so the basket can visually accommodate Baz while he is hidden during boarding.
+- Updated the game script cache key to `20261217-world63-trip-balloon3`.

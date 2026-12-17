@@ -2099,3 +2099,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game-script cache key. JavaScript syntax validation passed; browser playtest remains outstanding.
 
 - Follow-up: excluded red coins from the ordinary coin-score denominator so they remain a separate gate-only objective.
+
+
+## World 6.3 starting platform and layout cleanup (2026-12-17)
+- Doubled the sole starting platform width from 625 to 1,250 world units so Baz has a much larger safe starting area.
+- Removed the distant extra platform; World 6.3 now has only the single starting platform.
+- Kept the balloon's two-screen-height flight target and aligned the level exit height with that target.
+- Updated the game-script cache key. JavaScript syntax validation passed; no visual playtest has been performed.

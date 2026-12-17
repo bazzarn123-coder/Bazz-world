@@ -308,18 +308,29 @@ function buildLevel(index){
     platforms.push([px,py,pw,18]);
    }
    platforms.push([len-470,-455,470,18]);
-   gems=[];platforms.forEach(([px,py,pw],n)=>{if(n>0&&n<platforms.length-1)gems.push({x:px+pw/2,y:py-46,taken:false});});
+   gems=[];
+   // Put collectible coins along the whole ascent, on alternating ledges and
+   // in the gaps between them, rather than concentrating them near the start.
+   platforms.forEach(([px,py,pw],n)=>{
+    if(n>0&&n<platforms.length-1)gems.push({x:px+pw/2,y:py-46,taken:false});
+    if(n>0&&n<platforms.length-2){
+     const next=platforms[n+1],gapX=px+pw+(next[0]-px-pw)/2;
+     gems.push({x:gapX,y:(py+next[1])/2-42,taken:false});
+    }
+   });
    const firstCloud=platforms.find(p=>p[0]>=firstX)||platforms[0];
    gems.push({x:keepGround?245:155,y:keepGround?GROUND-112:firstCloud[1]-65,taken:false,blue:true});
-   // Ten crows per level, distributed across the course with varied flight directions and arcs.
+   // Eighteen crows per level. Cluster several in the opening stretch so
+   // the flock is immediately visible, then spread the rest across the route.
    enemies=[];
-   for(let n=0;n<10;n++){
-    const baseX=Math.round((n+.5)*len/10),baseY=92+(n%4)*38+((n*17+info.stage*11)%21),direction=(n+info.stage)%2===0?1:-1;
-    enemies.push({type:'w6Crow',x:baseX,y:baseY,baseX,baseY,range:48+(n%3)*18,speed:.72+(n%4)*.12,direction,v:direction*100,phase:n*1.37+info.stage*.83,alive:true});
+   for(let n=0;n<18;n++){
+    const baseX=n<7?150+n*118:Math.round(950+(n-7)*(len-1100)/10);
+    const baseY=115+(n%6)*43+((n*17+info.stage*11)%23),direction=(n+info.stage)%2===0?1:-1;
+    enemies.push({type:'w6Crow',x:baseX,y:baseY,baseX,baseY,range:105+(n%3)*28,speed:.9+(n%4)*.16,direction,v:direction*130,phase:n*1.37+info.stage*.83,alive:true});
    }
   }
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?-385:92};
- if(info.world!==1){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
+ if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
  camera=0;cameraY=0;score=0;bullets.length=0;
  scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);
@@ -915,7 +926,18 @@ function drawEnemy(e){
  }
  if(e.type==='w5Crow'||e.type==='w6Crow'){
   const frame=Math.floor(elapsed*12+(e.phase||0))%6;
-  drawSheetSprite(world5CrowSprite,6,frame,x,y,88,62,e.v>=0?1:-1,0,null,.04);
+  if(!drawSheetSprite(world5CrowSprite,6,frame,x,y,112,78,e.v>=0?1:-1,0,null,.04)){
+   // High-contrast animated fallback keeps the flock visible if the sprite
+   // sheet has not loaded or is unavailable.
+   const flap=Math.sin(elapsed*13+(e.phase||0))*13;
+   ctx.save();ctx.translate(x,y);ctx.scale(e.v>=0?1:-1,1);
+   ctx.fillStyle='#26334f';ctx.strokeStyle='#f4fbff';ctx.lineWidth=2.5;
+   ctx.beginPath();ctx.ellipse(0,2,19,10,0,0,Math.PI*2);ctx.fill();ctx.stroke();
+   ctx.beginPath();ctx.moveTo(-5,0);ctx.quadraticCurveTo(-24,-27-flap,-43,-17-flap*.5);ctx.quadraticCurveTo(-29,3,-7,9);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.beginPath();ctx.moveTo(5,0);ctx.quadraticCurveTo(24,-27+flap,43,-17+flap*.5);ctx.quadraticCurveTo(29,3,7,9);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.fillStyle='#f4b34d';ctx.beginPath();ctx.moveTo(17,0);ctx.lineTo(29,4);ctx.lineTo(17,7);ctx.closePath();ctx.fill();
+   ctx.restore();
+  }
   return;
  }
  if(e.type==='w5Boar'){

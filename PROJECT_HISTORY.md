@@ -2076,3 +2076,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Moved Trip Balloon rendering to after cloud-platform rendering so the platform cannot cover the basket or balloon artwork.
 - Kept the enlarged 276-unit width (3× original) and the repeatable UP/release lift controls.
 - Updated the game script cache key to `20261217-world63-trip-balloon5`.
+
+
+## World 6.3 Trip Balloon framing and scale (2026-12-17)
+- Increased the Trip Balloon sprite display width by 5% (276 to 289.8 world units), preserving its aspect ratio.
+- Changed World 6.3 camera tracking to follow the balloon horizontally and vertically while it is boarded and moving; the camera retains the standard viewport width.
+- Expanded the balloon flight scene to two screen-heights of vertical travel (1,080 world units), with the ascent capped at that height and camera travel matched to it.
+- Updated the game-script cache key. JavaScript syntax and targeted source checks passed; no browser/device visual playtest has been performed.

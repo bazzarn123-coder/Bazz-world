@@ -1922,3 +1922,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - No other worlds were intentionally changed. Existing World 6 cloud artwork is reused for the platforms.
 - Validation: JavaScript syntax parsing and targeted static checks passed. No browser/device gameplay test has been performed; GitHub Pages deployment is not confirmed.
 - Game commits: de58d7b9865e0e457350e0e93f76d0e30f3739bf and a6cd64e5dcd014d088e4aff6f0a195ee187efdf5 (final blue-coin start placement). Cache commit: 84110f72baae4f42312e7f17b959ede1490a886c.
+
+
+## 2026-12-17 — Increase World 6 platform visibility
+
+- Reworked only the World 6 raised cloud-platform renderer: platforms now have a dark blue underside and outline, saturated cyan body, and bright white cloud lobes/highlight to separate them clearly from the pale sky and decorative clouds.
+- Kept platform positions, collision surfaces, blue coins, crows, and all other worlds unchanged.
+- JavaScript syntax parsing passed. No browser/device gameplay test has been performed; GitHub Pages deployment is not confirmed.
+- Game commits: 009715ffe57d169eaf3c03d3681ca637ed1af8cc and 76af9ff7690beab6b63580cfce8bb07987f917a4. Cache-bust commit: d1ba1f683933ba1a9b9fe336aa87a36f7961a7fa.

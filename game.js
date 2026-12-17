@@ -307,7 +307,7 @@ function buildLevel(index){
     // World 6.2 is a single-screen-wide, eight-screen vertical climb.
     len=VIEW_W;levels[index].length=VIEW_W;
     platforms=[[0,420,245,18]];
-    const reachableRoute=[70,180,290,400,510,620,510,400,290,180,70,180,290,400,510,620];
+    const reachableRoute=[70,180,290,400,510,620,510,400,290,180];
     for(let n=0;n<120;n++){
      const pw=190,px=reachableRoute[n%reachableRoute.length];
      const py=360-n*106;
@@ -315,7 +315,7 @@ function buildLevel(index){
      world6PlatformStates.push({index:platforms.length-1,moving:n%3===1,originX:px,phase:n*.83,amplitude:18,crumble:n%4===2,vanishAt:null,hiddenUntil:0});
     }
     // Final exit: a fixed cloud platform, one normal jump above the last climb step, with the flag planted on it.
-    platforms.push([VIEW_W-218,-12360,194,18]);
+    platforms.push([180,-12360,194,18]);
     world6PlatformStates.push({index:platforms.length-1,moving:false,originX:VIEW_W-218,phase:0,amplitude:0,crumble:false,vanishAt:null,hiddenUntil:0});
    }else{
     platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
@@ -354,7 +354,7 @@ function buildLevel(index){
    });
    world6Crows=[...largeCrows,...smallCrows];
   }
- goal={x:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:-1160):92};
+ goal={x:info.world===5&&info.stage===1?270:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:-1160):92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
  camera=0;cameraY=0;score=0;bullets.length=0;

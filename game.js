@@ -1104,7 +1104,7 @@ function drawWorld6TripBalloon(){
   const b=world6TripBalloon;
   if(level!==22||!b||!world6TripBalloonSprite.complete||!world6TripBalloonSprite.naturalWidth)return;
   const frameW=world6TripBalloonSprite.naturalWidth/6;
-  const w=92,h=w*world6TripBalloonSprite.naturalHeight/frameW;
+  const w=368,h=w*world6TripBalloonSprite.naturalHeight/frameW;
   drawSheetSprite(world6TripBalloonSprite,6,b.frame,b.x-camera,b.y-h/2,w,h,1);
  }
  function drawWorld6Crows(backgroundOnly=false){

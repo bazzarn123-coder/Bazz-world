@@ -363,12 +363,17 @@ function buildLevel(index){
    });
    world6Crows=[...largeCrows,...smallCrows];
    if(info.stage===2){
-    // Trip Balloon sits on the first raised cloud platform in World 6.3.
+    // Trip Balloon starts on the first raised cloud and flies to the finish ledge halfway up the expanded scene.
     const tripPlatform=platforms[1];
-    if(tripPlatform)world6TripBalloon={x:tripPlatform[0]+tripPlatform[2]*.72,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:tripPlatform[1]-H*2,frame:0,mode:'idle',animationTime:0,vy:0};
+    if(tripPlatform){
+     const finishPlatform=platforms[platforms.length-1];
+     const finishY=tripPlatform[1]-H;
+     finishPlatform[1]=finishY;
+     world6TripBalloon={x:tripPlatform[0]+tripPlatform[2]*.72,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:finishY,frame:0,mode:'idle',animationTime:0,vy:0};
+    }
    }
   }
- goal={x:info.world===5&&info.stage===1?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:-1160):92};
+ goal={x:info.world===5&&info.stage===1?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
  camera=0;cameraY=0;score=0;bullets.length=0;

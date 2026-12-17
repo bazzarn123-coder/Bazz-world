@@ -321,7 +321,7 @@ function buildLevel(index){
     }
     // Final exit: a fixed cloud platform, one normal jump above the last climb step, with the flag planted on it.
     const finalPlatformX=VIEW_W-260;
-    platforms.push([finalPlatformX,-12360,194,18]);
+    platforms.push([finalPlatformX,-12360,260,18]);
     world6PlatformStates.push({index:platforms.length-1,moving:false,originX:finalPlatformX,phase:0,amplitude:0,crumble:false,vanishAt:null,hiddenUntil:0});
    }else{
     platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];

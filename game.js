@@ -336,8 +336,17 @@ function buildLevel(index){
     const baseY=anchor[1]-115-(n%2)*35;
     enemies.push({type:'w6Wasp',x:baseX,y:baseY,baseX,baseY,range:48+(n%3)*16,phase:n*1.41+info.stage*.7,alive:true});
    }
-   // Level 6.1 is intentionally clear of all enemy sprites.
-   if(info.stage===0)enemies=[];
+   // Level 6.1: ten existing crow.png sprites stay in Baz's camera scene.
+   // Their positions are anchored to Baz so the flock remains visible as he climbs.
+   if(info.stage===0){
+    enemies=[];
+    for(let n=0;n<10;n++){
+     const offsets=[-285,-225,-165,-105,-45,45,105,165,225,285];
+     const heights=[-205,-135,-175,-110,-230,-155,-95,-190,-125,-215];
+     const direction=n%2===0?1:-1;
+     enemies.push({type:'w6Crow',x:player.x+offsets[n],y:player.y+heights[n],baseX:player.x+offsets[n],baseY:player.y+heights[n],followBaz:true,followOffsetX:offsets[n],followOffsetY:heights[n],range:24+(n%3)*13,speed:.65+(n%5)*.31,direction,v:direction*100,phase:n*1.37,alive:true});
+    }
+   }
   }
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?-1160:92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
@@ -936,18 +945,8 @@ function drawEnemy(e){
  }
  if(e.type==='w5Crow'||e.type==='w6Crow'){
   const frame=Math.floor(elapsed*12+(e.phase||0))%6;
-  if(!drawSheetSprite(world5CrowSprite,6,frame,x,y,112,78,e.v>=0?1:-1,0,null,.04)){
-   // High-contrast animated fallback keeps the flock visible if the sprite
-   // sheet has not loaded or is unavailable.
-   const flap=Math.sin(elapsed*13+(e.phase||0))*13;
-   ctx.save();ctx.translate(x,y);ctx.scale(e.v>=0?1:-1,1);
-   ctx.fillStyle='#26334f';ctx.strokeStyle='#f4fbff';ctx.lineWidth=2.5;
-   ctx.beginPath();ctx.ellipse(0,2,19,10,0,0,Math.PI*2);ctx.fill();ctx.stroke();
-   ctx.beginPath();ctx.moveTo(-5,0);ctx.quadraticCurveTo(-24,-27-flap,-43,-17-flap*.5);ctx.quadraticCurveTo(-29,3,-7,9);ctx.closePath();ctx.fill();ctx.stroke();
-   ctx.beginPath();ctx.moveTo(5,0);ctx.quadraticCurveTo(24,-27+flap,43,-17+flap*.5);ctx.quadraticCurveTo(29,3,7,9);ctx.closePath();ctx.fill();ctx.stroke();
-   ctx.fillStyle='#f4b34d';ctx.beginPath();ctx.moveTo(17,0);ctx.lineTo(29,4);ctx.lineTo(17,7);ctx.closePath();ctx.fill();
-   ctx.restore();
-  }
+  // World 6 uses the repository's existing crow.png sprite sheet directly.
+  drawSheetSprite(world5CrowSprite,6,frame,x,y,112,78,e.v>=0?1:-1,0,null,.04);
   return;
  }
  if(e.type==='w5Boar'){
@@ -1142,6 +1141,10 @@ function update(dt){
    if((e.v>0&&e.x>camera+W+110)||(e.v<0&&e.x<camera-110))e.alive=false;
   }
   else if(e.type==='w6Crow'){
+   if(e.followBaz){
+    e.baseX=player.x+e.followOffsetX;
+    e.baseY=player.y+e.followOffsetY;
+   }
    const t=elapsed*e.speed+e.phase;
    e.x=e.baseX+Math.sin(t)*e.range;
    e.y=e.baseY+Math.sin(t*1.65+e.phase)*28;

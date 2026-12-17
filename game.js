@@ -1104,7 +1104,7 @@ function drawWorld6TripBalloon(){
   const b=world6TripBalloon;
   if(level!==22||!b||!world6TripBalloonSprite.complete||!world6TripBalloonSprite.naturalWidth)return;
   const frameW=world6TripBalloonSprite.naturalWidth/6;
-  const w=368,h=w*world6TripBalloonSprite.naturalHeight/frameW;
+  const w=276,h=w*world6TripBalloonSprite.naturalHeight/frameW;
   drawSheetSprite(world6TripBalloonSprite,6,b.frame,b.x-camera,b.y-h/2,w,h,1);
  }
  function drawWorld6Crows(backgroundOnly=false){
@@ -1141,7 +1141,7 @@ function update(dt){
     b.frame=Math.min(3,1+Math.floor(b.animationTime/.16));
     if(b.animationTime>=.48){b.frame=3;b.mode='ready';}
    }else if(b.mode==='ready'&&upHeld){b.mode='rising';b.frame=4;}
-   else if(b.mode==='rising'&&!upHeld){b.mode='dropping';b.frame=5;b.vy=35;}
+   else if(b.mode==='rising'&&!upHeld){b.mode='dropping';b.frame=5;b.vy=35;}else if(b.mode==='dropping'&&upHeld){b.mode='rising';b.frame=4;b.vy=0;}
    if(b.mode==='rising'){b.frame=4;b.x+=steer*235*dt;b.y-=138*dt;}
    else if(b.mode==='dropping'){b.frame=5;b.x+=steer*235*dt;b.vy=Math.min(330,b.vy+260*dt);b.y+=b.vy*dt;}
    else if(b.mode==='ready'){b.x+=steer*235*dt;}

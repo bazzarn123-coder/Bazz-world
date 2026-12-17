@@ -35,6 +35,8 @@ const WORLD3_ASSET_VERSION='20261216-coyote-down4';
 const WORLD45_ASSET_VERSION='20261216-world4-platforms1';
 const WORLD4_BADGER_ASSET_VERSION='20261217-badger-run1';
 const world4BadgerSprite=new Image();world4BadgerSprite.src='badge.png?v='+WORLD4_BADGER_ASSET_VERSION;
+const WORLD5_BOAR_ASSET_VERSION='20261217-wild-boar1';
+const world5BoarSprite=new Image();world5BoarSprite.src='wild%20bore.png?v='+WORLD5_BOAR_ASSET_VERSION;
 const WORLD5_ASSET_VERSION='20261217-world5-backgrounds1';
 const WORLD4_ASSET_VERSION='20261216-world4-art-up20-hitbox-fixed';
 const world4PlatformSprite=new Image();world4PlatformSprite.src='w4%20platform.png?v='+WORLD4_ASSET_VERSION;
@@ -499,6 +501,11 @@ function buildLevel(index){
     const x=Math.round(len*fraction),range=92;
     enemies.push({type:'w4Badger',x,y:GROUND,min:Math.max(70,x-range),max:Math.min(len-70,x+range),v:n%2===0?72:-72,phase:info.stage*.8+n*.6,alive:true});
    });
+   // Five boars run continuously from right to left across every World 5 stage.
+   // Their 144 px/s speed is exactly twice the badgers' 72 px/s patrol speed.
+   [.18,.36,.54,.72,.90].forEach((fraction,n)=>{
+    enemies.push({type:'w5Boar',x:Math.round(len*fraction),y:GROUND,v:-144,phase:info.stage*.9+n*.7,alive:true});
+   });
  }
 }function drawBackground(){
  if(level>=16&&level<=19){
@@ -827,6 +834,15 @@ function drawEnemy(e){
   }
   return;
  }
+ if(e.type==='w5Boar'){
+  const frame=Math.floor(elapsed*10+(e.phase||0))%6;
+  if(!drawSheetSprite(world5BoarSprite,6,frame,x,y-70,124,112,e.v>=0?1:-1,0,null,.06)){
+   ctx.fillStyle='#76503a';ctx.beginPath();ctx.ellipse(x,y-57,43,22,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#e8d8b0';ctx.beginPath();ctx.moveTo(x-32,y-57);ctx.lineTo(x-46,y-67);ctx.lineTo(x-35,y-48);ctx.fill();
+   ctx.beginPath();ctx.moveTo(x+32,y-57);ctx.lineTo(x+46,y-67);ctx.lineTo(x+35,y-48);ctx.fill();
+  }
+  return;
+ }
  if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){
   const frame=Math.floor(elapsed*8+(e.phase||0))%6;
   if(!drawSheetSprite(world4RockMonsterSprite,6,frame,x,y-57,129,114,e.v>=0?1:-1,0,null,.045)){
@@ -990,6 +1006,10 @@ function update(dt){
    e.x+=e.v*dt;
    if(e.x<e.min||e.x>e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
   }
+  else if(e.type==='w5Boar'){
+   e.x+=e.v*dt;
+   if(e.x< -110)e.x=levels[level].length+110;
+  }
   else if(e.type==='w4RockFloor'){
    e.x+=e.v*dt;if(e.x< -95)e.x=levels[level].length+85;
   }
@@ -1068,9 +1088,9 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  const halfW=e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?51:e.type==='w4Badger'?46:e.type==='w4Bat'?29:29;
-  const top=e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.type==='w4RockFloor'?e.y-57:e.type==='w4RockPlatform'?e.y-105:e.type==='w4Badger'?GROUND-48:e.type==='w4Bat'?e.y-29:e.y-112;
-  const bottom=e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='w4RockFloor'?e.y+57:e.type==='w4RockPlatform'?e.y:e.type==='w4Badger'?GROUND:e.type==='w4Bat'?e.y+29:e.y+2;
+  const halfW=e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?51:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:29;
+  const top=e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.type==='w4RockFloor'?e.y-57:e.type==='w4RockPlatform'?e.y-105:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?e.y-29:e.y-112;
+  const bottom=e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='w4RockFloor'?e.y+57:e.type==='w4RockPlatform'?e.y:e.type==='w4Badger'?GROUND:e.type==='w5Boar'?GROUND:e.type==='w4Bat'?e.y+29:e.y+2;
   let hit;
   if(e.type==='world3Boss'){
    const stompSurface=e.y-82,oldBottom=oldY+player.h,newBottom=player.y+player.h;

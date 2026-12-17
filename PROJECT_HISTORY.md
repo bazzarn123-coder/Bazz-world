@@ -1964,3 +1964,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added eight flying wasps to each World 6 stage, using the existing wasp.png animated sprite at half its normal 82 × 82 display size (41 × 41). Their movement follows the ascending course.
 - Retained the existing crow.png animated sprite flock (18 per level), with each bird flying around its assigned section of the course as the camera follows BAZ. Other worlds' crow and wasp behavior is unchanged.
 - Updated the game script cache key. JavaScript syntax validation and targeted static checks are pending; no browser/device gameplay test or deployment verification is claimed.
+
+
+## 2026-12-17 — Remove bottom flowers and decorative scenery across World 6
+
+- Disabled procedural scenery props and ground-level decorative accents on all four World 6 stages (6.1–6.4), removing the cloud-bank flower and other bottom-edge growth across the world.
+- This changes scenery rendering only; platforms, coins, enemy sprites in stages 6.2–6.4, and level progression remain unchanged. World 6.1 remains clear of enemy sprites as previously requested.
+- Refreshed the game script cache key. JavaScript syntax validation passed; no live gameplay or deployment verification is claimed.

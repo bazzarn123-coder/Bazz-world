@@ -1091,10 +1091,10 @@ function drawWorld6Balloon(){
  ctx.drawImage(world6BalloonSprite,screenX-w/2,cameraY+screenY-h/2,w,h);
  ctx.restore();
 }
-function drawWorld6Crows(){
+function drawWorld6Crows(backgroundOnly=false){
  if(level<20||level>23||!world6Crows.length)return;
  world6Crows.forEach(c=>{
-  if(!c.alive)return;
+  if(!c.alive||Boolean(c.hazard)===backgroundOnly)return;
   const x=c.x-camera,y=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
   if(x< -130||x>W+130||y-cameraY< -130||y-cameraY>H+130)return;
   const direction=c.vx>=0?1:-1;
@@ -1111,7 +1111,8 @@ function drawWorld6Crows(){
   }
  });
 }
-function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawPlatforms();drawWorld5WarpTunnel();drawWorld6Crows();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld6Crows(true);drawPlatforms();drawWorld5WarpTunnel();drawWorld6Crows(false);gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function hurtByCrow(){if(invuln>0)return;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();invuln=1.6;message.textContent='A crow hit Baz — one heart lost.';if(lives===0){dead=true;gameOver.classList.remove('hidden');}}
 function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
  if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level===21){for(const state of world6PlatformStates){const p=platforms[state.index];if(state.moving&&state.hiddenUntil<=elapsed){const oldX=p[0];p[0]=state.originX+Math.sin(elapsed*.75+state.phase)*state.amplitude;if(world6StandingPlatformIndex===state.index&&player.onGround)player.x+=p[0]-oldX;}if(state.vanishAt!==null&&state.vanishAt<=elapsed){state.hiddenUntil=elapsed+3;state.vanishAt=null;if(world6StandingPlatformIndex===state.index){world6StandingPlatformIndex=null;player.onGround=false;}}else if(state.hiddenUntil>0&&state.hiddenUntil<=elapsed){state.hiddenUntil=0;}}}
@@ -1333,7 +1334,7 @@ function update(dt){
   }else{
    hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
   }
-  if(hit&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&player.vy>80&&oldY+player.h<top+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false}player.vy=-370}else if(hit&&invuln<=0)hurt();
+  if(hit&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&player.vy>80&&oldY+player.h<top+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
  });
  // Large flying vultures are independent of the ground-enemy list.
  // Use an ellipse matching their enlarged 114 x 81 pixel sprite for contact damage.

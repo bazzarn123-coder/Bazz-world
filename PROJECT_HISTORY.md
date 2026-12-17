@@ -2189,3 +2189,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed each map button to carry its exact zero-based level index in `data-level`, then read and validate that index at click time before calling `startLevel`. This makes the World 6.3 button resolve explicitly to level index 22 rather than relying on an implicit loop variable.
 - Added selection error reporting in the game message area so a startup exception is visible instead of silently leaving the previous level on screen.
 - Updated the `game.js` cache key. JavaScript syntax validation passed with `new Function(game)`.
+
+
+## World map selection hardened for touch and verified level identity (2026-12-17)
+- Map entries now resolve their index from the level metadata (world and stage), rather than calculating it from button position.
+- Added a direct touch pointer-up selection path with synthetic-click suppression, plus a post-start assertion that the selected world/stage labels match the tapped button. A mismatch is surfaced on the map instead of silently continuing in another level.
+- Updated the game-script cache key. JavaScript syntax validation passed; real-device gameplay verification remains necessary.

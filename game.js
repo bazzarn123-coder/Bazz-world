@@ -327,10 +327,11 @@ function buildLevel(index){
     platforms.push([finalPlatformX,-12360,260,18]);
     world6PlatformStates.push({index:platforms.length-1,moving:false,originX:finalPlatformX,phase:0,amplitude:0,crumble:false,vanishAt:null,hiddenUntil:0});
     }else if(info.stage===2){
-     // World 6.3 is 1024px wide and two screen-heights tall.
-     // Keep only the boarding platform and the flag platform.
-     len=1024;levels[index].length=1024;
-     platforms=[[0,420,245,18],[0,420-H*2,1024,18]];
+     // World 6.3 spans four screen-widths and three screen-heights.
+     // Baz starts on the normal left-hand start; the balloon waits halfway
+     // across the opening screen, with the boarding cloud ending just beyond it.
+     len=W*4;levels[index].length=len;
+     platforms=[[0,420,625,18],[len-470,420-H*3,470,18]];
     }else{
      platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
      for(let n=0,px=firstX;px<len-560;n++,px+=360){
@@ -372,11 +373,20 @@ function buildLevel(index){
     const tripPlatform=platforms[0];
     if(tripPlatform){
      const finishPlatform=platforms[platforms.length-1];
-     const finishY=tripPlatform[1]-H*2;
+     const finishY=tripPlatform[1]-H*3;
      finishPlatform[1]=finishY;
-     world6TripBalloon={x:tripPlatform[0]+tripPlatform[2]*.72,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:finishY,frame:0,mode:'idle',animationTime:0,vy:0};
-     // Ten red collectibles are distributed from the opening platforms to the finish flag.
-     for(let n=0;n<10;n++)gems.push({x:len*(n+1)/11,y:tripPlatform[1]-(finishY-tripPlatform[1])*(n+1)/11-24,taken:false,red:true});
+     world6TripBalloon={x:500,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:finishY,frame:0,mode:'idle',animationTime:0,vy:0};
+     // Ten red coins are staggered across the full four-by-three-screen arena.
+     const redCoinPositions=[
+      [.12,.18],[.34,.12],[.58,.20],[.84,.14],
+      [.22,.48],[.48,.40],[.76,.52],
+      [.10,.78],[.42,.84],[.82,.76]
+     ];
+     redCoinPositions.forEach(([fx,fy])=>gems.push({
+      x:len*fx,
+      y:tripPlatform[1]-(tripPlatform[1]-finishY)*fy,
+      taken:false,red:true
+     }));
     }
    }
   }
@@ -1163,7 +1173,7 @@ function update(dt){
    if(b.mode==='ready'||b.mode==='rising'||b.mode==='dropping'){
     if(vertical<0){b.mode='rising';b.frame=4;}else if(vertical>0){b.mode='dropping';b.frame=5;}else{b.mode='ready';b.frame=3;}
     const frameW=world6TripBalloonSprite.naturalWidth/6,balloonH=289.8*world6TripBalloonSprite.naturalHeight/frameW,halfH=balloonH/2;
-    b.x=Math.max(145,Math.min(879,b.x+steer*235*dt));
+    b.x=Math.max(145,Math.min(levels[level].length-145,b.x+steer*235*dt));
     b.y=Math.max(b.topY+halfH,Math.min(b.startY-halfH,b.y+vertical*190*dt));
    }
   }if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;

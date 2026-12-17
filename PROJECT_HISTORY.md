@@ -2137,3 +2137,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Other levels retain their existing background rendering. Updated the game script cache key to `20261217-world63-clean-background1`.
 - Validation: JavaScript syntax parsing passed with `new Function(game.js)`. Browser visual playtest and deployment verification remain outstanding.
 - Game commit: 7f5a889425c8b8973fb5c59761648b7906ed1226. Cache-bust commit: 5fa296cb5d399db9701f1b89e3b0f9e0a9876368.
+
+
+## World 6.3 playing area reduced by 70% (2026-12-17)
+- Reduced only World 6.3's arena from eight screen-widths by six screen-heights to 30% of those dimensions (2.4 screen-widths by 1.8 screen-heights).
+- Repositioned all ten existing red coins proportionally inside the smaller arena; retained the ten-coin flag lock and collection logic.
+- Matched the balloon's upper/lower travel limits, vertical camera bounds, finish height, and world-anchored cloud landmark spread to the reduced area. Kept the existing starting platform, balloon controls, and other levels unchanged.
+- Updated the game-script cache key to `20261217-world63-arena-reduced70`.
+- Validation: JavaScript syntax parsing passed with `new Function(game.js)`. Browser/device gameplay and deployment have not yet been verified.

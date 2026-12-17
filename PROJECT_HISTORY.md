@@ -2069,3 +2069,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - UP now raises the balloon whenever pressed, including while it is descending; releasing UP returns it to the sixth-frame descent animation. This makes lift responsive to repeated press/release cycles.
 - The retry action continues to rebuild the current level through `startLevel(level)`, resetting the balloon and its six-frame interaction to the level's initial state.
 - Updated the game script cache key to `20261217-world63-trip-balloon4`.
+
+
+## World 6.3 Trip Balloon visibility fix (2026-12-17)
+- Confirmed `trip baloon.png` is a six-frame horizontal sprite sheet and retained its existing six-frame source.
+- Moved Trip Balloon rendering to after cloud-platform rendering so the platform cannot cover the basket or balloon artwork.
+- Kept the enlarged 276-unit width (3× original) and the repeatable UP/release lift controls.
+- Updated the game script cache key to `20261217-world63-trip-balloon5`.

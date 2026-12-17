@@ -2097,3 +2097,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Red coins do not add to the ordinary coin score; collecting them increments a separate 0/10 count.
 - Balloon proximity collects coins while boarded. The finish flag is locked until all ten red coins are collected, with progress feedback when approaching it early.
 - Updated the game-script cache key. JavaScript syntax validation passed; browser playtest remains outstanding.
+
+- Follow-up: excluded red coins from the ordinary coin-score denominator so they remain a separate gate-only objective.

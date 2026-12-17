@@ -2160,3 +2160,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Repositioned all ten red coins across the expanded arena. Their coordinates are inside the balloon's horizontal and vertical movement bounds, with clearance from the arena edges.
 - Extended the fixed cloud landmarks to cover the taller arena. Kept the start platform, balloon steering/lift controls, horizontal camera centring, and other levels unchanged.
 - Updated the game script cache key. JavaScript syntax and targeted coordinate checks passed; browser gameplay and deployment have not been verified.
+
+
+## World 6.3 red coins moved into visible capture area (2026-12-17)
+- Moved all ten red coins from extreme vertical positions into the visible playfield around the balloon's starting height, spaced across the expanded arena.
+- Increased only red-coin pickup radius from 48 to 88 world units to make collection more forgiving; other coin pickup rules are unchanged.
+- Kept the expanded arena dimensions and balloon movement range unchanged. Updated script cache key.
+- JavaScript syntax and coin coordinate bounds checked; browser playtest and deployment pending.

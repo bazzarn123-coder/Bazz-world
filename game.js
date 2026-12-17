@@ -710,7 +710,7 @@ function drawPlatforms(){
  // Repeating props use deterministic size and spacing so every stage has a composed, distinct backdrop.
  for(let i=0;i<34;i++){
   const wx=i*215+55,sx=wx-camera*.72;if(sx< -95||sx>W+95)continue;
-  const scale=.72+(i*17%5)*.13,ground=GROUND;
+  const scale=.72+(i*17%5)*.13,ground=level>=21?300+(i%4)*42:GROUND;
   ctx.save();ctx.translate(sx,ground);ctx.scale(scale,scale);
   if(theme===0){
    // Meadows: rounded leafy trees, flowering shrubs and occasional fence posts.
@@ -751,7 +751,7 @@ function drawPlatforms(){
   ctx.restore();
  }
  // Small ground-level accents vary by biome; desert gets pebbles and dry tufts, not flowers or grass.
- for(let i=0;i<110;i++){let sx=(i*97-camera*.94)%(W+70);if(sx<0)sx+=W+70;
+ if(!(theme===5&&level>=21))for(let i=0;i<110;i++){let sx=(i*97-camera*.94)%(W+70);if(sx<0)sx+=W+70;
   if(theme===1){rect(sx,GROUND-5,5,3,'#c49a60');if(i%5===0)rect(sx+3,GROUND-9,3,4,'#9e9a59')}
   else if(theme===2){rect(sx,GROUND-6,4,6,'#e6f9ff')}
   else if(theme===4){rect(sx,GROUND-9,3,9,'#76e8db')}

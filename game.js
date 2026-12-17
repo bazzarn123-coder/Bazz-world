@@ -373,14 +373,15 @@ function buildLevel(index){
     if(tripPlatform){
      const finishY=tripPlatform[1]-H*2.4;
      world6TripBalloon={x:500,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:finishY,bottomY:tripPlatform[1]+H*1.2,frame:0,mode:'idle',animationTime:0,vy:0};
-     // Ten red coins are spread through the doubled arena and stay inside the balloon's travel limits.
+     // Keep all ten red coins in the visible playfield so the player can locate and collect them.
+     // Their heights sit around the balloon's starting level; the expanded vertical flight range remains available.
      const redCoinPositions=[
-      [.08,.12],[.29,.18],[.51,.14],[.73,.20],[.92,.26],
-      [.16,.38],[.39,.48],[.62,.58],[.84,.74],[.50,.88]
+      [.08,-115],[.17,-35],[.26,55],[.35,-80],[.44,35],
+      [.55,-120],[.64,65],[.73,-30],[.82,95],[.92,-70]
      ];
-     redCoinPositions.forEach(([fx,fy])=>gems.push({
+     redCoinPositions.forEach(([fx,offsetY])=>gems.push({
       x:len*fx,
-      y:tripPlatform[1]+H*1.2-(H*3.6)*fy,
+      y:tripPlatform[1]+offsetY,
       taken:false,red:true
      }));
     }
@@ -1421,7 +1422,7 @@ function update(dt){
  for(let i=snowballs.length-1;i>=0;i--){const b=snowballs[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=360*dt;b.life-=dt;const hit=player.x+player.w>b.x-9&&player.x<b.x+9&&player.y+player.h>b.y-9&&player.y<b.y+9;if(hit&&invuln<=0){snowballs.splice(i,1);hurt();continue}if(b.life<=0||b.x<camera-100||b.x>levels[level].length||b.y>floorY()+40)snowballs.splice(i,1)}
  powerups.forEach(p=>{if(p.taken)return;const dx=player.x+player.w/2-p.x,dy=player.y+player.h/2-p.y;if(dx*dx+dy*dy<38*38){p.taken=true;if(p.type==='doubleJump'){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='DOUBLE JUMP ACQUIRED — tap JUMP again in mid-air for a higher second jump.'}else{hasFirepower=true;message.textContent='FIREPOWER ACQUIRED — hold FIRE to shoot; push the joystick UP to aim upwards.'}}});
  for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=(b.vx??(b.dir*590))*dt;b.y+=(b.vy||0)*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length||b.y<0;if(!spent&&level>=20&&level<=23){for(const c of world6Crows){const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;if(c.alive&&c.hazard&&Math.abs(b.x-c.x)<c.size*.32&&Math.abs(b.y-crowY)<c.size*.28){c.alive=false;spent=true;break;}}}for(const e of enemies){if(!spent&&e.alive&&!e.defeated&&Math.abs(b.x-e.x)<(e.type==='w5FinalBoar'?248:e.type==='world3Boss'?104:e.type==='cactus'?65:e.type==='bossWasp'?64:e.type==='frostBoss'?76:e.type==='wasp'?38:e.type==='snowOwl'?52:32)&&Math.abs(b.y-(e.type==='w5FinalBoar'?e.y-112:e.type==='world3Boss'?e.y-35:e.type==='cactus'?e.y-92:e.type==='hedgehog'?GROUND-22:e.type==='w4Badger'?GROUND-28:e.type==='snowOwl'?e.y:e.type==='frostBoss'?e.y-80:e.y-28))<(e.type==='w5FinalBoar'?112:e.type==='world3Boss'?100:e.type==='bossWasp'?58:e.type==='frostBoss'?84:38)){if(e.type==='world3Boss'){if(b.vy<0&&e.active){e.hp--;if(e.hp<=0){e.defeated=true;e.active=false;world3FallingCacti.length=0;message.textContent='DESERT VULTURE KNOCKED DOWN — THE FLAG IS CLEAR!';}}}else if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else if(e.type==='w5FinalBoar'){e.shotsHit++;if(e.shotsHit>=100){e.alive=false;message.textContent='WILD BOAR DEFEATED — THE FLAG GATE IS OPEN!';}else if(e.shotsHit%10===0){message.textContent='WILD BOAR: '+e.shotsHit+'/100 SHOTS';}}else if(e.type==='frostBoss'){if(e.phase==='shoot'&&!e.defeated){e.shotsLeft=Math.max(0,e.shotsLeft-1);if(e.shotsLeft===0){e.defeated=true;e.stompAnim=0;e.attackState='defeated';message.textContent='FROST KING DEFEATED BY FIREPOWER!';}}}else if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){spent=true;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
- gems.forEach(g=>{if(g.taken)return;const boarded=level===22&&world6TripBalloon&&world6TripBalloon.mode!=='idle',cx=boarded?world6TripBalloon.x:player.x+player.w/2,cy=boarded?world6TripBalloon.y-65:player.y+player.h/2,dx=cx-g.x,dy=cy-g.y,reach=g.red?48:g.value===20?55:32;if(dx*dx+dy*dy<reach*reach){g.taken=true;if(g.red){world6RedCoinsCollected++;message.textContent='RED COIN '+world6RedCoinsCollected+'/10';}else{score+=g.value||1;scoreEl.textContent=score+' / '+gems.filter(coin=>!coin.red).reduce((total,coin)=>total+(coin.value||1),0);if(g.blue){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='BLUE COIN ACQUIRED — DOUBLE JUMP UNLOCKED!'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}}}});
+ gems.forEach(g=>{if(g.taken)return;const boarded=level===22&&world6TripBalloon&&world6TripBalloon.mode!=='idle',cx=boarded?world6TripBalloon.x:player.x+player.w/2,cy=boarded?world6TripBalloon.y-65:player.y+player.h/2,dx=cx-g.x,dy=cy-g.y,reach=g.red?88:g.value===20?55:32;if(dx*dx+dy*dy<reach*reach){g.taken=true;if(g.red){world6RedCoinsCollected++;message.textContent='RED COIN '+world6RedCoinsCollected+'/10';}else{score+=g.value||1;scoreEl.textContent=score+' / '+gems.filter(coin=>!coin.red).reduce((total,coin)=>total+(coin.value||1),0);if(g.blue){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='BLUE COIN ACQUIRED — DOUBLE JUMP UNLOCKED!'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}}}});
  if(player.onGround&&hasDoubleJump)doubleJumpAvailable=true;
  if(level===21&&player.y>cameraY+H+80){
   // Falling off any part of the vertical route returns BAZ to the fixed start platform.

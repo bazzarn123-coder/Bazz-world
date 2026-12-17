@@ -2045,3 +2045,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Increased the final flag platform width from 194 to 260 world units while retaining its existing left edge at `VIEW_W-260`, so the platform now ends exactly at the right edge of the World 6.2 screen.
 - Updated the game script cache key to `20261217-world62-finish-platform-edge1`.
 - No changes to other levels or the flag position.
+
+
+## World 6.3 Trip Balloon interaction (2026-12-17)
+- Added the existing `trip baloon.png` six-frame sprite to the first raised platform in World 6.3.
+- Frame 1 is the idle image. Approaching Baz plays frames 2–4 once and holds frame 4.
+- Holding UP (keyboard or joystick) switches to frame 5 and moves the balloon up and right. Releasing UP switches to frame 6 while the balloon continues right and falls.
+- World 6.3 UP input is routed to the balloon rather than triggering Baz's jump.

@@ -75,7 +75,3 @@ All characters, names, level designs, art, audio, and story elements should rema
 ## Instructions for every future ChatGPT conversation
 
 **At the start of every new conversation about BAZWORLD, read `PROJECT_HISTORY.md` in full before replying, planning work, or changing any files.** It is the project's persistent handover and source of truth. It records what the user requested, decisions made, what was actually changed, relevant commits, tests, deployment status, outstanding tasks, and which changes are reversible or have been superseded. Do not ask the user to repeat information already recorded there. Before editing, inspect the current relevant files and recent commits. After every meaningful development session, update `PROJECT_HISTORY.md`, clearly separating completed work from plans and recording checks, playtests, deployment status, and rollback/reversal notes. Preserve this instruction in the README.
-
-## Change authorization
-
-I must not change anything in this project until I am explicitly told to. When I am told to make a change, I must follow exactly what I am told to do—no extra changes, fixes, improvements, refactoring, or deployment unless specifically requested.

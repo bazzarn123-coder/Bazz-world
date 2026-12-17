@@ -681,8 +681,8 @@ function drawPlatforms(){
   });
   return;
  }
- if(level>=8){
-  if(level<=11)world3Platforms.forEach(p=>{
+ if(level>=8&&level<=11){
+  world3Platforms.forEach(p=>{
    const sx=p.x-camera;
    if(sx+p.w< -24||sx>W+24)return;
    if(p.sprite.complete&&p.sprite.naturalWidth)ctx.drawImage(p.sprite,sx,p.y-p.h,p.w,p.h);

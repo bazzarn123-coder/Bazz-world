@@ -703,6 +703,26 @@ function drawPlatforms(){
  }
  const theme=level>>2;
  platforms.forEach(([x,y,w,h])=>{if(level<=3&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
+ // World 6 cloud ledges need a strong silhouette against the pale sky.
+ // Draw a deep blue underside, saturated cyan body, and bright white cloud
+ // lobes so every landing surface is distinct from the background clouds.
+ if(level>=20&&level<=23&&h<=20){
+  ctx.save();
+  ctx.shadowColor='rgba(18,55,91,.55)';ctx.shadowBlur=9;ctx.shadowOffsetY=6;
+  ctx.fillStyle='#285a83';ctx.beginPath();ctx.ellipse(sx+w/2,y+8,w*.52,13,0,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  ctx.fillStyle='#3f9fc7';ctx.beginPath();ctx.roundRect(sx+5,y-1,w-10,15,7);ctx.fill();
+  ctx.fillStyle='#176b9b';ctx.fillRect(sx+13,y+9,w-26,5);
+  ctx.fillStyle='#ffffff';ctx.beginPath();
+  ctx.ellipse(sx+w*.18,y-3,Math.min(25,w*.14),11,0,Math.PI,Math.PI*2);
+  ctx.ellipse(sx+w*.38,y-8,Math.min(31,w*.17),16,0,Math.PI,Math.PI*2);
+  ctx.ellipse(sx+w*.64,y-7,Math.min(29,w*.16),15,0,Math.PI,Math.PI*2);
+  ctx.ellipse(sx+w*.84,y-3,Math.min(23,w*.13),10,0,Math.PI,Math.PI*2);
+  ctx.fill();
+  ctx.strokeStyle='#d5f5ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx+12,y+2);ctx.lineTo(sx+w-12,y+2);ctx.stroke();
+  ctx.restore();
+  return;
+ }
  const base=world.soil,top=world.ground;
  rounded(sx,y,w,h,theme===7?1:4,base);
  if(theme===0||theme===3){rect(sx+2,y+11,w-4,h-11,base);if(level>3||theme===3){for(let k=12;k<w-8;k+=34){rect(sx+k,y+24,18,5,'#704b39');rect(sx+k+4,y+31,10,4,'#c18a55')}}}

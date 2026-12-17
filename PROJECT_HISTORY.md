@@ -1994,3 +1994,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed the dedicated World 6 crow render layer and its per-frame follow movement.
 - Kept non-World-6 crow behavior unchanged.
 - Updated the game script cache key.
+
+
+## 2026-12-17 — Add ten decorative flying crows to every World 6 level
+
+- User requested ten instances of the existing `crow.png` sprite in each of World 6.1, 6.2, 6.3, and 6.4, then clarified that the crows should simply fly across and not behave as enemies.
+- Added a dedicated World 6 decorative-crow layer containing exactly ten crows per stage. Crows are distributed across the full horizontal and vertical cloud course, move continuously across the level, wrap around at the level edges, and use the existing six-frame crow sprite animation with varied sizes, speeds, phases, and gentle vertical bobbing.
+- Kept the crows out of the enemy list and all collision, stomp, damage, and projectile handling. No wasp, platform, coin, camera, or other-world behavior was intentionally changed. Existing World 5 crow flights remain unchanged.
+- Updated the game script cache key in `index.html` to `20261217-world6-flying-crows1`.
+- Validation: JavaScript syntax parsing passed using `new Function(game.js)`; source edits were checked for World 6-only setup/update/render scope and exactly ten decorative crows. No browser/device visual playtest has been performed.
+- Game code commit: `beb63ac06fff7eeb3b21ed546a94eba20fb7aab7`. Index cache-bust and project-history commits are being recorded after the game change.
+- GitHub Pages deployment has not been verified. Do not describe this change as live until the latest Actions run's Deploy site job succeeds.
+- Reversible by removing the World 6-only `world6Crows` initialization, update, and draw layer, and restoring the prior script query. No other worlds were intentionally changed.

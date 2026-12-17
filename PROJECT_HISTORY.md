@@ -2115,3 +2115,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed World 6.3 cloud scenery from parallax drift to world-anchored positions, so the scenery stays fixed in the level and scrolls past as the player moves. Other levels retain their previous cloud parallax.
 - Updated the game script cache key to 20261217-world63-expanded-arena1.
 - Validation: JavaScript syntax parsing and targeted source checks passed. Browser/device gameplay and deployment remain to be verified.
+
+
+## World 6.3 stationary cloud reference points (2026-12-17)
+- Made both World 6.3 background cloud layers stationary in screen space: their positions no longer use the horizontal camera offset, and they remain at fixed vertical positions while the camera follows the balloon.
+- This keeps the clouds as fixed visual reference points so Baz/balloon movement up and down is visible relative to the scenery. Balloon controls, camera tracking, arena dimensions, coins, and other levels are unchanged.
+- Updated the game script cache key to `20261217-world63-stationary-clouds1`.
+- Validation: JavaScript syntax parsing passed with `new Function(game)`; both World 6.3 cloud layers were checked for zero camera scroll. Browser visual playtest and deployment verification remain outstanding.

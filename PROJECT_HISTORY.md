@@ -2062,3 +2062,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 ## World 6.3 Trip Balloon size adjustment (2026-12-17)
 - Increased the Trip Balloon sprite render size from 92 to 368 world units (4×), retaining the sprite sheet's original aspect ratio so the basket can visually accommodate Baz while he is hidden during boarding.
 - Updated the game script cache key to `20261217-world63-trip-balloon3`.
+
+
+## World 6.3 Trip Balloon scale and lift control (2026-12-17)
+- Set the Trip Balloon render width to 276 world units (3× the original 92-unit size), preserving the sprite sheet aspect ratio.
+- UP now raises the balloon whenever pressed, including while it is descending; releasing UP returns it to the sixth-frame descent animation. This makes lift responsive to repeated press/release cycles.
+- The retry action continues to rebuild the current level through `startLevel(level)`, resetting the balloon and its six-frame interaction to the level's initial state.
+- Updated the game script cache key to `20261217-world63-trip-balloon4`.

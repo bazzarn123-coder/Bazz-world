@@ -25,7 +25,7 @@ const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=fals
 const bazSprite=new Image();bazSprite.src='Bazz3.png?v=20261216-baz-fox1';
 const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
 const waspSprite=new Image();waspSprite.src='wasp.png';
-let tinyWasps=[];
+let tinyWasps=[];let world5CrowSpawnTimer=0;
 const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
 const meadow3Background=new Image();meadow3Background.src='w1.3.jpg';
@@ -37,6 +37,8 @@ const WORLD4_BADGER_ASSET_VERSION='20261217-badger-run1';
 const world4BadgerSprite=new Image();world4BadgerSprite.src='badge.png?v='+WORLD4_BADGER_ASSET_VERSION;
 const WORLD5_BOAR_ASSET_VERSION='20261217-wild-boar1';
 const world5BoarSprite=new Image();world5BoarSprite.src='wild%20bore.png?v='+WORLD5_BOAR_ASSET_VERSION;
+const WORLD5_CROW_ASSET_VERSION='20261217-crow-flights1';
+const world5CrowSprite=new Image();world5CrowSprite.src='crow.png?v='+WORLD5_CROW_ASSET_VERSION;
 const WORLD5_ASSET_VERSION='20261217-world5-backgrounds1';
 const WORLD4_ASSET_VERSION='20261216-world4-art-up20-hitbox-fixed';
 const world4PlatformSprite=new Image();world4PlatformSprite.src='w4%20platform.png?v='+WORLD4_ASSET_VERSION;
@@ -112,7 +114,7 @@ function addMeadowUpperPlatforms(index){
 }
 function buildLevel(index){
  level=index;const info=levels[index];world=worlds[info.world];const len=info.length;
- platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];
+ platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
  if(index===0){
   // Test layout: one uninterrupted flat floor plus simple, separate meadow ledges.
   // The first pass is deliberately adjustable after the user's playtest.
@@ -844,6 +846,11 @@ function drawEnemy(e){
   }
   return;
  }
+ if(e.type==='w5Crow'){
+  const frame=Math.floor(elapsed*12+(e.phase||0))%6;
+  drawSheetSprite(world5CrowSprite,6,frame,x,y,88,62,e.v>=0?1:-1,0,null,.04);
+  return;
+ }
  if(e.type==='w5Boar'){
   const frame=Math.floor(elapsed*10+(e.phase||0))%6;
   if(!drawSheetSprite(world5BoarSprite,6,frame,x,y-70,124,112,e.v>=0?1:-1,0,null,.06)){
@@ -956,7 +963,7 @@ function drawWorld5WarpTunnel(){}
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();drawWorld5WarpTunnel();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
- if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
+ if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
  const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);const shouldDuck=!!keys.ArrowDown&&player.onGround;if(shouldDuck&&!player.ducking){player.y+=14;player.h=30;}else if(!shouldDuck&&player.ducking){player.y-=14;player.h=44;}player.ducking=shouldDuck;player.vx=player.ducking?0:dir*285;if(dir)player.face=dir;player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));
  if(firePressed){if(hasFirepower&&fireCooldown<=0){const up=!!keys.KeyAimUp,playerVisualOffset=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,world4VisualDrop=level>=12&&level<=15?-39:0,world5VisualDrop=level>=16&&level<=19?-36:0,fireY=player.y+playerVisualOffset+world4VisualDrop+world5VisualDrop;bullets.push({x:up?player.x+player.w/2:(player.face>0?player.x+player.w+7:player.x-7),y:up?fireY+4:fireY+player.h*.48,dir:up?1:player.face,vx:up?0:player.face*590,vy:up?-590:0,angle:up?-Math.PI/2:0,life:1.25});fireCooldown=.24;}firePressed=false;}
@@ -1019,6 +1026,10 @@ function update(dt){
   else if(e.type==='w5Boar'){
    e.x+=e.v*dt;
    if(e.x< -110)e.x=levels[level].length+110;
+  }
+  else if(e.type==='w5Crow'){
+   e.x+=e.v*dt;
+   if((e.v>0&&e.x>camera+W+110)||(e.v<0&&e.x<camera-110))e.alive=false;
   }
   else if(e.type==='w4RockFloor'){
    e.x+=e.v*dt;if(e.x< -95)e.x=levels[level].length+85;
@@ -1098,6 +1109,7 @@ function update(dt){
   }
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
+  if(e.type==='w5Crow')return;
   const halfW=e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?51:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:29;
   const top=e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.type==='w4RockFloor'?e.y-57:e.type==='w4RockPlatform'?e.y-105:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?e.y-29:e.y-112;
   const bottom=e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='w4RockFloor'?e.y+57:e.type==='w4RockPlatform'?e.y:e.type==='w4Badger'?GROUND:e.type==='w5Boar'?GROUND:e.type==='w4Bat'?e.y+29:e.y+2;

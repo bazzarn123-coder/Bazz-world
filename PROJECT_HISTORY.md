@@ -1947,3 +1947,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added vertical camera tracking for World 6 only so BAZ and the rising platforms remain in view; other worlds retain the original fixed vertical camera.
 - Raised the World 6 finish platform and goal to match the taller ascent. Existing blue coins and ten-crow counts per stage are retained.
 - Updated the game script cache key. No browser/device gameplay test has been performed; deployment is not confirmed.
+
+
+## 2026-12-17 — Spread World 6 coins and strengthen crow visibility
+
+- Reworked World 6 coin placement so collectibles are distributed along the rising platform route, including coins between ledges; retained the blue double-jump coin at the start of each stage.
+- Increased the World 6 flock to 18 crows per level, with several visible in the opening stretch and the remainder distributed across the course. Crows fly with wider lateral arcs and alternating directions.
+- Enlarged the crow sprite and added a contrasting animated fallback bird drawing if the sprite sheet is unavailable. Other worlds' coin and crow behavior is unchanged.
+- Updated the game cache key. JavaScript syntax and static checks pending; live gameplay and deployment are not confirmed.

@@ -2175,3 +2175,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Baz stays hidden through the reverse exit animation, then reappears facing the opposite direction and runs left off-screen. The camera follows him during this short exit; the normal next-level transition follows once he leaves the frame.
 - Changes are scoped to World 6.3. Other level finish behaviour, balloon steering, and the red-coin lock are retained.
 - Validation: JavaScript syntax parsing passed; targeted source checks confirm reverse frame progression, sprite flip, mid-screen flag placement, and leftward run-off. No browser/device visual playtest or deployment verification is claimed.
+
+
+## World 6.3 balloon steering changed to hold-jump lift (2026-12-17)
+- Changed World 6.3 balloon vertical control so holding the normal JUMP input (Space, Up Arrow, or W; including the mobile JUMP button) makes the balloon rise, and releasing it makes the balloon descend.
+- Left/right keys continue steering horizontally. The joystick's vertical aim and the DOWN key no longer control balloon lift/descent.
+- Suppressed the normal Baz jump buffer while boarded so pressing JUMP controls balloon lift rather than triggering player jump physics. Other levels' jump controls are unchanged.
+- Updated the game script cache key to `20261217-world63-jump-hold-balloon-control1`.
+- Validation: JavaScript syntax parsing and targeted source checks passed. Browser/device playtest and Pages deployment verification remain outstanding.

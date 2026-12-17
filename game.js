@@ -1084,7 +1084,7 @@ function update(dt){
   // to that floor so the jump-ready state cannot be lost between frames.
   if(level>=8&&level<=20&&player.y+player.h>=GROUND){player.y=GROUND-player.h;player.vy=0;player.onGround=true;}
  }
- if(level>=20&&level<=23){for(const c of world6Crows){if(!c.alive)continue;const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;const halfW=c.size*.34,top=crowY-c.size*.22,bottom=crowY+c.size*.22;const overlapX=player.x+player.w>c.x-halfW&&player.x<c.x+halfW;const oldBottom=oldY+player.h,newBottom=player.y+player.h;const stomp=overlapX&&player.vy>=0&&oldBottom<=top+12&&newBottom>=top;if(stomp){c.alive=false;player.y=top-player.h;player.vy=-500;player.onGround=false;message.textContent='CROW STOMPED!';break;}const overlapY=player.y+player.h>top&&player.y<bottom;if(overlapX&&overlapY){hurt();break;}}}
+ if(level>=20&&level<=23){for(const c of world6Crows){if(!c.alive)continue;const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;const halfW=c.size*.48,halfH=c.size*.39,top=crowY-halfH,bottom=crowY+halfH;const overlapX=player.x+player.w>c.x-halfW&&player.x<c.x+halfW;const oldBottom=oldY+player.h,newBottom=player.y+player.h;const descending=player.vy>=0;const stomp=overlapX&&descending&&oldBottom<=top+42&&newBottom>=top&&player.y<crowY;if(stomp){c.alive=false;player.y=top-player.h;player.vy=-500;player.onGround=false;message.textContent='CROW STOMPED!';break;}const overlapY=player.y+player.h>top&&player.y<bottom;if(overlapX&&overlapY){hurt();break;}}}
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  // Lock World 2-4 to its final 842-world-pixel viewport as soon as the
  // camera reaches the end of its scroll. The fight cannot retreat into the level.

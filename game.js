@@ -82,7 +82,7 @@ function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();if(typeof ctx.roun
 function drawCloudShape(x,y,w,h,alpha=1){ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.fillStyle='#a9cde2';ctx.beginPath();ctx.moveTo(-w*.48,h*.18);ctx.bezierCurveTo(-w*.55,-h*.12,-w*.36,-h*.43,-w*.12,-h*.34);ctx.bezierCurveTo(-w*.05,-h*.72,w*.28,-h*.68,w*.31,-h*.28);ctx.bezierCurveTo(w*.58,-h*.38,w*.62,-h*.02,w*.46,h*.18);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-w*.48,h*.08);ctx.bezierCurveTo(-w*.54,-h*.18,-w*.34,-h*.48,-w*.10,-h*.36);ctx.bezierCurveTo(-w*.01,-h*.78,w*.29,-h*.69,w*.32,-h*.29);ctx.bezierCurveTo(w*.58,-h*.42,w*.65,-h*.02,w*.46,h*.08);ctx.quadraticCurveTo(0,h*.34,-w*.48,h*.08);ctx.fill();ctx.fillStyle='#e9f7ff';ctx.beginPath();ctx.ellipse(-w*.12,-h*.28,w*.12,h*.09,-.2,0,Math.PI*2);ctx.ellipse(w*.17,-h*.30,w*.10,h*.07,.15,0,Math.PI*2);ctx.fill();ctx.restore()}
 function placeFirepowerPickups(index,len){
  powerups=[];
- if(index===20)return; // World 6.1 has no firepower pickup.
+ if(index===20){powerups.push({x:Math.min(520,len-120),y:GROUND-54,taken:false,type:'doubleJump'});return;} // World 6.1 has one reusable double-jump pickup.
  if(index<=3){
   const candidates=platforms.slice(1).filter(p=>p[1]<=GROUND-65&&p[2]>=100&&p[0]>350&&p[0]+p[2]<len-250);
   if(index===3){
@@ -323,24 +323,19 @@ function buildLevel(index){
     }
    });
    const firstCloud=platforms.find(p=>p[0]>=firstX)||platforms[0];
-   gems.push({x:keepGround?245:155,y:keepGround?GROUND-112:firstCloud[1]-65,taken:false,blue:true});
-   // World 6 has no bats or wasps; the crows below are its only flying hazards.
-   // World 6.1 has 30 large flying crows; later stages keep ten.
-   // Crows are independent scenery hazards: only BAZ can be hurt by contact.
+   // World 6.1's double jump is supplied by one ground-level pickup, not a second blue coin.
+   // Large crows are hazards; the smaller flock is distant, harmless scenery.
    const crowCount=info.stage===0?30:10;
-   world6Crows=Array.from({length:crowCount},(_,n)=>{
-    const band=n%10;
-    const baseY=320-band*150;
-    return {
-     x:len*(n+1)/(crowCount+1),
-     y:baseY,
-     baseY,
-     vx:n%2===0?88:-88,
-     phase:n*1.37+info.stage*.6,
-     alive:true,
-     size:114+(n%3)*12
-    };
+   const largeCrows=Array.from({length:crowCount},(_,n)=>{
+    const baseY=320-(n%10)*150;
+    return {x:len*(n+1)/(crowCount+1),y:baseY,baseY,vx:n%2===0?88:-88,phase:n*1.37+info.stage*.6,alive:true,hazard:true,size:114+(n%3)*12};
    });
+   const smallCrowCount=info.stage===0?20:8;
+   const smallCrows=Array.from({length:smallCrowCount},(_,n)=>{
+    const baseY=245-(n%5)*125;
+    return {x:len*(n+1)/(smallCrowCount+1)+((n%2)*140),y:baseY,baseY,vx:n%2===0?15:-15,phase:n*1.91+info.stage*.9,alive:true,hazard:false,size:57+(n%3)*6};
+   });
+   world6Crows=[...largeCrows,...smallCrows];
   }
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?-1160:92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
@@ -1063,9 +1058,10 @@ function drawWorld6Balloon(){
  if(level!==20||!world6BalloonSprite.complete||!world6BalloonSprite.naturalWidth)return;
  // Keep the balloon near the middle of the view. As the vertical camera follows
  // BAZ upward, its world position follows too, so it rises alongside him.
- const w=66,h=w*world6BalloonSprite.naturalHeight/world6BalloonSprite.naturalWidth;
- const screenX=W*.72+Math.sin(elapsed*.2)*48;
- const screenY=H*.5+Math.sin(elapsed*.5)*8;
+ const w=132,h=w*world6BalloonSprite.naturalHeight/world6BalloonSprite.naturalWidth;
+ // A distant balloon stays in the same part of the view with only a slight drift.
+ const screenX=W*.72+Math.sin(elapsed*.12)*7;
+ const screenY=H*.48+Math.sin(elapsed*.22)*2;
  ctx.save();ctx.globalAlpha=.96;
  ctx.drawImage(world6BalloonSprite,camera+screenX-w/2,cameraY+screenY-h/2,w,h);
  ctx.restore();
@@ -1109,8 +1105,13 @@ function update(dt){
   // World 3 onward has a continuous flat floor: keep its physics body snapped
   // to that floor so the jump-ready state cannot be lost between frames.
   if(level>=8&&level<=20&&player.y+player.h>=GROUND){player.y=GROUND-player.h;player.vy=0;player.onGround=true;}
+  // If BAZ returns to the ground without double jump, ensure one pickup is available.
+  if(level===20&&player.onGround&&!hasDoubleJump&&!powerups.some(p=>!p.taken&&p.type==='doubleJump')){
+   powerups=powerups.filter(p=>p.type!=='doubleJump'||!p.taken);
+   powerups.push({x:Math.max(80,Math.min(levels[level].length-80,player.x+player.w/2)),y:GROUND-54,taken:false,type:'doubleJump'});
+  }
  }
- if(level>=20&&level<=23){for(const c of world6Crows){if(!c.alive)continue;const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;const halfW=c.size*.48,halfH=c.size*.39,top=crowY-halfH,bottom=crowY+halfH;const overlapX=player.x+player.w>c.x-halfW&&player.x<c.x+halfW;const oldBottom=oldY+player.h,newBottom=player.y+player.h;const descending=player.vy>=0;const stomp=overlapX&&descending&&oldBottom<=top+42&&newBottom>=top&&player.y<crowY;if(stomp){c.alive=false;player.y=top-player.h;player.vy=-500;player.onGround=false;message.textContent='CROW STOMPED!';break;}const overlapY=player.y+player.h>top&&player.y<bottom;if(overlapX&&overlapY){hurt();break;}}}
+ if(level>=20&&level<=23){for(const c of world6Crows){if(!c.alive||!c.hazard)continue;const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;const halfW=c.size*.48,halfH=c.size*.39,top=crowY-halfH,bottom=crowY+halfH;const overlapX=player.x+player.w>c.x-halfW&&player.x<c.x+halfW;const oldBottom=oldY+player.h,newBottom=player.y+player.h;const descending=player.vy>=0;const stomp=overlapX&&descending&&oldBottom<=top+42&&newBottom>=top&&player.y<crowY;if(stomp){c.alive=false;player.y=top-player.h;player.vy=-500;player.onGround=false;message.textContent='CROW STOMPED!';break;}const overlapY=player.y+player.h>top&&player.y<bottom;if(overlapX&&overlapY){hurt();break;}}}
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  // Lock World 2-4 to its final 842-world-pixel viewport as soon as the
  // camera reaches the end of its scroll. The fight cannot retreat into the level.
@@ -1324,7 +1325,7 @@ function update(dt){
  for(let i=world3FallingCacti.length-1;i>=0;i--){const c=world3FallingCacti[i];c.x+=c.vx*dt;c.y+=c.vy*dt;c.vy+=720*dt;c.spin+=dt*2.8;c.life-=dt;const hit=player.x+player.w>c.x-15&&player.x<c.x+15&&player.y+player.h>c.y-13&&player.y<c.y+13;if(hit&&invuln<=0){world3FallingCacti.splice(i,1);hurt();continue}if(c.y>GROUND+25||c.life<=0)world3FallingCacti.splice(i,1);}
  for(let i=snowballs.length-1;i>=0;i--){const b=snowballs[i];b.x+=b.vx*dt;b.y+=b.vy*dt;b.vy+=360*dt;b.life-=dt;const hit=player.x+player.w>b.x-9&&player.x<b.x+9&&player.y+player.h>b.y-9&&player.y<b.y+9;if(hit&&invuln<=0){snowballs.splice(i,1);hurt();continue}if(b.life<=0||b.x<camera-100||b.x>levels[level].length||b.y>floorY()+40)snowballs.splice(i,1)}
  powerups.forEach(p=>{if(p.taken)return;const dx=player.x+player.w/2-p.x,dy=player.y+player.h/2-p.y;if(dx*dx+dy*dy<38*38){p.taken=true;if(p.type==='doubleJump'){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='DOUBLE JUMP ACQUIRED — tap JUMP again in mid-air for a higher second jump.'}else{hasFirepower=true;message.textContent='FIREPOWER ACQUIRED — hold FIRE to shoot; push the joystick UP to aim upwards.'}}});
- for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=(b.vx??(b.dir*590))*dt;b.y+=(b.vy||0)*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length||b.y<0;if(!spent&&level>=20&&level<=23){for(const c of world6Crows){const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;if(c.alive&&Math.abs(b.x-c.x)<c.size*.32&&Math.abs(b.y-crowY)<c.size*.28){c.alive=false;spent=true;break;}}}for(const e of enemies){if(!spent&&e.alive&&!e.defeated&&Math.abs(b.x-e.x)<(e.type==='w5FinalBoar'?248:e.type==='world3Boss'?104:e.type==='cactus'?65:e.type==='bossWasp'?64:e.type==='frostBoss'?76:e.type==='wasp'?38:e.type==='snowOwl'?52:32)&&Math.abs(b.y-(e.type==='w5FinalBoar'?e.y-112:e.type==='world3Boss'?e.y-35:e.type==='cactus'?e.y-92:e.type==='hedgehog'?GROUND-22:e.type==='w4Badger'?GROUND-28:e.type==='snowOwl'?e.y:e.type==='frostBoss'?e.y-80:e.y-28))<(e.type==='w5FinalBoar'?112:e.type==='world3Boss'?100:e.type==='bossWasp'?58:e.type==='frostBoss'?84:38)){if(e.type==='world3Boss'){if(b.vy<0&&e.active){e.hp--;if(e.hp<=0){e.defeated=true;e.active=false;world3FallingCacti.length=0;message.textContent='DESERT VULTURE KNOCKED DOWN — THE FLAG IS CLEAR!';}}}else if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else if(e.type==='w5FinalBoar'){e.shotsHit++;if(e.shotsHit>=100){e.alive=false;message.textContent='WILD BOAR DEFEATED — THE FLAG GATE IS OPEN!';}else if(e.shotsHit%10===0){message.textContent='WILD BOAR: '+e.shotsHit+'/100 SHOTS';}}else if(e.type==='frostBoss'){if(e.phase==='shoot'&&!e.defeated){e.shotsLeft=Math.max(0,e.shotsLeft-1);if(e.shotsLeft===0){e.defeated=true;e.stompAnim=0;e.attackState='defeated';message.textContent='FROST KING DEFEATED BY FIREPOWER!';}}}else if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){spent=true;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
+ for(let i=bullets.length-1;i>=0;i--){const b=bullets[i];b.x+=(b.vx??(b.dir*590))*dt;b.y+=(b.vy||0)*dt;b.life-=dt;let spent=b.life<=0||b.x<0||b.x>levels[level].length||b.y<0;if(!spent&&level>=20&&level<=23){for(const c of world6Crows){const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;if(c.alive&&c.hazard&&Math.abs(b.x-c.x)<c.size*.32&&Math.abs(b.y-crowY)<c.size*.28){c.alive=false;spent=true;break;}}}for(const e of enemies){if(!spent&&e.alive&&!e.defeated&&Math.abs(b.x-e.x)<(e.type==='w5FinalBoar'?248:e.type==='world3Boss'?104:e.type==='cactus'?65:e.type==='bossWasp'?64:e.type==='frostBoss'?76:e.type==='wasp'?38:e.type==='snowOwl'?52:32)&&Math.abs(b.y-(e.type==='w5FinalBoar'?e.y-112:e.type==='world3Boss'?e.y-35:e.type==='cactus'?e.y-92:e.type==='hedgehog'?GROUND-22:e.type==='w4Badger'?GROUND-28:e.type==='snowOwl'?e.y:e.type==='frostBoss'?e.y-80:e.y-28))<(e.type==='w5FinalBoar'?112:e.type==='world3Boss'?100:e.type==='bossWasp'?58:e.type==='frostBoss'?84:38)){if(e.type==='world3Boss'){if(b.vy<0&&e.active){e.hp--;if(e.hp<=0){e.defeated=true;e.active=false;world3FallingCacti.length=0;message.textContent='DESERT VULTURE KNOCKED DOWN — THE FLAG IS CLEAR!';}}}else if(e.type==='bossWasp'){e.hp--;if(e.hp<=0)e.alive=false;}else if(e.type==='w5FinalBoar'){e.shotsHit++;if(e.shotsHit>=100){e.alive=false;message.textContent='WILD BOAR DEFEATED — THE FLAG GATE IS OPEN!';}else if(e.shotsHit%10===0){message.textContent='WILD BOAR: '+e.shotsHit+'/100 SHOTS';}}else if(e.type==='frostBoss'){if(e.phase==='shoot'&&!e.defeated){e.shotsLeft=Math.max(0,e.shotsLeft-1);if(e.shotsLeft===0){e.defeated=true;e.stompAnim=0;e.attackState='defeated';message.textContent='FROST KING DEFEATED BY FIREPOWER!';}}}else if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){spent=true;}else e.alive=false;spent=true}}if(spent)bullets.splice(i,1)}
  gems.forEach(g=>{if(g.taken)return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y,reach=g.value===20?55:32;if(dx*dx+dy*dy<reach*reach){g.taken=true;score+=g.value||1;scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);if(g.blue){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='BLUE COIN ACQUIRED — DOUBLE JUMP UNLOCKED!'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}}});
  if(player.onGround&&hasDoubleJump)doubleJumpAvailable=true;
  if(player.y>floorY()+190)hurt();

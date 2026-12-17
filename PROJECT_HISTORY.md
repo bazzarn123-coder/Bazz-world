@@ -1792,3 +1792,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Shifted only the World 4 platform sprite artwork and fallback artwork upward by a further 10 px.
 - Kept the platform collision/landing coordinates unchanged, along with coin positions, platform dimensions, spacing, enemies, and all other worlds.
 - Updated World 4 asset and game-script cache keys. JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-17 — Raise World Five badgers by 40 pixels
+
+- Raised the World Five badger sprite rendering by 40 px by changing its vertical draw offset from `y-30` to `y-70`; raised the fallback ellipse by the same amount.
+- Left badger spawn positions, patrol movement, collision bounds, damage, and all other worlds unchanged.
+- JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

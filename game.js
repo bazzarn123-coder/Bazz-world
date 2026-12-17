@@ -681,11 +681,30 @@ function drawPlatforms(){
   });
   return;
  }
- if(level>=8&&level<=11){
-  world3Platforms.forEach(p=>{
+ if(level>=8){
+  if(level<=11)world3Platforms.forEach(p=>{
    const sx=p.x-camera;
    if(sx+p.w< -24||sx>W+24)return;
    if(p.sprite.complete&&p.sprite.naturalWidth)ctx.drawImage(p.sprite,sx,p.y-p.h,p.w,p.h);
+  });
+  // World 6 only: draw its cloud platforms explicitly before the legacy
+  // later-world early return, using strong contrast against the sky.
+  if(level>=20&&level<=23)platforms.forEach(([x,y,w,h])=>{
+   const sx=x-camera;
+   if(sx+w< -24||sx>W+24)return;
+   if(y>=GROUND-1&&x===0)return;
+   ctx.save();
+   ctx.shadowColor='rgba(12,42,76,.8)';ctx.shadowBlur=12;ctx.shadowOffsetY=7;
+   rounded(sx+2,y-1,w-4,17,8,'#17618f');
+   ctx.restore();
+   rounded(sx+5,y-3,w-10,10,6,'#42b9e8');
+   ctx.fillStyle='#fff';ctx.beginPath();
+   ctx.ellipse(sx+w*.2,y-7,Math.min(25,w*.14),11,0,Math.PI,Math.PI*2);
+   ctx.ellipse(sx+w*.43,y-12,Math.min(32,w*.17),16,0,Math.PI,Math.PI*2);
+   ctx.ellipse(sx+w*.68,y-10,Math.min(29,w*.16),14,0,Math.PI,Math.PI*2);
+   ctx.ellipse(sx+w*.86,y-6,Math.min(21,w*.12),9,0,Math.PI,Math.PI*2);
+   ctx.fill();
+   ctx.strokeStyle='#d9f7ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx+14,y+1);ctx.lineTo(sx+w-14,y+1);ctx.stroke();
   });
   return;
  }

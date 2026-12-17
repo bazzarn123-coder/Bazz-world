@@ -1861,3 +1861,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game.js cache-busting version in index.html.
 - Scope: World 5.4 boss spawn and its game.js asset cache version only. No other world layouts or gameplay rules changed.
 - Validation: source-level syntax and spawn-order checks; live gameplay visibility still requires a player retest.
+
+
+## 2026-12-17 — Reduce the World 5.4 giant boar by 50%
+
+- User confirmed the requested “large ball” referred to the giant boar guarding the World 5.4 finish flag.
+- Reduced its rendered sprite dimensions from 496 × 448 to 248 × 224 pixels (50% in both dimensions). Reduced the procedural fallback by the same factor.
+- Matched its horizontal collision half-width, vertical collision bounds, stomp surface, patrol limits, and projectile hit area to the new half-size so the smaller artwork and gameplay footprint remain aligned.
+- Kept the change isolated to the World 5.4 finale boss. No other worlds or regular World Five boars were changed.
+- Updated the game-script cache key to `20261217-world54-boss-half-size1`.
+- Validation: JavaScript syntax parsing and targeted static checks for the new render dimensions and collision measurements passed. No browser/device gameplay test has been performed.
+- Game commit: `6dc9f67584266864e8fe3c22ba03c57d9babeb64`; cache-bust commit: `84e5bc3bc0eb1f235ba7ab9f7ceb9442bf8649e1`.
+- GitHub Pages deployment status must be confirmed from the latest push workflow run before describing this as live.

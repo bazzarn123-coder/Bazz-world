@@ -2052,3 +2052,8 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Frame 1 is the idle image. Approaching Baz plays frames 2–4 once and holds frame 4.
 - Holding UP (keyboard or joystick) switches to frame 5 and moves the balloon up and right. Releasing UP switches to frame 6 while the balloon continues right and falls.
 - World 6.3 UP input is routed to the balloon rather than triggering Baz's jump.
+
+
+## World 6.3 Trip Balloon boarding controls (2026-12-17)
+- When Baz reaches the balloon, he is hidden as the boarding animation starts, giving the impression he has climbed into the basket.
+- While boarded, Baz no longer responds to movement; left/right steer the balloon, UP raises it, and releasing UP starts its descent.

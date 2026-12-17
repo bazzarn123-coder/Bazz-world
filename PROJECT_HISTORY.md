@@ -1904,3 +1904,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax parsing and targeted static checks passed. No browser/device gameplay test has been performed; GitHub Pages deployment is not confirmed.
 - Game commits: 6ce11f8acb8245b951a266753311b1adc0159863 and 02eeb0020cdb120672433f523d8728dabab89dd1. Cache-bust commit: 3f36d3bf40f6a565bcd86c555f7053a2eea377ff.
 - Reversibility: revert the World 6-only cloud helper/rendering and level 21–23 platform/floor blocks, and restore the previous script query key.
+
+
+## 2026-12-17 — Finish World 6 floating scenery alignment
+
+- Moved World 6.2–6.4 decorative cloud plants to varied elevated positions and removed the ground-level accent strip from those stages, so the lower edge no longer reads as a hidden ground line.
+- Kept World 6.1's ground and all non-World-6 scenery unchanged.
+- JavaScript syntax parsing passed. No browser/device gameplay test has been performed; deployment remains unverified.
+- Game commit: dbf81dbf0c25860b6fc23c0e7b8bb3ebbee54ddb; final cache-bust commit: 894130f2e5769120487d3746ea45b6f2a105e4c5.

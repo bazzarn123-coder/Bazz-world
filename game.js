@@ -67,7 +67,7 @@ let frostPlatforms=[];
 const meadowBackgroundScale=()=>meadowBackground.naturalHeight?H/meadowBackground.naturalHeight:1;
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],powerups=[],hasFirepower=false,hasDoubleJump=false,doubleJumpAvailable=false,goal={x:6000,y:180},decor=[];
-const world5WarpX=()=>680;
+const world5WarpX=()=>{const bg=crystalCavernsBackgrounds[0];return bg.naturalHeight?bg.naturalWidth*H/bg.naturalHeight-200:680;};
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();if(typeof ctx.roundRect==='function'){ctx.roundRect(x,y,w,h,r)}else{const rr=Math.min(r,w/2,h/2);ctx.moveTo(x+rr,y);ctx.arcTo(x+w,y,x+w,y+h,rr);ctx.arcTo(x+w,y+h,x,y+h,rr);ctx.arcTo(x,y+h,x,y,rr);ctx.arcTo(x,y,x+w,y,rr);ctx.closePath()}ctx.fill()}

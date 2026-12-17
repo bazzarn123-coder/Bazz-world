@@ -478,13 +478,9 @@ function buildLevel(index){
    // High ledges carry a large coin on top as a reward for reaching them.
    gems.push({x:x+width/2,y:y-34,taken:false,...(rise>=160?{value:20}:{})});
   });
-  // Put the blue double-jump coin near the middle of the route, on the
-  // reachable raised platform closest to halfway through this stage.
-  const midpoint=len/2;
-  const bluePlatform=platforms
-   .filter(p=>p[3]===18&&p[1]<GROUND&&GROUND-p[1]<=160)
-   .sort((a,b)=>Math.abs(a[0]+a[2]/2-midpoint)-Math.abs(b[0]+b[2]/2-midpoint))[0];
-  if(bluePlatform)gems.push({x:bluePlatform[0]+bluePlatform[2]/2,y:bluePlatform[1]-34,taken:false,blue:true});
+  // Place the blue double-jump coin exactly halfway through the stage,
+  // low enough to collect from the ground if BAZ needs to backtrack for it.
+  gems.push({x:midpoint,y:GROUND-48,taken:false,blue:true});
  }
 }function drawBackground(){
  if(level>=16&&level<=19){

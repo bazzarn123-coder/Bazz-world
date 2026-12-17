@@ -1153,15 +1153,19 @@ function update(dt){
  if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level===21){for(const state of world6PlatformStates){const p=platforms[state.index];if(state.moving&&state.hiddenUntil<=elapsed){const oldX=p[0];p[0]=state.originX+Math.sin(elapsed*state.speed+state.phase)*state.amplitude;if(world6StandingPlatformIndex===state.index&&player.onGround)player.x+=p[0]-oldX;}if(state.vanishAt!==null&&state.vanishAt<=elapsed){state.hiddenUntil=elapsed+3;state.vanishAt=null;if(world6StandingPlatformIndex===state.index){world6StandingPlatformIndex=null;player.onGround=false;}}else if(state.hiddenUntil>0&&state.hiddenUntil<=elapsed){state.hiddenUntil=0;}}}
  if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;});}
   if(level===22&&world6TripBalloon){
-   const b=world6TripBalloon,upHeld=!!(keys.KeyAimUp||keys.ArrowUp||keys.KeyW),steer=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
+   const b=world6TripBalloon,up=!!(keys.KeyAimUp||keys.ArrowUp||keys.KeyW),down=!!(keys.ArrowDown||keys.KeyS),steer=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0),vertical=(down?1:0)-(up?1:0);
    if(b.mode==='idle'&&Math.abs((player.x+player.w/2)-b.x)<105&&Math.abs((player.y+player.h)-b.platformY)<62){b.mode='approach';b.animationTime=0;b.boarded=true;}
    if(b.mode==='approach'){
     b.animationTime+=dt;
     b.frame=Math.min(3,1+Math.floor(b.animationTime/.16));
     if(b.animationTime>=.48){b.frame=3;b.mode='ready';}
-   }else if(b.mode==='ready'&&upHeld){b.mode='rising';b.frame=4;}
-   else if(b.mode==='rising'&&!upHeld){b.mode='dropping';b.frame=5;b.vy=35;}else if(b.mode==='dropping'&&upHeld){b.mode='rising';b.frame=4;b.vy=0;}
-   if(b.mode==='rising'){b.frame=4;b.x=Math.max(70,Math.min(954,b.x+steer*235*dt));b.y=Math.max(b.topY,b.y-138*dt);}else if(b.mode==='dropping'){b.frame=5;b.x=Math.max(70,Math.min(954,b.x+steer*235*dt));b.vy=Math.min(330,b.vy+260*dt);b.y=Math.min(b.startY,b.y+b.vy*dt);}else if(b.mode==='ready'){b.x=Math.max(70,Math.min(954,b.x+steer*235*dt));}
+   }
+   if(b.mode==='ready'||b.mode==='rising'||b.mode==='dropping'){
+    if(vertical<0){b.mode='rising';b.frame=4;}else if(vertical>0){b.mode='dropping';b.frame=5;}else{b.mode='ready';b.frame=3;}
+    const frameW=world6TripBalloonSprite.naturalWidth/6,balloonH=289.8*world6TripBalloonSprite.naturalHeight/frameW,halfH=balloonH/2;
+    b.x=Math.max(145,Math.min(879,b.x+steer*235*dt));
+    b.y=Math.max(b.topY+halfH,Math.min(b.startY-halfH,b.y+vertical*190*dt));
+   }
   }if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
  const balloonBoarded=level===22&&world6TripBalloon&&world6TripBalloon.mode!=='idle';const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);const shouldDuck=!!keys.ArrowDown&&player.onGround;if(shouldDuck&&!player.ducking){player.y+=14;player.h=30;}else if(!shouldDuck&&player.ducking){player.y-=14;player.h=44;}player.ducking=shouldDuck;if(world5BoarBounceTimer>0){world5BoarBounceTimer=Math.max(0,world5BoarBounceTimer-dt);player.vx=player.ducking?0:(dir||world5BoarBounceAway)*430;}else player.vx=balloonBoarded?0:(player.ducking?0:dir*285);if(dir&&!balloonBoarded)player.face=dir;if(!balloonBoarded){player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));}

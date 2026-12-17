@@ -1474,6 +1474,8 @@ const startButton=document.querySelector('#start-button');
 let lastTouchStart=0;
 function activateStart(e){
  if(e)e.preventDefault();
+ // Ignore delayed taps landing on Start after a map selection.
+ if(startScreen.classList.contains('hidden')||!mapScreen.classList.contains('hidden'))return;
  enterFullscreen();
  try{startLevel(0)}
  catch(error){

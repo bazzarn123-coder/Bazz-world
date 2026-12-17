@@ -592,7 +592,32 @@ function drawPlatforms(){
   return;
  }
  // World 3 uses its supplied platform art as raised cactus-jump footholds.
- // Worlds 4-8 keep their no-platform layout; Worlds 1 and 2 are unchanged.
+ // World 5 uses visible timber walkways aligned to its platform collision surfaces.
+ if(level>=16&&level<=19){
+  platforms.forEach(([x,y,w,h])=>{
+   const sx=x-camera;
+   if(sx+w< -24||sx>W+24)return;
+   const plankY=y-2,plankH=19;
+   ctx.save();
+   ctx.shadowColor='rgba(20,12,7,.38)';ctx.shadowBlur=5;ctx.shadowOffsetY=4;
+   const wood=ctx.createLinearGradient(0,plankY,0,plankY+plankH);
+   wood.addColorStop(0,'#d6a15d');wood.addColorStop(.35,'#a96d38');wood.addColorStop(1,'#684126');
+   ctx.fillStyle=wood;ctx.fillRect(sx,plankY,w,plankH);
+   ctx.restore();
+   // Individual board seams, grain marks and nail heads make the ledges read as wood.
+   ctx.fillStyle='#e7bb7c';ctx.fillRect(sx,plankY,w,4);
+   ctx.fillStyle='#754526';ctx.fillRect(sx,plankY+plankH-3,w,3);
+   for(let k=0;k<w;k+=46){
+    const bx=sx+k;
+    if(k>0){ctx.fillStyle='rgba(64,36,19,.65)';ctx.fillRect(bx,plankY+4,2,plankH-7);}
+    ctx.strokeStyle='rgba(244,195,125,.48)';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(bx+7,plankY+9);ctx.quadraticCurveTo(bx+17,plankY+6,bx+29,plankY+10);ctx.stroke();
+    ctx.fillStyle='#51402f';ctx.beginPath();ctx.arc(bx+5,plankY+6,1.6,0,Math.PI*2);ctx.fill();
+    if(k+34<w){ctx.beginPath();ctx.arc(bx+Math.min(38,w-k-5),plankY+14,1.5,0,Math.PI*2);ctx.fill();}
+   }
+  });
+  return;
+ }
  if(level>=8){
   if(level<=11)world3Platforms.forEach(p=>{
    const sx=p.x-camera;

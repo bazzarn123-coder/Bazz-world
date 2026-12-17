@@ -1060,8 +1060,19 @@ function drawWorld6Crows(){
  world6Crows.forEach(c=>{
   if(!c.alive)return;
   const x=c.x-camera,y=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
-  if(x< -100||x>W+100||y-cameraY< -100||y-cameraY>H+100)return;
-  drawSheetSprite(world5CrowSprite,6,Math.floor(elapsed*9+c.phase),x,y,c.size,c.size*.78,c.vx>=0?1:-1);
+  if(x< -130||x>W+130||y-cameraY< -130||y-cameraY>H+130)return;
+  const direction=c.vx>=0?1:-1;
+  if(!drawSheetSprite(world5CrowSprite,6,Math.floor(elapsed*9+c.phase),x,y,c.size,c.size*.78,direction)){
+   // Always render a visible fallback while the sprite sheet is loading or unavailable.
+   ctx.save();ctx.translate(x,y);ctx.scale(direction,1);
+   ctx.fillStyle='#20232b';ctx.beginPath();ctx.ellipse(0,5,c.size*.27,c.size*.17,-.08,0,Math.PI*2);ctx.fill();
+   ctx.beginPath();ctx.arc(c.size*.20,-c.size*.08,c.size*.105,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='#d9a64b';ctx.beginPath();ctx.moveTo(c.size*.29,-c.size*.08);ctx.lineTo(c.size*.43,-c.size*.02);ctx.lineTo(c.size*.29,c.size*.015);ctx.fill();
+   const flap=Math.sin(elapsed*13+c.phase)*c.size*.12;
+   ctx.beginPath();ctx.moveTo(-c.size*.08,0);ctx.quadraticCurveTo(-c.size*.23,-c.size*.52-flap,-c.size*.53,-c.size*.31-flap*.4);ctx.quadraticCurveTo(-c.size*.39,c.size*.02,-c.size*.08,c.size*.12);ctx.fill();
+   ctx.beginPath();ctx.moveTo(c.size*.02,0);ctx.quadraticCurveTo(-c.size*.12,c.size*.40+flap,c.size*.38,c.size*.28+flap*.3);ctx.quadraticCurveTo(c.size*.26,c.size*.03,c.size*.02,0);ctx.fill();
+   ctx.restore();
+  }
  });
 }
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawScenery();drawPlatforms();drawWorld5WarpTunnel();drawWorld6Crows();gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}

@@ -2089,3 +2089,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Placed the finish flag on the final cloud platform at the far end of the level, halfway up the expanded vertical scene.
 - Capped the balloon's ascent at that platform so the flight ends alongside the flag.
 - Updated the script cache key. JavaScript syntax validation passed; browser playtest remains outstanding.
+
+
+## World 6.3 coin trail and red-coin flag lock (2026-12-17)
+- Retained the existing regular coin trail across the cloud platforms and gaps.
+- Added ten distinct red coins evenly along the balloon route from the starting platform to the finish platform.
+- Red coins do not add to the ordinary coin score; collecting them increments a separate 0/10 count.
+- Balloon proximity collects coins while boarded. The finish flag is locked until all ten red coins are collected, with progress feedback when approaching it early.
+- Updated the game-script cache key. JavaScript syntax validation passed; browser playtest remains outstanding.

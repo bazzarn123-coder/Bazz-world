@@ -1822,3 +1822,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `8b42856976ab3006d54562adf96a5fe7955fae75`; index cache-bust commit: `3010639fb4a303e3606af6508f21ecf56bea46eb`.
 - GitHub Pages deployment has not been verified. Do not describe this change as live until the latest Actions run's Deploy site step succeeds.
 - Reversible by reverting the World 5.1-only spawn block and restoring the previous script query. No other worlds were changed.
+
+
+## 2026-12-17 — Add random crow flights across World Five
+
+- Added the existing `crow.png` sprite to all four Crystal Caverns levels only (World 5.1–5.4).
+- Crows spawn at random intervals (about 2.8–8 seconds apart), choose a random left-to-right or right-to-left direction, and fly across the screen at varied heights and speeds. Each flight begins just outside the relevant screen edge and is retired after it exits the opposite edge.
+- Crows are visual wildlife only: they do not collide with BAZ or interact with bullets. Existing badgers, boars, the World 5.1 warp patrol, level layouts, and all other worlds remain unchanged.
+- Added a dedicated crow asset cache version and bumped the `index.html` game-script query to `20261217-world5-crows1`.
+- Validation: JavaScript syntax parsing passed with `new Function(game.js)`; static checks passed for World Five-only spawning, randomized direction/height/interval, sprite usage, and no player-collision handling. No browser/device gameplay test has been performed.
+- Game commit: `2925ce127c09dfdc1671a7286ad91fd150090b61`; index cache-bust commit: `01bdcce843541510ae4a4d843461d986a9f5b2c6`.
+- GitHub Pages deployment has not been verified. No other worlds were changed.

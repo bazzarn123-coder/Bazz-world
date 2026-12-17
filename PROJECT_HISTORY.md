@@ -1921,4 +1921,4 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added exactly ten crow enemies to each World 6 stage. They are distributed across the course, use the crow sprite animation, alternate initial flight direction, and follow individual horizontal/vertical flight arcs. They participate in normal enemy collision and stomp behavior.
 - No other worlds were intentionally changed. Existing World 6 cloud artwork is reused for the platforms.
 - Validation: JavaScript syntax parsing and targeted static checks passed. No browser/device gameplay test has been performed; GitHub Pages deployment is not confirmed.
-- Game commit: de58d7b9865e0e457350e0e93f76d0e30f3739bf (blue-coin start placement included in subsequent game commit if needed). Cache commit: 84110f72baae4f42312e7f17b959ede1490a886c.
+- Game commits: de58d7b9865e0e457350e0e93f76d0e30f3739bf and a6cd64e5dcd014d088e4aff6f0a195ee187efdf5 (final blue-coin start placement). Cache commit: 84110f72baae4f42312e7f17b959ede1490a886c.

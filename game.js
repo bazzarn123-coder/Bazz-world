@@ -300,14 +300,15 @@ function buildLevel(index){
   if(info.world===5){
    const keepGround=info.stage===0,firstX=keepGround?390:300;
    platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
-   // World 6 is a tall ascent: spread the cloud ledges farther apart and
-   // raise each successive ledge, spanning roughly twice the normal scene height.
+   // World 6 rises through roughly three normal screen-heights. Most
+   // ledges are reachable with one jump; every third rise is deliberately
+   // taller and requires collecting/using the blue-coin double jump.
    for(let n=0,px=firstX;px<len-560;n++,px+=360){
     const wave=Math.sin((n+info.stage*.9)*1.17),offset=((n*19+info.stage*23)%17)-8;
-    const py=Math.max(-455,Math.min(414,382-n*52+wave*13+offset)),pw=190+(n%3)*8;
+    const py=Math.max(-1230,Math.min(414,382-n*78-Math.floor(n/3)*75+wave*10+offset)),pw=190+(n%3)*8;
     platforms.push([px,py,pw,18]);
    }
-   platforms.push([len-470,-455,470,18]);
+   platforms.push([len-470,-1230,470,18]);
    gems=[];
    // Put collectible coins along the whole ascent, on alternating ledges and
    // in the gaps between them, rather than concentrating them near the start.
@@ -328,8 +329,15 @@ function buildLevel(index){
     const baseY=115+(n%6)*43+((n*17+info.stage*11)%23),direction=(n+info.stage)%2===0?1:-1;
     enemies.push({type:'w6Crow',x:baseX,y:baseY,baseX,baseY,range:105+(n%3)*28,speed:.9+(n%4)*.16,direction,v:direction*130,phase:n*1.37+info.stage*.83,alive:true});
    }
+   // Flying wasps follow the ascending course, spaced along the player's route.
+   for(let n=0;n<8;n++){
+    const anchor=platforms[Math.min(platforms.length-2,1+n*2)];
+    const baseX=Math.min(len-300,anchor[0]+anchor[2]+95);
+    const baseY=anchor[1]-115-(n%2)*35;
+    enemies.push({type:'w6Wasp',x:baseX,y:baseY,baseX,baseY,range:48+(n%3)*16,phase:n*1.41+info.stage*.7,alive:true});
+   }
   }
- goal={x:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?-385:92};
+ goal={x:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?-1160:92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
  camera=0;cameraY=0;score=0;bullets.length=0;
@@ -1026,10 +1034,10 @@ function drawEnemy(e){
   if(!drawn){ctx.save();ctx.translate(x,y);ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,0,24,18,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(-10,-11,12,0,Math.PI*2);ctx.arc(10,-11,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263a50';ctx.beginPath();ctx.arc(-10,-11,3,0,Math.PI*2);ctx.arc(10,-11,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e9a33c';ctx.beginPath();ctx.moveTo(-3,-6);ctx.lineTo(3,-6);ctx.lineTo(0,1);ctx.fill();ctx.restore();}
   return;
  }
- if(e.type==='wasp'){
+ if(e.type==='wasp'||e.type==='w6Wasp'){
   const count=5;
-  const frame=Math.floor(elapsed*13+e.phase*2)%count;
-  if(!drawSheetSprite(waspSprite,5,frame,x,y,82,82,Math.cos(elapsed+e.phase)>=0?1:-1)){ctx.fillStyle='#e6bd35';ctx.beginPath();ctx.ellipse(x,y,17,10,0,0,Math.PI*2);ctx.fill();}
+  const frame=Math.floor(elapsed*13+e.phase*2)%count,size=e.type==='w6Wasp'?41:82;
+  if(!drawSheetSprite(waspSprite,5,frame,x,y,size,size,Math.cos(elapsed+e.phase)>=0?1:-1)){ctx.fillStyle='#e6bd35';ctx.beginPath();ctx.ellipse(x,y,e.type==='w6Wasp'?9:17,e.type==='w6Wasp'?5:10,0,0,Math.PI*2);ctx.fill();}
   return;
  }
  ctx.save();ctx.translate(x,y);
@@ -1137,6 +1145,12 @@ function update(dt){
    e.y=e.baseY+Math.sin(t*1.65+e.phase)*28;
    e.v=Math.cos(t)*e.direction*100;
   }
+  else if(e.type==='w6Wasp'){
+   const t=elapsed*1.25+e.phase;
+   e.x=e.baseX+Math.sin(t)*e.range;
+   e.y=e.baseY+Math.sin(t*1.8)*22;
+   e.v=Math.cos(t)*85;
+  }
   else if(e.type==='w4RockFloor'){
    e.x+=e.v*dt;if(e.x< -95)e.x=levels[level].length+85;
   }
@@ -1216,9 +1230,9 @@ function update(dt){
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
   if(e.type==='w5Crow')return;
-  const halfW=e.type==='w5FinalBoar'?124:e.type==='w6Crow'?30:e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?51:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:29;
-   const top=e.type==='w5FinalBoar'?GROUND-224:e.type==='w6Crow'?e.y-25:e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.type==='w4RockFloor'?e.y-57:e.type==='w4RockPlatform'?e.y-105:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?e.y-29:e.y-112;
-   const bottom=e.type==='w5FinalBoar'?GROUND:e.type==='w6Crow'?e.y+23:e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='w4RockFloor'?e.y+57:e.type==='w4RockPlatform'?e.y:e.type==='w4Badger'?GROUND:e.type==='w5Boar'?GROUND:e.type==='w4Bat'?e.y+29:e.y+2;
+  const halfW=e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?51:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:29;
+   const top=e.type==='w5FinalBoar'?GROUND-224:e.type==='w6Wasp'?e.y-15:e.type==='w6Crow'?e.y-25:e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.type==='w4RockFloor'?e.y-57:e.type==='w4RockPlatform'?e.y-105:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?e.y-29:e.y-112;
+   const bottom=e.type==='w5FinalBoar'?GROUND:e.type==='w6Wasp'?e.y+15:e.type==='w6Crow'?e.y+23:e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='w4RockFloor'?e.y+57:e.type==='w4RockPlatform'?e.y:e.type==='w4Badger'?GROUND:e.type==='w5Boar'?GROUND:e.type==='w4Bat'?e.y+29:e.y+2;
   let hit;
   if(e.type==='w5FinalBoar'){
    const stompSurface=GROUND-45,oldBottom=oldY+player.h,newBottom=player.y+player.h;
@@ -1295,7 +1309,7 @@ function update(dt){
  if(player.y>floorY()+190)hurt();
  if(level===19){const arenaLeft=Math.max(0,levels[level].length-VIEW_W);if(!world5FinaleSceneLocked&&player.x>=arenaLeft+VIEW_W*.25){world5FinaleSceneLocked=true;camera=arenaLeft;}if(world5FinaleSceneLocked){camera=arenaLeft;player.x=Math.max(arenaLeft+24,player.x);}const finalBoar=enemies.find(e=>e.type==='w5FinalBoar'&&e.alive);if(finalBoar)player.x=Math.min(player.x,goal.x-player.w-8);}
  if(!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive&&!e.defeated))&&!(level===11&&enemies.some(e=>e.type==='world3Boss'&&e.alive&&!e.defeated))&&!(level===19&&enemies.some(e=>e.type==='w5FinalBoar'&&e.alive))&&player.x+player.w>=goal.x+80){won=true;player.vx=420;player.face=1;message.textContent='Level complete!';const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}}
- const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;if(level===11&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.34){world3BossSceneLocked=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(world3BossSceneLocked&&level===11){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(level===19&&world5FinaleSceneLocked){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);}else camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level>=20&&level<=23?Math.max(-540,Math.min(0,player.y-H*.5)):0;
+ const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;if(level===11&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.34){world3BossSceneLocked=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(world3BossSceneLocked&&level===11){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(level===19&&world5FinaleSceneLocked){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);}else camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level>=20&&level<=23?Math.max(-1320,Math.min(0,player.y-H*.5)):0;
 }
 function startLevel(index){buildLevel(index);jumpBuffer=0;world5BoarBounceTimer=0;world5BoarBounceAway=1;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;world3BossSceneLocked=false;world5FinaleSceneLocked=false;world3FallingCacti.length=0;player.ducking=false;player.h=44;player.x=70;player.y=index>=21&&platforms.length?platforms[0][1]-player.h:index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:GROUND-player.h;player.vx=player.vy=0;player.onGround=true;player.face=1;scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);livesEl.textContent='♥ ♥ ♥';message.textContent=index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':index===19?'Deepstone Vault: stomp the giant boar 4 times or hit it with 100 shots. Each stomp bounces Baz away; steer left or right. Blue coins grant a double jump.':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=!TEST_LEVEL_SELECT&&n>unlocked;btn.className=n===level?'current':'';btn.title=TEST_LEVEL_SELECT?'Temporary test access':'Complete earlier levels to unlock';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}

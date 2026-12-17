@@ -296,8 +296,6 @@ function buildLevel(index){
  }
  if(info.world>2)platforms=[[0,GROUND,len,90]];
  goal={x:len-105,y:info.world===1?FROST_GROUND-142:92};
- // World 5.4 finale: a four-times-size boar guards the flag inside the locked end-scene viewport.
- if(index===19){const arenaLeft=Math.max(0,len-VIEW_W),halfW=248;enemies.push({type:'w5FinalBoar',x:goal.x-halfW,y:GROUND,v:-175,min:arenaLeft+halfW,max:goal.x-halfW,shotsHit:0,stompHits:0,alive:true});}
  if(info.world!==1){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
  camera=0;cameraY=0;score=0;bullets.length=0;
@@ -520,6 +518,12 @@ function buildLevel(index){
    [.18,.36,.54,.72,.90].forEach((fraction,n)=>{
     enemies.push({type:'w5Boar',x:Math.round(len*fraction),y:GROUND,v:-144,phase:info.stage*.9+n*.7,alive:true});
    });
+ }
+ // Spawn the World 5.4 finale boss only after all World 5 roster setup is complete.
+ // Earlier placement was erased by the World 5 enemy-list reset above.
+ if(index===19){
+  const arenaLeft=Math.max(0,len-VIEW_W),halfW=248;
+  enemies.push({type:'w5FinalBoar',x:goal.x-halfW,y:GROUND,v:-175,min:arenaLeft+halfW,max:goal.x-halfW,shotsHit:0,stompHits:0,alive:true});
  }
 }function drawBackground(){
  if(level>=16&&level<=19){

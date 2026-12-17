@@ -2106,3 +2106,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed the distant extra platform; World 6.3 now has only the single starting platform.
 - Kept the balloon's two-screen-height flight target and aligned the level exit height with that target.
 - Updated the game-script cache key. JavaScript syntax validation passed; no visual playtest has been performed.
+
+
+## World 6.3 expanded balloon arena and fixed cloud scenery (2026-12-17)
+- Doubled the level's horizontal span from four to eight screen-widths and its vertical travel area from three to six screen-heights.
+- Extended balloon travel below the starting platform as well as above it. Releasing UP now switches to the descent frame and steadily lowers the balloon; DOWN accelerates descent. The camera follows the balloon through the expanded vertical range so it can reach the lowest red coins.
+- Spread the ten red coins across the enlarged eight-by-six-screen play area and moved the finish flag to the higher endpoint of the extended ascent.
+- Changed World 6.3 cloud scenery from parallax drift to world-anchored positions, so the scenery stays fixed in the level and scrolls past as the player moves. Other levels retain their previous cloud parallax.
+- Updated the game script cache key to 20261217-world63-expanded-arena1.
+- Validation: JavaScript syntax parsing and targeted source checks passed. Browser/device gameplay and deployment remain to be verified.

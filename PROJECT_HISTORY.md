@@ -2038,3 +2038,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript parsed successfully with `new Function(game)`; expected source replacements were verified. No browser/device gameplay test has been performed.
 - Game commit: 735708bd91a909f7e4f41df4069f83136ea5bd46; index cache-bust commit: ddf3b118ffe80912cfd808fead615247696e30f2.
 - Reversible by restoring the previous World 6.2 camera target, the prior jump condition, and the prior script cache key. No other level framing was intentionally changed.
+
+
+## Extend World 6.2 finish platform to the right screen edge
+
+- Increased the final flag platform width from 194 to 260 world units while retaining its existing left edge at `VIEW_W-260`, so the platform now ends exactly at the right edge of the World 6.2 screen.
+- Updated the game script cache key to `20261217-world62-finish-platform-edge1`.
+- No changes to other levels or the flag position.

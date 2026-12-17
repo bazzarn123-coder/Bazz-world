@@ -822,8 +822,8 @@ function drawEnemy(e){
  }
  if(e.type==='w4Badger'){
   const frame=Math.floor(elapsed*10+(e.phase||0))%6;
-  if(!drawSheetSprite(world4BadgerSprite,6,frame,x,y-30,112,112,e.v>=0?1:-1,0,null,.08)){
-   ctx.fillStyle='#4b4744';ctx.beginPath();ctx.ellipse(x,y-18,39,20,0,0,Math.PI*2);ctx.fill();
+  if(!drawSheetSprite(world4BadgerSprite,6,frame,x,y-70,112,112,e.v>=0?1:-1,0,null,.08)){
+   ctx.fillStyle='#4b4744';ctx.beginPath();ctx.ellipse(x,y-58,39,20,0,0,Math.PI*2);ctx.fill();
   }
   return;
  }

@@ -2122,3 +2122,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - This keeps the clouds as fixed visual reference points so Baz/balloon movement up and down is visible relative to the scenery. Balloon controls, camera tracking, arena dimensions, coins, and other levels are unchanged.
 - Updated the game script cache key to `20261217-world63-stationary-clouds1`.
 - Validation: JavaScript syntax parsing passed with `new Function(game)`; both World 6.3 cloud layers were checked for zero camera scroll. Browser visual playtest and deployment verification remain outstanding.
+
+
+## World 6.3 clouds anchored to level coordinates (2026-12-17)
+- Removed the World 6.3 cloud layers from viewport-space background rendering.
+- Added deterministic cloud landmarks in the level's world coordinates, drawn inside the world camera transform. Their X/Y positions do not depend on Baz or balloon position; as the camera follows the balloon, the clouds remain fixed in the scene and move across the viewport relative to the balloon.
+- Other levels' cloud rendering is unchanged. Updated game.js cache key to `20261217-world63-clouds-worldcoords1`.
+- Validation: JavaScript syntax parse passed. Visual browser playtest and deployment verification remain outstanding.

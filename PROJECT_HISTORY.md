@@ -1930,3 +1930,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept platform positions, collision surfaces, blue coins, crows, and all other worlds unchanged.
 - JavaScript syntax parsing passed. No browser/device gameplay test has been performed; GitHub Pages deployment is not confirmed.
 - Game commits: 009715ffe57d169eaf3c03d3681ca637ed1af8cc and 76af9ff7690beab6b63580cfce8bb07987f917a4. Cache-bust commit: d1ba1f683933ba1a9b9fe336aa87a36f7961a7fa.
+
+
+## 2026-12-17 — Restrict visible-platform rendering fix to World 6
+
+- Corrected the platform-renderer early return so the new high-contrast cloud-platform drawing runs explicitly for World 6 stages only (level indices 20–23).
+- Preserved the legacy early-return behavior for other later worlds; no platform-rendering change is applied to them.
+- World 6 cloud platforms are drawn with a dark blue underside/shadow, bright cyan body, and white cloud silhouette. Platform coordinates and collision surfaces are unchanged.
+- JavaScript syntax parsing passed. No browser/device gameplay test has been performed; deployment is not confirmed.
+- Game commit: c4c6f239d03eb5d088447618472663b612539b28.

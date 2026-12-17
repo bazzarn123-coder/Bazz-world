@@ -1063,7 +1063,7 @@ function drawWorld6Balloon(){
  const screenX=W*.72+Math.sin(elapsed*.12)*7;
  const screenY=H*.48+Math.sin(elapsed*.22)*2;
  ctx.save();ctx.globalAlpha=.96;
- ctx.drawImage(world6BalloonSprite,camera+screenX-w/2,cameraY+screenY-h/2,w,h);
+ ctx.drawImage(world6BalloonSprite,screenX-w/2,cameraY+screenY-h/2,w,h);
  ctx.restore();
 }
 function drawWorld6Crows(){

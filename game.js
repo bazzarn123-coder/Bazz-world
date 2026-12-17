@@ -440,12 +440,6 @@ function buildLevel(index){
    const x=Math.round(len*fraction);
    enemies.push({type:'w4RockFloor',x,y:GROUND-34,v:n%2===0?-72:72,phase:stage*.9+n*.8,alive:true});
   });
-  // Six badgers run along the woodland floor in every forest stage.
-  const badgerFractions=[.14,.29,.43,.57,.71,.85];
-  badgerFractions.forEach((fraction,n)=>{
-   const x=Math.round(len*fraction),range=92;
-   enemies.push({type:'w4Badger',x,y:GROUND,min:Math.max(70,x-range),max:Math.min(len-70,x+range),v:n%2===0?72:-72,phase:stage*.8+n*.6,alive:true});
-  });
   // Six platform patrols walk back and forth on six separated raised platforms.
   const raised=world4Platforms.filter(p=>p.x>=1100).sort((a,b)=>a.x-b.x);
   for(let n=0;n<6;n++){

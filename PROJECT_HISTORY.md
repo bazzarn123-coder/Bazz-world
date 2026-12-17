@@ -1892,3 +1892,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the World 5.4 instructions and cache key. No other gameplay rules were changed.
 - Validation: JavaScript syntax parsing and exact-match source checks passed. No browser/device gameplay test has been performed; deployment is not confirmed.
 - Game commit: a141123861aed4b56b5ad6d501e86cef0ec3b2de; cache-bust commit: e492a1d2be4ddea867012583e3d434f2848a8d25.
+
+
+## 2026-12-17 — Improve World 6 clouds and remove ground after the first scene
+
+- Replaced World 6's repeated flat oval cloud bands with layered, softly contoured cloud silhouettes, including varied sizes, heights, shading, and cloud-shaped foreground props.
+- Updated the World 6 platform artwork to use cloud-shaped tops.
+- World 6.1 retains its ground runway. World 6.2, 6.3, and 6.4 now have no continuous ground or ground collision; they use spaced, floating cloud platforms across the full level, with the final cloud platform leading to the finish flag.
+- Updated the player start position for the later World 6 stages so Baz begins on the first cloud platform. Falling below the course remains a fall/death rather than snapping onto an invisible floor.
+- Scope: World 6 scenery, platforms, and floor handling only. No other worlds were intentionally changed.
+- Validation: JavaScript syntax parsing and targeted static checks passed. No browser/device gameplay test has been performed; GitHub Pages deployment is not confirmed.
+- Game commits: 6ce11f8acb8245b951a266753311b1adc0159863 and 02eeb0020cdb120672433f523d8728dabab89dd1. Cache-bust commit: 3f36d3bf40f6a565bcd86c555f7053a2eea377ff.
+- Reversibility: revert the World 6-only cloud helper/rendering and level 21–23 platform/floor blocks, and restore the previous script query key.

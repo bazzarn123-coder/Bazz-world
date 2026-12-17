@@ -80,6 +80,7 @@ function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();if(typeof ctx.roun
 function drawCloudShape(x,y,w,h,alpha=1){ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.fillStyle='#a9cde2';ctx.beginPath();ctx.moveTo(-w*.48,h*.18);ctx.bezierCurveTo(-w*.55,-h*.12,-w*.36,-h*.43,-w*.12,-h*.34);ctx.bezierCurveTo(-w*.05,-h*.72,w*.28,-h*.68,w*.31,-h*.28);ctx.bezierCurveTo(w*.58,-h*.38,w*.62,-h*.02,w*.46,h*.18);ctx.closePath();ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(-w*.48,h*.08);ctx.bezierCurveTo(-w*.54,-h*.18,-w*.34,-h*.48,-w*.10,-h*.36);ctx.bezierCurveTo(-w*.01,-h*.78,w*.29,-h*.69,w*.32,-h*.29);ctx.bezierCurveTo(w*.58,-h*.42,w*.65,-h*.02,w*.46,h*.08);ctx.quadraticCurveTo(0,h*.34,-w*.48,h*.08);ctx.fill();ctx.fillStyle='#e9f7ff';ctx.beginPath();ctx.ellipse(-w*.12,-h*.28,w*.12,h*.09,-.2,0,Math.PI*2);ctx.ellipse(w*.17,-h*.30,w*.10,h*.07,.15,0,Math.PI*2);ctx.fill();ctx.restore()}
 function placeFirepowerPickups(index,len){
  powerups=[];
+ if(index===20)return; // World 6.1 has no firepower pickup.
  if(index<=3){
   const candidates=platforms.slice(1).filter(p=>p[1]<=GROUND-65&&p[2]>=100&&p[0]>350&&p[0]+p[2]<len-250);
   if(index===3){

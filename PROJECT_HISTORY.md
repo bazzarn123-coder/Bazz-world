@@ -1855,3 +1855,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game-script cache key to `20261217-world54-final-boar1`.
 - JavaScript syntax validation passed with `new Function(game.js)`. Static checks confirm the special boss spawn is restricted to level index 19 and both defeat thresholds are present. No browser/device gameplay test has been performed.
 - Deployment must be checked through GitHub Pages before describing this change as live.
+
+## 20261217-world54-boss-spawn-order2
+- Fixed World 5.4 finale boss spawn ordering. The boss was previously added before the World 5 roster setup, whose enemy reset removed it. The boss is now added at the end of buildLevel after all World 5 enemies are created.
+- Updated the game.js cache-busting version in index.html.
+- Scope: World 5.4 boss spawn and its game.js asset cache version only. No other world layouts or gameplay rules changed.
+- Validation: source-level syntax and spawn-order checks; live gameplay visibility still requires a player retest.

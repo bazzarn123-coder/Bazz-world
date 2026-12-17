@@ -501,6 +501,16 @@ function buildLevel(index){
     const x=Math.round(len*fraction),range=92;
     enemies.push({type:'w4Badger',x,y:GROUND,min:Math.max(70,x-range),max:Math.min(len-70,x+range),v:n%2===0?72:-72,phase:info.stage*.8+n*.6,alive:true});
    });
+   // World 5.1: a seventh badger patrols the ground immediately before the warp
+   // tunnel. Keep its lane bounded and clear of the six regular patrols.
+   if(info.stage===0){
+    const tunnelX=world5WarpX();
+    let patrolX=tunnelX-150;
+    const patrolHalf=58;
+    const existingBadgers=enemies.filter(e=>e.type==='w4Badger');
+    while(patrolX>200&&existingBadgers.some(e=>patrolX+patrolHalf>=e.min-24&&patrolX-patrolHalf<=e.max+24))patrolX-=140;
+    enemies.push({type:'w4Badger',x:patrolX,y:GROUND,min:Math.max(70,patrolX-patrolHalf),max:Math.min(len-70,patrolX+patrolHalf),v:72,phase:info.stage+6.2,alive:true});
+   }
    // Five boars run continuously from right to left across every World 5 stage.
    // Their 144 px/s speed is exactly twice the badgers' 72 px/s patrol speed.
    [.18,.36,.54,.72,.90].forEach((fraction,n)=>{

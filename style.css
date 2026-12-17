@@ -265,3 +265,22 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
  .touch-controls{bottom:max(2px,env(safe-area-inset-bottom));}
  .touch-controls .jump{width:82px;height:76px;}
 }
+
+/* Final mobile joystick sizing, placement, transparency, and center dead zone. */
+@media (hover:none){
+  .touch-controls .move-joystick{
+    top:auto;
+    bottom:max(10px,env(safe-area-inset-bottom));
+    transform:none;
+    width:clamp(140px,25vw,190px);
+    height:clamp(140px,25vw,190px);
+    opacity:.25;
+  }
+}
+@media (orientation:landscape) and (max-height:600px) and (hover:none){
+  .touch-controls .move-joystick{
+    width:clamp(120px,25vh,164px);
+    height:clamp(120px,25vh,164px);
+    bottom:max(6px,env(safe-area-inset-bottom));
+  }
+}

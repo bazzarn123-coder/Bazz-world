@@ -498,6 +498,13 @@ function buildLevel(index){
    platforms.push([warpPlatformX,warpPlatformY,120,18]);
    gems.push({x:world5WarpX(),y:warpPlatformY-38,taken:false,value:20});
   }
+   // World 5 ground badgers: six running patrols in every Crystal Caverns level.
+   // The first patrol is near the start so one is visible immediately in 5.1.
+   const badgerFractions=[.10,.25,.40,.56,.72,.88];
+   badgerFractions.forEach((fraction,n)=>{
+    const x=Math.round(len*fraction),range=92;
+    enemies.push({type:'w4Badger',x,y:GROUND,min:Math.max(70,x-range),max:Math.min(len-70,x+range),v:n%2===0?72:-72,phase:info.stage*.8+n*.6,alive:true});
+   });
  }
 }function drawBackground(){
  if(level>=16&&level<=19){

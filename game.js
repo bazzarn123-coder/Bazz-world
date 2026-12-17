@@ -711,7 +711,7 @@ function drawPlatforms(){
   ctx.shadowColor='rgba(18,55,91,.55)';ctx.shadowBlur=9;ctx.shadowOffsetY=6;
   ctx.fillStyle='#285a83';ctx.beginPath();ctx.ellipse(sx+w/2,y+8,w*.52,13,0,0,Math.PI*2);ctx.fill();
   ctx.restore();
-  ctx.fillStyle='#3f9fc7';ctx.beginPath();ctx.roundRect(sx+5,y-1,w-10,15,7);ctx.fill();
+  rounded(sx+5,y-1,w-10,15,7,'#3f9fc7');
   ctx.fillStyle='#176b9b';ctx.fillRect(sx+13,y+9,w-26,5);
   ctx.fillStyle='#ffffff';ctx.beginPath();
   ctx.ellipse(sx+w*.18,y-3,Math.min(25,w*.14),11,0,Math.PI,Math.PI*2);
@@ -720,7 +720,6 @@ function drawPlatforms(){
   ctx.ellipse(sx+w*.84,y-3,Math.min(23,w*.13),10,0,Math.PI,Math.PI*2);
   ctx.fill();
   ctx.strokeStyle='#d5f5ff';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx+12,y+2);ctx.lineTo(sx+w-12,y+2);ctx.stroke();
-  ctx.restore();
   return;
  }
  const base=world.soil,top=world.ground;

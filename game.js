@@ -331,7 +331,7 @@ function buildLevel(index){
      // Baz starts on the normal left-hand start; the balloon waits halfway
      // across the opening screen, with the boarding cloud ending just beyond it.
      len=W*4;levels[index].length=len;
-     platforms=[[0,420,625,18],[len-470,420-H*3,470,18]];
+     platforms=[[0,420,1250,18]];
     }else{
      platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
      for(let n=0,px=firstX;px<len-560;n++,px+=360){
@@ -372,9 +372,7 @@ function buildLevel(index){
     // Trip Balloon starts on the first raised cloud and flies to the finish ledge halfway up the expanded scene.
     const tripPlatform=platforms[0];
     if(tripPlatform){
-     const finishPlatform=platforms[platforms.length-1];
-     const finishY=tripPlatform[1]-H*3;
-     finishPlatform[1]=finishY;
+     const finishY=tripPlatform[1]-H*2;
      world6TripBalloon={x:500,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:finishY,frame:0,mode:'idle',animationTime:0,vy:0};
      // Ten red coins are staggered across the full four-by-three-screen arena.
      const redCoinPositions=[
@@ -390,7 +388,7 @@ function buildLevel(index){
     }
    }
   }
- goal={x:info.world===5&&info.stage===1?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
+ goal={x:info.world===5&&info.stage===1?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===2?420-H*2-105:-1160):92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
  camera=0;cameraY=0;score=0;bullets.length=0;

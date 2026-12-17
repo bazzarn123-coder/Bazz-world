@@ -481,7 +481,7 @@ function buildLevel(index){
   // Place the blue double-jump coin exactly halfway through the stage,
   // low enough to collect from the ground if BAZ needs to backtrack for it.
   const midpoint=len/2;
-  gems.push({x:midpoint,y:GROUND-48,taken:false,blue:true});
+  gems.push({x:midpoint,y:GROUND-110,taken:false,blue:true});
  }
 }function drawBackground(){
  if(level>=16&&level<=19){

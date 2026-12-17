@@ -2153,3 +2153,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Other levels and World 6.3 balloon controls, cloud coordinates, platforms, and coin requirements are unchanged.
 - Updated the game-script cache key to `20261217-world63-wide-horizontal-follow`.
 - Validation: JavaScript syntax parsing passed with `new Function(game.js)`. Deployment and in-browser behaviour have not yet been verified.
+
+
+## World 6.3 play area doubled and all ten red coins kept reachable (2026-12-17)
+- Doubled the current World 6.3 arena in both dimensions: horizontal span from 4.8 to 9.6 screen-widths and vertical balloon travel from 1.8 to 3.6 screen-heights.
+- Repositioned all ten red coins across the expanded arena. Their coordinates are inside the balloon's horizontal and vertical movement bounds, with clearance from the arena edges.
+- Extended the fixed cloud landmarks to cover the taller arena. Kept the start platform, balloon steering/lift controls, horizontal camera centring, and other levels unchanged.
+- Updated the game script cache key. JavaScript syntax and targeted coordinate checks passed; browser gameplay and deployment have not been verified.

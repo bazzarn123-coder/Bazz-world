@@ -117,7 +117,7 @@ function addMeadowUpperPlatforms(index){
  }
 }
 function buildLevel(index){
- level=index;const info=levels[index];world=worlds[info.world];const len=info.length;
+ level=index;const info=levels[index];world=worlds[info.world];let len=info.length;
  platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world6Crows=[];world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
  if(index===0){
   // Test layout: one uninterrupted flat floor plus simple, separate meadow ledges.
@@ -305,7 +305,7 @@ function buildLevel(index){
    world6PlatformStates=[];
    if(info.stage===1){
     // World 6.2 is a single-screen-wide, eight-screen vertical climb.
-    len=VIEW_W;
+    len=VIEW_W;levels[index].length=VIEW_W;
     platforms=[[0,420,245,18]];
     for(let n=0;n<38;n++){
      const pw=176+(n%3)*10,px=24+((n*197+n%4*53)%(VIEW_W-pw-48));

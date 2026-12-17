@@ -683,10 +683,10 @@ function buildLevel(index){
  else if(theme===2){for(let i=0;i<8;i++){const x=i*230-camera*.16,base=GROUND,crest=300+(i%3)*34;ctx.fillStyle=i%2?'#d9ad70':'#c99458';ctx.beginPath();ctx.moveTo(x,base);ctx.quadraticCurveTo(x+65,crest-26,x+128,crest);ctx.quadraticCurveTo(x+178,crest+22,x+230,base);ctx.closePath();ctx.fill();ctx.strokeStyle='#edc98f';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x+30,base-4);ctx.quadraticCurveTo(x+75,crest-24,x+128,crest+3);ctx.stroke()}}
  else if(theme===3){for(let i=0;i<12;i++){let x=i*125-camera*.19,h=185+(i*37%90);ctx.fillStyle=i%2?'#315e50':'#3c7257';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+62,GROUND-h);ctx.lineTo(x+124,GROUND);ctx.closePath();ctx.fill();ctx.fillStyle='#527f5a';ctx.beginPath();ctx.arc(x+62,GROUND-h+12,35,0,Math.PI*2);ctx.fill()}}
  else if(theme===4){for(let i=0;i<9;i++){let x=i*160-camera*.18;ctx.fillStyle='#313b78';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+80,190+(i%2)*45);ctx.lineTo(x+160,GROUND);ctx.fill();ctx.fillStyle='#70e8db';ctx.beginPath();ctx.moveTo(x+80,225);ctx.lineTo(x+65,GROUND);ctx.lineTo(x+95,GROUND);ctx.closePath();ctx.fill()}}
- else if(theme===5){const cloudScroll=level===22?0:camera*.18;for(let i=0;i<12;i++){const x=i*205-cloudScroll,y=260+(i%4)*48;drawCloudShape(x+65,y,150+(i%3)*32,68+(i%2)*12,.34+(i%3)*.08)}}
+ else if(theme===5&&level!==22){const cloudScroll=camera*.18;for(let i=0;i<12;i++){const x=i*205-cloudScroll,y=260+(i%4)*48;drawCloudShape(x+65,y,150+(i%3)*32,68+(i%2)*12,.34+(i%3)*.08)}}
  else if(theme===6){for(let i=0;i<8;i++){let x=i*180-camera*.18,peak=205+(i%2)*55;ctx.fillStyle='#704657';ctx.beginPath();ctx.moveTo(x,GROUND);ctx.lineTo(x+90,peak);ctx.lineTo(x+180,GROUND);ctx.fill();ctx.fillStyle='#ffbd70';ctx.beginPath();ctx.moveTo(x+90,peak);ctx.lineTo(x+78,peak+43);ctx.lineTo(x+105,peak+35);ctx.closePath();ctx.fill()}}
  else{for(let i=0;i<8;i++){let x=i*210-camera*.18;ctx.fillStyle='#242f53';ctx.fillRect(x+20,260,150,210);ctx.fillStyle='#475475';ctx.fillRect(x+40,220,110,250);ctx.fillStyle='#202a49';ctx.fillRect(x+65,285,60,185);ctx.fillStyle='#ff777c';ctx.fillRect(x+88,320,18,70)}}
- if(theme!==1){for(let i=0;i<7;i++){const cloudScroll=theme===5&&level===22?0:camera*.13;let x=((i*230-cloudScroll)%(W+300)+W+300)%(W+300)-100;if(theme===5)drawCloudShape(x,65+(i*43)%120,95+(i%3)*22,43+(i%2)*8,.72);else{ctx.fillStyle=theme===4?'#8be9dc':'#ffffffaa';ctx.beginPath();ctx.ellipse(x,65+(i*43)%120,38,13,0,0,Math.PI*2);ctx.fill()}}}
+ if(theme!==1){for(let i=0;i<7;i++){if(theme===5&&level===22)continue;const cloudScroll=camera*.13;let x=((i*230-cloudScroll)%(W+300)+W+300)%(W+300)-100;if(theme===5)drawCloudShape(x,65+(i*43)%120,95+(i%3)*22,43+(i%2)*8,.72);else{ctx.fillStyle=theme===4?'#8be9dc':'#ffffffaa';ctx.beginPath();ctx.ellipse(x,65+(i*43)%120,38,13,0,0,Math.PI*2);ctx.fill()}}}
 }
 function addFrostIcePlatforms(stage,len){
  // Fixed, stage-specific ice-block coordinates. No random platform placement.
@@ -1127,6 +1127,18 @@ function drawWorld6Balloon(){
  ctx.drawImage(world6BalloonSprite,screenX-w/2,cameraY+screenY-h/2,w,h);
  ctx.restore();
 }
+function drawWorld6TripClouds(){
+ if(level!==22)return;
+ // Clouds are fixed landmarks in the level's world coordinates, not viewport decorations.
+ const top=420-H*4,worldWidth=levels[level].length;
+ for(let row=0;row<7;row++){
+  const y=top+150+row*(H*.82);
+  for(let col=0;col<9;col++){
+   const x=100+col*(worldWidth/8);
+   drawCloudShape(x-camera,y+((row+col)%3)*18,128+(col%3)*16,52+(row%2)*9,.68);
+  }
+ }
+}
 function drawWorld6TripBalloon(){
   const b=world6TripBalloon;
   if(level!==22||!b||!world6TripBalloonSprite.complete||!world6TripBalloonSprite.naturalWidth)return;
@@ -1154,7 +1166,7 @@ function drawWorld6TripBalloon(){
   }
  });
 }
-function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld6Crows(true);drawPlatforms();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawWorld6TripClouds();drawWorld6Balloon();drawScenery();drawWorld6Crows(true);drawPlatforms();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);gems.forEach(g=>{if(!g.taken&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurtByCrow(){if(invuln>0)return;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();invuln=1.6;message.textContent='A crow hit Baz — one heart lost.';if(lives===0){dead=true;gameOver.classList.remove('hidden');}}
 function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){

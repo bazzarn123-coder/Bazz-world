@@ -255,3 +255,13 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .touch-controls .joystick-center{position:absolute;left:50%;top:50%;width:44%;height:44%;transform:translate(calc(-50% + var(--stick-x,0px)),calc(-50% + var(--stick-y,0px)));border:3px solid #d8e8f8;border-radius:50%;background:radial-gradient(circle at 34% 26%,#c6d9ef,#6686ad 58%,#344e70);box-shadow:0 5px 0 #182c48,0 7px 12px #000a;pointer-events:none;}
 .touch-controls .joystick-arrow{position:absolute;top:50%;transform:translateY(-50%);color:#fff4bd;font:900 22px 'DM Mono',monospace;pointer-events:none;text-shadow:0 2px 3px #10213b;}.touch-controls .joystick-left{left:12px}.touch-controls .joystick-right{right:12px}
 @media (orientation:landscape) and (max-height:600px){.touch-controls .move-joystick{width:clamp(104px,17vh,132px);height:clamp(104px,17vh,132px);}}
+
+
+/* Mobile touch-control sizing and lower placement. */
+.touch-controls{bottom:4px;}
+.touch-controls .jump{width:clamp(78px,10vw,94px);height:clamp(74px,9vw,88px);font-size:13px;}
+#game-shell:fullscreen .touch-controls,#game-shell.phone-fullscreen .touch-controls{bottom:max(3px,env(safe-area-inset-bottom));}
+@media (orientation:landscape) and (max-height:600px){
+ .touch-controls{bottom:max(2px,env(safe-area-inset-bottom));}
+ .touch-controls .jump{width:82px;height:76px;}
+}

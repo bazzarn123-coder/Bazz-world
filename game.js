@@ -308,7 +308,7 @@ function buildLevel(index){
    platforms.push([len-470,330,470,18]);
    gems=[];platforms.forEach(([px,py,pw],n)=>{if(n>0&&n<platforms.length-1)gems.push({x:px+pw/2,y:py-46,taken:false});});
    const firstCloud=platforms.find(p=>p[0]>=firstX)||platforms[0];
-   gems.push({x:Math.min(firstCloud[0]+firstCloud[2]*.55,firstCloud[0]+145),y:firstCloud[1]-58,taken:false,blue:true});
+   gems.push({x:keepGround?245:155,y:keepGround?GROUND-112:firstCloud[1]-65,taken:false,blue:true});
    // Ten crows per level, distributed across the course with varied flight directions and arcs.
    enemies=[];
    for(let n=0;n<10;n++){

@@ -307,12 +307,17 @@ function buildLevel(index){
     // World 6.2 is a single-screen-wide, eight-screen vertical climb.
     len=VIEW_W;levels[index].length=VIEW_W;
     platforms=[[0,420,245,18]];
-    const reachableRoute=[70,180,290,400,510,620,510,400,290,180];
     for(let n=0;n<120;n++){
-     const pw=190,px=reachableRoute[n%reachableRoute.length];
+     // Alternate narrow, randomly placed ledges with half-screen sliding bridges.
+     // Preserve the established vertical spacing while making horizontal progress
+     // depend on riding a bridge and timing the next jump.
+     const moving=n%2===1,pw=moving?320:145;
+     const randomX=30+((Math.sin((n+1)*127.1)*43758.5453)%1+1)%1*(VIEW_W-pw-60);
+     const px=n===0?140:(moving?(VIEW_W-pw)/2:randomX);
      const py=360-n*106;
      platforms.push([px,py,pw,18]);
-     world6PlatformStates.push({index:platforms.length-1,moving:n%3===1,originX:px,phase:n*.83,amplitude:18,crumble:n%4===2,vanishAt:null,hiddenUntil:0});
+     const travel=(VIEW_W-pw)/2;
+     world6PlatformStates.push({index:platforms.length-1,moving,originX:moving?travel:px,phase:n*.83-(moving?Math.PI/2:0),amplitude:moving?travel:0,crumble:n%4===2,vanishAt:null,hiddenUntil:0});
     }
     // Final exit: a fixed cloud platform, one normal jump above the last climb step, with the flag planted on it.
     platforms.push([180,-12360,194,18]);

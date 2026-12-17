@@ -1800,3 +1800,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Left badger spawn positions, patrol movement, collision bounds, damage, and all other worlds unchanged.
 - Bumped the `index.html` game-script query from `20261217-world5-badgers2` to `20261217-world5-badgers3` to prevent browsers reusing the cached pre-change script.
 - JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.
+
+
+## 2026-12-17 — Add continuous World Five boars
+
+- Added five wild-boar runners to each of the four World Five levels, using the existing `wild bore.png` sprite sheet.
+- Boars run continuously from right to left at 144 px/s, exactly twice the existing badger patrol speed (72 px/s). When a boar exits the left edge, it re-enters from the right to keep the movement continuous.
+- Aligned the boar sprite's vertical draw position with the raised World Five badger sprites (same `y-70` centre offset). Added matching ground-level collision bounds.
+- Existing six badgers per level remain unchanged. No other worlds were changed.
+- Updated the game-script cache key to `20261217-world5-boars1`.
+- JavaScript syntax validation passed with `new Function(game.js)`. No browser/device gameplay test is claimed.

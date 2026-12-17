@@ -2212,3 +2212,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax parsing passed with new Function(game.js); source checks confirm the World 6.3 button resolves to index 22 and the touch/click duplicate guards are present. Real-device playtesting is still required.
 - Game code, HTML cache key, and this history entry are committed separately. GitHub Pages deployment must be verified before describing the fix as live.
 - Reversible by restoring the previous showMap() implementation and prior script cache key.
+
+
+## 2026-12-17 — Prevent World 6.3 touch selection from falling through to Start
+- Reviewed the prior World 6.3 map-selection history and identified the remaining event-order failure: the delegated touch `pointerup` handler starts the selected level and hides the map; the browser's subsequent synthetic `click` can then be hit-tested against the now-visible opening-screen Start button.
+- The map touch handler now records the same timestamp used by the Start button's existing synthetic-click guard before launching the selected level. This prevents that follow-up click from starting World 1-1.
+- Kept mouse activation on the delegated map `click` handler and retained the world/stage/index validation. No World 6 level layout, balloon, camera, coin, or gameplay code was changed.
+- Updated the game script cache key to `20261217-map-63-touch-selection4`.
+- Validation: source-level event-order review only. A real mobile browser/device test is still required; do not claim the issue is fixed until tested.

@@ -413,11 +413,6 @@ function buildLevel(index){
    [[.36,150],[.63,214],[.76,84],[.89,186]]
   ];
   ledgeLayouts[stage].forEach(([x,rise])=>addWoodlandPlatform(Math.round(x),GROUND-rise));
-  // World 5: place one blue double-jump coin on the first raised platform in each stage.
-  if(info.world===4){
-   const firstRaised=platforms.filter(p=>p[1]<GROUND&&p[3]===18).sort((a,b)=>a[0]-b[0])[0];
-   if(firstRaised)gems.push({x:firstRaised[0]+firstRaised[2]/2,y:firstRaised[1]-34,taken:false,blue:true});
-  }
   // Add reachable intermediate footholds beneath the higher woodland ledges.
   world4Platforms.filter(p=>p.y<GROUND-125).forEach((p,i)=>{
    const stepX=p.x>len*.72?p.x-178:p.x+p.w+18;
@@ -426,6 +421,11 @@ function buildLevel(index){
     world4Platforms.push({x:stepX,y:stepY,w:190,h:48});
    }
   });
+ }
+ // World 5: place one blue double-jump coin on the first raised platform in each stage.
+ if(info.world===4){
+  const firstRaised=platforms.filter(p=>p[1]<GROUND&&p[3]===18).sort((a,b)=>a[0]-b[0])[0];
+  if(firstRaised)gems.push({x:firstRaised[0]+firstRaised[2]/2,y:firstRaised[1]-34,taken:false,blue:true});
  }
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}

@@ -306,7 +306,7 @@ function buildLevel(index){
    if(info.stage===1){
     // World 6.2 is a single-screen-wide, eight-screen vertical climb.
     len=VIEW_W;levels[index].length=VIEW_W;
-    platforms=[[0,420,245,18]];
+    platforms=[[0,420,440,18]]; // Wide starter platform safely supports Baz's x=260 spawn before the climb begins.
     for(let n=0;n<120;n++){
      // Alternate narrow, randomly placed ledges with half-screen sliding bridges.
      // Preserve the established vertical spacing while making horizontal progress

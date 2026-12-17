@@ -1873,3 +1873,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax parsing and targeted static checks for the new render dimensions and collision measurements passed. No browser/device gameplay test has been performed.
 - Game commit: `6dc9f67584266864e8fe3c22ba03c57d9babeb64`; cache-bust commit: `84e5bc3bc0eb1f235ba7ab9f7ceb9442bf8649e1`.
 - GitHub Pages deployment status must be confirmed from the latest push workflow run before describing this as live.
+
+
+## 2026-12-17 — Make World 5.4 boar stomps steerable hits
+
+- Changed a successful landing on the giant World 5.4 boar into a counted hit (four stomp hits defeat it) and a vertical bounce.
+- Added a short horizontal launch: Baz moves in the direction currently steered, or bounces away from the boar when no direction is held.
+- Disabled the mid-air double-jump mechanic in World 5.4, including after a boar bounce. The boar stomp itself is the only jump-based attack.
+- Updated the World 5.4 instructions and the game-script cache key. No other worlds or enemy types were changed.
+- Validation: JavaScript syntax parsing and exact-match source replacements passed. No browser/device gameplay test has been performed; deployment is not confirmed.
+- Game commit: ea9fed65c744b8d53b190ab962950f264c4e8c76; cache-bust commit: 011f1b83111fa61405923b27541eae5fd6c64510.

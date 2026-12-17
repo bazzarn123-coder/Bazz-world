@@ -2129,3 +2129,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added deterministic cloud landmarks in the level's world coordinates, drawn inside the world camera transform. Their X/Y positions do not depend on Baz or balloon position; as the camera follows the balloon, the clouds remain fixed in the scene and move across the viewport relative to the balloon.
 - Other levels' cloud rendering is unchanged. Updated game.js cache key to `20261217-world63-clouds-worldcoords1`.
 - Validation: JavaScript syntax parse passed. Visual browser playtest and deployment verification remain outstanding.
+
+
+## World 6.3 repeating background structures removed (2026-12-17)
+- Fixed the World 6.3 (`level===22`) background branch so skipping its decorative cloud bank no longer falls through into the World 8 citadel-tower fallback renderer.
+- Removed the unintended repeating dark towers and pink window shapes visible beneath the cloud platforms. Kept the sky, sun, cloud platforms, world-anchored cloud landmarks, balloon, coins, and gameplay unchanged.
+- Other levels retain their existing background rendering. Updated the game script cache key to `20261217-world63-clean-background1`.
+- Validation: JavaScript syntax parsing passed with `new Function(game.js)`. Browser visual playtest and deployment verification remain outstanding.
+- Game commit: 7f5a889425c8b8973fb5c59761648b7906ed1226. Cache-bust commit: 5fa296cb5d399db9701f1b89e3b0f9e0a9876368.

@@ -1987,3 +1987,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - World 6.1 has no wasps; other World 6 levels retain their existing enemy behavior.
 - Uses only the existing six-frame `crow.png` sprite sheet; no substitute artwork.
 - Updated the game script cache key.
+
+
+## Remove all crows from World 6
+- Removed all World 6 crow spawns, including the recently added Baz-following flock on 6.1 and earlier crow groups on 6.2–6.4.
+- Removed the dedicated World 6 crow render layer and its per-frame follow movement.
+- Kept non-World-6 crow behavior unchanged.
+- Updated the game script cache key.

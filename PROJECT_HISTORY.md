@@ -1912,3 +1912,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept World 6.1's ground and all non-World-6 scenery unchanged.
 - JavaScript syntax parsing passed. No browser/device gameplay test has been performed; deployment remains unverified.
 - Game commit: dbf81dbf0c25860b6fc23c0e7b8bb3ebbee54ddb; final cache-bust commit: 894130f2e5769120487d3746ea45b6f2a105e4c5.
+
+
+## 2026-12-17 — World 6 platforms, blue coins, and ten crows per level
+
+- Added a connected floating cloud-platform route throughout all four World 6 stages. World 6.1 retains its continuous starting ground runway and has cloud platforms above/along the route; World 6.2–6.4 start on a cloud platform and have no continuous ground.
+- Added a blue double-jump coin close to the start of each World 6 stage. It uses the existing blue-coin pickup and double-jump unlock behavior.
+- Added exactly ten crow enemies to each World 6 stage. They are distributed across the course, use the crow sprite animation, alternate initial flight direction, and follow individual horizontal/vertical flight arcs. They participate in normal enemy collision and stomp behavior.
+- No other worlds were intentionally changed. Existing World 6 cloud artwork is reused for the platforms.
+- Validation: JavaScript syntax parsing and targeted static checks passed. No browser/device gameplay test has been performed; GitHub Pages deployment is not confirmed.
+- Game commit: de58d7b9865e0e457350e0e93f76d0e30f3739bf (blue-coin start placement included in subsequent game commit if needed). Cache commit: 84110f72baae4f42312e7f17b959ede1490a886c.

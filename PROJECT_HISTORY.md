@@ -2145,3 +2145,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Matched the balloon's upper/lower travel limits, vertical camera bounds, finish height, and world-anchored cloud landmark spread to the reduced area. Kept the existing starting platform, balloon controls, and other levels unchanged.
 - Updated the game-script cache key to `20261217-world63-arena-reduced70`.
 - Validation: JavaScript syntax parsing passed with `new Function(game.js)`. Browser/device gameplay and deployment have not yet been verified.
+
+
+## World 6.3 horizontal camera follow and wider arena (2026-12-17)
+- Doubled the current World 6.3 playing-area width from 2.4 to 4.8 screen widths; kept its vertical travel range and all ten red-coin positions unchanged.
+- Camera follows the balloon horizontally with it centred in the viewport (subject to arena edges), while vertical camera follow is disabled for this level. The balloon can move above or below the visible screen area.
+- Other levels and World 6.3 balloon controls, cloud coordinates, platforms, and coin requirements are unchanged.
+- Updated the game-script cache key to `20261217-world63-wide-horizontal-follow`.
+- Validation: JavaScript syntax parsing passed with `new Function(game.js)`. Deployment and in-browser behaviour have not yet been verified.

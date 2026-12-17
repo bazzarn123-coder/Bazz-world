@@ -2195,3 +2195,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Map entries now resolve their index from the level metadata (world and stage), rather than calculating it from button position.
 - Added a direct touch pointer-up selection path with synthetic-click suppression, plus a post-start assertion that the selected world/stage labels match the tapped button. A mismatch is surfaced on the map instead of silently continuing in another level.
 - Updated the game-script cache key. JavaScript syntax validation passed; real-device gameplay verification remains necessary.
+
+
+## 2026-12-17 — Fix mobile world-map selection launching World 1-1
+- Removed the map level buttons' `pointerup` launch handler. On touch browsers, launching during `pointerup` hid the map before the synthesized `click`; that click could then activate the underlying Start World 1-1 button.
+- Level buttons now launch only from their normal `click` event, which fires once after touch and mouse activation. Kept metadata-based world/stage lookup and post-start verification.
+- Updated the `game.js` cache key. JavaScript syntax validation passed; real-device verification is still required.

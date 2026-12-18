@@ -1163,8 +1163,14 @@ function update(dt){
     b.frame=5;b.x=Math.max(170,Math.min(levels[level].length-170,b.x+steer*235*dt));b.vy=Math.min(330,b.vy+260*dt);b.y+=b.vy*dt;
     const landingPlatform=platforms[platforms.length-1];
     if(b.y>=landingPlatform[1]&&b.x>=landingPlatform[0]+80){
-     b.y=landingPlatform[1];b.mode='landed';b.frame=0;b.vy=0;b.boarded=false;
-     player.x=Math.min(levels[level].length-player.w-8,b.x+165);player.y=landingPlatform[1]-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=-1;
+     const greenCoinsCollected=gems.filter(coin=>coin.green&&coin.taken).length;
+     if(greenCoinsCollected<10){
+      b.y=landingPlatform[1]-1;b.vy=0;
+      message.textContent='COLLECT 10 GREEN COINS BEFORE LANDING — '+greenCoinsCollected+'/10';
+     }else{
+      b.y=landingPlatform[1];b.mode='landed';b.frame=0;b.vy=0;b.boarded=false;
+      player.x=Math.min(levels[level].length-player.w-8,b.x+165);player.y=landingPlatform[1]-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=-1;
+     }
     }
    }else if(b.mode==='ready'){b.x=Math.max(170,Math.min(levels[level].length-170,b.x+steer*235*dt));}
    // On landing the balloon remains still on its first frame and Baz steps beside it.
@@ -1415,7 +1421,7 @@ function update(dt){
   gems.forEach(g=>{
    if(g.taken)return;
    const dx=g.x-basketX,dy=(g.y+80)-basketY;
-   const coinTouchRadius=16;
+   const coinTouchRadius=21;
    if(dx*dx+dy*dy<=coinTouchRadius*coinTouchRadius){
     g.taken=true;score+=g.value||1;
     scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);

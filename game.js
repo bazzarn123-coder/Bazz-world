@@ -368,7 +368,7 @@ function buildLevel(index){
     platforms=[[0,420,490,18],[len-400,420,400,18]];
     world6PlatformStates=[];
     gems=[];
-    world6TripBalloon={x:260+player.w/2+60,y:420,platformY:420,startY:420,topY:420-H*2,frame:0,mode:'idle',animationTime:0,vy:0};
+    world6TripBalloon={x:420,y:420,platformY:420,startY:420,topY:420-H*2,frame:0,mode:'idle',animationTime:0,vy:0};
     // Scatter coins across the full flight area using a seeded pattern.
     // The independent x/y positions avoid rows, columns, and straight lines.
     gems=[];
@@ -389,7 +389,7 @@ function buildLevel(index){
     const crowRandom=()=>{crowSeed=(Math.imul(crowSeed,1664525)+1013904223)>>>0;return crowSeed/4294967296;};
     const balloonCrows=Array.from({length:16},(_,n)=>{
      const x=900+crowRandom()*Math.max(400,len-1100);
-     const baseY=300-crowRandom()*1030;
+     const baseY=360-crowRandom()*(H*2+120);
      return {x,y:baseY,baseY,vx:-(105+crowRandom()*85),phase:crowRandom()*Math.PI*2,alive:true,hazard:true,size:82+crowRandom()*28,balloonHazard:true};
     });
     world6Crows.push(...balloonCrows);
@@ -1138,6 +1138,7 @@ function drawWorld6TripBalloon(){
  if(level<20||level>23||!world6Crows.length)return;
  world6Crows.forEach(c=>{
   if(!c.alive||Boolean(c.hazard)===backgroundOnly)return;
+  if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;
   const x=c.x-camera,y=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
   if(x< -130||x>W+130||y-cameraY< -130||y-cameraY>H+130)return;
   const direction=c.vx>=0?1:-1;
@@ -1159,14 +1160,14 @@ function hurtByCrow(){if(invuln>0)return;lives=Math.max(0,lives-1);livesEl.textC
 function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
  if(won){elapsed+=dt;player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level===21){for(const state of world6PlatformStates){const p=platforms[state.index];if(state.moving&&state.hiddenUntil<=elapsed){const oldX=p[0];p[0]=state.originX+Math.sin(elapsed*state.speed+state.phase)*state.amplitude;if(world6StandingPlatformIndex===state.index&&player.onGround)player.x+=p[0]-oldX;}if(state.vanishAt!==null&&state.vanishAt<=elapsed){state.hiddenUntil=elapsed+3;state.vanishAt=null;if(world6StandingPlatformIndex===state.index){world6StandingPlatformIndex=null;player.onGround=false;}}else if(state.hiddenUntil>0&&state.hiddenUntil<=elapsed){state.hiddenUntil=0;}}}
- if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;});}
+ if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;});}
   if(level===22&&world6TripBalloon){
    const b=world6TripBalloon,upHeld=!!(keys.KeyF||keys.KeyX||fireButtonHeld),steer=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
    if(b.mode==='idle'&&Math.abs((player.x+player.w/2)-b.x)<105&&Math.abs((player.y+player.h)-b.platformY)<62){b.mode='approach';b.animationTime=0;b.boarded=true;}
    if(b.mode==='approach'){
     b.animationTime+=dt;b.frame=Math.min(3,1+Math.floor(b.animationTime/.16));
     if(b.animationTime>=.48){b.frame=3;b.mode='ready';}
-   }else if(b.mode==='ready'&&upHeld){b.mode='rising';b.frame=4;}
+   }else if(b.mode==='ready'&&upHeld){b.mode='rising';b.frame=4;b.crowsActive=true;}
    else if(b.mode==='rising'&&!upHeld){b.mode='dropping';b.frame=5;b.vy=35;}else if(b.mode==='dropping'&&upHeld){b.mode='rising';b.frame=4;b.vy=0;}
    if(b.mode==='rising'){b.frame=4;b.x=Math.max(170,Math.min(levels[level].length-170,b.x+steer*235*dt));b.y=Math.max(b.topY,b.y-138*dt);}
    else if(b.mode==='dropping'){
@@ -1189,6 +1190,8 @@ function update(dt){
     for(const c of world6Crows){
      if(!c.alive||!c.balloonHazard)continue;
      const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
+     const screenX=c.x-camera,screenY=crowY-cameraY;
+     if(screenX< -c.size/2||screenX>W+c.size/2||screenY< -c.size/2||screenY>H+c.size/2)continue;
      const dx=(c.x-b.x)/Math.max(1,72+c.size*.28);
      const dy=(crowY-(b.y-70))/Math.max(1,105+c.size*.22);
      if(dx*dx+dy*dy<1){

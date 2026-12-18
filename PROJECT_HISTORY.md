@@ -2094,3 +2094,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Rollback branch: `rollback/latest-working-2026-12-18`.
 - Checkpoint commit: `e12a92fded68800f59ea2708647af530e555148d` (the branch points to this exact commit).
 - To restore this checkpoint later, restore the project to the checkpoint commit without deleting subsequent Git history; preserve the history file and branch reference.
+
+
+## 2026-12-18 — World 6.3 green basket coin requirement
+
+- Added exactly ten green coins inside the Trip Balloon basket. Their positions move with the balloon, and Baz is kept positioned in the basket after boarding so the coins remain reachable during flight.
+- Each green coin increments the level score and displays collection progress out of 10.
+- World 6.3 cannot complete or transition through its finish until all ten green basket coins have been collected. Attempting the exit early displays the remaining count.
+- Preserved the existing Fire-only lift, gravity descent on release, ignored Up/Down controls, and left/right steering.
+- Updated the game script cache key to `20261218-world63-green-basket-coins1`.
+- Validation: JavaScript syntax parsed successfully; targeted source checks confirmed ten basket coins, balloon-following positions, Baz's basket position, collection progress, and the ten-coin exit gate. No browser/device gameplay test has been performed.
+- Previous approved rollback remains available on `rollback/latest-working-2026-12-18` at `e12a92fded68800f59ea2708647af530e555148d`. This new feature is committed after that checkpoint and does not move or overwrite it.

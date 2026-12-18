@@ -365,7 +365,7 @@ function buildLevel(index){
    if(info.stage===2){
     // World 6.3 starts with one wide platform. Baz and the Trip Balloon begin together.
     // The balloon's centre is 60 pixels to the right of Baz's centre.
-    platforms=[[0,420,490,18],[len-400,420,400,18]];
+    platforms=[[0,420,490,18],[len-900,420,900+VIEW_W,18]];
     world6PlatformStates=[];
     gems=[];
     world6TripBalloon={x:420,y:420,platformY:420,startY:420,topY:420-H*2,frame:0,mode:'idle',animationTime:0,vy:0};

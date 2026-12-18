@@ -1414,7 +1414,7 @@ function update(dt){
   const basketX=b.x,basketY=b.y+42;
   gems.forEach(g=>{
    if(g.taken)return;
-   const dx=g.x-basketX,dy=g.y-basketY;
+   const dx=g.x-basketX,dy=(g.y+80)-basketY;
    const coinTouchRadius=16;
    if(dx*dx+dy*dy<=coinTouchRadius*coinTouchRadius){
     g.taken=true;score+=g.value||1;
@@ -1424,7 +1424,7 @@ function update(dt){
    }
   });
  }else{
-  gems.forEach(g=>{if(g.taken||(g.green&&!balloonBoarded))return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-g.y,reach=g.basketOffset!==undefined?86:g.green?52:g.value===20?55:32;if(dx*dx+dy*dy<reach*reach){g.taken=true;score+=g.value||1;scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10'}else if(g.blue){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='BLUE COIN ACQUIRED — DOUBLE JUMP UNLOCKED!'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}}});
+  gems.forEach(g=>{if(g.taken||(g.green&&!balloonBoarded))return;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-(g.y+80),reach=g.basketOffset!==undefined?86:g.green?52:g.value===20?55:32;if(dx*dx+dy*dy<reach*reach){g.taken=true;score+=g.value||1;scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10'}else if(g.blue){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='BLUE COIN ACQUIRED — DOUBLE JUMP UNLOCKED!'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}}});
  }
  if(player.onGround&&hasDoubleJump)doubleJumpAvailable=true;
  if(level===21&&player.y>cameraY+H+80){

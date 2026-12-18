@@ -1044,7 +1044,8 @@ function drawEnemy(e){
    // Lionfish and crabs use four-frame sheets. The shark asset is now a
    // single image, so draw its full width without sprite-sheet cropping.
    const frameCount=e.species==='shark'?1:4,frameWidth=img.naturalWidth/frameCount;
-   const frame=frameCount===1?0:Math.floor(elapsed*7+(e.phase||0))%frameCount;
+   const lionfishStep=Math.floor(elapsed*2.2+(e.phase||0)),lionfishCycle=lionfishStep%6;
+   const frame=frameCount===1?0:e.species==='lionfish'?(lionfishCycle<4?lionfishCycle:6-lionfishCycle):Math.floor(elapsed*7+(e.phase||0))%frameCount;
    const aspect=img.naturalHeight/frameWidth,w=e.species==='crab'?size*1.9*1.2*1.2:e.species==='shark'?size*1.85*4:size*1.85*1.2,h=w*aspect;
    ctx.save();ctx.translate(x,e.species==='crab'?e.y-h*.42+20:y);ctx.scale(dir,1);
    ctx.drawImage(img,frame*frameWidth,0,frameWidth,img.naturalHeight,-w/2,-h/2,w,h);

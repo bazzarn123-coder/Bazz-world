@@ -19,7 +19,7 @@ const worlds=[
 ];
 const names=['The Long Meadow','Daisy Run','Old Mill Crossing','The Wasp Queen','Snowbound Trail','Glacier Pass','Frozen Ruins','Icebound Gate','Icicle Trail','Blueglass Bridge','Snowdrift Sprint','Frostpeak Keep','Mosslight Path','Bramble Run','Hollow Treeway','Thornroot Hall','Glowworm Grotto','Prism Passage','Crystal River','Deepstone Vault','Tidal Flats','Coral Causeway','Sunken Grotto','Abyssal Keep','Cinder Trail','Ashen Switchbacks','Magma Run','Emberheart Keep','Dusk Approach','Broken Battlements','Nightfall Bridge','The Last Beacon'];
 const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,length:i===0?6144:i===2?8640:i===3?7800:6200+(i%4)*420+Math.floor(i/4)*130}));
-const TEST_LEVEL_SELECT=true; // Temporary QA access: all stages selectable without changing saved progression.
+const TEST_LEVEL_SELECT=false;
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,levelTransitionTimer=0,unlocked=0,jumpBuffer=0,world5BoarBounceTimer=0,world5BoarBounceAway=1;
 const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=false,fireButtonHeld=false;
 const bazSprite=new Image();bazSprite.src='Bazz3.png?v=20261216-baz-fox1';

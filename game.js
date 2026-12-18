@@ -363,14 +363,12 @@ function buildLevel(index){
    });
    world6Crows=[...largeCrows,...smallCrows];
    if(info.stage===2){
-    // Trip Balloon starts on the first raised cloud and flies to the finish ledge halfway up the expanded scene.
-    const tripPlatform=platforms[1];
-    if(tripPlatform){
-     const finishPlatform=platforms[platforms.length-1];
-     const finishY=tripPlatform[1]-H;
-     finishPlatform[1]=finishY;
-     world6TripBalloon={x:tripPlatform[0]+tripPlatform[2]*.72,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:finishY,frame:0,mode:'idle',animationTime:0,vy:0};
-    }
+    // World 6.3 starts with one wide platform. Baz and the Trip Balloon begin together.
+    // The balloon's centre is 60 pixels to the right of Baz's centre.
+    platforms=[[0,420,490,18]];
+    world6PlatformStates=[];
+    gems=[];
+    world6TripBalloon={x:260+player.w/2+60,y:420,platformY:420,startY:420,topY:420-H,frame:0,mode:'idle',animationTime:0,vy:0};
    }
   }
  goal={x:info.world===5&&info.stage===1?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};

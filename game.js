@@ -326,6 +326,10 @@ function buildLevel(index){
     const finalPlatformX=VIEW_W-260;
     platforms.push([finalPlatformX,-12360,260,18]);
     world6PlatformStates.push({index:platforms.length-1,moving:false,originX:finalPlatformX,phase:0,amplitude:0,crumble:false,vanishAt:null,hiddenUntil:0});
+   }else if(info.stage===2){
+    // World 6.3: only the enlarged launch platform and the finish platform remain.
+    const startY=420,finishY=startY-H;
+    platforms=[[0,startY,560,18],[len-470,finishY,470,18]];
    }else{
     platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
     for(let n=0,px=firstX;px<len-560;n++,px+=360){
@@ -349,21 +353,19 @@ function buildLevel(index){
    // World 6.1's double jump is supplied by one ground-level pickup, not a second blue coin.
    // Large crows are hazards; the smaller flock is distant, harmless scenery.
    if(info.stage===2){
-    // World 6.3 has six full-size crows crossing the balloon flight path right-to-left.
-    world6Crows=Array.from({length:6},(_,n)=>{
-     const baseY=platforms[1][1]-95-n*82;
-     return {x:len-180-n*35,y:baseY,baseY,vx:-105,phase:n*1.13,alive:true,hazard:true,size:112};
-    });
-    // Ten red coins are distributed through the complete balloon ascent and steering corridor.
-    const flightStart=platforms[1][1],flightEnd=flightStart-H;
+    // World 6.3 is a clear flight arena: no crows and no intermediate platforms.
+    world6Crows=[];
+    const flightStart=platforms[0][1],flightEnd=platforms[1][1];
+    // Two coins sit near the launch climb; the remaining coins are spread along
+    // the upper flight corridor so they can all be reached while steering.
     world6RedCoins=Array.from({length:10},(_,n)=>({
-     x:Math.round(520+(len-1120)*(n/9)),
-     y:Math.round(flightStart-55-(flightStart-flightEnd-110)*(n/9)+Math.sin(n*1.7)*38),
+     x:Math.round(n<2?430+n*210:760+(len-1320)*((n-2)/7)),
+     y:Math.round(n<2?flightStart-105-n*145:flightEnd+55+((n*37)%75)),
      taken:false
     }));
-    // Additional ordinary gold coins are scattered between the red-coin route points.
-    for(let n=0;n<24;n++){
-     gems.push({x:Math.round(360+(len-760)*(n/23)),y:Math.round(flightStart-35-((n*137)%470)),taken:false});
+    // Scatter ordinary gold coins throughout the full flight corridor.
+    for(let n=0;n<42;n++){
+     gems.push({x:Math.round(360+(len-760)*(n/41)),y:Math.round(flightStart-45-((n*137)%510)),taken:false});
     }
    }else{
     const crowCount=info.stage===0?30:10;
@@ -381,14 +383,9 @@ function buildLevel(index){
     world6Crows=[...largeCrows,...smallCrows];
    }
    if(info.stage===2){
-    // Trip Balloon starts on the first raised cloud and flies to the finish ledge halfway up the expanded scene.
-    const tripPlatform=platforms[1];
-    if(tripPlatform){
-     const finishPlatform=platforms[platforms.length-1];
-     const finishY=tripPlatform[1]-H;
-     finishPlatform[1]=finishY;
-     world6TripBalloon={x:tripPlatform[0]+tripPlatform[2]*.72,y:tripPlatform[1],platformY:tripPlatform[1],startY:tripPlatform[1],topY:finishY,frame:0,mode:'idle',animationTime:0,vy:0};
-    }
+    // Balloon waits beside Baz on the enlarged starting platform.
+    const startPlatform=platforms[0],finishPlatform=platforms[1],finishY=finishPlatform[1];
+    world6TripBalloon={x:350,y:startPlatform[1],platformY:startPlatform[1],startY:startPlatform[1],topY:finishY,frame:0,mode:'idle',animationTime:0,vy:0,finishX:finishPlatform[0]};
    }
   }
  goal={x:info.world===5&&info.stage===1?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
@@ -1113,7 +1110,7 @@ function drawEnemy(e){
  else if(theme===6){rounded(-19,-16,38,24,8,'#b75a42');ctx.fillStyle='#ffb45f';ctx.beginPath();ctx.moveTo(-12,-15);ctx.lineTo(-5,-29);ctx.lineTo(0,-15);ctx.lineTo(7,-29);ctx.lineTo(13,-14);ctx.fill();rect(-9,-9,5,6,'#fff');rect(5,-9,5,6,'#fff');rect(-7,-7,2,3,'#422d3c');rect(7,-7,2,3,'#422d3c')}
  else{ctx.fillStyle='#9ba7c7';ctx.beginPath();ctx.arc(0,-8,18,Math.PI,0);ctx.lineTo(18,5);ctx.quadraticCurveTo(0,17,-18,5);ctx.closePath();ctx.fill();rect(-9,-11,5,7,'#ff777c');rect(5,-11,5,7,'#ff777c')}
  ctx.restore();
-}function drawPlayer(){if(level===22&&world6TripBalloon&&world6TripBalloon.mode!=='idle')return;const x=player.x-camera,platformVisualDrop=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,world4VisualDrop=level>=12&&level<=15?-39:0,world5VisualDrop=level>=16&&level<=19?-36:0,y=player.y+platformVisualDrop+world4VisualDrop+world5VisualDrop;if(bazSprite.complete&&bazSprite.naturalWidth>=8){const fw=bazSprite.naturalWidth/8,fh=bazSprite.naturalHeight;const moving=Math.abs(player.vx)>8;const firingUp=hasFirepower&&!!keys.KeyAimUp&&(keys.KeyF||keys.KeyX);const frame=player.ducking?7:firingUp?6:(player.onGround?(moving?1+Math.floor(elapsed*10)%5:0):1);const baseSize=player.ducking?60:76,size=baseSize*1.05;ctx.save();ctx.translate(x+player.w/2,y+player.h-baseSize+player.h/2+16-(size-baseSize)/2);ctx.scale(player.face,1);ctx.drawImage(bazSprite,frame*fw,0,fw,fh,-size/2,-size/2,size,size);ctx.restore();return;}const step=Math.sin(player.anim*12)*3;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');rounded(-13,-25,26,23,7,'#f6c99a');rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');ctx.restore();}
+}function drawPlayer(){if(level===22&&world6TripBalloon&&['approach','ready','rising','dropping','landing'].includes(world6TripBalloon.mode))return;const x=player.x-camera,platformVisualDrop=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,world4VisualDrop=level>=12&&level<=15?-39:0,world5VisualDrop=level>=16&&level<=19?-36:0,y=player.y+platformVisualDrop+world4VisualDrop+world5VisualDrop;if(bazSprite.complete&&bazSprite.naturalWidth>=8){const fw=bazSprite.naturalWidth/8,fh=bazSprite.naturalHeight;const moving=Math.abs(player.vx)>8;const firingUp=hasFirepower&&!!keys.KeyAimUp&&(keys.KeyF||keys.KeyX);const frame=player.ducking?7:firingUp?6:(player.onGround?(moving?1+Math.floor(elapsed*10)%5:0):1);const baseSize=player.ducking?60:76,size=baseSize*1.05;ctx.save();ctx.translate(x+player.w/2,y+player.h-baseSize+player.h/2+16-(size-baseSize)/2);ctx.scale(player.face,1);ctx.drawImage(bazSprite,frame*fw,0,fw,fh,-size/2,-size/2,size,size);ctx.restore();return;}const step=Math.sin(player.anim*12)*3;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');rounded(-13,-25,26,23,7,'#f6c99a');rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');ctx.restore();}
 function drawGoal(){const base=level>=21&&platforms.length?platforms[platforms.length-1][1]:floorY(),x=goal.x-camera;rect(x,goal.y,9,base-goal.y,'#e8e4d5');rect(x+2,goal.y,3,base-goal.y,'#fff');
  // Every level ends with the same clear black-and-white chequered finish flag.
  const cell=11,cols=6,rows=4;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)rect(x+9+c*cell,goal.y+7+r*cell,cell,cell,(r+c)%2?'#fff':'#171923');if(level===22&&world6RedCoins.some(c=>!c.taken)){ctx.fillStyle='#ff334e';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.fillText('10 RED COINS',x+43,goal.y-18);}
@@ -1141,7 +1138,7 @@ function drawWorld6Balloon(){
 }
 function drawWorld6TripBalloon(){
   const b=world6TripBalloon;
-  if(level!==22||!b||!world6TripBalloonSprite.complete||!world6TripBalloonSprite.naturalWidth)return;
+  if(level!==22||!b||b.mode==='exited'||!world6TripBalloonSprite.complete||!world6TripBalloonSprite.naturalWidth)return;
   const frameW=world6TripBalloonSprite.naturalWidth/6;
   const w=289.8,h=w*world6TripBalloonSprite.naturalHeight/frameW;
   drawSheetSprite(world6TripBalloonSprite,6,b.frame,b.x-camera,b.y-h/2,w,h,1);
@@ -1181,12 +1178,25 @@ function update(dt){
     if(b.animationTime>=.48){b.frame=3;b.mode='ready';}
    }else if(b.mode==='ready'&&fireHeld){b.mode='rising';b.frame=4;}
    else if(b.mode==='rising'&&!fireHeld){b.mode='dropping';b.frame=5;b.vy=35;}else if(b.mode==='dropping'&&fireHeld){b.mode='rising';b.frame=4;b.vy=0;}
-   if(b.mode==='rising'){b.frame=4;b.x+=steer*235*dt;b.y=Math.max(b.topY,b.y-138*dt);}
-   else if(b.mode==='dropping'){b.frame=5;b.x+=steer*235*dt;b.vy=Math.min(330,b.vy+260*dt);b.y+=b.vy*dt;}
-   else if(b.mode==='ready'){b.x+=steer*235*dt;}
+   if(b.mode==='rising'){b.frame=4;b.x+=steer*235*dt;b.y=Math.max(b.topY,b.y-138*dt);if(b.y<=b.topY+.5){b.y=b.topY;b.mode='landing';b.animationTime=0;b.frame=5;}}
+   else if(b.mode==='dropping'){
+    b.x+=steer*235*dt;b.vy=Math.min(330,b.vy+260*dt);b.y+=b.vy*dt;
+    if(b.y>=b.topY){b.y=b.topY;b.mode='landing';b.animationTime=0;b.frame=5;}
+   }else if(b.mode==='ready'){b.x+=steer*235*dt;}
+   if(b.mode==='landing'){
+    b.animationTime+=dt;
+    b.frame=Math.max(0,5-Math.floor(b.animationTime/.14));
+    if(b.animationTime>=.84){
+     const finish=platforms[platforms.length-1];
+     player.x=Math.max(finish[0]+24,Math.min(finish[0]+finish[2]-player.w-24,goal.x-player.w-28));
+     player.y=finish[1]-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;
+     b.mode='exited';b.frame=0;
+     message.textContent='BAZ LANDED — COLLECT ALL 10 RED COINS TO UNLOCK THE FLAG.';
+    }
+   }
   }if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
- const balloonBoarded=level===22&&world6TripBalloon&&world6TripBalloon.mode!=='idle';const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);const shouldDuck=!!keys.ArrowDown&&player.onGround;if(shouldDuck&&!player.ducking){player.y+=14;player.h=30;}else if(!shouldDuck&&player.ducking){player.y-=14;player.h=44;}player.ducking=shouldDuck;if(world5BoarBounceTimer>0){world5BoarBounceTimer=Math.max(0,world5BoarBounceTimer-dt);player.vx=player.ducking?0:(dir||world5BoarBounceAway)*430;}else player.vx=balloonBoarded?0:(player.ducking?0:dir*285);if(dir&&!balloonBoarded)player.face=dir;if(!balloonBoarded){player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));}
+ const balloonBoarded=level===22&&world6TripBalloon&&['approach','ready','rising','dropping','landing'].includes(world6TripBalloon.mode);const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);const shouldDuck=!!keys.ArrowDown&&player.onGround;if(shouldDuck&&!player.ducking){player.y+=14;player.h=30;}else if(!shouldDuck&&player.ducking){player.y-=14;player.h=44;}player.ducking=shouldDuck;if(world5BoarBounceTimer>0){world5BoarBounceTimer=Math.max(0,world5BoarBounceTimer-dt);player.vx=player.ducking?0:(dir||world5BoarBounceAway)*430;}else player.vx=balloonBoarded?0:(player.ducking?0:dir*285);if(dir&&!balloonBoarded)player.face=dir;if(!balloonBoarded){player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));}
  if(firePressed||(level===20&&(keys.KeyF||keys.KeyX))){if(hasFirepower&&fireCooldown<=0){const up=!!keys.KeyAimUp,playerVisualOffset=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,world4VisualDrop=level>=12&&level<=15?-39:0,world5VisualDrop=level>=16&&level<=19?-36:0,fireY=player.y+playerVisualOffset+world4VisualDrop+world5VisualDrop;bullets.push({x:up?player.x+player.w/2:(player.face>0?player.x+player.w+7:player.x-7),y:up?fireY+4:fireY+player.h*.48,dir:up?1:player.face,vx:up?0:player.face*590,vy:up?-590:0,angle:up?-Math.PI/2:0,life:1.25});fireCooldown=.24;}firePressed=false;}
  const wasGrounded=player.onGround;let jumped=false;
  if(jumpBuffer>0&&player.onGround){const frostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;const closeToFrostKing=!!frostBoss&&Math.abs(player.x+player.w/2-frostBoss.x)<360;player.vy=closeToFrostKing?-770:-610;player.onGround=false;if(level===21)world6StandingPlatformIndex=null;jumped=true;jumpBuffer=0;keys.Space=keys.ArrowUp=keys.KeyW=false}

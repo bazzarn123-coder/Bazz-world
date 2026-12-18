@@ -329,7 +329,7 @@ function buildLevel(index){
    }else if(info.stage===2){
     // World 6.3: only the enlarged launch platform and the finish platform remain.
     const startY=420,finishY=startY-H;
-    platforms=[[0,startY,560,18],[len-470,finishY,470,18]];
+    platforms=[[0,startY,560,18],[len-VIEW_W,finishY,VIEW_W,18]];
    }else{
     platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
     for(let n=0,px=firstX;px<len-560;n++,px+=360){
@@ -353,8 +353,12 @@ function buildLevel(index){
    // World 6.1's double jump is supplied by one ground-level pickup, not a second blue coin.
    // Large crows are hazards; the smaller flock is distant, harmless scenery.
    if(info.stage===2){
-    // World 6.3 is a clear flight arena: no crows and no intermediate platforms.
-    world6Crows=[];
+    // Eight right-to-left crows, spaced farther apart than the viewport so
+    // only one can share the screen with Baz at a time.
+    world6Crows=Array.from({length:8},(_,n)=>{
+     const baseY=finishY+120+((n*83)%190);
+     return {x:1500+n*(VIEW_W+420),y:baseY,baseY,vx:-175,phase:n*1.17,alive:true,hazard:true,size:112};
+    });
     const flightStart=platforms[0][1],flightEnd=platforms[1][1];
     // Two coins sit near the launch climb; the remaining coins are spread along
     // the upper flight corridor so they can all be reached while steering.
@@ -1138,7 +1142,7 @@ function drawWorld6Balloon(){
 }
 function drawWorld6TripBalloon(){
   const b=world6TripBalloon;
-  if(level!==22||!b||b.mode==='exited'||!world6TripBalloonSprite.complete||!world6TripBalloonSprite.naturalWidth)return;
+  if(level!==22||!b||!world6TripBalloonSprite.complete||!world6TripBalloonSprite.naturalWidth)return;
   const frameW=world6TripBalloonSprite.naturalWidth/6;
   const w=289.8,h=w*world6TripBalloonSprite.naturalHeight/frameW;
   drawSheetSprite(world6TripBalloonSprite,6,b.frame,b.x-camera,b.y-h/2,w,h,1);
@@ -1190,10 +1194,11 @@ function update(dt){
     b.frame=Math.max(0,5-Math.floor(b.animationTime/.14));
     if(b.animationTime>=.84){
      const finish=platforms[platforms.length-1];
-     player.x=Math.max(finish[0]+24,Math.min(finish[0]+finish[2]-player.w-24,goal.x-player.w-28));
+     b.x=Math.max(finish[0]+100,Math.min(finish[0]+finish[2]-120,b.x));
+     b.y=finish[1];b.mode='parked';b.frame=0;
+     player.x=Math.min(finish[0]+finish[2]-player.w-20,b.x+155);
      player.y=finish[1]-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;
-     b.mode='exited';b.frame=0;
-     message.textContent='BAZ LANDED — COLLECT ALL 10 RED COINS TO UNLOCK THE FLAG.';
+     message.textContent='BALLOON LANDED — BAZ IS READY TO RUN TO THE FLAG.';
     }
    }
   }if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;

@@ -382,12 +382,12 @@ function buildLevel(index){
      }
     };
     scatterCoins(10,true,1);
-    scatterCoins(100,false,3);
-    // Eight extra hazards cross the balloon route from right to left.
+    scatterCoins(200,false,3);
+    // Twenty-two crows cross the balloon route from right to left.
     // Seeded independent positions create irregular, staggered formations.
     let crowSeed=0x63c0ffee;
     const crowRandom=()=>{crowSeed=(Math.imul(crowSeed,1664525)+1013904223)>>>0;return crowSeed/4294967296;};
-    const balloonCrows=Array.from({length:16},(_,n)=>{
+    const balloonCrows=Array.from({length:22},(_,n)=>{
      const x=900+crowRandom()*Math.max(400,len-1100);
      const baseY=360-crowRandom()*(H*2+120);
      return {x,y:baseY,baseY,vx:-(105+crowRandom()*85),phase:crowRandom()*Math.PI*2,alive:true,hazard:true,size:82+crowRandom()*28,balloonHazard:true};

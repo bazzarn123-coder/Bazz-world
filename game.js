@@ -64,7 +64,7 @@ const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
-const WORLD7_ASSET_VERSION='20261218-world7-swim-boost1';
+const WORLD7_ASSET_VERSION='20261218-world7-underwater-physics1';
 const world7Backgrounds=['w7.1.jpg','w7.2.jpg','w7.3.jpg','w7.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='swimming.png?v='+WORLD7_ASSET_VERSION;
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
@@ -1281,7 +1281,7 @@ function update(dt){
  else if(jumpBuffer>0&&hasDoubleJump&&doubleJumpAvailable&&!player.onGround){player.vy=-790;player.onGround=false;if(level===21)world6StandingPlatformIndex=null;doubleJumpAvailable=false;jumped=true;jumpBuffer=0;keys.Space=keys.ArrowUp=keys.KeyW=false;message.textContent='DOUBLE JUMP!'}
  const oldY=player.y;
  if(balloonBoarded){player.x=world6TripBalloon.x-player.w/2;player.y=world6TripBalloon.y+58-player.h/2;player.vy=0;player.onGround=false;}
- else{player.vy=Math.min(950,player.vy+1550*dt);player.y+=player.vy*dt;player.onGround=false;}
+ else{if(level>=24&&level<=27){player.vy=Math.min(300,player.vy+260*dt);player.vy*=Math.pow(.985,dt*60);}else{player.vy=Math.min(950,player.vy+1550*dt);}player.y+=player.vy*dt;player.onGround=false;}
  if(!balloonBoarded&&player.vy>=0){
   for(let platformIndex=0;platformIndex<platforms.length;platformIndex++){const [x,y,w]=platforms[platformIndex],state=world6PlatformStates.find(p=>p.index===platformIndex);if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))continue;const hitboxY=y+(level>=16&&level<=19?40:0);if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=hitboxY+9&&player.y+player.h>=hitboxY){player.y=hitboxY-player.h;player.vy=0;player.onGround=true;if(state?.crumble&&state.vanishAt===null)state.vanishAt=elapsed+1.5;if(level===21)world6StandingPlatformIndex=platformIndex;}}
   if(level>=12&&level<=15){

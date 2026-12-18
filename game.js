@@ -387,7 +387,7 @@ function buildLevel(index){
     // Seeded independent positions create irregular, staggered formations.
     let crowSeed=0x63c0ffee;
     const crowRandom=()=>{crowSeed=(Math.imul(crowSeed,1664525)+1013904223)>>>0;return crowSeed/4294967296;};
-    const balloonCrows=Array.from({length:8},(_,n)=>{
+    const balloonCrows=Array.from({length:16},(_,n)=>{
      const x=900+crowRandom()*Math.max(400,len-1100);
      const baseY=300-crowRandom()*1030;
      return {x,y:baseY,baseY,vx:-(105+crowRandom()*85),phase:crowRandom()*Math.PI*2,alive:true,hazard:true,size:82+crowRandom()*28,balloonHazard:true};
@@ -1448,7 +1448,7 @@ function update(dt){
   gems.forEach(g=>{
    if(g.taken)return;
    const dx=g.x-basketX,dy=(g.y+80)-basketY;
-   const coinTouchRadius=21;
+   const coinTouchRadius=42;
    if(dx*dx+dy*dy<=coinTouchRadius*coinTouchRadius){
     g.taken=true;score+=g.value||1;
     scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);

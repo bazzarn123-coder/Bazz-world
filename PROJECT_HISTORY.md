@@ -2106,3 +2106,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game script cache key to `20261218-world63-scattered-green-coins1`.
 - Validation: JavaScript syntax and targeted source checks passed after the update. No browser/device gameplay test has been performed.
 - Previous approved rollback remains available on `rollback/latest-working-2026-12-18` at `e12a92fded68800f59ea2708647af530e555148d`. This feature update does not move or overwrite it.
+
+
+### World 6.3 — basket-only collection correction
+- Kept the ten green coins fixed and scattered across the level at distinct horizontal and vertical positions; they do not move with the balloon.
+- Green coins can now only be collected while Baz is boarded in the Trip Balloon basket. Walking or jumping near a coin before boarding does not collect it.
+- Kept the ten-coin exit requirement. Updated progress and exit messaging to describe scattered green coins and basket collection accurately.
+- Validation: JavaScript syntax parsed successfully with `new Function(gameJsText)`; source checks confirmed ten fixed green coin positions, basket-only pickup gating, and the 10/10 exit lock. Browser gameplay was not run.

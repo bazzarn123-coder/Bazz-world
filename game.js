@@ -376,27 +376,32 @@ function buildLevel(index){
     world6PlatformStates=[];
     gems=[];
     world6TripBalloon={x:420,y:420,platformY:420,startY:420,topY:420-H*2,frame:0,mode:'idle',animationTime:0,vy:0};
-    // Scatter coins across the full flight area using a seeded pattern.
-    // The independent x/y positions avoid rows, columns, and straight lines.
+    // Gold coins form a continuous zigzag trail from the launch platform
+    // to the top of the balloon route, rather than being randomly scattered.
     gems=[];
-    const scatterCoins=(count,green,phase)=>{
-     let seed=2463534242+phase*1013904223;
-     const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-     for(let n=0;n<count;n++){
-      const x=520+random()*(len-1040);
-      const y=390-random()*960;
-      gems.push({x,y,taken:false,green,value:1});
-     }
-    };
-    scatterCoins(10,true,1);
-    scatterCoins(200,false,3);
-    // Twenty-two crows cross the balloon route from right to left.
-    // Seeded independent positions create irregular, staggered formations.
+    const coinCount=200;
+    for(let n=0;n<coinCount;n++){
+     const t=n/(coinCount-1);
+     const zigzag=(n%20)/19;
+     const triangle=zigzag<.5?zigzag*2:(1-zigzag)*2;
+     const x=220+triangle*440;
+     const y=370-t*980;
+     gems.push({x,y,taken:false,green:false,value:1});
+    }
+    // Keep the ten required green coins on the same descending route,
+    // offset between sections so they remain distinct from the gold trail.
+    for(let n=0;n<10;n++){
+     const t=(n+.5)/10;
+     const section=n%2===0?0.18:0.82;
+     gems.push({x:220+section*440,y:350-t*980,taken:false,green:true,value:1});
+    }
+    // Fifty crows cross the balloon route from right to left in staggered
+    // positions across the full climb.
     let crowSeed=0x63c0ffee;
     const crowRandom=()=>{crowSeed=(Math.imul(crowSeed,1664525)+1013904223)>>>0;return crowSeed/4294967296;};
-    const balloonCrows=Array.from({length:28},(_,n)=>{
-     const x=900+crowRandom()*Math.max(400,len-1100);
-     const baseY=360-crowRandom()*(H*2+120);
+    const balloonCrows=Array.from({length:50},(_,n)=>{
+     const x=720+crowRandom()*Math.max(500,len-900);
+     const baseY=360-crowRandom()*(H*2+520);
      return {x,y:baseY,baseY,vx:-(105+crowRandom()*85),phase:crowRandom()*Math.PI*2,alive:true,hazard:true,size:82+crowRandom()*28,balloonHazard:true};
     });
     world6Crows.push(...balloonCrows);

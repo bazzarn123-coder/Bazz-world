@@ -64,10 +64,10 @@ const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
-const WORLD7_ASSET_VERSION='20261218-world7-tropical-fish-foreground';
+const WORLD7_ASSET_VERSION='20261218-world7-lionfish-single-image';
 const world7Backgrounds=['w7.1.jpg','w7.2.jpg','w7.3.jpg','w7.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
-const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish.png?v='+WORLD7_ASSET_VERSION;
+const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish1.png?v='+WORLD7_ASSET_VERSION;
 const world7CrabSprite=new Image();world7CrabSprite.src='crab.png?v='+WORLD7_ASSET_VERSION;
 const world7SharkSprite=new Image();world7SharkSprite.src='shark1.png?v='+WORLD7_ASSET_VERSION;
 const world7CreatureSprites={lionfish:world7LionfishSprite,crab:world7CrabSprite,shark:world7SharkSprite};
@@ -1043,11 +1043,9 @@ function drawEnemy(e){
  if(e.type==='world7Fish'){
   const size=e.size||58,dir=e.v>=0?1:-1,img=world7CreatureSprites[e.species]||world7LionfishSprite;
   if(img.complete&&img.naturalWidth){
-   // Lionfish and crabs use four-frame sheets. The shark asset is now a
-   // single image, so draw its full width without sprite-sheet cropping.
-   const frameCount=e.species==='shark'?1:4,frameWidth=img.naturalWidth/frameCount;
-   const lionfishStep=Math.floor(elapsed*2.2+(e.phase||0)),lionfishCycle=lionfishStep%6;
-   const frame=frameCount===1?0:e.species==='lionfish'?(lionfishCycle<4?lionfishCycle:6-lionfishCycle):Math.floor(elapsed*7+(e.phase||0))%frameCount;
+   // Lionfish and shark are single images; the crab remains a four-frame sheet.
+   const frameCount=e.species==='shark'||e.species==='lionfish'?1:4,frameWidth=img.naturalWidth/frameCount;
+   const frame=frameCount===1?0:Math.floor(elapsed*7+(e.phase||0))%frameCount;
    const aspect=img.naturalHeight/frameWidth,w=e.species==='crab'?size*1.9*1.2*1.2:e.species==='shark'?size*1.85*4:size*1.85*1.2,h=w*aspect;
    ctx.save();ctx.translate(x,e.species==='crab'?e.y-h*.42+20:y);ctx.scale(dir,1);
    ctx.drawImage(img,frame*frameWidth,0,frameWidth,img.naturalHeight,-w/2,-h/2,w,h);

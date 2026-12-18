@@ -1168,12 +1168,13 @@ function update(dt){
       b.y=landingPlatform[1]-1;b.vy=0;
       message.textContent='COLLECT 10 GREEN COINS BEFORE LANDING — '+greenCoinsCollected+'/10';
      }else{
-      b.y=landingPlatform[1];b.mode='landed';b.frame=0;b.vy=0;b.boarded=false;
+      b.y=landingPlatform[1];b.mode='landed';b.frame=3;b.animationTime=0;b.exitAnimationDone=false;b.vy=0;b.boarded=false;
       player.x=Math.min(levels[level].length-player.w-8,b.x+150);player.y=landingPlatform[1]-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;
      }
     }
    }else if(b.mode==='ready'){b.x=Math.max(170,Math.min(levels[level].length-170,b.x+steer*235*dt));}
-   // On landing the balloon remains still on its first frame and Baz steps beside it.
+   else if(b.mode==='landed'&&!b.exitAnimationDone){b.animationTime+=dt;b.frame=Math.max(0,3-Math.floor(b.animationTime/.16));if(b.animationTime>=.64){b.frame=0;b.exitAnimationDone=true;}}
+   // The landed balloon plays the boarding sequence backwards so Baz appears to climb out.
   }if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
  const balloonBoarded=level===22&&world6TripBalloon&&world6TripBalloon.mode!=='idle'&&world6TripBalloon.mode!=='landed';const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);const shouldDuck=level!==22&&!!keys.ArrowDown&&player.onGround;if(shouldDuck&&!player.ducking){player.y+=14;player.h=30;}else if(!shouldDuck&&player.ducking){player.y-=14;player.h=44;}player.ducking=shouldDuck;if(world5BoarBounceTimer>0){world5BoarBounceTimer=Math.max(0,world5BoarBounceTimer-dt);player.vx=player.ducking?0:(dir||world5BoarBounceAway)*430;}else player.vx=balloonBoarded?0:(player.ducking?0:dir*285);if(dir&&!balloonBoarded)player.face=dir;if(!balloonBoarded){player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));}

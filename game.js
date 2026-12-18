@@ -64,7 +64,7 @@ const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
-const WORLD7_ASSET_VERSION='20261218-world7-spawn-boost-speed1';
+const WORLD7_ASSET_VERSION='20261218-world7-swim-control2';
 const world7Backgrounds=['w7.1.jpg','w7.2.jpg','w7.3.jpg','w7.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='swimming.png?v='+WORLD7_ASSET_VERSION;
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
@@ -925,7 +925,7 @@ function drawPlatforms(){
   ctx.restore();
  }
  // Small ground-level accents vary by biome; desert gets pebbles and dry tufts, not flowers or grass.
- if(!(theme===5&&level>=21))for(let i=0;i<110;i++){let sx=(i*97-camera*.94)%(W+70);if(sx<0)sx+=W+70;
+ if(!(theme===5&&level>=21)&&!(level>=24&&level<=27))for(let i=0;i<110;i++){let sx=(i*97-camera*.94)%(W+70);if(sx<0)sx+=W+70;
   if(theme===1){rect(sx,GROUND-5,5,3,'#c49a60');if(i%5===0)rect(sx+3,GROUND-9,3,4,'#9e9a59')}
   else if(theme===2){rect(sx,GROUND-6,4,6,'#e6f9ff')}
   else if(theme===4){rect(sx,GROUND-9,3,9,'#76e8db')}
@@ -1281,7 +1281,7 @@ function update(dt){
  else if(jumpBuffer>0&&hasDoubleJump&&doubleJumpAvailable&&!player.onGround){player.vy=-790;player.onGround=false;if(level===21)world6StandingPlatformIndex=null;doubleJumpAvailable=false;jumped=true;jumpBuffer=0;keys.Space=keys.ArrowUp=keys.KeyW=false;message.textContent='DOUBLE JUMP!'}
  const oldY=player.y;
  if(balloonBoarded){player.x=world6TripBalloon.x-player.w/2;player.y=world6TripBalloon.y+58-player.h/2;player.vy=0;player.onGround=false;}
- else{if(level>=24&&level<=27){player.vy=Math.min(300,player.vy+260*dt);player.vy*=Math.pow(.985,dt*60);}else{player.vy=Math.min(950,player.vy+1550*dt);}player.y+=player.vy*dt;player.onGround=false;}
+ else{if(level>=24&&level<=27){player.vy=Math.min(300,player.vy+260*dt);player.vy*=Math.pow(.985,dt*60);if(keys.KeyAimUp)player.vy=Math.max(-320,player.vy-760*dt);}else{player.vy=Math.min(950,player.vy+1550*dt);}player.y+=player.vy*dt;player.onGround=false;}
  if(!balloonBoarded&&player.vy>=0){
   for(let platformIndex=0;platformIndex<platforms.length;platformIndex++){const [x,y,w]=platforms[platformIndex],state=world6PlatformStates.find(p=>p.index===platformIndex);if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))continue;const hitboxY=y+(level>=16&&level<=19?40:0);if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=hitboxY+9&&player.y+player.h>=hitboxY){player.y=hitboxY-player.h;player.vy=0;player.onGround=true;if(state?.crumble&&state.vanishAt===null)state.vanishAt=elapsed+1.5;if(level===21)world6StandingPlatformIndex=platformIndex;}}
   if(level>=12&&level<=15){
@@ -1610,8 +1610,8 @@ mapButton.addEventListener('pointerup',e=>{
 document.querySelector('#map-close').addEventListener('click',()=>{mapScreen.classList.add('hidden');if(!running)startLevel(level)});
 function requestJump(){if(level>=24&&level<=27){if(running&&!dead&&!won&&world7BoostCooldown<=0){const direction=(keys.ArrowLeft||keys.KeyA)?-1:(keys.ArrowRight||keys.KeyD)?1:(player.face||1);world7BoostDirection=direction;player.face=direction;world7BoostTimer=.72;world7BoostCooldown=.9;jumpBuffer=0;}return;}if(level>=8&&running&&!dead&&!won){jumpBuffer=.2;if(player.onGround){player.vy=-610;player.onGround=false;jumpBuffer=0;}}}
 function tryWorld5Warp(){const warpDx=Math.abs(player.x+player.w/2-world5WarpX()),warpDy=Math.abs(player.y+player.h/2-(GROUND-102));if(level===16&&running&&!dead&&!won&&warpDx<10&&warpDy<100){keys.ArrowUp=keys.Space=keys.KeyW=false;jumpBuffer=0;message.textContent='WARPING TO WORLD 8.1…';startLevel(28);return true;}return false;}
-addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(!e.repeat&&['KeyF','KeyX'].includes(e.code))firePressed=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code)){if(level===22&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Up is intentionally ignored in World 6.3. */}else if(level>=8)requestJump();else jumpBuffer=.2;}if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
-addEventListener('keyup',e=>keys[e.code]=false);
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=true;if(!e.repeat&&['KeyF','KeyX'].includes(e.code))firePressed=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code)){if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Swim upward in World 7; do not trigger Boost. */}else if(level===22&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Up is intentionally ignored in World 6.3. */}else if(level>=8)requestJump();else jumpBuffer=.2;}if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
+addEventListener('keyup',e=>{keys[e.code]=false;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=false;});
 
 const joystick=document.querySelector('#move-joystick'),stick=document.querySelector('#joystick-knob');let joystickPointer=null;function releaseJoystick(){joystickPointer=null;keys.ArrowLeft=keys.ArrowRight=keys.ArrowDown=keys.KeyAimUp=false;stick.style.setProperty('--stick-x','0px');stick.style.setProperty('--stick-y','0px');}function moveJoystick(e){const r=joystick.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/(r.width*.34),dy=(e.clientY-(r.top+r.height/2))/(r.height*.34);let x=Math.max(-1,Math.min(1,dx)),y=Math.max(-1,Math.min(1,dy));const deadZone=.24;if(Math.hypot(x,y)<deadZone){x=0;y=0;}const vertical=Math.abs(y)>.32&&Math.abs(y)>=Math.abs(x)*.8;const aimingUp=vertical&&y<0;const pressingDown=vertical&&y>0;if(aimingUp&&tryWorld5Warp())return;keys.ArrowLeft=!vertical&&x<-.28;keys.ArrowRight=!vertical&&x>.28;keys.KeyAimUp=aimingUp;keys.ArrowDown=pressingDown;stick.style.setProperty('--stick-x',(x*r.width*.25)+'px');stick.style.setProperty('--stick-y',(y*r.height*.25)+'px');}joystick.addEventListener('pointerdown',e=>{e.preventDefault();joystickPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);moveJoystick(e)});joystick.addEventListener('pointermove',e=>{if(e.pointerId===joystickPointer)moveJoystick(e)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>joystick.addEventListener(type,releaseJoystick));document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;if(code==='KeyF'||code==='KeyX'){firePressed=true;fireButtonHeld=true;}if(code==='Space'){if(level>=8)requestJump();else jumpBuffer=.2;}btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,()=>{keys[code]=false;if(code==='KeyF'||code==='KeyX')fireButtonHeld=false;}))});
 document.querySelector('#loading').remove();

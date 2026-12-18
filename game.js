@@ -326,6 +326,12 @@ function buildLevel(index){
     const finalPlatformX=VIEW_W-260;
     platforms.push([finalPlatformX,-12360,260,18]);
     world6PlatformStates.push({index:platforms.length-1,moving:false,originX:finalPlatformX,phase:0,amplitude:0,crumble:false,vanishAt:null,hiddenUntil:0});
+   }else if(info.stage===3){
+    // World 6.4: Baz starts on one platform at the top; the flag is at the bottom.
+    // No intermediate platforms are present in this level.
+    len=VIEW_W;levels[index].length=VIEW_W;
+    platforms=[[0,-12360,VIEW_W,18]];
+    world6PlatformStates=[];
    }else{
     platforms=keepGround?[[0,GROUND,len,90]]:[[0,420,245,18]];
     for(let n=0,px=firstX;px<len-560;n++,px+=360){
@@ -395,7 +401,7 @@ function buildLevel(index){
     world6Crows.push(...balloonCrows);
    }
   }
- goal={x:info.world===5&&info.stage===1?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1||info.stage===3?-12460:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
+ goal={x:info.world===5&&(info.stage===1||info.stage===3)?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===3?420:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
  camera=0;cameraY=0;score=0;bullets.length=0;
@@ -1102,7 +1108,7 @@ function drawEnemy(e){
  else{ctx.fillStyle='#9ba7c7';ctx.beginPath();ctx.arc(0,-8,18,Math.PI,0);ctx.lineTo(18,5);ctx.quadraticCurveTo(0,17,-18,5);ctx.closePath();ctx.fill();rect(-9,-11,5,7,'#ff777c');rect(5,-11,5,7,'#ff777c')}
  ctx.restore();
 }function drawPlayer(){if(level===22&&world6TripBalloon&&(world6TripBalloon.mode!=='idle'&&world6TripBalloon.mode!=='landed'||world6TripBalloon.mode==='landed'&&!world6TripBalloon.exitAnimationDone))return;const x=player.x-camera,platformVisualDrop=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,world4VisualDrop=level>=12&&level<=15?-39:0,world5VisualDrop=level>=16&&level<=19?-36:0,y=player.y+platformVisualDrop+world4VisualDrop+world5VisualDrop;if(bazSprite.complete&&bazSprite.naturalWidth>=8){const fw=bazSprite.naturalWidth/8,fh=bazSprite.naturalHeight;const moving=Math.abs(player.vx)>8;const firingUp=hasFirepower&&!!keys.KeyAimUp&&(keys.KeyF||keys.KeyX);const frame=player.ducking?7:firingUp?6:(player.onGround?(moving?1+Math.floor(elapsed*10)%5:0):1);const baseSize=player.ducking?60:76,size=baseSize*1.05;ctx.save();ctx.translate(x+player.w/2,y+player.h-baseSize+player.h/2+16-(size-baseSize)/2);ctx.scale(player.face,1);ctx.drawImage(bazSprite,frame*fw,0,fw,fh,-size/2,-size/2,size,size);ctx.restore();return;}const step=Math.sin(player.anim*12)*3;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');rounded(-13,-25,26,23,7,'#f6c99a');rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');ctx.restore();}
-function drawGoal(){const base=level>=21&&platforms.length?platforms[platforms.length-1][1]:floorY(),x=goal.x-camera;rect(x,goal.y,9,base-goal.y,'#e8e4d5');rect(x+2,goal.y,3,base-goal.y,'#fff');
+function drawGoal(){const base=level===23?540:level>=21&&platforms.length?platforms[platforms.length-1][1]:floorY(),x=goal.x-camera;rect(x,goal.y,9,base-goal.y,'#e8e4d5');rect(x+2,goal.y,3,base-goal.y,'#fff');
  // Every level ends with the same clear black-and-white chequered finish flag.
  const cell=11,cols=6,rows=4;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)rect(x+9+c*cell,goal.y+7+r*cell,cell,cell,(r+c)%2?'#fff':'#171923');
  rect(x-17,base-5,43,7,world.soil);rect(x-14,base-2,37,4,'#c18a55');

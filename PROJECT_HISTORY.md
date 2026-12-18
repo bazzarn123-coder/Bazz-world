@@ -2083,3 +2083,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed World 6.3 camera tracking to follow the balloon horizontally and vertically while it is boarded and moving; the camera retains the standard viewport width.
 - Expanded the balloon flight scene to two screen-heights of vertical travel (1,080 world units), with the ascent capped at that height and camera travel matched to it.
 - Updated the game-script cache key. JavaScript syntax and targeted source checks passed; no browser/device visual playtest has been performed.
+
+
+## 2026-12-18 — World 6.3 working rollback checkpoint
+
+- User confirmed that the World 6.3 balloon controls are now working as intended. This is the latest approved rollback checkpoint.
+- Fire is the balloon's only lift control: holding Fire raises the balloon; releasing Fire lets it descend under gravity.
+- Up and Down have no effect on the balloon in World 6.3. Fire cannot launch projectiles in this level, including during Baz's approach/boarding sequence. Left/right steering remains available.
+- The World 6.3 starting platform remains the only platform, widened to 490 units; the balloon starts on that platform 60 units from Baz.
+- Rollback branch: `rollback/latest-working-2026-12-18`.
+- Checkpoint commit: `e12a92fded68800f59ea2708647af530e555148d` (the branch points to this exact commit).
+- To restore this checkpoint later, restore the project to the checkpoint commit without deleting subsequent Git history; preserve the history file and branch reference.

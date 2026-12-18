@@ -19,8 +19,6 @@ const worlds=[
 ];
 const names=['The Long Meadow','Daisy Run','Old Mill Crossing','The Wasp Queen','Snowbound Trail','Glacier Pass','Frozen Ruins','Icebound Gate','Icicle Trail','Blueglass Bridge','Snowdrift Sprint','Frostpeak Keep','Mosslight Path','Bramble Run','Hollow Treeway','Thornroot Hall','Glowworm Grotto','Prism Passage','Crystal River','Deepstone Vault','Tidal Flats','Coral Causeway','Sunken Grotto','Abyssal Keep','Cinder Trail','Ashen Switchbacks','Magma Run','Emberheart Keep','Dusk Approach','Broken Battlements','Nightfall Bridge','The Last Beacon'];
 const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,length:i===0?6144:i===2?8640:i===3?7800:6200+(i%4)*420+Math.floor(i/4)*130}));
-// World 6.3 has a playfield twice the standard level width.
-levels[22].length*=2;
 const TEST_LEVEL_SELECT=true; // Temporary QA access: all stages selectable without changing saved progression.
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,levelTransitionTimer=0,unlocked=0,jumpBuffer=0,world5BoarBounceTimer=0,world5BoarBounceAway=1;
 const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=false,fireButtonHeld=false;
@@ -371,13 +369,15 @@ function buildLevel(index){
     world6PlatformStates=[];
     gems=[];
     world6TripBalloon={x:260+player.w/2+60,y:420,platformY:420,startY:420,topY:420-H*2,frame:0,mode:'idle',animationTime:0,vy:0};
-    // Scatter 10 green and 100 gold coins throughout the balloon's flight area.
-    // Their collection is handled by the balloon basket, not by Baz.
+    // Scatter coins across the full flight area using a seeded pattern.
+    // The independent x/y positions avoid rows, columns, and straight lines.
     gems=[];
     const scatterCoins=(count,green,phase)=>{
+     let seed=2463534242+phase*1013904223;
+     const random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
      for(let n=0;n<count;n++){
-      const x=520+(len-1040)*(n+.5)/count;
-      const y=390-((n*137+phase*83)%960);
+      const x=520+random()*(len-1040);
+      const y=390-random()*960;
       gems.push({x,y,taken:false,green,value:1});
      }
     };
@@ -1491,34 +1491,6 @@ startButton.addEventListener('pointerup',e=>{
  }
 });
 
-const landingTestButton=document.querySelector('#landing-test-button');
-let lastTouchLandingTest=0;
-function activateLandingTest(e){
- if(e)e.preventDefault();
- enterFullscreen();
- try{
-  startLevel(22);
-  const b=world6TripBalloon;
-  gems.forEach(g=>{if(g.green)g.taken=true;});
-  score=gems.filter(g=>g.green&&g.taken).length;
-  scoreEl.textContent=score+' / '+gems.length;
-  b.x=levels[22].length-220;b.y=b.topY;b.mode='ready';b.frame=4;b.vy=0;b.boarded=true;
-  player.x=b.x-player.w/2;player.y=b.y+58-player.h/2;player.vx=player.vy=0;player.onGround=false;
-  camera=Math.max(0,Math.min(levels[22].length-VIEW_W,b.x-VIEW_W*.38));
-  cameraY=Math.max(-H*4,Math.min(0,b.y-H*.5));
-  message.textContent='TEST MODE: 10 GREEN COINS COLLECTED. Press and release FIRE to descend and play the landing animation.';
- }catch(error){
-  console.error('BAZWORLD landing test could not start:',error);
-  message.textContent='The landing test could not start: '+(error&&error.message?error.message:'unknown error');
- }
-}
-landingTestButton.addEventListener('click',e=>{
- if(performance.now()-lastTouchLandingTest<700)return;
- activateLandingTest(e);
-});
-landingTestButton.addEventListener('pointerup',e=>{
- if(e.pointerType==='touch'){lastTouchLandingTest=performance.now();activateLandingTest(e);}
-});
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);
 const mapButton=document.querySelector('#map-button');
 let lastTouchMap=0;

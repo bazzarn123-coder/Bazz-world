@@ -883,7 +883,7 @@ function drawPlatforms(){
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });
 }function drawScenery(){
- if(level<=19||(level>=20&&level<=23))return; // World 6 keeps its clean, open skies without decorative props or bottom accents.
+ if(level<=19||(level>=20&&level<=27))return; // Worlds 6 and 7 do not use the surface-biome decorative scenery.
  const theme=level>>2;
  // Repeating props use deterministic size and spacing so every stage has a composed, distinct backdrop.
  for(let i=0;i<34;i++){

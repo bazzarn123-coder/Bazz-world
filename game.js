@@ -1410,11 +1410,13 @@ function update(dt){
 
  if(level===22&&world6TripBalloon&&world6TripBalloon.mode!=='idle'&&world6TripBalloon.mode!=='landed'){
   const b=world6TripBalloon;
-  // The basket sits below the balloon's centre; collect only when it overlaps a coin.
+  // Coins collect only when their hitbox touches the centre point of the basket.
   const basketX=b.x,basketY=b.y+42;
   gems.forEach(g=>{
    if(g.taken)return;
-   if(Math.abs(g.x-basketX)<=62&&Math.abs(g.y-basketY)<=34){
+   const dx=g.x-basketX,dy=g.y-basketY;
+   const coinTouchRadius=16;
+   if(dx*dx+dy*dy<=coinTouchRadius*coinTouchRadius){
     g.taken=true;score+=g.value||1;
     scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);
     if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10';}

@@ -401,6 +401,28 @@ function buildLevel(index){
     });
     world6Crows.push(...balloonCrows);
    }
+   if(info.stage===3){
+    // World 6.4: a long descending coin stream and fifty active crow hazards.
+    // Coins span the full drop so Baz can keep collecting as the camera follows.
+    gems=[];
+    const dropTop=-12280,dropBottom=330,coinCount=180;
+    for(let n=0;n<coinCount;n++){
+     const t=n/(coinCount-1);
+     const phase=(n%24)/23;
+     const zigzag=phase<.5?phase*2:(1-phase)*2;
+     const x=145+zigzag*550;
+     const y=dropTop+t*(dropBottom-dropTop);
+     gems.push({x,y,taken:false,green:false,value:1});
+    }
+    let dropCrowSeed=0x64c0ffee;
+    const dropCrowRandom=()=>{dropCrowSeed=(Math.imul(dropCrowSeed,1664525)+1013904223)>>>0;return dropCrowSeed/4294967296;};
+    world6Crows=Array.from({length:50},(_,n)=>{
+     const baseY=-12100+dropCrowRandom()*12350;
+     const x=70+dropCrowRandom()*(VIEW_W-140);
+     const direction=n%2===0?1:-1;
+     return {x,y:baseY,baseY,vx:direction*(55+dropCrowRandom()*65),phase:dropCrowRandom()*Math.PI*2,alive:true,hazard:true,size:76+dropCrowRandom()*24,balloonHazard:false};
+    });
+   }
   }
  goal={x:info.world===5&&(info.stage===1||info.stage===3)?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===3?420:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}

@@ -369,9 +369,11 @@ function buildLevel(index){
     world6PlatformStates=[];
     gems=[];
     world6TripBalloon={x:260+player.w/2+60,y:420,platformY:420,startY:420,topY:420-H,frame:0,mode:'idle',animationTime:0,vy:0};
-    // Ten green coins sit inside the basket and move with the balloon.
-    const basketCoinOffsets=[[-28,-12],[-14,-12],[0,-12],[14,-12],[28,-12],[-28,12],[-14,12],[0,12],[14,12],[28,12]];
-    gems=basketCoinOffsets.map(([dx,dy])=>({x:world6TripBalloon.x+dx,y:world6TripBalloon.y+58+dy,taken:false,green:true,basketOffsetX:dx,basketOffsetY:dy}));
+    // Ten green coins are fixed at separated positions across the level.
+    // Every coin is beyond the starting platform and above normal ground reach;
+    // Baz must steer the Trip Balloon basket to each height and position.
+    const greenCoinPlacements=[[800,315],[1450,115],[2100,245],[2750,35],[3400,300],[4050,145],[4700,265],[5350,55],[6000,325],[6650,175]];
+    gems=greenCoinPlacements.map(([x,y])=>({x,y,taken:false,green:true}));
    }
   }
  goal={x:info.world===5&&info.stage===1?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
@@ -1151,8 +1153,7 @@ function update(dt){
    if(b.mode==='rising'){b.frame=4;b.x+=steer*235*dt;b.y=Math.max(b.topY,b.y-138*dt);}
    else if(b.mode==='dropping'){b.frame=5;b.x+=steer*235*dt;b.vy=Math.min(330,b.vy+260*dt);b.y+=b.vy*dt;}
    else if(b.mode==='ready'){b.x+=steer*235*dt;}
-   // Keep every coin fixed to its position inside the moving basket.
-   gems.forEach(g=>{if(g.green){g.x=b.x+g.basketOffsetX;g.y=b.y+58+g.basketOffsetY;}});
+   // Green coins stay at their scattered world positions while the balloon moves.
   }if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
  const balloonBoarded=level===22&&world6TripBalloon&&world6TripBalloon.mode!=='idle';const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);const shouldDuck=level!==22&&!!keys.ArrowDown&&player.onGround;if(shouldDuck&&!player.ducking){player.y+=14;player.h=30;}else if(!shouldDuck&&player.ducking){player.y-=14;player.h=44;}player.ducking=shouldDuck;if(world5BoarBounceTimer>0){world5BoarBounceTimer=Math.max(0,world5BoarBounceTimer-dt);player.vx=player.ducking?0:(dir||world5BoarBounceAway)*430;}else player.vx=balloonBoarded?0:(player.ducking?0:dir*285);if(dir&&!balloonBoarded)player.face=dir;if(!balloonBoarded){player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));}

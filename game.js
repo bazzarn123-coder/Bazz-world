@@ -64,13 +64,15 @@ const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
-const WORLD7_ASSET_VERSION='20261218-world7-top-clamp-bubbles-crab-up20';
+const WORLD7_ASSET_VERSION='20261218-world7-tropical-fish-foreground';
 const world7Backgrounds=['w7.1.jpg','w7.2.jpg','w7.3.jpg','w7.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish.png?v='+WORLD7_ASSET_VERSION;
 const world7CrabSprite=new Image();world7CrabSprite.src='crab.png?v='+WORLD7_ASSET_VERSION;
 const world7SharkSprite=new Image();world7SharkSprite.src='shark1.png?v='+WORLD7_ASSET_VERSION;
 const world7CreatureSprites={lionfish:world7LionfishSprite,crab:world7CrabSprite,shark:world7SharkSprite};
+const world7TropicalFishFiles=['clown%20fish.png','yellow%20tang.png','blue%20tang.png','Butterflyfish.png','Angelfish.png','Anthias.png'];
+const world7TropicalFishSprites=world7TropicalFishFiles.map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
 const snowOwlSprite=new Image();snowOwlSprite.src='owl.png?v='+WORLD2_ASSET_VERSION;
@@ -1245,20 +1247,38 @@ function drawWorld6TripBalloon(){
   }
  });
 }
+function drawWorld7FishImage(img,x,y,w,flip=1,alpha=1){
+ if(!img||!img.complete||!img.naturalWidth)return;
+ const h=w*img.naturalHeight/img.naturalWidth;
+ ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.scale(flip,1);
+ ctx.drawImage(img,-w/2,-h/2,w,h);ctx.restore();
+}
 function drawWorld7BackgroundFish(){
  if(level<24||level>27)return;
- // Dense shoals of tiny, harmless fish drift behind the player.
+ // Small image-based tropical fish replace the old generic oval fish.
  for(let i=0;i<58;i++){
   const wx=i*173+((i*47)%91),sx=((wx-camera*.34+levels[level].length*10)%(levels[level].length+180))-40;
   const y=55+(i*67)%390+Math.sin(elapsed*(.45+(i%5)*.11)+i)*9;
   const x=sx+Math.sin(elapsed*(.22+(i%4)*.07)+i*1.7)*18;
   if(x< -35||x>W+35)continue;
-  const size=5+(i*13%7),dir=-1;
-  ctx.save();ctx.globalAlpha=.68+(i%4)*.07;ctx.translate(x,y);ctx.scale(dir,1);
-  ctx.fillStyle=['#ff8b54','#35d5c7','#ffd34e','#bd82ef','#ff6f91','#65b8ff','#9be05b'][i%7];
-  ctx.beginPath();ctx.ellipse(0,0,size*1.45,size*.72,0,0,Math.PI*2);ctx.fill();
-  ctx.beginPath();ctx.moveTo(-size,0);ctx.lineTo(-size*1.9,-size*.8);ctx.lineTo(-size*1.9,size*.8);ctx.closePath();ctx.fill();
-  ctx.fillStyle='#173b58';ctx.beginPath();ctx.arc(size*.72,-size*.12,1.1,0,Math.PI*2);ctx.fill();ctx.restore();
+  const img=world7TropicalFishSprites[i%world7TropicalFishSprites.length];
+  const size=13+(i*7%10);
+  drawWorld7FishImage(img,x,y,size,i%2===0?-1:1,.72);
+ }
+}
+function drawWorld7ForegroundFish(){
+ if(level<24||level>27)return;
+ // Decorative foreground swimmers are harmless and remain below lionfish scale.
+ const len=levels[level].length,count=22;
+ for(let i=0;i<count;i++){
+  const baseX=300+i*(len-520)/count;
+  const x=baseX+Math.sin(elapsed*.55+i*1.9)*24-camera;
+  if(x< -85||x>W+85)continue;
+  const y=78+(i*83)%370+Math.sin(elapsed*.8+i*1.3)*13;
+  const size=25+(i*11%13); // roughly half a lionfish, with some smaller.
+  const img=world7TropicalFishSprites[(i*5+Math.floor(i/3))%world7TropicalFishSprites.length];
+  const direction=Math.sin(elapsed*.32+i*2.1)>=0?1:-1;
+  drawWorld7FishImage(img,x,y,size*1.85,direction,.96);
  }
 }
 function drawWorld7Bubbles(){
@@ -1301,7 +1321,7 @@ function drawWorld7Bubbles(){
   ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(x-radius*.28,y-radius*.32,Math.max(.7,radius*.23),0,Math.PI*2);ctx.fill();ctx.restore();
  }
 }
-function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld7ForegroundFish();drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurtByCrow(){if(invuln>0)return;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();invuln=1.6;message.textContent='A crow hit Baz — one heart lost.';if(lives===0){dead=true;gameOver.classList.remove('hidden');}}
 function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){

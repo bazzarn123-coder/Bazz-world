@@ -1546,19 +1546,5 @@ addEventListener('keyup',e=>keys[e.code]=false);
 
 const joystick=document.querySelector('#move-joystick'),stick=document.querySelector('#joystick-knob');let joystickPointer=null;function releaseJoystick(){joystickPointer=null;keys.ArrowLeft=keys.ArrowRight=keys.ArrowDown=keys.KeyAimUp=false;stick.style.setProperty('--stick-x','0px');stick.style.setProperty('--stick-y','0px');}function moveJoystick(e){const r=joystick.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/(r.width*.34),dy=(e.clientY-(r.top+r.height/2))/(r.height*.34);let x=Math.max(-1,Math.min(1,dx)),y=Math.max(-1,Math.min(1,dy));const deadZone=.24;if(Math.hypot(x,y)<deadZone){x=0;y=0;}const vertical=Math.abs(y)>.32&&Math.abs(y)>=Math.abs(x)*.8;const aimingUp=vertical&&y<0;const pressingDown=vertical&&y>0;if(aimingUp&&tryWorld5Warp())return;keys.ArrowLeft=!vertical&&x<-.28;keys.ArrowRight=!vertical&&x>.28;keys.KeyAimUp=aimingUp;keys.ArrowDown=pressingDown;stick.style.setProperty('--stick-x',(x*r.width*.25)+'px');stick.style.setProperty('--stick-y',(y*r.height*.25)+'px');}joystick.addEventListener('pointerdown',e=>{e.preventDefault();joystickPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);moveJoystick(e)});joystick.addEventListener('pointermove',e=>{if(e.pointerId===joystickPointer)moveJoystick(e)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>joystick.addEventListener(type,releaseJoystick));document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;if(code==='KeyF'||code==='KeyX'){firePressed=true;fireButtonHeld=true;}if(code==='Space'){if(level>=8)requestJump();else jumpBuffer=.2;}btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,()=>{keys[code]=false;if(code==='KeyF'||code==='KeyX')fireButtonHeld=false;}))});
 document.querySelector('#loading').remove();
-document.querySelector('#ending-preview-button').addEventListener('click',()=>{
- startLevel(22);
- const b=world6TripBalloon;
- if(!b)return;
- // Preview-only shortcut: begin just above the final landing point with all
- // ten green gate coins already collected, then let the real landing/exit play.
- gems.forEach(g=>{if(g.green)g.taken=true;});
- score=gems.filter(g=>g.taken).reduce((total,g)=>total+(g.value||1),0);
- scoreEl.textContent=score+' / '+gems.reduce((total,g)=>total+(g.value||1),0);
- b.x=goal.x-145;b.y=225;b.mode='dropping';b.frame=5;b.vy=0;b.crowsActive=false;b.boarded=true;
- player.x=b.x-player.w/2;player.y=b.y+58-player.h/2;player.vx=player.vy=0;player.onGround=false;
- camera=Math.max(0,Math.min(levels[22].length-VIEW_W,b.x-VIEW_W*.38));cameraY=0;
- message.textContent='ENDING PREVIEW — 10 GREEN COINS COLLECTED';
-});
 startLevel(0);running=false;startScreen.classList.remove('hidden');requestAnimationFrame(frame);
 })();

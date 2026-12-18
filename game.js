@@ -64,7 +64,7 @@ const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
-const WORLD7_ASSET_VERSION='20261218-world7-fish1';
+const WORLD7_ASSET_VERSION='20261218-world7-fish2';
 const world7Backgrounds=['w7.1.jpg','w7.2.jpg','w7.3.jpg','w7.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
@@ -1238,9 +1238,9 @@ function drawWorld7BackgroundFish(){
   const y=55+(i*67)%390+Math.sin(elapsed*(.45+(i%5)*.11)+i)*9;
   const x=sx+Math.sin(elapsed*(.22+(i%4)*.07)+i*1.7)*18;
   if(x< -35||x>W+35)continue;
-  const size=5+(i*13%7),dir=Math.sin(elapsed*.3+i)>0?1:-1;
-  ctx.save();ctx.globalAlpha=.32+(i%4)*.08;ctx.translate(x,y);ctx.scale(dir,1);
-  ctx.fillStyle=['#a6e8ee','#7fcbdc','#b7d9c9','#e0d8a5'][i%4];
+  const size=5+(i*13%7),dir=-1;
+  ctx.save();ctx.globalAlpha=.68+(i%4)*.07;ctx.translate(x,y);ctx.scale(dir,1);
+  ctx.fillStyle=['#ff8b54','#35d5c7','#ffd34e','#bd82ef','#ff6f91','#65b8ff','#9be05b'][i%7];
   ctx.beginPath();ctx.ellipse(0,0,size*1.45,size*.72,0,0,Math.PI*2);ctx.fill();
   ctx.beginPath();ctx.moveTo(-size,0);ctx.lineTo(-size*1.9,-size*.8);ctx.lineTo(-size*1.9,size*.8);ctx.closePath();ctx.fill();
   ctx.fillStyle='#173b58';ctx.beginPath();ctx.arc(size*.72,-size*.12,1.1,0,Math.PI*2);ctx.fill();ctx.restore();
@@ -1324,7 +1324,7 @@ function update(dt){
   }if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;if(world7BoostCooldown>0)world7BoostCooldown=Math.max(0,world7BoostCooldown-dt);if(world7BoostTimer>0)world7BoostTimer=Math.max(0,world7BoostTimer-dt);
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}
  const balloonBoarded=level===22&&world6TripBalloon&&world6TripBalloon.mode!=='idle'&&world6TripBalloon.mode!=='landed';const dir=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);const shouldDuck=level!==22&&!(level>=24&&level<=27)&&!!keys.ArrowDown&&player.onGround;if(shouldDuck&&!player.ducking){player.y+=14;player.h=30;}else if(!shouldDuck&&player.ducking){player.y-=14;player.h=44;}player.ducking=shouldDuck;if(world5BoarBounceTimer>0){world5BoarBounceTimer=Math.max(0,world5BoarBounceTimer-dt);player.vx=player.ducking?0:(dir||world5BoarBounceAway)*430;}else player.vx=balloonBoarded?0:(player.ducking?0:dir*((level>=24&&level<=27)?0:285));if(level>=24&&level<=27){if(dir)player.face=dir;player.vx=keys.Space?player.face*135:0;}else if(dir&&!balloonBoarded)player.face=dir;if(!balloonBoarded){player.x+=player.vx*dt;player.x=Math.max(0,Math.min(levels[level].length-player.w,player.x));}
- if(level!==22&&!balloonBoarded&&(firePressed||(level===20&&(keys.KeyF||keys.KeyX)))){if(hasFirepower&&fireCooldown<=0){const up=!(level>=24&&level<=27)&&!!keys.KeyAimUp,playerVisualOffset=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,world4VisualDrop=level>=12&&level<=15?-39:0,world5VisualDrop=level>=16&&level<=19?-36:0,fireY=player.y+playerVisualOffset+world4VisualDrop+world5VisualDrop;bullets.push({x:up?player.x+player.w/2:(player.face>0?player.x+player.w+7:player.x-7),y:up?fireY+4:fireY+player.h*.48,dir:up?1:player.face,vx:up?0:player.face*590,vy:up?-590:0,angle:up?-Math.PI/2:0,life:1.25});fireCooldown=.24;}firePressed=false;}
+ if(level!==22&&!balloonBoarded&&(firePressed||(level===20&&(keys.KeyF||keys.KeyX)))){if(hasFirepower&&fireCooldown<=0){const up=!(level>=24&&level<=27)&&!!keys.KeyAimUp,playerVisualOffset=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,world4VisualDrop=level>=12&&level<=15?-39:0,world5VisualDrop=level>=16&&level<=19?-36:0,fireY=player.y+playerVisualOffset+world4VisualDrop+world5VisualDrop;bullets.push({x:up?player.x+player.w/2:(player.face>0?player.x+player.w+7:player.x-7),y:up?fireY+4:fireY+((level>=24&&level<=27)?player.h*.78:player.h*.48),dir:up?1:player.face,vx:up?0:player.face*590,vy:up?-590:0,angle:up?-Math.PI/2:0,life:1.25});fireCooldown=.24;}firePressed=false;}
  const wasGrounded=player.onGround;let jumped=false;
  if(jumpBuffer>0&&player.onGround){const frostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;const closeToFrostKing=!!frostBoss&&Math.abs(player.x+player.w/2-frostBoss.x)<360;player.vy=closeToFrostKing?-770:-610;player.onGround=false;if(level===21)world6StandingPlatformIndex=null;jumped=true;jumpBuffer=0;keys.Space=keys.ArrowUp=keys.KeyW=false}
  else if(jumpBuffer>0&&hasDoubleJump&&doubleJumpAvailable&&!player.onGround){player.vy=-790;player.onGround=false;if(level===21)world6StandingPlatformIndex=null;doubleJumpAvailable=false;jumped=true;jumpBuffer=0;keys.Space=keys.ArrowUp=keys.KeyW=false;message.textContent='DOUBLE JUMP!'}

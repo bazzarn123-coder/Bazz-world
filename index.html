@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10172b" />
   <meta name="description" content="BAZWORLD — an original 32-level platform adventure across eight worlds." />
   <title>BAZWORLD — Eight Worlds, One Adventure</title>
-  <link rel="stylesheet" href="./style.css?v=20261218-test-button-visible" />
+  <link rel="stylesheet" href="./style.css?v=20261218-remove-test-access" />
 </head>
 <body>
   <main id="game-shell">
@@ -41,7 +41,7 @@
         <div class="panel"><div class="eyebrow">ADVENTURE PAUSED</div><h2>TRY AGAIN?</h2><p>This level is still waiting to be conquered.</p><button id="retry-button">RESTART LEVEL</button></div>
       </div>
       <div id="map-screen" class="overlay hidden">
-        <div class="panel map-panel"><div class="eyebrow">YOUR ADVENTURE</div><h2>WORLD MAP</h2><p>TEST ACCESS: all 32 stages are open. Choosing a stage here does not change your saved unlock progress.</p><div id="level-grid"></div><button id="map-close" class="secondary">BACK TO GAME</button></div>
+        <div class="panel map-panel"><div class="eyebrow">YOUR ADVENTURE</div><h2>WORLD MAP</h2><p>Complete levels to unlock the next stages.</p><div id="level-grid"></div><button id="map-close" class="secondary">BACK TO GAME</button></div>
       </div>
       <div class="touch-controls" aria-label="Touch controls">
         <div id="move-joystick" class="move-joystick" aria-label="Joystick"><span class="joystick-arrow joystick-up">▲</span><span class="joystick-arrow joystick-left">◀</span><span class="joystick-arrow joystick-right">▶</span><span class="joystick-arrow joystick-down">▼</span><span class="joystick-ring"></span><span id="joystick-knob" class="joystick-center"></span></div>
@@ -56,6 +56,6 @@
       <strong>ROTATE TO PLAY</strong>
     </div>
   </div>
-  <script src="./game.js?v=20261218-remove-ending-test"></script>
+  <script src="./game.js?v=20261218-remove-test-access"></script>
 </body>
 </html>

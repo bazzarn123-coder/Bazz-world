@@ -905,7 +905,7 @@ function drawGem(g){
   ctx.shadowBlur=0;ctx.fillStyle='#fff9dc';ctx.font='bold 25px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('20',0,1);
   ctx.restore();return;
  }
- ctx.save();ctx.translate(x,y);ctx.scale(spin,1);
+ ctx.save();ctx.translate(x,y);ctx.scale(spin,1);if(g.green)ctx.scale(2,2);
  ctx.fillStyle=g.green?'#176b36':g.blue?'#145d9c':'#a75a24';ctx.beginPath();ctx.arc(0,1,13,0,Math.PI*2);ctx.fill();
  ctx.fillStyle=g.green?'#49df70':g.blue?'#49c8ff':'#ffdb55';ctx.beginPath();ctx.arc(0,-1,11,0,Math.PI*2);ctx.fill();
  ctx.strokeStyle=g.green?'#c9ffd4':g.blue?'#c7f3ff':'#fff2a1';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-1,7,0,Math.PI*2);ctx.stroke();

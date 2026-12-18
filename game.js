@@ -64,7 +64,7 @@ const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
-const WORLD7_ASSET_VERSION='20261218-world7-creatures-up20';
+const WORLD7_ASSET_VERSION='20261218-world7-top-clamp-bubbles-crab-up20';
 const world7Backgrounds=['w7.1.jpg','w7.2.jpg','w7.3.jpg','w7.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish.png?v='+WORLD7_ASSET_VERSION;
@@ -1045,8 +1045,8 @@ function drawEnemy(e){
    // single image, so draw its full width without sprite-sheet cropping.
    const frameCount=e.species==='shark'?1:4,frameWidth=img.naturalWidth/frameCount;
    const frame=frameCount===1?0:Math.floor(elapsed*7+(e.phase||0))%frameCount;
-   const aspect=img.naturalHeight/frameWidth,w=e.species==='crab'?size*1.9*1.2:e.species==='shark'?size*1.85*4:size*1.85*1.2,h=w*aspect;
-   ctx.save();ctx.translate(x,e.species==='crab'?e.y-h*.42:y);ctx.scale(dir,1);
+   const aspect=img.naturalHeight/frameWidth,w=e.species==='crab'?size*1.9*1.2*1.2:e.species==='shark'?size*1.85*4:size*1.85*1.2,h=w*aspect;
+   ctx.save();ctx.translate(x,e.species==='crab'?e.y-h*.42+20:y);ctx.scale(dir,1);
    ctx.drawImage(img,frame*frameWidth,0,frameWidth,img.naturalHeight,-w/2,-h/2,w,h);
    ctx.restore();
   }else{
@@ -1263,7 +1263,7 @@ function drawWorld7BackgroundFish(){
 function drawWorld7Bubbles(){
  if(level<24||level>27)return;
  // Fixed, irregularly spaced vents make the bubble streams feel naturally scattered.
- for(let i=0;i<24;i++){
+ for(let i=0;i<40;i++){
   const seed=(i*73+19)%101,worldX=i*251+seed*5;
   const sx=worldX-camera;
   if(sx< -45||sx>W+45)continue;
@@ -1285,6 +1285,19 @@ function drawWorld7Bubbles(){
    ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(x-radius*.3,y-radius*.35,Math.max(1,radius*.24),0,Math.PI*2);ctx.fill();
    ctx.restore();
   }
+ }
+ // Extra small bubbles fizz directly along the seabed between the larger vents.
+ for(let i=0;i<54;i++){
+  const worldX=i*173+((i*47)%89)*2,sx=worldX-camera;
+  if(sx< -30||sx>W+30)continue;
+  const cycle=(elapsed*(.42+(i%5)*.09)+i*.371)%1;
+  const radius=1.4+(i%4)*.55;
+  const x=sx+Math.sin(elapsed*2.8+i*1.7)*3;
+  const y=H-3-cycle*(12+(i%6)*3);
+  ctx.save();ctx.globalAlpha=.28+(1-cycle)*.48;
+  ctx.fillStyle='rgba(190,244,255,.22)';ctx.strokeStyle='rgba(210,249,255,.82)';ctx.lineWidth=1.1;
+  ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
+  ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(x-radius*.28,y-radius*.32,Math.max(.7,radius*.23),0,Math.PI*2);ctx.fill();ctx.restore();
  }
 }
 function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
@@ -1344,7 +1357,7 @@ function update(dt){
  else if(jumpBuffer>0&&hasDoubleJump&&doubleJumpAvailable&&!player.onGround){player.vy=-790;player.onGround=false;if(level===21)world6StandingPlatformIndex=null;doubleJumpAvailable=false;jumped=true;jumpBuffer=0;keys.Space=keys.ArrowUp=keys.KeyW=false;message.textContent='DOUBLE JUMP!'}
  const oldY=player.y;
  if(balloonBoarded){player.x=world6TripBalloon.x-player.w/2;player.y=world6TripBalloon.y+58-player.h/2;player.vy=0;player.onGround=false;}
- else{if(level>=24&&level<=27){player.vy=Math.min(125,player.vy+95*dt);player.vy*=Math.pow(.985,dt*60);if(keys.KeyAimUp)player.vy=Math.max(-160,player.vy-380*dt);if(keys.ArrowDown)player.vy=Math.min(160,player.vy+380*dt);}else{player.vy=Math.min(950,player.vy+1550*dt);}player.y+=player.vy*dt;player.onGround=false;}
+ else{if(level>=24&&level<=27){player.vy=Math.min(125,player.vy+95*dt);player.vy*=Math.pow(.985,dt*60);if(keys.KeyAimUp)player.vy=Math.max(-160,player.vy-380*dt);if(keys.ArrowDown)player.vy=Math.min(160,player.vy+380*dt);}else{player.vy=Math.min(950,player.vy+1550*dt);}player.y+=player.vy*dt;if(level>=24&&level<=27&&player.y<0){player.y=0;player.vy=0;}player.onGround=false;}
  if(!balloonBoarded&&player.vy>=0){
   for(let platformIndex=0;platformIndex<platforms.length;platformIndex++){const [x,y,w]=platforms[platformIndex],state=world6PlatformStates.find(p=>p.index===platformIndex);if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))continue;const hitboxY=y+(level>=16&&level<=19?40:0);if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=hitboxY+9&&player.y+player.h>=hitboxY){player.y=hitboxY-player.h;player.vy=0;player.onGround=true;if(state?.crumble&&state.vanishAt===null)state.vanishAt=elapsed+1.5;if(level===21)world6StandingPlatformIndex=platformIndex;}}
   if(level>=12&&level<=15){

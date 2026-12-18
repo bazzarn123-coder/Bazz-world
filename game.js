@@ -14,10 +14,10 @@ const worlds=[
 {name:'Whispering Woods',short:'WOODS',sky:['#527f8a','#a6c9a1','#d4d8a0'],far:'#507d6a',ground:'#477e50',soil:'#654d3c',accent:'#f1d27b'},
 {name:'Crystal Caverns',short:'CAVERNS',sky:['#282f67','#495c9a','#7c83b2'],far:'#394b7b',ground:'#4e8c91',soil:'#4d4b70',accent:'#71f0e0'},
 {name:'Tidal Kingdom',short:'CLOUDS',sky:['#72b9ee','#d2eaff','#f8fbff'],far:'#a1cde7',ground:'#75b98e',soil:'#8d8bb5',accent:'#fff1a8'},
-{name:'Emberfall Peaks',short:'EMBER',sky:['#442d4a','#9a5360','#e49b6b'],far:'#8e5360',ground:'#a85e43',soil:'#67404a',accent:'#ffc56d'},
+{name:'Underwater Kingdom',short:'OCEAN',sky:['#164d70','#1688a8','#54c5d0'],far:'#236c83',ground:'#287b82',soil:'#174e68',accent:'#8cecff'},
 {name:'Nightfall Citadel',short:'CITADEL',sky:['#101a36','#27345c','#59617d'],far:'#343e62',ground:'#536078',soil:'#353b55',accent:'#ff777c'}
 ];
-const names=['The Long Meadow','Daisy Run','Old Mill Crossing','The Wasp Queen','Snowbound Trail','Glacier Pass','Frozen Ruins','Icebound Gate','Icicle Trail','Blueglass Bridge','Snowdrift Sprint','Frostpeak Keep','Mosslight Path','Bramble Run','Hollow Treeway','Thornroot Hall','Glowworm Grotto','Prism Passage','Crystal River','Deepstone Vault','Tidal Flats','Coral Causeway','Sunken Grotto','Abyssal Keep','Cinder Trail','Ashen Switchbacks','Magma Run','Emberheart Keep','Dusk Approach','Broken Battlements','Nightfall Bridge','The Last Beacon'];
+const names=['The Long Meadow','Daisy Run','Old Mill Crossing','The Wasp Queen','Snowbound Trail','Glacier Pass','Frozen Ruins','Icebound Gate','Icicle Trail','Blueglass Bridge','Snowdrift Sprint','Frostpeak Keep','Mosslight Path','Bramble Run','Hollow Treeway','Thornroot Hall','Glowworm Grotto','Prism Passage','Crystal River','Deepstone Vault','Tidal Flats','Coral Causeway','Sunken Grotto','Abyssal Keep','Seagrass Passage','Coral Reef Run','Sunken Shipwreck','Abyssal Palace','Dusk Approach','Broken Battlements','Nightfall Bridge','The Last Beacon'];
 const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,length:i===0?6144:i===2?8640:i===3?7800:6200+(i%4)*420+Math.floor(i/4)*130}));
 const TEST_LEVEL_SELECT=true; // Restore World Select access to all stages.
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,levelTransitionTimer=0,unlocked=0,jumpBuffer=0,world5BoarBounceTimer=0,world5BoarBounceAway=1,world7BoostTimer=0,world7BoostCooldown=0,world7BoostDirection=1;

@@ -64,7 +64,7 @@ const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
-const WORLD7_ASSET_VERSION='20261218-world7-swim-control2';
+const WORLD7_ASSET_VERSION='20261218-world7-bubbles1';
 const world7Backgrounds=['w7.1.jpg','w7.2.jpg','w7.3.jpg','w7.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='swimming.png?v='+WORLD7_ASSET_VERSION;
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
@@ -1224,7 +1224,34 @@ function drawWorld6TripBalloon(){
   }
  });
 }
-function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function drawWorld7Bubbles(){
+ if(level<24||level>27)return;
+ // Fixed, irregularly spaced vents make the bubble streams feel naturally scattered.
+ for(let i=0;i<24;i++){
+  const seed=(i*73+19)%101,worldX=i*251+seed*5;
+  const sx=worldX-camera;
+  if(sx< -45||sx>W+45)continue;
+  const period=4.1+(i*37%29)*.13,phase=((elapsed+i*1.713)%period)/period;
+  if(phase>.88)continue;
+  const rise=phase/.88,streamHeight=115+(i*47%155);
+  const baseX=sx+Math.sin(elapsed*1.7+i*2.4)*5;
+  const count=2+(i*7%4);
+  for(let j=0;j<count;j++){
+   const stagger=(j*.19)/.88,progress=rise-stagger;
+   if(progress<0||progress>1)continue;
+   const radius=2.2+((i*11+j*7)%5)*.72;
+   const x=baseX+Math.sin(elapsed*2.1+i+j*1.8)*7+j*2.5;
+   const y=H+14-progress*streamHeight-j*3;
+   const alpha=Math.min(.72,(1-progress)*1.8+.16);
+   ctx.save();ctx.globalAlpha=alpha;
+   ctx.fillStyle='rgba(190,244,255,.18)';ctx.strokeStyle='rgba(210,249,255,.88)';ctx.lineWidth=1.5;
+   ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.fill();ctx.stroke();
+   ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(x-radius*.3,y-radius*.35,Math.max(1,radius*.24),0,Math.PI*2);ctx.fill();
+   ctx.restore();
+  }
+ }
+}
+function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurtByCrow(){if(invuln>0)return;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();invuln=1.6;message.textContent='A crow hit Baz — one heart lost.';if(lives===0){dead=true;gameOver.classList.remove('hidden');}}
 function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){

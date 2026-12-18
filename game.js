@@ -1185,20 +1185,19 @@ function update(dt){
     }
    }else if(b.mode==='ready'){b.x=Math.max(170,Math.min(levels[level].length-170,b.x+steer*235*dt));}
    else if(b.mode==='landed'&&!b.exitAnimationDone){b.animationTime+=dt;b.frame=Math.max(0,3-Math.floor(b.animationTime/.16));if(b.animationTime>=.64){b.frame=0;b.exitAnimationDone=true;player.x=Math.min(levels[level].length-player.w-8,b.x+130);player.y=b.platformY-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;}}
-   // A crow striking the airborne balloon forces it into a controlled descent.
+   // Crows are harmless to the balloon itself; only a direct basket hit causes damage.
    if(b.mode==='ready'||b.mode==='rising'||b.mode==='dropping'){
     for(const c of world6Crows){
      if(!c.alive||!c.balloonHazard)continue;
      const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
      const screenX=c.x-camera,screenY=crowY-cameraY;
      if(screenX< -c.size/2||screenX>W+c.size/2||screenY< -c.size/2||screenY>H+c.size/2)continue;
-     const dx=(c.x-b.x)/Math.max(1,72+c.size*.28);
-     const dy=(crowY-(b.y-70))/Math.max(1,105+c.size*.22);
+     const dx=(c.x-b.x)/Math.max(1,48+c.size*.22);
+     const dy=(crowY-(b.y+42))/Math.max(1,30+c.size*.18);
      if(dx*dx+dy*dy<1){
       c.alive=false;
-      if(b.mode==='rising'||b.mode==='ready'){b.mode='dropping';b.frame=5;b.vy=90;}
       hurtByCrow();
-      message.textContent='CROW STRIKE! The balloon is dropping — steer clear and hold FIRE to rise again.';
+      message.textContent='CROW HIT THE BASKET — ONE HEART LOST.';
       break;
      }
     }

@@ -371,7 +371,7 @@ function buildLevel(index){
     world6PlatformStates=[];
     gems=[];
     world6TripBalloon={x:260+player.w/2+60,y:420,platformY:420,startY:420,topY:420-H*2,frame:0,mode:'idle',animationTime:0,vy:0};
-    // Scatter 10 green and 30 gold coins throughout the balloon's flight area.
+    // Scatter 10 green and 100 gold coins throughout the balloon's flight area.
     // Their collection is handled by the balloon basket, not by Baz.
     gems=[];
     const scatterCoins=(count,green,phase)=>{
@@ -382,7 +382,7 @@ function buildLevel(index){
      }
     };
     scatterCoins(10,true,1);
-    scatterCoins(30,false,3);
+    scatterCoins(100,false,3);
    }
   }
  goal={x:info.world===5&&info.stage===1?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
@@ -1427,7 +1427,7 @@ function update(dt){
     g.taken=true;score+=g.value||1;
     scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);
     if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10';}
-    else{const collected=gems.filter(coin=>!coin.green&&coin.taken).length;message.textContent='GOLD COINS — '+collected+'/30';}
+    else{const collected=gems.filter(coin=>!coin.green&&coin.taken).length;message.textContent='GOLD COINS — '+collected+'/100';}
    }
   });
  }else{

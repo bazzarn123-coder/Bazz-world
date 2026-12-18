@@ -360,7 +360,7 @@ function buildLevel(index){
     // the upper flight corridor so they can all be reached while steering.
     world6RedCoins=Array.from({length:10},(_,n)=>({
      x:Math.round(n<2?430+n*210:760+(len-1320)*((n-2)/7)),
-     y:Math.round(n<2?flightStart-105-n*145:flightEnd+55+((n*37)%75)),
+     y:Math.round(n<2?flightStart-70-n*130:flightEnd+25+((n*19)%50)),
      taken:false
     }));
     // Scatter ordinary gold coins throughout the full flight corridor.

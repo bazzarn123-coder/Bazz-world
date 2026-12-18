@@ -64,12 +64,12 @@ const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
 const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
-const WORLD7_ASSET_VERSION='20261218-world7-shark-single1';
+const WORLD7_ASSET_VERSION='20261218-world7-shark1-asset1';
 const world7Backgrounds=['w7.1.jpg','w7.2.jpg','w7.3.jpg','w7.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish.png?v='+WORLD7_ASSET_VERSION;
 const world7CrabSprite=new Image();world7CrabSprite.src='crab.png?v='+WORLD7_ASSET_VERSION;
-const world7SharkSprite=new Image();world7SharkSprite.src='shark.png?v='+WORLD7_ASSET_VERSION;
+const world7SharkSprite=new Image();world7SharkSprite.src='shark1.png?v='+WORLD7_ASSET_VERSION;
 const world7CreatureSprites={lionfish:world7LionfishSprite,crab:world7CrabSprite,shark:world7SharkSprite};
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
 const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;

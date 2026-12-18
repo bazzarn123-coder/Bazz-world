@@ -410,5 +410,5 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   .touch-controls .dpad-down{grid-column:2;grid-row:3;}
 }
 
-.ending-preview-button{border:1px solid #9cf3ce;border-radius:9px;padding:8px 12px;background:#193b3b;color:#c9ffe9;font:700 10px 'DM Mono',monospace;letter-spacing:.08em;cursor:pointer}.ending-preview-button:hover{background:#24534c}
+
 

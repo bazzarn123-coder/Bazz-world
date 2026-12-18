@@ -383,6 +383,16 @@ function buildLevel(index){
     };
     scatterCoins(10,true,1);
     scatterCoins(100,false,3);
+    // Eight extra hazards cross the balloon route from right to left.
+    // Seeded independent positions create irregular, staggered formations.
+    let crowSeed=0x63c0ffee;
+    const crowRandom=()=>{crowSeed=(Math.imul(crowSeed,1664525)+1013904223)>>>0;return crowSeed/4294967296;};
+    const balloonCrows=Array.from({length:8},(_,n)=>{
+     const x=900+crowRandom()*Math.max(400,len-1100);
+     const baseY=300-crowRandom()*1030;
+     return {x,y:baseY,baseY,vx:-(105+crowRandom()*85),phase:crowRandom()*Math.PI*2,alive:true,hazard:true,size:82+crowRandom()*28,balloonHazard:true};
+    });
+    world6Crows.push(...balloonCrows);
    }
   }
  goal={x:info.world===5&&info.stage===1?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
@@ -1174,6 +1184,22 @@ function update(dt){
     }
    }else if(b.mode==='ready'){b.x=Math.max(170,Math.min(levels[level].length-170,b.x+steer*235*dt));}
    else if(b.mode==='landed'&&!b.exitAnimationDone){b.animationTime+=dt;b.frame=Math.max(0,3-Math.floor(b.animationTime/.16));if(b.animationTime>=.64){b.frame=0;b.exitAnimationDone=true;player.x=Math.min(levels[level].length-player.w-8,b.x+130);player.y=b.platformY-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;}}
+   // A crow striking the airborne balloon forces it into a controlled descent.
+   if(b.mode==='ready'||b.mode==='rising'||b.mode==='dropping'){
+    for(const c of world6Crows){
+     if(!c.alive||!c.balloonHazard)continue;
+     const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
+     const dx=(c.x-b.x)/Math.max(1,72+c.size*.28);
+     const dy=(crowY-(b.y-70))/Math.max(1,105+c.size*.22);
+     if(dx*dx+dy*dy<1){
+      c.alive=false;
+      if(b.mode==='rising'||b.mode==='ready'){b.mode='dropping';b.frame=5;b.vy=90;}
+      hurtByCrow();
+      message.textContent='CROW STRIKE! The balloon is dropping — steer clear and hold FIRE to rise again.';
+      break;
+     }
+    }
+   }
    // The landed balloon plays the boarding sequence backwards so Baz appears to climb out.
   }if(level>=8&&level<=11){world3Vultures.forEach(v=>{v.x+=v.vx*dt;if(v.vx>0&&v.x>levels[level].length+100)v.x=-100;if(v.vx<0&&v.x< -100)v.x=levels[level].length+100;});}if(jumpBuffer>0)jumpBuffer=Math.max(0,jumpBuffer-dt);if(invuln>0)invuln-=dt;if(fireCooldown>0)fireCooldown-=dt;
  if(grabbed){grabTimer+=dt;if(grabTimer>.85){won=true;const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}levelTransitionTimer=0;winScreen.classList.add('hidden');player.vx=420;player.face=1}return}

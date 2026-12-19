@@ -419,7 +419,7 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 
 /* World 8.4 drag-and-drop platform editor */
 .editor-launch{position:relative;z-index:20;pointer-events:auto;touch-action:manipulation;flex-shrink:0;border:2px solid #fff0a8;border-radius:8px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 10px 'DM Mono',monospace;padding:9px 12px;cursor:pointer;box-shadow:0 3px 0 #a85b32;}
-#editor-toolbar{position:absolute;z-index:6;left:10px;right:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;padding:8px;border:2px solid #fff0a8;border-radius:10px;background:#173b59ed;box-shadow:0 4px 0 #6b452e;color:#fff;font:10px 'DM Mono',monospace;}
+#editor-toolbar{position:absolute;z-index:6;left:10px;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;padding:7px;border:2px solid #fff0a8;border-radius:10px;background:#173b59ed;box-shadow:0 4px 0 #6b452e;color:#fff;font:10px 'DM Mono',monospace;}
 .editor-toolbar-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;}
 #editor-toolbar button{border:2px solid #fff0a8;border-radius:7px;padding:8px 10px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 10px 'DM Mono',monospace;cursor:pointer;}
 #editor-toolbar button.editor-secondary{background:linear-gradient(#4e83b2,#31577f);color:#fff;border-color:#a7d8ff;}
@@ -429,3 +429,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-shell.phone-fullscreen #editor-toolbar{bottom:8px;left:8px;right:8px;}
 #game-shell.phone-fullscreen .editor-launch{position:absolute;top:54px;right:10px;z-index:5;}
 @media(max-width:700px){.editor-launch{align-self:flex-end;}#editor-toolbar{left:5px;right:5px;bottom:5px;padding:6px;}#editor-toolbar button{padding:7px 8px;font-size:9px;}#editor-status{flex-basis:100%;order:3;}}
+
+#editor-toolbar #editor-export-data{width:100%;box-sizing:border-box;resize:vertical;border:1px solid #a7d8ff;border-radius:6px;background:#102b43;color:#fff;padding:7px;font:11px 'DM Mono',monospace;}
+#editor-show-tools{position:absolute;z-index:7;top:10px;left:10px;border:2px solid #fff0a8;border-radius:7px;padding:9px 12px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 10px 'DM Mono',monospace;}
+#game-shell.phone-fullscreen #editor-toolbar{top:8px;bottom:auto;left:8px;right:8px;}
+@media(max-width:700px){#editor-toolbar{top:5px;bottom:auto;left:5px;right:5px;padding:5px;max-height:45%;overflow:auto;}#editor-show-tools{top:5px;left:5px;}}

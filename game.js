@@ -1554,16 +1554,21 @@ function update(dt){
    if(e.fightStarted&&e.hp>0){const arenaLeft=Math.max(0,levels[level].length-VIEW_W)+90,rightEdge=goal.x-105,playerCenter=player.x+player.w/2;e.y=GROUND-5;e.frameTimer=(e.frameTimer||0)+dt;const runSpeed=320;if(!e.bossPhase){e.bossPhase='travel-in';e.travelTarget=arenaLeft;e.facing=-1;}if(e.bossPhase==='travel-in'){e.frameIndex=Math.floor((elapsed*8)%3);e.facing=e.travelTarget<e.x?-1:1;e.x+=e.facing*runSpeed*dt;if((e.facing<0&&e.x<=e.travelTarget)||(e.facing>0&&e.x>=e.travelTarget)){e.x=e.travelTarget;e.bossPhase='claws-up';e.frameIndex=3;e.frameTimer=0;e.facing=playerCenter<e.x?-1:1;}}else if(e.bossPhase==='claws-up'){e.facing=playerCenter<e.x?-1:1;if(e.frameTimer>=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex].duration){e.frameTimer=0;if(e.frameIndex===3)e.frameIndex=4;else{e.bossPhase='travel-out';e.travelTarget=e.x<=arenaLeft+1?rightEdge:arenaLeft;e.facing=e.travelTarget<e.x?-1:1;e.frameIndex=5;}}}else if(e.bossPhase==='travel-out'){const runFrames=[5,6,7,8];e.frameIndex=runFrames[Math.floor((elapsed*10)%runFrames.length)];e.facing=e.travelTarget<e.x?-1:1;e.x+=e.facing*runSpeed*dt;if((e.facing<0&&e.x<=e.travelTarget)||(e.facing>0&&e.x>=e.travelTarget)){e.x=e.travelTarget;e.bossPhase='turn';e.frameIndex=9;e.frameTimer=0;}}else if(e.bossPhase==='turn'){if(e.frameTimer>=WORLD7_CRAB_BOSS_FRAMES[9].duration){e.frameTimer=0;e.bossPhase='claws-up';e.frameIndex=3;e.shotCountedThisCycle=false;e.facing=playerCenter<e.x?-1:1;}}e.x=Math.max(arenaLeft,Math.min(rightEdge,e.x));e.v=e.bossPhase==='travel-in'||e.bossPhase==='travel-out'?e.facing*runSpeed:0;}
   }
   else if(e.type==='world8RatBoss'){
-   // Idle on frames 1-2 until BAZ is grounded in front; then wind up on 3-4 twice.
+   // Keep looping frames 1-2 while BAZ is away or airborne. Once grounded nearby,
+   // play four idle cycles before the two wind-up cycles and six-frame leap.
    e.y=GROUND;e.frameTimer=(e.frameTimer||0)+dt;
    const playerCenter=player.x+player.w/2,distance=Math.abs(playerCenter-e.x);
-   const leftEdge=camera+185,rightEdge=goal.x-190,windupDuration=.12,leapFrameDuration=.12;
+   const leftEdge=camera+185,rightEdge=goal.x-190,idleFrameDuration=.12,windupDuration=.12,leapFrameDuration=.12;
    if(e.bossPhase!=='charge'){
-    e.frameIndex=Math.floor(elapsed*4)%2;e.v=0;
+    e.bossPhase='idle';e.chargeStage='idle';e.v=0;
+    e.frameIndex=Math.floor(e.frameTimer/idleFrameDuration)%2;
     if(e.fightStarted&&player.onGround&&distance<390){
-     e.bossPhase='charge';e.chargeStage='windup';e.facing=playerCenter<e.x?-1:1;
-     e.frameIndex=2;e.frameTimer=0;
-    }
+     e.idleGroundTimer=(e.idleGroundTimer||0)+dt;
+     if(e.idleGroundTimer>=idleFrameDuration*2*4){
+      e.bossPhase='charge';e.chargeStage='windup';e.facing=playerCenter<e.x?-1:1;
+      e.frameIndex=2;e.frameTimer=0;e.idleGroundTimer=0;
+     }
+    }else e.idleGroundTimer=0;
    }else if(e.chargeStage==='windup'){
     const windupFrames=[2,3,2,3];
     e.frameIndex=windupFrames[Math.min(3,Math.floor(e.frameTimer/windupDuration))];
@@ -1580,7 +1585,7 @@ function update(dt){
     e.x+=e.facing*e.chargeSpeed*dt;
     const reached=e.facing<0?e.x<=e.chargeTarget:e.x>=e.chargeTarget;
     if(reached||e.frameTimer>=leapFrameDuration*6){
-     e.x=e.chargeTarget;e.facing*=-1;e.chargeStage='windup';e.frameTimer=0;e.frameIndex=2;e.v=0;
+     e.x=e.chargeTarget;e.facing*=-1;e.bossPhase='idle';e.chargeStage='idle';e.frameTimer=0;e.idleGroundTimer=0;e.frameIndex=0;e.v=0;
     }
    }
    e.x=Math.max(leftEdge,Math.min(rightEdge,e.x));

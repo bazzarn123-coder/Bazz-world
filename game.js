@@ -1554,28 +1554,36 @@ function update(dt){
    if(e.fightStarted&&e.hp>0){const arenaLeft=Math.max(0,levels[level].length-VIEW_W)+90,rightEdge=goal.x-105,playerCenter=player.x+player.w/2;e.y=GROUND-5;e.frameTimer=(e.frameTimer||0)+dt;const runSpeed=320;if(!e.bossPhase){e.bossPhase='travel-in';e.travelTarget=arenaLeft;e.facing=-1;}if(e.bossPhase==='travel-in'){e.frameIndex=Math.floor((elapsed*8)%3);e.facing=e.travelTarget<e.x?-1:1;e.x+=e.facing*runSpeed*dt;if((e.facing<0&&e.x<=e.travelTarget)||(e.facing>0&&e.x>=e.travelTarget)){e.x=e.travelTarget;e.bossPhase='claws-up';e.frameIndex=3;e.frameTimer=0;e.facing=playerCenter<e.x?-1:1;}}else if(e.bossPhase==='claws-up'){e.facing=playerCenter<e.x?-1:1;if(e.frameTimer>=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex].duration){e.frameTimer=0;if(e.frameIndex===3)e.frameIndex=4;else{e.bossPhase='travel-out';e.travelTarget=e.x<=arenaLeft+1?rightEdge:arenaLeft;e.facing=e.travelTarget<e.x?-1:1;e.frameIndex=5;}}}else if(e.bossPhase==='travel-out'){const runFrames=[5,6,7,8];e.frameIndex=runFrames[Math.floor((elapsed*10)%runFrames.length)];e.facing=e.travelTarget<e.x?-1:1;e.x+=e.facing*runSpeed*dt;if((e.facing<0&&e.x<=e.travelTarget)||(e.facing>0&&e.x>=e.travelTarget)){e.x=e.travelTarget;e.bossPhase='turn';e.frameIndex=9;e.frameTimer=0;}}else if(e.bossPhase==='turn'){if(e.frameTimer>=WORLD7_CRAB_BOSS_FRAMES[9].duration){e.frameTimer=0;e.bossPhase='claws-up';e.frameIndex=3;e.shotCountedThisCycle=false;e.facing=playerCenter<e.x?-1:1;}}e.x=Math.max(arenaLeft,Math.min(rightEdge,e.x));e.v=e.bossPhase==='travel-in'||e.bossPhase==='travel-out'?e.facing*runSpeed:0;}
   }
   else if(e.type==='world8RatBoss'){
-   // The rat is anchored to the floor; it only starts a charge when BAZ is grounded and close.
+   // Idle on frames 1-2 until BAZ is grounded in front; then wind up on 3-4 twice.
    e.y=GROUND;e.frameTimer=(e.frameTimer||0)+dt;
    const playerCenter=player.x+player.w/2,distance=Math.abs(playerCenter-e.x);
+   const leftEdge=camera+185,rightEdge=goal.x-190,windupDuration=.12,leapFrameDuration=.12;
    if(e.bossPhase!=='charge'){
-    e.frameIndex=Math.floor(elapsed*4)%2;
-    e.v=0;
+    e.frameIndex=Math.floor(elapsed*4)%2;e.v=0;
     if(e.fightStarted&&player.onGround&&distance<390){
-     e.bossPhase='charge';e.facing=playerCenter<e.x?-1:1;e.frameIndex=9;e.frameTimer=0;
-     e.chargeTarget=e.facing<0?camera+190:goal.x-190;
+     e.bossPhase='charge';e.chargeStage='windup';e.facing=playerCenter<e.x?-1:1;
+     e.frameIndex=2;e.frameTimer=0;
+    }
+   }else if(e.chargeStage==='windup'){
+    const windupFrames=[2,3,2,3];
+    e.frameIndex=windupFrames[Math.min(3,Math.floor(e.frameTimer/windupDuration))];
+    e.v=0;
+    if(e.frameTimer>=windupDuration*4){
+     e.chargeStage='leap';e.frameTimer=0;e.frameIndex=4;
+     e.chargeTarget=e.facing<0?leftEdge:rightEdge;
+     e.chargeSpeed=Math.abs(e.chargeTarget-e.x)/(leapFrameDuration*6);
     }
    }else{
-    // Play the eight charge frames in reverse sheet order: frame 10 back to frame 3.
-    const runFrames=[9,8,7,6,5,4,3,2];
-    const frameDuration=.105;
-    e.frameIndex=runFrames[Math.min(7,Math.floor(e.frameTimer/frameDuration))];
-    e.x+=e.facing*430*dt;
-    if((e.facing<0&&e.x<=e.chargeTarget)||(e.facing>0&&e.x>=e.chargeTarget)){
-     e.x=e.chargeTarget;e.facing*=-1;e.chargeTarget=e.facing<0?camera+190:goal.x-190;
-     e.frameTimer=0;e.frameIndex=9;
-    }else if(e.frameTimer>=frameDuration*8){e.frameTimer=0;e.frameIndex=9;}
+    // Frames 5-10 play forwards while the rat crosses the arena; it flips at the far side.
+    const leapFrames=[4,5,6,7,8,9];
+    e.frameIndex=leapFrames[Math.min(5,Math.floor(e.frameTimer/leapFrameDuration))];
+    e.x+=e.facing*e.chargeSpeed*dt;
+    const reached=e.facing<0?e.x<=e.chargeTarget:e.x>=e.chargeTarget;
+    if(reached||e.frameTimer>=leapFrameDuration*6){
+     e.x=e.chargeTarget;e.facing*=-1;e.chargeStage='windup';e.frameTimer=0;e.frameIndex=2;e.v=0;
+    }
    }
-   e.x=Math.max(camera+185,Math.min(goal.x-190,e.x));
+   e.x=Math.max(leftEdge,Math.min(rightEdge,e.x));
   }
   else if(e.type==='world7Fish'){
    e.x+=e.v*dt;

@@ -669,6 +669,9 @@ function buildLevel(index){
  }
  // World 8.1 is an introductory, enemy-free stage; keep its platforms and coins.
  if(index===28)enemies.length=0;
+ // World 8.4: leave a jumpable opening in the timber floor. The background
+ // supplies the artwork; these invisible floor segments supply collision only.
+ if(index===31)platforms=[[0,GROUND,360,90],[550,GROUND,Math.max(0,len-550),90]];
 }function drawBackground(){
  if(level>=28&&level<=31){
   const bg=world8Backgrounds[level-28];
@@ -795,6 +798,8 @@ function addFrostIcePlatforms(stage,len){
  }
 }
 function drawPlatforms(){
+ // World 8 backgrounds already contain their floor artwork; collision platforms are invisible.
+ if(level>=28&&level<=31)return;
  // World 4 woodland ledges are painted as moss-covered timber shelves.
  if(level>=12&&level<=15){
   world4Platforms.forEach(p=>{

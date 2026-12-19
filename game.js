@@ -1166,10 +1166,10 @@ function drawEnemy(e){
    }else{
     ctx.fillStyle='#76645c';ctx.beginPath();ctx.ellipse(x,y-150,140,86,0,0,Math.PI*2);ctx.fill();
    }
-   // Debug visual: these translucent red strips exactly match the damaging side-rim hitboxes.
+   // Debug visual: red panels show the two damaging side hitboxes; the back/top is intentionally safe.
    ctx.save();ctx.globalAlpha=.58;ctx.fillStyle='#ff1744';ctx.strokeStyle='#fff36a';ctx.lineWidth=3;
-   ctx.fillRect(x-190,y-68,26,86);ctx.strokeRect(x-190,y-68,26,86);
-   ctx.fillRect(x+164,y-68,26,86);ctx.strokeRect(x+164,y-68,26,86);
+   ctx.fillRect(x-190,y-220,50,230);ctx.strokeRect(x-190,y-220,50,230);
+   ctx.fillRect(x+140,y-220,50,230);ctx.strokeRect(x+140,y-220,50,230);
    ctx.restore();
    // Ten visible markers show the number of back-stomps still required.
    const stompCount=e.stompHits||0,barY=y-252;
@@ -1734,9 +1734,8 @@ function update(dt){
     hit=false;
    }else{
     if(!overlapsBack)e.stompLock=false;
-    // Only the narrow outer side rims are damaging. The broad back/top
-    // remains safe so a clean stomp or brush across the rat cannot hurt BAZ.
-    const rimWidth=26,sideTop=GROUND-68,sideBottom=GROUND+18;
+    // The two vertical flank panels are damaging; the horizontal back/top stays safe for stomps.
+    const rimWidth=50,sideTop=GROUND-220,sideBottom=GROUND+10;
     const overlapsSideRim=
      ((player.x+player.w>e.x-190&&player.x<e.x-190+rimWidth)||
       (player.x+player.w>e.x+190-rimWidth&&player.x<e.x+190))&&

@@ -1566,27 +1566,37 @@ function update(dt){
    if(e.fightStarted&&e.hp>0){const arenaLeft=Math.max(0,levels[level].length-VIEW_W)+90,rightEdge=goal.x-105,playerCenter=player.x+player.w/2;e.y=GROUND-5;e.frameTimer=(e.frameTimer||0)+dt;const runSpeed=320;if(!e.bossPhase){e.bossPhase='travel-in';e.travelTarget=arenaLeft;e.facing=-1;}if(e.bossPhase==='travel-in'){e.frameIndex=Math.floor((elapsed*8)%3);e.facing=e.travelTarget<e.x?-1:1;e.x+=e.facing*runSpeed*dt;if((e.facing<0&&e.x<=e.travelTarget)||(e.facing>0&&e.x>=e.travelTarget)){e.x=e.travelTarget;e.bossPhase='claws-up';e.frameIndex=3;e.frameTimer=0;e.facing=playerCenter<e.x?-1:1;}}else if(e.bossPhase==='claws-up'){e.facing=playerCenter<e.x?-1:1;if(e.frameTimer>=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex].duration){e.frameTimer=0;if(e.frameIndex===3)e.frameIndex=4;else{e.bossPhase='travel-out';e.travelTarget=e.x<=arenaLeft+1?rightEdge:arenaLeft;e.facing=e.travelTarget<e.x?-1:1;e.frameIndex=5;}}}else if(e.bossPhase==='travel-out'){const runFrames=[5,6,7,8];e.frameIndex=runFrames[Math.floor((elapsed*10)%runFrames.length)];e.facing=e.travelTarget<e.x?-1:1;e.x+=e.facing*runSpeed*dt;if((e.facing<0&&e.x<=e.travelTarget)||(e.facing>0&&e.x>=e.travelTarget)){e.x=e.travelTarget;e.bossPhase='turn';e.frameIndex=9;e.frameTimer=0;}}else if(e.bossPhase==='turn'){if(e.frameTimer>=WORLD7_CRAB_BOSS_FRAMES[9].duration){e.frameTimer=0;e.bossPhase='claws-up';e.frameIndex=3;e.shotCountedThisCycle=false;e.facing=playerCenter<e.x?-1:1;}}e.x=Math.max(arenaLeft,Math.min(rightEdge,e.x));e.v=e.bossPhase==='travel-in'||e.bossPhase==='travel-out'?e.facing*runSpeed:0;}
   }
   else if(e.type==='world8RatBoss'){
-   // Once BAZ is within the arena's 450px aggro range, the rat immediately
-   // runs directly at him and keeps adjusting its direction to follow him.
+   // Keep looping frames 1-2 while BAZ is away or airborne. Once grounded nearby,
+   // play four idle cycles before the two wind-up cycles and six-frame leap.
    e.y=GROUND;e.frameTimer=(e.frameTimer||0)+dt;
-   const playerCenter=player.x+player.w/2;
-   const leftEdge=camera+185,rightEdge=goal.x-190;
-   const distance=playerCenter-e.x,absDistance=Math.abs(distance);
-   if(e.fightStarted&&absDistance<=450){
-    e.facing=distance<0?-1:1;
-    if(absDistance>76){
-     e.bossPhase='charge';e.chargeStage='pursue';
-     e.v=e.facing*430;
-     e.x+=e.v*dt;
-     const runFrames=[4,5,6,7,8,9];
-     e.frameIndex=runFrames[Math.floor(e.frameTimer/.09)%runFrames.length];
-    }else{
-     e.bossPhase='idle';e.chargeStage='idle';e.v=0;
-     e.frameIndex=Math.floor(e.frameTimer/.14)%2;
+   const playerCenter=player.x+player.w/2,playerSide=playerCenter<e.x?-1:1;
+   const leftEdge=camera+185,rightEdge=goal.x-190,idleFrameDuration=.12,windupDuration=.12,leapFrameDuration=.12;
+   if(e.bossPhase!=='charge'){
+    e.bossPhase='idle';e.chargeStage='idle';e.v=0;
+    e.frameIndex=Math.floor(e.frameTimer/idleFrameDuration)%2;
+    // Start the run earlier, as soon as BAZ enters the 450px approach zone.
+    if(e.fightStarted&&Math.abs(playerCenter-e.x)<=450){
+     e.bossPhase='charge';e.chargeStage='windup';e.facing=playerSide;
+     e.frameIndex=2;e.frameTimer=0;e.idleGroundTimer=0;
+    }else e.idleGroundTimer=0;
+   }else if(e.chargeStage==='windup'){
+    const windupFrames=[2,3,2,3];
+    e.frameIndex=windupFrames[Math.min(3,Math.floor(e.frameTimer/windupDuration))];
+    e.v=0;
+    if(e.frameTimer>=windupDuration*4){
+     e.chargeStage='leap';e.frameTimer=0;e.frameIndex=4;
+     e.chargeTarget=e.facing<0?leftEdge:rightEdge;
+     e.chargeSpeed=Math.abs(e.chargeTarget-e.x)/(leapFrameDuration*6);
     }
    }else{
-    e.bossPhase='idle';e.chargeStage='idle';e.v=0;
-    e.frameIndex=Math.floor(e.frameTimer/.14)%2;
+    // Frames 5-10 play forwards while the rat crosses the arena; it flips at the far side.
+    const leapFrames=[4,5,6,7,8,9];
+    e.frameIndex=leapFrames[Math.min(5,Math.floor(e.frameTimer/leapFrameDuration))];
+    e.x+=e.facing*e.chargeSpeed*dt;
+    const reached=e.facing<0?e.x<=e.chargeTarget:e.x>=e.chargeTarget;
+    if(reached||e.frameTimer>=leapFrameDuration*6){
+     e.x=e.chargeTarget;e.facing*=-1;e.bossPhase='idle';e.chargeStage='idle';e.frameTimer=0;e.idleGroundTimer=0;e.frameIndex=0;e.v=0;
+    }
    }
    e.x=Math.max(leftEdge,Math.min(rightEdge,e.x));
   }

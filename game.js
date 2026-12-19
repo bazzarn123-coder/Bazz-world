@@ -1166,10 +1166,10 @@ function drawEnemy(e){
    }else{
     ctx.fillStyle='#76645c';ctx.beginPath();ctx.ellipse(x,y-150,140,86,0,0,Math.PI*2);ctx.fill();
    }
-   // Debug visual: red panels show the two damaging side hitboxes; the back/top is intentionally safe.
-   ctx.save();ctx.globalAlpha=.58;ctx.fillStyle='#ff1744';ctx.strokeStyle='#fff36a';ctx.lineWidth=3;
-   ctx.fillRect(x-190,y-220,50,230);ctx.strokeRect(x-190,y-220,50,230);
-   ctx.fillRect(x+140,y-220,50,230);ctx.strokeRect(x+140,y-220,50,230);
+   // Debug visual: compact red hitboxes sit inside the rat's head and rear; the back remains safe.
+   ctx.save();ctx.globalAlpha=.58;ctx.fillStyle='#ff1744';ctx.strokeStyle='#fff36a';ctx.lineWidth=2;
+   ctx.fillRect(x-150,y-175,42,58);ctx.strokeRect(x-150,y-175,42,58);
+   ctx.fillRect(x+108,y-175,42,58);ctx.strokeRect(x+108,y-175,42,58);
    ctx.restore();
    // Ten visible markers show the number of back-stomps still required.
    const stompCount=e.stompHits||0,barY=y-252;
@@ -1734,12 +1734,12 @@ function update(dt){
     hit=false;
    }else{
     if(!overlapsBack)e.stompLock=false;
-    // The two vertical flank panels are damaging; the horizontal back/top stays safe for stomps.
-    const rimWidth=50,sideTop=GROUND-220,sideBottom=GROUND+10;
+    // Only the compact head and rear zones are damaging; the back/top stays safe for stomps.
+    const hitboxWidth=42,hitboxHeight=58,hitboxTop=GROUND-175;
     const overlapsSideRim=
-     ((player.x+player.w>e.x-190&&player.x<e.x-190+rimWidth)||
-      (player.x+player.w>e.x+190-rimWidth&&player.x<e.x+190))&&
-     player.y+player.h>sideTop&&player.y<sideBottom;
+     ((player.x+player.w>e.x-150&&player.x<e.x-150+hitboxWidth)||
+      (player.x+player.w>e.x+108&&player.x<e.x+108+hitboxWidth))&&
+     player.y+player.h>hitboxTop&&player.y<hitboxTop+hitboxHeight;
     hit=!e.stompLock&&overlapsSideRim;
    }
   }else if(e.type==='w5FinalBoar'){

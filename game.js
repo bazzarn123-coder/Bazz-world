@@ -671,7 +671,7 @@ function buildLevel(index){
  if(index===28)enemies.length=0;
  // World 8.4: leave a jumpable opening in the timber floor. The background
  // supplies the artwork; these invisible floor segments supply collision only.
- if(index===31)platforms=[[0,GROUND,360,90],[550,GROUND,Math.max(0,len-550),90]];
+ if(index===31){const gapStart=Math.round(len*.49),gapWidth=190;platforms=[[0,GROUND,gapStart,90],[gapStart+gapWidth,GROUND,Math.max(0,len-gapStart-gapWidth),90]];}
 }function drawBackground(){
  if(level>=28&&level<=31){
   const bg=world8Backgrounds[level-28];

@@ -92,8 +92,8 @@ let frostPlatforms=[];
 const meadowBackgroundScale=()=>meadowBackground.naturalHeight?H/meadowBackground.naturalHeight:1;
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],powerups=[],hasFirepower=false,hasDoubleJump=false,doubleJumpAvailable=false,goal={x:6000,y:180},decor=[];
-let platformEditor=false,editorSelected=-1,editorDrag=null;
-const WORLD84_LAYOUT_KEY='bazworld-world84-platform-layout-v3';let world7DecorFish=[],world7HeartPickups=[],world7HeartPickupsSpawned=0,world7BossSceneStarted=false,world83Entry=null;
+
+let world7DecorFish=[],world7HeartPickups=[],world7HeartPickupsSpawned=0,world7BossSceneStarted=false,world83Entry=null;
 const world5WarpX=()=>{const bg=crystalCavernsBackgrounds[0];return bg.naturalHeight?bg.naturalWidth*H/bg.naturalHeight-150:730;};
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
@@ -447,7 +447,6 @@ function buildLevel(index){
  document.querySelector('#world-label').textContent=String(info.world+1).padStart(2,'0')+' — '+world.short;
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
- document.querySelector('#edit-level-button')?.classList.toggle('hidden',index!==31);
  placeFirepowerPickups(index,len);
  // TEMPORARY World 8.4 test aid: double jump pickup just beyond the start.
  if(index===31)powerups=[{x:390,y:GROUND-76,taken:false,type:'doubleJump'}];
@@ -685,13 +684,13 @@ function buildLevel(index){
    [560,245,413,18],
    [1240,350,220,18],
    [1810,355,240,18],
-   [2500,385,285,18],
+   [1600,400,110,18],
    [3480,365,205,18]
   ];
   const entrySteps=[[490,305,60,18],[475,375,60,18]];
   const bonusPlatforms=[
    [1550,165,230,18],
-   [4095,370,180,18],
+   [4095,370,220,18],
    [4500,305,180,18],
    [5900,315,180,18]
   ];
@@ -702,25 +701,11 @@ function buildLevel(index){
    [2240,365,60,18],
    [2295,250,215,18],
    [1970,190,125,18],
-   [2580,250,140,18],
-   [2715,235,210,18],
+   [2580,250,200,18],
+   [2700,235,210,18],
    [3750,295,140,18]
   ];
   platforms.push(...ledges,...entrySteps,...bonusPlatforms,...extraPlatforms);
-  // Restore later edits saved in this browser on top of the shipped layout.
-  try{
-   const saved=JSON.parse(localStorage.getItem(WORLD84_LAYOUT_KEY)||'null');
-   if(Array.isArray(saved)){
-    saved.forEach((p,i)=>{
-     if(!Array.isArray(p)||p.length<3)return;
-     const x=Math.max(0,Math.min(len-60,Number(p[0])||0));
-     const y=Math.max(80,Math.min(GROUND-12,Number(p[1])||GROUND-80));
-     const w=Math.max(60,Math.min(len-x,Number(p[2])||180));
-     if(i<platforms.length-2){platforms[i+2][0]=x;platforms[i+2][1]=y;platforms[i+2][2]=w;}
-     else platforms.push([x,y,w,18]);
-    });
-   }
-  }catch(e){}
   // A few coins sit along the floor route, on the entry steps and on each walkway.
   for(let x=520;x<len-180;x+=650)gems.push({x,y:GROUND-48,taken:false});
   [...entrySteps,...ledges,...bonusPlatforms].forEach(([x,y,w])=>{gems.push({x:x+w*.28,y:y-34,taken:false},{x:x+w*.76,y:y-34,taken:false});});
@@ -1419,8 +1404,8 @@ function drawWorld7Bubbles(){
   ctx.fillStyle='rgba(255,255,255,.8)';ctx.beginPath();ctx.arc(x-radius*.28,y-radius*.32,Math.max(.7,radius*.23),0,Math.PI*2);ctx.fill();ctx.restore();
  }
 }
-function drawPlatformEditorOverlay(){if(!platformEditor||level!==31)return;platforms.slice(2).forEach((p,i)=>{const x=p[0]-camera,y=p[1],w=p[2],selected=i===editorSelected;ctx.save();ctx.fillStyle=selected?'rgba(255,224,94,.22)':'rgba(94,220,255,.13)';ctx.strokeStyle=selected?'#fff06a':'#8deaff';ctx.lineWidth=2;ctx.setLineDash([7,4]);ctx.fillRect(x,y-4,w,26);ctx.strokeRect(x,y-4,w,26);ctx.setLineDash([]);ctx.fillStyle=selected?'#ffcf45':'#69d8ef';ctx.fillRect(x+w-9,y-7,18,32);ctx.fillStyle='#10233a';ctx.font='bold 12px sans-serif';ctx.fillText(String(i+1),x+7,y-9);ctx.restore();});}
-function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawPlatformEditorOverlay();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld7ForegroundFish();world7HeartPickups.forEach(p=>{if(!p.taken&&p.x-camera>-30&&p.x-camera<W+30)drawWorld7HeartPickup(p)});drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+
+function draw(){ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld7ForegroundFish();world7HeartPickups.forEach(p=>{if(!p.taken&&p.x-camera>-30&&p.x-camera<W+30)drawWorld7HeartPickup(p)});drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();drawPowerupStatus();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurtByCrow(){if(invuln>0)return;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();invuln=1.6;message.textContent='A crow hit Baz — one heart lost.';if(lives===0){dead=true;gameOver.classList.remove('hidden');}}
 function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;if(lostFirepower&&[3,7,11,19,27].includes(level)){const direction=Math.random()<.5?1:-1,minX=level===27?Math.max(100,levels[level].length-VIEW_W+100):100,x=Math.max(minX,Math.min(levels[level].length-140,player.x+direction*(360+Math.random()*150))),y=level>=24?Math.max(55,Math.min(H-90,player.y+(Math.random()-.5)*210)):Math.max(90,Math.min(GROUND-75,player.y-80));powerups.push({x,y,taken:false,type:'firepower',replacement:true});}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower&&[3,7,11,19,27].includes(level)?'Firepower dropped! Find the replacement pickup in the arena.':'Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
@@ -1836,31 +1821,13 @@ mapButton.addEventListener('pointerup',e=>{
  }
 });
 document.querySelector('#map-close').addEventListener('click',()=>{mapScreen.classList.add('hidden');if(!running)startLevel(level)});
-function requestJump(){if(platformEditor)return;if(level>=24&&level<=27){return;}if(level>=8&&running&&!dead&&!won){jumpBuffer=.2;if(player.onGround){player.vy=-610;player.onGround=false;jumpBuffer=0;}}}
+function requestJump(){if(level>=24&&level<=27){return;}if(level>=8&&running&&!dead&&!won){jumpBuffer=.2;if(player.onGround){player.vy=-610;player.onGround=false;jumpBuffer=0;}}}
 function tryWorld5Warp(){const warpDx=Math.abs(player.x+player.w/2-world5WarpX()),warpDy=Math.abs(player.y+player.h/2-(GROUND-102));if(level===16&&running&&!dead&&!won&&warpDx<10&&warpDy<100){keys.ArrowUp=keys.Space=keys.KeyW=false;jumpBuffer=0;message.textContent='WARPING TO WORLD 8.1…';startLevel(28);return true;}return false;}
-addEventListener('keydown',e=>{if(platformEditor){if(e.code==='Escape'){closePlatformEditor();e.preventDefault();return;}if(e.code==='ArrowLeft'||e.code==='ArrowRight'){camera=Math.max(0,Math.min(levels[31].length-VIEW_W,camera+(e.code==='ArrowLeft'?-420:420)));e.preventDefault();}return;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=true;if(!e.repeat&&['KeyF','KeyX'].includes(e.code))firePressed=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code)){if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Swim upward in World 7; do not trigger Boost. */}else if(level===22&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Up is intentionally ignored in World 6.3. */}else if(level>=8)requestJump();else jumpBuffer=.2;}if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
+addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=true;if(!e.repeat&&['KeyF','KeyX'].includes(e.code))firePressed=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code)){if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Swim upward in World 7; do not trigger Boost. */}else if(level===22&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Up is intentionally ignored in World 6.3. */}else if(level>=8)requestJump();else jumpBuffer=.2;}if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});e.preventDefault();return;}if(e.code==='ArrowLeft'||e.code==='ArrowRight'){camera=Math.max(0,Math.min(levels[31].length-VIEW_W,camera+(e.code==='ArrowLeft'?-420:420)));e.preventDefault();}return;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=true;if(!e.repeat&&['KeyF','KeyX'].includes(e.code))firePressed=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code)){if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Swim upward in World 7; do not trigger Boost. */}else if(level===22&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Up is intentionally ignored in World 6.3. */}else if(level>=8)requestJump();else jumpBuffer=.2;}if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
 addEventListener('keyup',e=>{keys[e.code]=false;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=false;});
 
 const joystick=document.querySelector('#move-joystick'),stick=document.querySelector('#joystick-knob');let joystickPointer=null;function releaseJoystick(){joystickPointer=null;keys.ArrowLeft=keys.ArrowRight=keys.ArrowDown=keys.KeyAimUp=false;stick.style.setProperty('--stick-x','0px');stick.style.setProperty('--stick-y','0px');}function moveJoystick(e){const r=joystick.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/(r.width*.34),dy=(e.clientY-(r.top+r.height/2))/(r.height*.34);let x=Math.max(-1,Math.min(1,dx)),y=Math.max(-1,Math.min(1,dy));const deadZone=.24;if(Math.hypot(x,y)<deadZone){x=0;y=0;}const vertical=Math.abs(y)>.32&&Math.abs(y)>=Math.abs(x)*.8;const aimingUp=vertical&&y<0;const pressingDown=vertical&&y>0;if(aimingUp&&tryWorld5Warp())return;keys.ArrowLeft=!vertical&&x<-.28;keys.ArrowRight=!vertical&&x>.28;keys.KeyAimUp=aimingUp;keys.ArrowDown=pressingDown;stick.style.setProperty('--stick-x',(x*r.width*.25)+'px');stick.style.setProperty('--stick-y',(y*r.height*.25)+'px');}joystick.addEventListener('pointerdown',e=>{e.preventDefault();joystickPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);moveJoystick(e)});joystick.addEventListener('pointermove',e=>{if(e.pointerId===joystickPointer)moveJoystick(e)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>joystick.addEventListener(type,releaseJoystick));document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;if(code==='KeyF'||code==='KeyX'){firePressed=true;fireButtonHeld=true;}if(code==='Space'){if(level>=8)requestJump();else jumpBuffer=.2;}btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,()=>{keys[code]=false;if(code==='KeyF'||code==='KeyX')fireButtonHeld=false;}))});
 
-const editLevelButton=document.querySelector('#edit-level-button'),editorToolbar=document.querySelector('#editor-toolbar'),editorStatus=document.querySelector('#editor-status');
-function openPlatformEditor(){if(level!==31)startLevel(31);platformEditor=true;running=false;won=false;dead=false;editorSelected=-1;editorDrag=null;camera=0;canvas.classList.add('editor-active');editorToolbar.classList.remove('hidden');editorToolbar.style.display='block';editorToolbar.style.pointerEvents='auto';document.querySelector('.touch-controls').classList.add('hidden');editorStatus.textContent='Editor ready · drag a platform or its gold end handle.';message.textContent='EDITOR: drag a platform to move it; drag its gold end handle to resize.';}
-function closePlatformEditor(){platformEditor=false;editorDrag=null;canvas.classList.remove('editor-active');editorToolbar.classList.add('hidden');document.querySelector('.touch-controls').classList.remove('hidden');running=true;message.textContent='Layout applied. Play World 8.4 to test the changes.';}
-let editorLaunchHandledAt=0;function activatePlatformEditor(e){if(e){e.preventDefault();e.stopPropagation();}const now=Date.now();if(now-editorLaunchHandledAt<350)return;editorLaunchHandledAt=now;try{openPlatformEditor();}catch(error){console.error('BAZWORLD editor launch failed:',error);editorStatus.textContent='Editor error: '+(error&&error.message?error.message:'unknown error');message.textContent='Editor could not open. See editor status.';}}editLevelButton.type='button';editLevelButton.onclick=activatePlatformEditor;editLevelButton.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')activatePlatformEditor(e);},{passive:false});document.addEventListener('click',e=>{if(e.target===editLevelButton||e.target.closest?.('#edit-level-button'))activatePlatformEditor(e);},true);
-function editorLayoutData(){return platforms.slice(2).map(p=>[Math.round(p[0]),Math.round(p[1]),Math.round(p[2])]);}
-document.querySelector('#editor-save').addEventListener('click',()=>{try{localStorage.setItem(WORLD84_LAYOUT_KEY,JSON.stringify(editorLayoutData()));editorStatus.textContent='Saved on this device · '+(platforms.length-2)+' platforms';}catch(e){editorStatus.textContent='Could not save in this browser';}});
-document.querySelector('#editor-export').addEventListener('click',()=>{const out=document.querySelector('#editor-export-data');out.value=JSON.stringify(editorLayoutData(),null,2);out.classList.remove('hidden');out.focus();out.select();editorStatus.textContent='Layout exported below · copy the selected coordinates';});
-document.querySelector('#editor-add').addEventListener('click',()=>{const x=Math.max(0,Math.min(levels[31].length-180,camera+VIEW_W/2-90));const y=Math.max(105,Math.min(GROUND-70,Math.round(H*.39)));platforms.push([Math.round(x),y,180,18]);editorSelected=platforms.length-3;editorStatus.textContent='New platform added near the upper-middle of the screen · drag to position';});
-document.querySelector('#editor-reset').addEventListener('click',()=>{try{localStorage.removeItem(WORLD84_LAYOUT_KEY);}catch(e){}startLevel(31);platformEditor=true;running=false;camera=0;editorSelected=-1;canvas.classList.add('editor-active');editorToolbar.classList.remove('hidden');document.querySelector('.touch-controls').classList.add('hidden');editorStatus.textContent='Default layout restored';});
-document.querySelector('#editor-done').addEventListener('click',closePlatformEditor);
-document.querySelector('#editor-hide').addEventListener('click',()=>{editorToolbar.classList.add('hidden');document.querySelector('#editor-show-tools').classList.remove('hidden');});
-document.querySelector('#editor-show-tools').addEventListener('click',()=>{editorToolbar.classList.remove('hidden');document.querySelector('#editor-show-tools').classList.add('hidden');});
-document.querySelector('#editor-left').addEventListener('click',()=>{camera=Math.max(0,camera-560);});
-document.querySelector('#editor-right').addEventListener('click',()=>{camera=Math.min(levels[31].length-VIEW_W,camera+560);});
-function editorWorldPoint(e){const r=canvas.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width,sy=(e.clientY-r.top)*H/r.height;return{x:(sx-W/2)/ZOOM+W/2+camera,y:(sy-H/2)/ZOOM+H/2+cameraY};}
-canvas.addEventListener('pointerdown',e=>{if(!platformEditor||level!==31)return;e.preventDefault();const q=editorWorldPoint(e),tol=24/ZOOM;let hit=-1,mode='move';for(let i=platforms.length-1;i>=2;i--){const p=platforms[i];if(q.x>=p[0]-tol&&q.x<=p[0]+p[2]+tol&&q.y>=p[1]-tol&&q.y<=p[1]+24+tol){hit=i;mode=Math.abs(q.x-(p[0]+p[2]))<22/ZOOM?'resize':'move';break;}}if(hit<0){editorSelected=-1;editorStatus.textContent='Select a platform to move or resize';return;}editorSelected=hit-2;const p=platforms[hit];editorDrag={pointerId:e.pointerId,index:hit,mode,startX:q.x,startY:q.y,original:[p[0],p[1],p[2]]};canvas.setPointerCapture(e.pointerId);editorStatus.textContent='Platform '+(hit-1)+' · '+Math.round(p[0])+', '+Math.round(p[1])+' · width '+Math.round(p[2]);});
-canvas.addEventListener('pointermove',e=>{if(!platformEditor||!editorDrag||editorDrag.pointerId!==e.pointerId)return;const q=editorWorldPoint(e),d=editorDrag,p=platforms[d.index],dx=q.x-d.startX,dy=q.y-d.startY,len=levels[31].length;if(d.mode==='resize'){p[2]=Math.max(60,Math.min(len-p[0],Math.round((d.original[2]+dx)/5)*5));}else{p[0]=Math.max(0,Math.min(len-p[2],Math.round((d.original[0]+dx)/5)*5));p[1]=Math.max(80,Math.min(GROUND-12,Math.round((d.original[1]+dy)/5)*5));}editorStatus.textContent='Platform '+(d.index-1)+' · X '+Math.round(p[0])+' · Y '+Math.round(p[1])+' · W '+Math.round(p[2]);});
-['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,e=>{if(editorDrag&&editorDrag.pointerId===e.pointerId)editorDrag=null;}));
 document.querySelector('#loading').remove();
 startLevel(0);running=false;startScreen.classList.remove('hidden');requestAnimationFrame(frame);
 })();

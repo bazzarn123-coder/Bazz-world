@@ -446,6 +446,8 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
  placeFirepowerPickups(index,len);
+ // TEMPORARY World 8.4 test aid: double jump pickup just beyond the start.
+ if(index===31)powerups=[{x:390,y:GROUND-76,taken:false,type:'doubleJump'}];
  // Final World 3 test-level guard: run after ALL generic level setup so no
  // later setup step can reintroduce enemies, raised platforms, pickups or props.
  if(info.world===2){

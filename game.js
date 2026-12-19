@@ -671,12 +671,13 @@ function buildLevel(index){
  if(index===28)enemies.length=0;
 }function drawBackground(){
  if(level===28){
-  // Preserve the panorama's aspect ratio, fitting its full height to the screen.
+  // Distant panorama: preserve aspect ratio and use slower parallax than the gameplay camera.
   ctx.fillStyle='#263b48';ctx.fillRect(0,0,W,H);
   if(world8Stage1Background.complete&&world8Stage1Background.naturalWidth){
    const scale=H/world8Stage1Background.naturalHeight;
    const imageWidth=world8Stage1Background.naturalWidth*scale;
-   ctx.drawImage(world8Stage1Background,-camera,0,imageWidth,H);
+   const backgroundCamera=camera*0.22;
+   ctx.drawImage(world8Stage1Background,-backgroundCamera,0,imageWidth,H);
   }
   return;
  }

@@ -19,11 +19,16 @@
         <div class="hud-item"><span class="hud-label">LEVEL</span><strong id="level-label">1-1</strong></div>
         <div class="hud-item"><span class="hud-label">STAGE</span><strong id="level-name">The Long Meadow</strong></div>
       </div>
+      <button id="edit-level-button" class="hidden editor-launch">EDIT LEVEL</button>
     </header>
     <section id="stage" aria-label="BAZWORLD game">
       <canvas id="game" width="960" height="540" aria-label="2D platform game"></canvas>
       <div id="loading">GETTING THE WORLD READY…</div>
       <div id="message" class="message">A long adventure across eight worlds awaits.</div>
+      <div id="editor-toolbar" class="hidden" aria-label="Level editor controls">
+        <div class="editor-toolbar-row"><button id="editor-left" type="button">← VIEW LEFT</button><button id="editor-right" type="button">VIEW RIGHT →</button><span id="editor-status">Drag platforms to move; use the gold end handle to resize.</span></div>
+        <div class="editor-toolbar-row"><button id="editor-save" type="button">SAVE LAYOUT</button><button id="editor-reset" type="button" class="editor-secondary">RESET</button><button id="editor-done" type="button">DONE</button></div>
+      </div>
       <div id="start-screen" class="overlay">
         <div class="panel">
           <div class="eyebrow">32 LEVELS · 8 ORIGINAL WORLDS</div>

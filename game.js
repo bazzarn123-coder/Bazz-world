@@ -66,7 +66,7 @@ const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].m
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
 const WORLD7_ASSET_VERSION='20261219-world74-boss-scene-clear-hazards2';
 const world7Backgrounds=['w701.jpg','w702.jpg','w703.jpg','w704.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
-const WORLD8_BACKGROUND_VERSION='20261219-world8-single-panorama1';
+const WORLD8_BACKGROUND_VERSION='20261219-world8-mirrored-tiles1';
 const world8Backgrounds=['w801.jpg','w802.jpg','w803.jpg','w804.jpg'].map((src,i)=>{const img=new Image();img.onload=()=>{if(i>=2)levels[28+i].length=img.naturalWidth*(H/img.naturalHeight);};img.src=src+'?v='+WORLD8_BACKGROUND_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish1.png?v='+WORLD7_ASSET_VERSION;
@@ -671,13 +671,24 @@ function buildLevel(index){
  if(index===28)enemies.length=0;
 }function drawBackground(){
  if(level>=28&&level<=31){
-  // World 8 uses one full-width image per stage; never tile or mirror it.
   const bg=world8Backgrounds[level-28];
   ctx.fillStyle='#18233d';ctx.fillRect(0,0,W,H);
   if(bg.complete&&bg.naturalWidth){
-   const imageWidth=bg.naturalWidth*(H/bg.naturalHeight);
-   const backgroundCamera=Math.min(Math.max(0,imageWidth-VIEW_W),camera);
-   ctx.drawImage(bg,-backgroundCamera,0,imageWidth,H);
+   const iw=bg.naturalWidth,ih=bg.naturalHeight,drawW=iw*(H/ih);
+   if(level===28||level===29){
+    // Repeat World 8.1 and 8.2 to the end of each level, mirroring every other tile.
+    for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++){
+     const tileX=tile*drawW-camera;
+     if(Math.abs(tile%2)===1){
+      ctx.save();ctx.translate(tileX+drawW,0);ctx.scale(-1,1);
+      ctx.drawImage(bg,0,0,iw,ih,0,0,drawW+1,H);ctx.restore();
+     }else ctx.drawImage(bg,0,0,iw,ih,tileX,0,drawW+1,H);
+    }
+   }else{
+    // World 8.3 and 8.4 each use one un-repeated image as the complete play area.
+    const backgroundCamera=Math.min(Math.max(0,drawW-VIEW_W),camera);
+    ctx.drawImage(bg,-backgroundCamera,0,drawW,H);
+   }
   }
   return;
  }

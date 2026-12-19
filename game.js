@@ -1271,7 +1271,16 @@ function updateWorld7DecorFish(dt){
  const bossScene=level===27&&boss&&Math.abs(boss.x-player.x)<=VIEW_W*.82;
  if(bossScene&&!world7BossSceneStarted){
   world7BossSceneStarted=true;
-  enemies=enemies.filter(e=>e.type!=='world7Fish');
+  // Every hostile sea creature visibly turns and flees; remove it only
+  // after it has travelled beyond the camera view.
+  for(const e of enemies){
+   if(e.type!=='world7Fish'||!e.alive)continue;
+   const distance=e.x-(player.x+player.w/2);
+   const fleeDirection=distance>=0?1:-1;
+   e.fleeing=true;
+   e.v=fleeDirection*(920+Math.random()*220);
+   e.fleeStartedAt=elapsed;
+  }
  }
  for(const f of world7DecorFish){
   const px=f.layer===0?player.x-camera*.66:player.x,distance=f.x-px;
@@ -1453,14 +1462,20 @@ function update(dt){
   }
   else if(e.type==='world7Fish'){
    e.x+=e.v*dt;
-   if(level===27&&e.species!=='crab'){const arenaLeft=Math.max(0,levels[level].length-VIEW_W)+90,arenaRight=levels[level].length-150;if(e.x<arenaLeft||e.x>arenaRight){e.x=Math.max(arenaLeft,Math.min(arenaRight,e.x));e.v*=-1;}}
-   if(e.species==='crab'){
-    if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
-    e.y=e.baseY;
+   if(e.fleeing){
+    if(e.species==='crab')e.y=e.baseY;
+    else e.y=e.baseY+Math.sin(elapsed*e.wobble+e.phase)*e.amplitude;
+    if(e.x<camera-180||e.x>camera+VIEW_W+180)e.alive=false;
    }else{
-    e.y=e.baseY+Math.sin(elapsed*e.wobble+e.phase)*e.amplitude;
-    if(e.v>0&&e.x>levels[level].length+90)e.x=-90;
-    if(e.v<0&&e.x< -90)e.x=levels[level].length+90;
+    if(level===27&&e.species!=='crab'){const arenaLeft=Math.max(0,levels[level].length-VIEW_W)+90,arenaRight=levels[level].length-150;if(e.x<arenaLeft||e.x>arenaRight){e.x=Math.max(arenaLeft,Math.min(arenaRight,e.x));e.v*=-1;}}
+    if(e.species==='crab'){
+     if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
+     e.y=e.baseY;
+    }else{
+     e.y=e.baseY+Math.sin(elapsed*e.wobble+e.phase)*e.amplitude;
+     if(e.v>0&&e.x>levels[level].length+90)e.x=-90;
+     if(e.v<0&&e.x< -90)e.x=levels[level].length+90;
+    }
    }
   }
   else if(e.type==='w5Crow'){
@@ -1608,7 +1623,7 @@ function update(dt){
    const nx=(nearX-e.x)/58,ny=(nearY-e.y)/44;
    hit=canDamage&&nx*nx+ny*ny<1;
   }else{
-   hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
+   hit=!(e.type==='world7Fish'&&e.fleeing)&&player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
   }
   if(hit&&e.type!=='world7Fish'&&e.type!=='world7CrabBoss'&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&player.vy>80&&oldY+player.h<top+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
  });

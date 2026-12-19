@@ -1161,7 +1161,7 @@ function drawEnemy(e){
    if(world8RatBossSprite.complete&&world8RatBossSprite.naturalWidth){
     const cellW=world8RatBossSprite.naturalWidth/5,cellH=world8RatBossSprite.naturalHeight/2;
     const sx=Math.round(col*cellW),sr=Math.round((col+1)*cellW),sy=Math.round(row*cellH),sh=Math.round((row+1)*cellH)-sy;
-    ctx.save();ctx.translate(x,y-150);ctx.scale(e.facing||-1,1);
+    ctx.save();ctx.translate(x,y-150);ctx.scale(e.facing===-1?1:-1,1);
     ctx.drawImage(world8RatBossSprite,sx+3,sy+3,sr-sx-6,sh-6,-190,-150,380,300);ctx.restore();
    }else{
     ctx.fillStyle='#76645c';ctx.beginPath();ctx.ellipse(x,y-150,140,86,0,0,Math.PI*2);ctx.fill();

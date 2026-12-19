@@ -1729,7 +1729,14 @@ function update(dt){
     hit=false;
    }else{
     if(!overlapsBack)e.stompLock=false;
-    hit=e.stompLock&&overlapsBack?false:player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
+    // Only the narrow outer side rims are damaging. The broad back/top
+    // remains safe so a clean stomp or brush across the rat cannot hurt BAZ.
+    const rimWidth=26,sideTop=GROUND-68,sideBottom=GROUND+18;
+    const overlapsSideRim=
+     ((player.x+player.w>e.x-190&&player.x<e.x-190+rimWidth)||
+      (player.x+player.w>e.x+190-rimWidth&&player.x<e.x+190))&&
+     player.y+player.h>sideTop&&player.y<sideBottom;
+    hit=!e.stompLock&&overlapsSideRim;
    }
   }else if(e.type==='w5FinalBoar'){
    const stompSurface=GROUND-45,oldBottom=oldY+player.h,newBottom=player.y+player.h;

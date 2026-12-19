@@ -434,3 +434,33 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #editor-show-tools{position:absolute;z-index:7;top:10px;left:10px;border:2px solid #fff0a8;border-radius:7px;padding:9px 12px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 10px 'DM Mono',monospace;}
 #game-shell.phone-fullscreen #editor-toolbar{top:8px;bottom:auto;left:8px;right:8px;}
 @media(max-width:700px){#editor-toolbar{top:5px;bottom:auto;left:5px;right:5px;padding:5px;max-height:45%;overflow:auto;}#editor-show-tools{top:5px;left:5px;}}
+
+
+/* Cleaner, evenly spaced transparent HUD across the top edge. */
+.topbar{width:100%;align-items:center;gap:22px;}
+.hud{flex:1;display:flex;justify-content:space-between;align-items:center;gap:clamp(8px,2vw,28px);flex-wrap:nowrap;}
+.hud-item{flex:1;min-width:0;padding:5px 10px;background:transparent;border:0;border-radius:0;box-shadow:none;}
+.hud-label{font-size:9px;letter-spacing:.16em;margin-bottom:2px;}
+.hud-item strong{font-size:12px;white-space:nowrap;}
+.hud-item:has(#lives){min-width:0;}
+.message{display:none!important;}
+#game-shell.phone-fullscreen .topbar{left:0;right:0;padding:8px 16px;background:linear-gradient(#10172b88,transparent);}
+#game-shell.phone-fullscreen .hud{width:100%;gap:clamp(6px,2vw,20px);justify-content:space-between;}
+#game-shell.phone-fullscreen .hud-item{flex:1;padding:4px 8px;background:transparent;border:0;}
+#game-shell.phone-fullscreen .hud-label{font-size:8px;}
+#game-shell.phone-fullscreen .hud-item strong{font-size:11px;}
+#game-shell.phone-fullscreen #lives{font-size:13px!important;}
+@media(max-width:700px){
+ .topbar{flex-direction:row;align-items:center;gap:6px;}
+ .brand{display:none;}
+ .hud{width:100%;gap:4px;justify-content:space-between;}
+ .hud-item{padding:4px 5px;}
+ .hud-label{font-size:7px;}
+ .hud-item strong{font-size:9px;}
+}
+@media (orientation:landscape) and (max-height:600px){
+ .hud{gap:5px;}
+ .hud-item{padding:3px 5px;}
+ .hud-label{font-size:7px;}
+ .hud-item strong{font-size:9px;}
+}

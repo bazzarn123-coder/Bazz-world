@@ -667,6 +667,8 @@ function buildLevel(index){
   const arenaLeft=Math.max(0,len-VIEW_W),halfW=124;
   enemies.push({type:'w5FinalBoar',x:goal.x-halfW,y:GROUND,v:-175,min:arenaLeft+halfW,max:goal.x-halfW,shotsHit:0,stompHits:0,alive:true});
  }
+ // World 8.1 is an introductory, enemy-free stage; keep its platforms and coins.
+ if(index===28)enemies.length=0;
 }function drawBackground(){
  if(level===28){
   // World 8.1 uses its supplied panorama as the sole background layer.

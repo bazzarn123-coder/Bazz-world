@@ -1569,17 +1569,15 @@ function update(dt){
    // Keep looping frames 1-2 while BAZ is away or airborne. Once grounded nearby,
    // play four idle cycles before the two wind-up cycles and six-frame leap.
    e.y=GROUND;e.frameTimer=(e.frameTimer||0)+dt;
-   const playerCenter=player.x+player.w/2,distance=Math.abs(playerCenter-e.x);
+   const playerCenter=player.x+player.w/2,playerSide=playerCenter<e.x?-1:1;
    const leftEdge=camera+185,rightEdge=goal.x-190,idleFrameDuration=.12,windupDuration=.12,leapFrameDuration=.12;
    if(e.bossPhase!=='charge'){
     e.bossPhase='idle';e.chargeStage='idle';e.v=0;
     e.frameIndex=Math.floor(e.frameTimer/idleFrameDuration)%2;
-    if(e.fightStarted&&player.onGround&&distance<390){
-     e.idleGroundTimer=(e.idleGroundTimer||0)+dt;
-     if(e.idleGroundTimer>=idleFrameDuration*2*4){
-      e.bossPhase='charge';e.chargeStage='windup';e.facing=playerCenter<e.x?-1:1;
-      e.frameIndex=2;e.frameTimer=0;e.idleGroundTimer=0;
-     }
+    // Begin the run immediately when BAZ enters the 200px zone in front of the rat.
+    if(e.fightStarted&&Math.abs(playerCenter-e.x)<=200){
+     e.bossPhase='charge';e.chargeStage='windup';e.facing=playerSide;
+     e.frameIndex=2;e.frameTimer=0;e.idleGroundTimer=0;
     }else e.idleGroundTimer=0;
    }else if(e.chargeStage==='windup'){
     const windupFrames=[2,3,2,3];

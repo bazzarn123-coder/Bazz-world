@@ -853,10 +853,8 @@ function addFrostIcePlatforms(stage,len){
  }
 }
 function drawPlatforms(){
- // World 8 platforms are collision-only; the background artwork supplies the visible surfaces.
- if(level>=28&&level<=31)return;
- // World 8 backgrounds already contain their floor artwork; collision platforms are invisible.
- if(level>=28&&level<=31)return;
+ // World 8.4 alone uses invisible collision platforms; its background contains the finished walkway artwork.
+ if(level===31)return;
  // World 4 woodland ledges are painted as moss-covered timber shelves.
  if(level>=12&&level<=15){
   world4Platforms.forEach(p=>{
@@ -897,7 +895,7 @@ function drawPlatforms(){
   });
   return;
  }
- if(level>=8){
+ if(level>=8&&level<=27){
   if(level<=11)world3Platforms.forEach(p=>{
    const sx=p.x-camera;
    if(sx+p.w< -24||sx>W+24)return;

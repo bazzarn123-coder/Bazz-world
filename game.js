@@ -66,7 +66,7 @@ const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].m
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
 const WORLD7_ASSET_VERSION='20261219-world74-boss-scene-clear-hazards2';
 const world7Backgrounds=['w701.jpg','w702.jpg','w703.jpg','w704.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
-const WORLD8_STAGE1_ASSET_VERSION='20261219-world81-w801-image1';
+const WORLD8_STAGE1_ASSET_VERSION='20261219-world81-panorama-travel1';
 const world8Stage1Background=new Image();world8Stage1Background.src='w801.png?v='+WORLD8_STAGE1_ASSET_VERSION;
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish1.png?v='+WORLD7_ASSET_VERSION;
@@ -671,12 +671,14 @@ function buildLevel(index){
  if(index===28)enemies.length=0;
 }function drawBackground(){
  if(level===28){
-  // Distant panorama: preserve aspect ratio and use slower parallax than the gameplay camera.
+  // Show the complete panorama across the stage while preserving its original aspect ratio.
   ctx.fillStyle='#263b48';ctx.fillRect(0,0,W,H);
   if(world8Stage1Background.complete&&world8Stage1Background.naturalWidth){
    const scale=H/world8Stage1Background.naturalHeight;
    const imageWidth=world8Stage1Background.naturalWidth*scale;
-   const backgroundCamera=camera*0.22;
+   const cameraRange=Math.max(1,levels[level].length-VIEW_W);
+   const backgroundRange=Math.max(0,imageWidth-VIEW_W);
+   const backgroundCamera=Math.min(backgroundRange,camera*backgroundRange/cameraRange);
    ctx.drawImage(world8Stage1Background,-backgroundCamera,0,imageWidth,H);
   }
   return;

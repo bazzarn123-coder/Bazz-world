@@ -1570,10 +1570,10 @@ function update(dt){
    // play four idle cycles before the two wind-up cycles and six-frame leap.
    e.y=GROUND;e.frameTimer=(e.frameTimer||0)+dt;
    const playerCenter=player.x+player.w/2,playerSide=playerCenter<e.x?-1:1;
-   const leftEdge=camera+185,rightEdge=goal.x-190,idleFrameDuration=.12,windupDuration=.12,leapFrameDuration=.12;
+   const leftEdge=camera+185,rightEdge=goal.x-190,idleFrameDuration=1/6,windupDuration=1/6,leapFrameDuration=1/6;
    if(e.defeated){
     e.deathTimer=Math.max(0,(e.deathTimer||10)-dt);
-    e.frameIndex=10+(Math.floor((10-e.deathTimer)/.12)%2);
+    e.frameIndex=10+(Math.floor((10-e.deathTimer)*3)%2);
     e.v=0;
     if(e.deathTimer<=0)e.alive=false;
    }else if(e.bossPhase!=='charge'){

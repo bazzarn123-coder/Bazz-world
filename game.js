@@ -66,8 +66,8 @@ const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].m
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
 const WORLD7_ASSET_VERSION='20261219-world74-boss-scene-clear-hazards2';
 const world7Backgrounds=['w701.jpg','w702.jpg','w703.jpg','w704.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
-const WORLD8_STAGE1_ASSET_VERSION='20261219-world81-panorama-travel1';
-const world8Stage1Background=new Image();world8Stage1Background.src='w801.png?v='+WORLD8_STAGE1_ASSET_VERSION;
+const WORLD8_BACKGROUND_VERSION='20261219-world8-single-panorama1';
+const world8Backgrounds=['w801.jpg','w802.jpg','w803.jpg','w804.jpg'].map((src,i)=>{const img=new Image();img.onload=()=>{if(i>=2)levels[28+i].length=img.naturalWidth*(H/img.naturalHeight);};img.src=src+'?v='+WORLD8_BACKGROUND_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish1.png?v='+WORLD7_ASSET_VERSION;
 const world7CrabSprite=new Image();world7CrabSprite.src='crab.png?v='+WORLD7_ASSET_VERSION;
@@ -670,16 +670,14 @@ function buildLevel(index){
  // World 8.1 is an introductory, enemy-free stage; keep its platforms and coins.
  if(index===28)enemies.length=0;
 }function drawBackground(){
- if(level===28){
-  // Show the complete panorama across the stage while preserving its original aspect ratio.
-  ctx.fillStyle='#263b48';ctx.fillRect(0,0,W,H);
-  if(world8Stage1Background.complete&&world8Stage1Background.naturalWidth){
-   const scale=H/world8Stage1Background.naturalHeight;
-   const imageWidth=world8Stage1Background.naturalWidth*scale;
-   const cameraRange=Math.max(1,levels[level].length-VIEW_W);
-   const backgroundRange=Math.max(0,imageWidth-VIEW_W);
-   const backgroundCamera=Math.min(backgroundRange,camera*backgroundRange/cameraRange);
-   ctx.drawImage(world8Stage1Background,-backgroundCamera,0,imageWidth,H);
+ if(level>=28&&level<=31){
+  // World 8 uses one full-width image per stage; never tile or mirror it.
+  const bg=world8Backgrounds[level-28];
+  ctx.fillStyle='#18233d';ctx.fillRect(0,0,W,H);
+  if(bg.complete&&bg.naturalWidth){
+   const imageWidth=bg.naturalWidth*(H/bg.naturalHeight);
+   const backgroundCamera=Math.min(Math.max(0,imageWidth-VIEW_W),camera);
+   ctx.drawImage(bg,-backgroundCamera,0,imageWidth,H);
   }
   return;
  }
@@ -904,7 +902,7 @@ function drawPlatforms(){
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });
 }function drawScenery(){
- if(level===28)return; // World 8.1 is a clean image-only backdrop; keep gameplay objects separate.
+ if(level>=28&&level<=31)return; // World 8 uses only its supplied background images.
  if(level<=19||(level>=20&&level<=27))return; // Worlds 6 and 7 do not use the surface-biome decorative scenery.
  const theme=level>>2;
  // Repeating props use deterministic size and spacing so every stage has a composed, distinct backdrop.

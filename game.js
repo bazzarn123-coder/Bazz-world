@@ -1561,18 +1561,19 @@ function update(dt){
     e.frameIndex=Math.floor(elapsed*4)%2;
     e.v=0;
     if(e.fightStarted&&player.onGround&&distance<390){
-     e.bossPhase='charge';e.facing=playerCenter<e.x?-1:1;e.frameIndex=2;e.frameTimer=0;
+     e.bossPhase='charge';e.facing=playerCenter<e.x?-1:1;e.frameIndex=9;e.frameTimer=0;
      e.chargeTarget=e.facing<0?camera+190:goal.x-190;
     }
    }else{
-    const runFrames=[2,3,4,5,6,7,8,9];
+    // Play the eight charge frames in reverse sheet order: frame 10 back to frame 3.
+    const runFrames=[9,8,7,6,5,4,3,2];
     const frameDuration=.105;
     e.frameIndex=runFrames[Math.min(7,Math.floor(e.frameTimer/frameDuration))];
     e.x+=e.facing*430*dt;
     if((e.facing<0&&e.x<=e.chargeTarget)||(e.facing>0&&e.x>=e.chargeTarget)){
      e.x=e.chargeTarget;e.facing*=-1;e.chargeTarget=e.facing<0?camera+190:goal.x-190;
-     e.frameTimer=0;e.frameIndex=2;
-    }else if(e.frameTimer>=frameDuration*8){e.frameTimer=0;e.frameIndex=2;}
+     e.frameTimer=0;e.frameIndex=9;
+    }else if(e.frameTimer>=frameDuration*8){e.frameTimer=0;e.frameIndex=9;}
    }
    e.x=Math.max(camera+185,Math.min(goal.x-190,e.x));
   }

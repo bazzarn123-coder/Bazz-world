@@ -66,6 +66,8 @@ const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].m
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
 const WORLD7_ASSET_VERSION='20261219-world74-boss-scene-clear-hazards2';
 const world7Backgrounds=['w701.jpg','w702.jpg','w703.jpg','w704.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
+const WORLD8_STAGE1_ASSET_VERSION='20261219-world81-background1';
+const world8Stage1Background=new Image();world8Stage1Background.src='w8.1.png?v='+WORLD8_STAGE1_ASSET_VERSION;
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish1.png?v='+WORLD7_ASSET_VERSION;
 const world7CrabSprite=new Image();world7CrabSprite.src='crab.png?v='+WORLD7_ASSET_VERSION;
@@ -666,6 +668,15 @@ function buildLevel(index){
   enemies.push({type:'w5FinalBoar',x:goal.x-halfW,y:GROUND,v:-175,min:arenaLeft+halfW,max:goal.x-halfW,shotsHit:0,stompHits:0,alive:true});
  }
 }function drawBackground(){
+ if(level===28){
+  // World 8.1 uses its supplied panorama as the sole background layer.
+  ctx.fillStyle='#263b48';ctx.fillRect(0,0,W,H);
+  if(world8Stage1Background.complete&&world8Stage1Background.naturalWidth){
+   const stageWidth=levels[level].length;
+   ctx.drawImage(world8Stage1Background,0,0,world8Stage1Background.naturalWidth,world8Stage1Background.naturalHeight,-camera,0,stageWidth,H);
+  }
+  return;
+ }
  if(level>=24&&level<=27){
   const bg=world7Backgrounds[level-24];
   if(bg.complete&&bg.naturalWidth){
@@ -887,6 +898,7 @@ function drawPlatforms(){
  if(theme===7){for(let k=14;k<w-8;k+=45){rect(sx+k,y-17,18,10,'#596784')}}
  });
 }function drawScenery(){
+ if(level===28)return; // World 8.1 is a clean image-only backdrop; keep gameplay objects separate.
  if(level<=19||(level>=20&&level<=27))return; // Worlds 6 and 7 do not use the surface-biome decorative scenery.
  const theme=level>>2;
  // Repeating props use deterministic size and spacing so every stage has a composed, distinct backdrop.

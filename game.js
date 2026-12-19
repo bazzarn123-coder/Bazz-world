@@ -685,9 +685,13 @@ function buildLevel(index){
    [Math.round(len*.785),340,205,18]
   ];
   platforms.push(...ledges);
-  // A few coins sit along the floor route and on every raised walkway.
+  // Two low-to-high stepping platforms make the first raised walkway reachable
+  // with ordinary single jumps from the starting floor.
+  const entrySteps=[[470,390,150,18],[690,310,150,18]];
+  platforms.push(...entrySteps);
+  // A few coins sit along the floor route, on the entry steps and on each walkway.
   for(let x=520;x<len-180;x+=650)gems.push({x,y:GROUND-48,taken:false});
-  ledges.forEach(([x,y,w])=>{gems.push({x:x+w*.28,y:y-34,taken:false},{x:x+w*.76,y:y-34,taken:false});});
+  [...entrySteps,...ledges].forEach(([x,y,w])=>{gems.push({x:x+w*.28,y:y-34,taken:false},{x:x+w*.76,y:y-34,taken:false});});
   // Firepower sits on the fourth raised ledge; the double-jump test pickup stays near the start.
   powerups.push({x:ledges[3][0]+ledges[3][2]*.55,y:ledges[3][1]-34,taken:false,type:'fire'});
 }

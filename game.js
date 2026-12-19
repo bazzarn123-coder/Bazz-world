@@ -1719,9 +1719,20 @@ function update(dt){
   }else if(e.type==='world8RatBoss'){
    const stompSurface=GROUND-100,oldBottom=oldY+player.h,newBottom=player.y+player.h;
    const overlapsBack=player.x+player.w>e.x-165&&player.x<e.x+165;
-   const landedOnBack=e.alive&&e.fightStarted&&overlapsBack&&player.vy>80&&oldBottom<=stompSurface+10&&newBottom>=stompSurface;
-   if(landedOnBack){player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;doubleJumpAvailable=false;e.stompHits=(e.stompHits||0)+1;e.hp=Math.max(0,e.maxHp-e.stompHits);if(e.stompHits>=5){e.alive=false;message.textContent='RAT BOSS DEFEATED — THE EXIT IS OPEN!';}else message.textContent='RAT STOMPED! '+(5-e.stompHits)+' MORE JUMPS TO DEFEAT IT.';hit=false;}
-   else hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
+   const landedOnBack=e.alive&&e.fightStarted&&!e.stompLock&&overlapsBack&&player.vy>80&&oldBottom<=stompSurface+10&&newBottom>=stompSurface;
+   if(landedOnBack){
+    const playerCenter=player.x+player.w/2,side=playerCenter<e.x?-1:1;
+    const bounceDirection=Math.abs(playerCenter-e.x)<28?-e.facing:side;
+    player.x+=bounceDirection*42;player.vx=bounceDirection*780;
+    player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;doubleJumpAvailable=false;
+    e.stompLock=true;e.stompHits=(e.stompHits||0)+1;e.hp=Math.max(0,e.maxHp-e.stompHits);
+    if(e.stompHits>=5){e.alive=false;message.textContent='RAT BOSS DEFEATED — THE EXIT IS OPEN!';}
+    else message.textContent='RAT STOMPED! '+(5-e.stompHits)+' MORE JUMPS TO DEFEAT IT.';
+    hit=false;
+   }else{
+    if(!overlapsBack)e.stompLock=false;
+    hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
+   }
   }else if(e.type==='w5FinalBoar'){
    const stompSurface=GROUND-45,oldBottom=oldY+player.h,newBottom=player.y+player.h;
    const overlapsBoss=player.x+player.w>e.x-halfW&&player.x<e.x+halfW;

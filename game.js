@@ -679,8 +679,8 @@ function buildLevel(index){
   // Raised walkways follow the visible timber mezzanines in the background.
   const ledges=[
    [Math.round(len*.105)+110,230,413,18],
-   [Math.round(len*.275)+80,342,220,18],
-   [Math.round(len*.445),334,210,18],
+   [Math.round(len*.275)+40,342,220,18],
+   [Math.round(len*.445)-80,342,210,18],
    [Math.round(len*.615),284,230,18],
    [Math.round(len*.785),340,205,18]
   ];

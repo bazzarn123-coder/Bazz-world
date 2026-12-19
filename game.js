@@ -93,7 +93,7 @@ const meadowBackgroundScale=()=>meadowBackground.naturalHeight?H/meadowBackgroun
 const player={x:70,y:390,w:38,h:44,vx:0,vy:0,onGround:false,face:1,anim:0};
 let platforms=[],gems=[],enemies=[],powerups=[],hasFirepower=false,hasDoubleJump=false,doubleJumpAvailable=false,goal={x:6000,y:180},decor=[];
 let platformEditor=false,editorSelected=-1,editorDrag=null;
-const WORLD84_LAYOUT_KEY='bazworld-world84-platform-layout-v1';let world7DecorFish=[],world7HeartPickups=[],world7HeartPickupsSpawned=0,world7BossSceneStarted=false,world83Entry=null;
+const WORLD84_LAYOUT_KEY='bazworld-world84-platform-layout-v2';let world7DecorFish=[],world7HeartPickups=[],world7HeartPickupsSpawned=0,world7BossSceneStarted=false,world83Entry=null;
 const world5WarpX=()=>{const bg=crystalCavernsBackgrounds[0];return bg.naturalHeight?bg.naturalWidth*H/bg.naturalHeight-150:730;};
 try{unlocked=Math.max(0,Math.min(31,Number(localStorage.getItem('bazworld-unlocked')||0)))}catch(e){}
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
@@ -680,27 +680,34 @@ function buildLevel(index){
   const gapStart=Math.round(len*.49)+460,gapWidth=270;
   platforms=[[0,GROUND,gapStart,90],[gapStart+gapWidth,GROUND,Math.max(0,len-gapStart-gapWidth),90]];
   // Raised walkways follow the visible timber mezzanines in the background.
+  // World 8.4 layout exported from the level editor.
   const ledges=[
-   [Math.round(len*.105)+110,185,413,18],
-   [Math.round(len*.275)+40,297,220,18],
-   [Math.round(len*.445)-80,297,210,18],
-   [Math.round(len*.615),239,230,18],
-   [Math.round(len*.785),295,205,18]
+   [560,245,413,18],
+   [1240,350,220,18],
+   [1810,355,240,18],
+   [2500,385,285,18],
+   [3480,365,205,18]
   ];
-  platforms.push(...ledges);
-  // Two low-to-high stepping platforms make the first raised walkway reachable
-  // with ordinary single jumps from the starting floor.
-  const entrySteps=[[470,345,150,18],[690,265,150,18]];
-  platforms.push(...entrySteps);
-  // Four extra stepping platforms fill the longer gaps between the raised walkways.
+  const entrySteps=[[490,305,60,18],[475,375,60,18]];
   const bonusPlatforms=[
-   [1570,315,180,18],
-   [2900,315,180,18],
+   [1550,165,230,18],
+   [4095,370,180,18],
    [4500,305,180,18],
    [5900,315,180,18]
   ];
-  platforms.push(...bonusPlatforms);
-  // Restore the locally saved editor layout when its platform count matches this level.
+  const extraPlatforms=[
+   [1465,285,60,18],
+   [1780,275,60,18],
+   [3870,190,90,18],
+   [2240,365,60,18],
+   [2295,250,215,18],
+   [1970,190,125,18],
+   [2580,250,140,18],
+   [2715,235,210,18],
+   [3750,295,140,18]
+  ];
+  platforms.push(...ledges,...entrySteps,...bonusPlatforms,...extraPlatforms);
+  // Restore later edits saved in this browser on top of the shipped layout.
   try{
    const saved=JSON.parse(localStorage.getItem(WORLD84_LAYOUT_KEY)||'null');
    if(Array.isArray(saved)){

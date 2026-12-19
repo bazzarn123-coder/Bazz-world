@@ -1157,9 +1157,9 @@ function drawEnemy(e){
  }
  if(e.type==='world8RatBoss'){
    const frame=e.frameIndex||0;
-   const col=frame%5,row=Math.floor(frame/5);
+   const col=frame%6,row=Math.floor(frame/6);
    if(world8RatBossSprite.complete&&world8RatBossSprite.naturalWidth){
-    const cellW=world8RatBossSprite.naturalWidth/5,cellH=world8RatBossSprite.naturalHeight/2;
+    const cellW=world8RatBossSprite.naturalWidth/6,cellH=world8RatBossSprite.naturalHeight/2;
     const sx=Math.round(col*cellW),sr=Math.round((col+1)*cellW),sy=Math.round(row*cellH),sh=Math.round((row+1)*cellH)-sy;
     ctx.save();ctx.translate(x,y-70);ctx.scale(e.facing===-1?1:-1,1);
     ctx.drawImage(world8RatBossSprite,sx+3,sy+3,sr-sx-6,sh-6,-190,-150,380,300);ctx.restore();
@@ -1571,7 +1571,12 @@ function update(dt){
    e.y=GROUND;e.frameTimer=(e.frameTimer||0)+dt;
    const playerCenter=player.x+player.w/2,playerSide=playerCenter<e.x?-1:1;
    const leftEdge=camera+185,rightEdge=goal.x-190,idleFrameDuration=.12,windupDuration=.12,leapFrameDuration=.12;
-   if(e.bossPhase!=='charge'){
+   if(e.defeated){
+    e.deathTimer=Math.max(0,(e.deathTimer||10)-dt);
+    e.frameIndex=10+(Math.floor((10-e.deathTimer)/.12)%2);
+    e.v=0;
+    if(e.deathTimer<=0)e.alive=false;
+   }else if(e.bossPhase!=='charge'){
     e.bossPhase='idle';e.chargeStage='idle';e.v=0;
     e.frameIndex=Math.floor(e.frameTimer/idleFrameDuration)%2;
     // Start the run earlier, as soon as BAZ enters the 450px approach zone.
@@ -1724,7 +1729,7 @@ function update(dt){
     player.x+=bounceDirection*42;player.vx=bounceDirection*780;
     player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;doubleJumpAvailable=false;
     e.stompLock=true;e.stompHits=(e.stompHits||0)+1;e.hp=Math.max(0,e.maxHp-e.stompHits);
-    if(e.stompHits>=10){e.alive=false;message.textContent='RAT BOSS DEFEATED — THE EXIT IS OPEN!';}
+    if(e.stompHits>=10){e.defeated=true;e.deathTimer=10;e.frameTimer=0;e.frameIndex=10;e.v=0;message.textContent='RAT BOSS DEFEATED — THE EXIT WILL OPEN SOON!';}
     else message.textContent='RAT STOMPED! '+(10-e.stompHits)+' MORE JUMPS TO DEFEAT IT.';
     hit=false;
    }else{

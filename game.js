@@ -66,8 +66,8 @@ const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].m
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
 const WORLD7_ASSET_VERSION='20261219-world74-boss-scene-clear-hazards2';
 const world7Backgrounds=['w701.jpg','w702.jpg','w703.jpg','w704.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
-const WORLD8_STAGE1_ASSET_VERSION='20261219-world81-background1';
-const world8Stage1Background=new Image();world8Stage1Background.src='w8.1.png?v='+WORLD8_STAGE1_ASSET_VERSION;
+const WORLD8_STAGE1_ASSET_VERSION='20261219-world81-w801-image1';
+const world8Stage1Background=new Image();world8Stage1Background.src='w801.png?v='+WORLD8_STAGE1_ASSET_VERSION;
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish1.png?v='+WORLD7_ASSET_VERSION;
 const world7CrabSprite=new Image();world7CrabSprite.src='crab.png?v='+WORLD7_ASSET_VERSION;

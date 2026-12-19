@@ -448,8 +448,8 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
  placeFirepowerPickups(index,len);
- // TEMPORARY World 8.4 test aid: double jump pickup just beyond the start.
- if(index===31)powerups=[{x:390,y:GROUND-76,taken:false,type:'doubleJump'}];
+ // World 8.4 has no double-jump pickup.
+ if(index===31)powerups=powerups.filter(p=>p.type!=='doubleJump');
  // Final World 3 test-level guard: run after ALL generic level setup so no
  // later setup step can reintroduce enemies, raised platforms, pickups or props.
  if(info.world===2){
@@ -706,10 +706,13 @@ function buildLevel(index){
    [3750,295,140,18]
   ];
   platforms.push(...ledges,...entrySteps,...bonusPlatforms,...extraPlatforms);
-  // A few coins sit along the floor route, on the entry steps and on each walkway.
-  for(let x=520;x<len-180;x+=650)gems.push({x,y:GROUND-48,taken:false});
-  [...entrySteps,...ledges,...bonusPlatforms].forEach(([x,y,w])=>{gems.push({x:x+w*.28,y:y-34,taken:false},{x:x+w*.76,y:y-34,taken:false});});
-  // Firepower sits on the fourth raised ledge; the double-jump test pickup stays near the start.
+  // World 8.4: clear every previously generated/high coin and lay out five-coin groups along the ground route, with ten coin-spacings between groups.
+  gems.length=0;
+  const coinSpacing=36,firstCoinX=420,coinGroupSize=5,groupStride=15*coinSpacing;
+  for(let groupX=firstCoinX;groupX+coinGroupSize*coinSpacing<len-180;groupX+=groupStride){
+   for(let n=0;n<coinGroupSize;n++)gems.push({x:groupX+n*coinSpacing,y:GROUND-48,taken:false,value:1});
+  }
+  // Firepower remains on the fourth raised ledge; World 8.4 has no double-jump pickup.
   powerups.push({x:ledges[3][0]+ledges[3][2]*.55,y:ledges[3][1]-34,taken:false,type:'fire'});
 }
 }function drawBackground(){

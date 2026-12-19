@@ -1166,6 +1166,11 @@ function drawEnemy(e){
    }else{
     ctx.fillStyle='#76645c';ctx.beginPath();ctx.ellipse(x,y-150,140,86,0,0,Math.PI*2);ctx.fill();
    }
+   // Debug visual: these translucent red strips exactly match the damaging side-rim hitboxes.
+   ctx.save();ctx.globalAlpha=.58;ctx.fillStyle='#ff1744';ctx.strokeStyle='#fff36a';ctx.lineWidth=3;
+   ctx.fillRect(x-190,y-68,26,86);ctx.strokeRect(x-190,y-68,26,86);
+   ctx.fillRect(x+164,y-68,26,86);ctx.strokeRect(x+164,y-68,26,86);
+   ctx.restore();
    // Ten visible markers show the number of back-stomps still required.
    const stompCount=e.stompHits||0,barY=y-252;
    ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';

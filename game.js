@@ -673,7 +673,24 @@ function buildLevel(index){
  if(index===28)enemies.length=0;
  // World 8.4: leave a jumpable opening in the timber floor. The background
  // supplies the artwork; these invisible floor segments supply collision only.
- if(index===31){const gapStart=Math.round(len*.49)+460,gapWidth=270;platforms=[[0,GROUND,gapStart,90],[gapStart+gapWidth,GROUND,Math.max(0,len-gapStart-gapWidth),90]];}
+ if(index===31){
+  const gapStart=Math.round(len*.49)+460,gapWidth=270;
+  platforms=[[0,GROUND,gapStart,90],[gapStart+gapWidth,GROUND,Math.max(0,len-gapStart-gapWidth),90]];
+  // Raised walkways follow the visible timber mezzanines in the background.
+  const ledges=[
+   [Math.round(len*.105),350,205,18],
+   [Math.round(len*.275),302,220,18],
+   [Math.round(len*.445),334,210,18],
+   [Math.round(len*.615),284,230,18],
+   [Math.round(len*.785),340,205,18]
+  ];
+  platforms.push(...ledges);
+  // A few coins sit along the floor route and on every raised walkway.
+  for(let x=520;x<len-180;x+=650)gems.push({x,y:GROUND-48,taken:false});
+  ledges.forEach(([x,y,w])=>{gems.push({x:x+w*.28,y:y-34,taken:false},{x:x+w*.76,y:y-34,taken:false});});
+  // Firepower sits on the fourth raised ledge; the double-jump test pickup stays near the start.
+  powerups.push({x:ledges[3][0]+ledges[3][2]*.55,y:ledges[3][1]-34,taken:false,type:'fire'});
+}
 }function drawBackground(){
  if(level>=28&&level<=31){
   const bg=world8Backgrounds[level-28];
@@ -1703,6 +1720,11 @@ function update(dt){
   player.x=70;player.y=420-player.h;player.vx=0;player.vy=0;player.onGround=true;world6StandingPlatformIndex=null;
   player.ducking=false;player.h=44;jumpBuffer=0;camera=0;cameraY=0;invuln=.8;
   message.textContent='Fell off the climb — back to the starting platform.';
+ }else if(level===31&&player.y>floorY()+190){
+  // Falling through the World 8.4 floor gap returns Baz to this level's start.
+  player.x=260;player.y=GROUND-player.h;player.vx=0;player.vy=0;player.onGround=true;
+  player.ducking=false;player.h=44;jumpBuffer=0;camera=0;cameraY=0;invuln=.8;
+  message.textContent='Fell through the gap — back to the start of 8.4.';
  }else if(level!==21&&level!==23&&player.y>floorY()+190)hurt();
  if(level===19){const arenaLeft=Math.max(0,levels[level].length-VIEW_W);if(!world5FinaleSceneLocked&&player.x>=arenaLeft+VIEW_W*.25){world5FinaleSceneLocked=true;camera=arenaLeft;}if(world5FinaleSceneLocked){camera=arenaLeft;player.x=Math.max(arenaLeft+24,player.x);}const finalBoar=enemies.find(e=>e.type==='w5FinalBoar'&&e.alive);if(finalBoar)player.x=Math.min(player.x,goal.x-player.w-8);}
  if(level===27){const crabBoss=enemies.find(e=>e.type==='world7CrabBoss');if(crabBoss&&crabBoss.fightStarted){const arenaLeft=Math.max(0,levels[level].length-VIEW_W);camera=arenaLeft;if(crabBoss.alive)player.x=Math.max(arenaLeft+24,Math.min(goal.x-player.w-8,player.x));}}

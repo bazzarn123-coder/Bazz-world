@@ -692,11 +692,19 @@ function buildLevel(index){
   // with ordinary single jumps from the starting floor.
   const entrySteps=[[470,390,150,18],[690,310,150,18]];
   platforms.push(...entrySteps);
+  // Four extra stepping platforms fill the longer gaps between the raised walkways.
+  const bonusPlatforms=[
+   [1570,360,180,18],
+   [2900,360,180,18],
+   [4500,350,180,18],
+   [5900,360,180,18]
+  ];
+  platforms.push(...bonusPlatforms);
   // Restore the locally saved editor layout when its platform count matches this level.
   try{const saved=JSON.parse(localStorage.getItem(WORLD84_LAYOUT_KEY)||'null');if(Array.isArray(saved)&&saved.length===platforms.length-2){saved.forEach((p,i)=>{if(Array.isArray(p)&&p.length>=3){const target=platforms[i+2];target[0]=Math.max(0,Math.min(len-target[2],Number(p[0])||0));target[1]=Math.max(80,Math.min(GROUND-12,Number(p[1])||GROUND-80));target[2]=Math.max(60,Math.min(len-target[0],Number(p[2])||target[2]));}});}}catch(e){}
   // A few coins sit along the floor route, on the entry steps and on each walkway.
   for(let x=520;x<len-180;x+=650)gems.push({x,y:GROUND-48,taken:false});
-  [...entrySteps,...ledges].forEach(([x,y,w])=>{gems.push({x:x+w*.28,y:y-34,taken:false},{x:x+w*.76,y:y-34,taken:false});});
+  [...entrySteps,...ledges,...bonusPlatforms].forEach(([x,y,w])=>{gems.push({x:x+w*.28,y:y-34,taken:false},{x:x+w*.76,y:y-34,taken:false});});
   // Firepower sits on the fourth raised ledge; the double-jump test pickup stays near the start.
   powerups.push({x:ledges[3][0]+ledges[3][2]*.55,y:ledges[3][1]-34,taken:false,type:'fire'});
 }

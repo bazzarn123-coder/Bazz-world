@@ -817,6 +817,32 @@ function addFrostIcePlatforms(stage,len){
  }
 }
 function drawPlatforms(){
+ // World 8.4: show the raised collision platforms as clearly visible timber walkways.
+ // The two ground collision strips remain invisible because the background supplies the floor art.
+ if(level===31){
+  platforms.slice(2).forEach(([x,y,w,h],n)=>{
+   const sx=x-camera;
+   if(sx+w< -30||sx>W+30)return;
+   const plankY=y-2,plankH=20;
+   ctx.save();
+   ctx.shadowColor='rgba(20,12,7,.62)';ctx.shadowBlur=8;ctx.shadowOffsetY=5;
+   const wood=ctx.createLinearGradient(0,plankY,0,plankY+plankH);
+   wood.addColorStop(0,'#ffe08a');wood.addColorStop(.22,'#d99a45');wood.addColorStop(1,'#754321');
+   ctx.fillStyle=wood;ctx.fillRect(sx,plankY,w,plankH);
+   ctx.restore();
+   ctx.strokeStyle='#fff0b5';ctx.lineWidth=2;ctx.strokeRect(sx+1,plankY+1,w-2,plankH-2);
+   ctx.fillStyle='rgba(76,39,18,.72)';
+   for(let k=24;k<w;k+=42)ctx.fillRect(sx+k,plankY+5,2,plankH-9);
+   ctx.fillStyle='#fff2c8';
+   for(let k=12;k<w-8;k+=42){
+    ctx.beginPath();ctx.arc(sx+k,plankY+5,2,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.arc(sx+k+18,plankY+15,2,0,Math.PI*2);ctx.fill();
+   }
+   // Small end caps make each platform's full collision width easy to judge.
+   ctx.fillStyle='#633819';ctx.fillRect(sx,plankY+plankH-3,7,3);ctx.fillRect(sx+w-7,plankY+plankH-3,7,3);
+  });
+  return;
+ }
  // World 8 backgrounds already contain their floor artwork; collision platforms are invisible.
  if(level>=28&&level<=31)return;
  // World 4 woodland ledges are painted as moss-covered timber shelves.

@@ -681,27 +681,39 @@ function buildLevel(index){
   platforms=[[0,GROUND,gapStart,90],[gapStart+gapWidth,GROUND,Math.max(0,len-gapStart-gapWidth),90]];
   // Raised walkways follow the visible timber mezzanines in the background.
   const ledges=[
-   [Math.round(len*.105)+110,230,413,18],
-   [Math.round(len*.275)+40,342,220,18],
-   [Math.round(len*.445)-80,342,210,18],
-   [Math.round(len*.615),284,230,18],
-   [Math.round(len*.785),340,205,18]
+   [Math.round(len*.105)+110,185,413,18],
+   [Math.round(len*.275)+40,297,220,18],
+   [Math.round(len*.445)-80,297,210,18],
+   [Math.round(len*.615),239,230,18],
+   [Math.round(len*.785),295,205,18]
   ];
   platforms.push(...ledges);
   // Two low-to-high stepping platforms make the first raised walkway reachable
   // with ordinary single jumps from the starting floor.
-  const entrySteps=[[470,390,150,18],[690,310,150,18]];
+  const entrySteps=[[470,345,150,18],[690,265,150,18]];
   platforms.push(...entrySteps);
   // Four extra stepping platforms fill the longer gaps between the raised walkways.
   const bonusPlatforms=[
-   [1570,360,180,18],
-   [2900,360,180,18],
-   [4500,350,180,18],
-   [5900,360,180,18]
+   [1570,315,180,18],
+   [2900,315,180,18],
+   [4500,305,180,18],
+   [5900,315,180,18]
   ];
   platforms.push(...bonusPlatforms);
   // Restore the locally saved editor layout when its platform count matches this level.
-  try{const saved=JSON.parse(localStorage.getItem(WORLD84_LAYOUT_KEY)||'null');if(Array.isArray(saved)&&saved.length===platforms.length-2){saved.forEach((p,i)=>{if(Array.isArray(p)&&p.length>=3){const target=platforms[i+2];target[0]=Math.max(0,Math.min(len-target[2],Number(p[0])||0));target[1]=Math.max(80,Math.min(GROUND-12,Number(p[1])||GROUND-80));target[2]=Math.max(60,Math.min(len-target[0],Number(p[2])||target[2]));}});}}catch(e){}
+  try{
+   const saved=JSON.parse(localStorage.getItem(WORLD84_LAYOUT_KEY)||'null');
+   if(Array.isArray(saved)){
+    saved.forEach((p,i)=>{
+     if(!Array.isArray(p)||p.length<3)return;
+     const x=Math.max(0,Math.min(len-60,Number(p[0])||0));
+     const y=Math.max(80,Math.min(GROUND-12,Number(p[1])||GROUND-80));
+     const w=Math.max(60,Math.min(len-x,Number(p[2])||180));
+     if(i<platforms.length-2){platforms[i+2][0]=x;platforms[i+2][1]=y;platforms[i+2][2]=w;}
+     else platforms.push([x,y,w,18]);
+    });
+   }
+  }catch(e){}
   // A few coins sit along the floor route, on the entry steps and on each walkway.
   for(let x=520;x<len-180;x+=650)gems.push({x,y:GROUND-48,taken:false});
   [...entrySteps,...ledges,...bonusPlatforms].forEach(([x,y,w])=>{gems.push({x:x+w*.28,y:y-34,taken:false},{x:x+w*.76,y:y-34,taken:false});});
@@ -1854,9 +1866,14 @@ const editLevelButton=document.querySelector('#edit-level-button'),editorToolbar
 function openPlatformEditor(){if(level!==31)startLevel(31);platformEditor=true;running=false;won=false;dead=false;editorSelected=-1;editorDrag=null;camera=0;canvas.classList.add('editor-active');editorToolbar.classList.remove('hidden');editorToolbar.style.display='block';editorToolbar.style.pointerEvents='auto';document.querySelector('.touch-controls').classList.add('hidden');editorStatus.textContent='Editor ready · drag a platform or its gold end handle.';message.textContent='EDITOR: drag a platform to move it; drag its gold end handle to resize.';}
 function closePlatformEditor(){platformEditor=false;editorDrag=null;canvas.classList.remove('editor-active');editorToolbar.classList.add('hidden');document.querySelector('.touch-controls').classList.remove('hidden');running=true;message.textContent='Layout applied. Play World 8.4 to test the changes.';}
 let editorLaunchHandledAt=0;function activatePlatformEditor(e){if(e){e.preventDefault();e.stopPropagation();}const now=Date.now();if(now-editorLaunchHandledAt<350)return;editorLaunchHandledAt=now;try{openPlatformEditor();}catch(error){console.error('BAZWORLD editor launch failed:',error);editorStatus.textContent='Editor error: '+(error&&error.message?error.message:'unknown error');message.textContent='Editor could not open. See editor status.';}}editLevelButton.type='button';editLevelButton.onclick=activatePlatformEditor;editLevelButton.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')activatePlatformEditor(e);},{passive:false});document.addEventListener('click',e=>{if(e.target===editLevelButton||e.target.closest?.('#edit-level-button'))activatePlatformEditor(e);},true);
-document.querySelector('#editor-save').addEventListener('click',()=>{try{localStorage.setItem(WORLD84_LAYOUT_KEY,JSON.stringify(platforms.slice(2).map(p=>[Math.round(p[0]),Math.round(p[1]),Math.round(p[2])])));editorStatus.textContent='Saved on this device';}catch(e){editorStatus.textContent='Could not save in this browser';}});
+function editorLayoutData(){return platforms.slice(2).map(p=>[Math.round(p[0]),Math.round(p[1]),Math.round(p[2])]);}
+document.querySelector('#editor-save').addEventListener('click',()=>{try{localStorage.setItem(WORLD84_LAYOUT_KEY,JSON.stringify(editorLayoutData()));editorStatus.textContent='Saved on this device · '+(platforms.length-2)+' platforms';}catch(e){editorStatus.textContent='Could not save in this browser';}});
+document.querySelector('#editor-export').addEventListener('click',()=>{const out=document.querySelector('#editor-export-data');out.value=JSON.stringify(editorLayoutData(),null,2);out.classList.remove('hidden');out.focus();out.select();editorStatus.textContent='Layout exported below · copy the selected coordinates';});
+document.querySelector('#editor-add').addEventListener('click',()=>{const x=Math.max(0,Math.min(levels[31].length-180,camera+VIEW_W/2-90));const y=Math.max(105,Math.min(GROUND-70,Math.round(H*.39)));platforms.push([Math.round(x),y,180,18]);editorSelected=platforms.length-3;editorStatus.textContent='New platform added near the upper-middle of the screen · drag to position';});
 document.querySelector('#editor-reset').addEventListener('click',()=>{try{localStorage.removeItem(WORLD84_LAYOUT_KEY);}catch(e){}startLevel(31);platformEditor=true;running=false;camera=0;editorSelected=-1;canvas.classList.add('editor-active');editorToolbar.classList.remove('hidden');document.querySelector('.touch-controls').classList.add('hidden');editorStatus.textContent='Default layout restored';});
 document.querySelector('#editor-done').addEventListener('click',closePlatformEditor);
+document.querySelector('#editor-hide').addEventListener('click',()=>{editorToolbar.classList.add('hidden');document.querySelector('#editor-show-tools').classList.remove('hidden');});
+document.querySelector('#editor-show-tools').addEventListener('click',()=>{editorToolbar.classList.remove('hidden');document.querySelector('#editor-show-tools').classList.add('hidden');});
 document.querySelector('#editor-left').addEventListener('click',()=>{camera=Math.max(0,camera-560);});
 document.querySelector('#editor-right').addEventListener('click',()=>{camera=Math.min(levels[31].length-VIEW_W,camera+560);});
 function editorWorldPoint(e){const r=canvas.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width,sy=(e.clientY-r.top)*H/r.height;return{x:(sx-W/2)/ZOOM+W/2+camera,y:(sy-H/2)/ZOOM+H/2+cameraY};}

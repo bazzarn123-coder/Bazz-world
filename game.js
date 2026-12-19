@@ -1573,7 +1573,7 @@ function update(dt){
    const leftEdge=camera+185,rightEdge=goal.x-190,idleFrameDuration=1/6,windupDuration=1/6,leapFrameDuration=1/6;
    if(e.defeated){
     e.deathTimer=Math.max(0,(e.deathTimer||10)-dt);
-    e.frameIndex=10+(Math.floor((10-e.deathTimer)*3)%2);
+    e.frameIndex=10+(Math.floor(10-e.deathTimer)%2);
     e.v=0;
     if(e.deathTimer<=0)e.alive=false;
    }else if(e.bossPhase!=='charge'){
@@ -1720,6 +1720,7 @@ function update(dt){
    const attackFrame=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex||0],reach=attackFrame.hitbox==='heavy'?95:65,boxW=attackFrame.hitbox==='heavy'?90:70,boxH=80,boxX=e.facing===1?e.x+reach-boxW:e.x-reach,boxY=e.y-boxH;
    hit=attackFrame.hitbox!=='none'&&player.x<boxX+boxW&&player.x+player.w>boxX&&player.y<boxY+boxH&&player.y+player.h>boxY;
   }else if(e.type==='world8RatBoss'){
+   if(e.defeated){hit=false;}else{
    const stompSurface=GROUND-100,oldBottom=oldY+player.h,newBottom=player.y+player.h;
    const overlapsBack=player.x+player.w>e.x-165&&player.x<e.x+165;
    const landedOnBack=e.alive&&e.fightStarted&&!e.stompLock&&overlapsBack&&player.vy>80&&oldBottom<=stompSurface+10&&newBottom>=stompSurface;
@@ -1741,6 +1742,7 @@ function update(dt){
       (player.x+player.w>e.x+78&&player.x<e.x+78+hitboxWidth))&&
      player.y+player.h>hitboxTop&&player.y<hitboxTop+hitboxHeight;
     hit=!e.stompLock&&overlapsSideRim;
+   }
    }
   }else if(e.type==='w5FinalBoar'){
    const stompSurface=GROUND-45,oldBottom=oldY+player.h,newBottom=player.y+player.h;

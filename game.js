@@ -737,7 +737,7 @@ function buildLevel(index){
    const stageX=Math.round(routeStart+(routeEnd-routeStart)*(pair+.45)/4);
    for(let member=0;member<2;member++){
     const i=pair*2+member;
-    enemies.push({type:'w4Bat',x:0,y:batHeights[i],baseY:batHeights[i],v:-(150+member*38+pair*7),min:0,max:0,phase:i*.83,alive:false,active:false,spawnAt:stageX});
+    enemies.push({type:'w4Bat',x:0,y:batHeights[i],baseY:batHeights[i],v:-(150+member*38+pair*7),min:0,max:0,phase:i*.83,pairMember:member,alive:false,active:false,spawnAt:stageX});
    }
   }
   // Guard the World 8.4 end scene with the repository's rat boss sprite.
@@ -1579,8 +1579,7 @@ function update(dt){
    if(e.active||player.x<e.spawnAt)continue;
    e.active=true;e.alive=true;
    if(e.type==='w4Bat'){
-    const pairMember=e.phase%1>.4?1:0;
-    e.x=Math.min(player.x+VIEW_W*.68+pairMember*90,levels[level].length-180);
+    e.x=Math.min(player.x+VIEW_W*.68+e.pairMember*90,levels[level].length-180);
    }
   }
  }

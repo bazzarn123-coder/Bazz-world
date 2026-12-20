@@ -918,6 +918,7 @@ function drawPlatforms(){
  // World 4 woodland ledges are painted as moss-covered timber shelves.
  if(level>=12&&level<=15){
   world4Platforms.forEach(p=>{
+   if(editorIsInvisible(p)||editorHasSlope(p))return;
    const sx=p.x-camera;if(sx+p.w< -24||sx>W+24)return;
    if(world4PlatformSprite.complete&&world4PlatformSprite.naturalWidth){
     // Keep the artwork at its raised position while the landing hitbox stays 10px lower.
@@ -931,7 +932,8 @@ function drawPlatforms(){
  // World 3 uses its supplied platform art as raised cactus-jump footholds.
  // World 5 uses visible timber walkways aligned to its platform collision surfaces.
  if(level>=16&&level<=19){
-  platforms.forEach(([x,y,w,h])=>{
+  platforms.forEach((ref,platformIndex)=>{
+   if(platformIndex>0&&(editorIsInvisible(ref)||editorHasSlope(ref)))return;const [x,y,w,h]=ref;
    const sx=x-camera;
    if(sx+w< -24||sx>W+24)return;
    const plankY=y-2,plankH=19;
@@ -957,6 +959,7 @@ function drawPlatforms(){
  }
  if(level>=8&&level<=27){
   if(level<=11)world3Platforms.forEach(p=>{
+   const ref=platforms.slice(1).find(v=>Math.abs(v[0]-p.x)<4&&Math.abs(v[1]+50-p.y)<5);if(ref&&(editorIsInvisible(ref)||editorHasSlope(ref)))return;
    const sx=p.x-camera;
    if(sx+p.w< -24||sx>W+24)return;
    if(p.sprite.complete&&p.sprite.naturalWidth)ctx.drawImage(p.sprite,sx,p.y-p.h,p.w,p.h);
@@ -965,7 +968,7 @@ function drawPlatforms(){
   // later-world early return, using strong contrast against the sky.
   if(level>=20&&level<=23)platforms.forEach(([x,y,w,h],platformIndex)=>{
    const state=world6PlatformStates.find(p=>p.index===platformIndex);
-   if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))return;
+   if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))return;const ref=platforms[platformIndex];if(platformIndex>0&&(editorIsInvisible(ref)||editorHasSlope(ref)))return;
    const sx=x-camera;
    if(sx+w< -24||sx>W+24)return;
    if(y>=GROUND-1&&x===0)return;
@@ -987,6 +990,7 @@ function drawPlatforms(){
  }
  if(level>=4&&level<=7){
   frostPlatforms.forEach(p=>{
+   const ref=platforms.slice(1).find(v=>Math.abs(v[0]-p.x)<4&&Math.abs(v[1]-p.y)<5);if(ref&&(editorIsInvisible(ref)||editorHasSlope(ref)))return;
    const sx=p.x-camera;
    if(sx+p.w< -24||sx>W+24)return;
    if(p.sprite.complete&&p.sprite.naturalWidth){
@@ -998,7 +1002,7 @@ function drawPlatforms(){
   return;
  }
  const theme=level>>2;
- platforms.forEach(([x,y,w,h])=>{if((level<=3||level>=28&&level<=30)&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
+ platforms.forEach((ref,platformIndex)=>{const [x,y,w,h]=ref;if(platformIndex>0&&(editorIsInvisible(ref)||editorHasSlope(ref)))return;if((level<=3||level>=28&&level<=30)&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
  // World 6 cloud ledges need a strong silhouette against the pale sky.
  // Draw a deep blue underside, saturated cyan body, and bright white cloud
  // lobes so every landing surface is distinct from the background clouds.
@@ -1536,7 +1540,7 @@ function drawWorld7Bubbles(){
  }
 }
 
-function draw(){const celebrationBoss=level===31?enemies.find(e=>e.type==='world8RatBoss'&&e.defeated&&e.celebrationStarted&&e.deathTimer>0):null;const celebrationProgress=celebrationBoss?Math.max(0,Math.min(1,(5-celebrationBoss.deathTimer)/(30/9))):0;const easedCelebrationProgress=celebrationProgress*celebrationProgress*(3-2*celebrationProgress);const celebrationFocusX=celebrationBoss?celebrationBoss.celebrateX-camera:W/2;const celebrationSize=(player.ducking?60:76)*1.05*1.6;const celebrationTop=celebrationBoss?celebrationBoss.celebrateY-cameraY-celebrationSize/2:H/2;const celebrationTopLimit=H/2+(16-H/2)/ZOOM;const celebrationMaxZoom=celebrationBoss?Math.max(1,Math.min(3.1,(H-celebrationTopLimit)/(H-celebrationTop))):3.1;const celebrationZoom=1+(celebrationMaxZoom-1)*easedCelebrationProgress;const celebrationFocusY=H;ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);ctx.translate(celebrationFocusX,celebrationFocusY);ctx.scale(celebrationZoom,celebrationZoom);ctx.translate(-celebrationFocusX,-celebrationFocusY);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawPlatformEditorOverlay();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld7ForegroundFish();world7HeartPickups.forEach(p=>{if(!p.taken&&p.x-camera>-30&&p.x-camera<W+30)drawWorld7HeartPickup(p)});drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function draw(){const celebrationBoss=level===31?enemies.find(e=>e.type==='world8RatBoss'&&e.defeated&&e.celebrationStarted&&e.deathTimer>0):null;const celebrationProgress=celebrationBoss?Math.max(0,Math.min(1,(5-celebrationBoss.deathTimer)/(30/9))):0;const easedCelebrationProgress=celebrationProgress*celebrationProgress*(3-2*celebrationProgress);const celebrationFocusX=celebrationBoss?celebrationBoss.celebrateX-camera:W/2;const celebrationSize=(player.ducking?60:76)*1.05*1.6;const celebrationTop=celebrationBoss?celebrationBoss.celebrateY-cameraY-celebrationSize/2:H/2;const celebrationTopLimit=H/2+(16-H/2)/ZOOM;const celebrationMaxZoom=celebrationBoss?Math.max(1,Math.min(3.1,(H-celebrationTopLimit)/(H-celebrationTop))):3.1;const celebrationZoom=1+(celebrationMaxZoom-1)*easedCelebrationProgress;const celebrationFocusY=H;ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);ctx.translate(celebrationFocusX,celebrationFocusY);ctx.scale(celebrationZoom,celebrationZoom);ctx.translate(-celebrationFocusX,-celebrationFocusY);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawEditorSlopePlatforms();drawPlatformEditorOverlay();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld7ForegroundFish();world7HeartPickups.forEach(p=>{if(!p.taken&&p.x-camera>-30&&p.x-camera<W+30)drawWorld7HeartPickup(p)});drawWorld3Vultures();if(level===0)drawTinyWasps();drawPlayer();ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function hurtByCrow(){if(invuln>0)return;lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();invuln=1.6;message.textContent='A crow hit Baz — one heart lost.';if(lives===0){dead=true;gameOver.classList.remove('hidden');}}
 function hurt(){if(invuln>0)return;player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;if(lostFirepower&&[3,7,11,19,27].includes(level)){const direction=Math.random()<.5?1:-1,minX=level===27?Math.max(100,levels[level].length-VIEW_W+100):100,x=Math.max(minX,Math.min(levels[level].length-140,player.x+direction*(360+Math.random()*150))),y=level>=24?Math.max(55,Math.min(H-90,player.y+(Math.random()-.5)*210)):Math.max(90,Math.min(GROUND-75,player.y-80));powerups.push({x,y,taken:false,type:'firepower',replacement:true});}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower&&[3,7,11,19,27].includes(level)?'Firepower dropped! Find the replacement pickup in the arena.':'Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
@@ -1595,9 +1599,9 @@ function update(dt){
  if(balloonBoarded){player.x=world6TripBalloon.x-player.w/2;player.y=world6TripBalloon.y+58-player.h/2;player.vy=0;player.onGround=false;}
  else{if(level>=24&&level<=27){player.vy=Math.min(125,player.vy+95*dt);player.vy*=Math.pow(.985,dt*60);if(keys.KeyAimUp)player.vy=Math.max(-160,player.vy-380*dt);if(keys.ArrowDown)player.vy=Math.min(160,player.vy+380*dt);}else{player.vy=Math.min(950,player.vy+1550*dt);}player.y+=player.vy*dt;if(level>=24&&level<=27&&player.y<0){player.y=0;player.vy=0;}player.onGround=false;}
  if(!balloonBoarded&&player.vy>=0){
-  for(let platformIndex=0;platformIndex<platforms.length;platformIndex++){const [x,y,w]=platforms[platformIndex],state=world6PlatformStates.find(p=>p.index===platformIndex);if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))continue;const hitboxY=y+(level>=16&&level<=19?40:0);if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=hitboxY+9&&player.y+player.h>=hitboxY){player.y=hitboxY-player.h;player.vy=0;player.onGround=true;if(state?.crumble&&state.vanishAt===null)state.vanishAt=elapsed+1.5;if(level===21)world6StandingPlatformIndex=platformIndex;}}
+  for(let platformIndex=0;platformIndex<platforms.length;platformIndex++){const ref=platforms[platformIndex],[x,y,w]=ref,state=world6PlatformStates.find(p=>p.index===platformIndex);if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))continue;const footX=Math.max(x,Math.min(x+w,player.x+player.w/2)),hitboxY=platformIndex>0?editorSurfaceY(ref,footX)+(level>=16&&level<=19?40:0):y+(level>=16&&level<=19?40:0);if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=hitboxY+9&&player.y+player.h>=hitboxY){player.y=hitboxY-player.h;player.vy=0;player.onGround=true;if(state?.crumble&&state.vanishAt===null)state.vanishAt=elapsed+1.5;if(level===21)world6StandingPlatformIndex=platformIndex;}}
   if(level>=12&&level<=15){
-   for(const p of world4Platforms){if(player.x+player.w>p.x&&player.x<p.x+p.w&&oldY+player.h<=p.y+9&&player.y+player.h>=p.y){player.y=p.y-player.h;player.vy=0;player.onGround=true}}
+   for(const p of world4Platforms){const footX=Math.max(p.x,Math.min(p.x+p.w,player.x+player.w/2)),top=editorSurfaceY(p,footX);if(player.x+player.w>p.x&&player.x<p.x+p.w&&oldY+player.h<=top+9&&player.y+player.h>=top){player.y=top-player.h;player.vy=0;player.onGround=true}}
   }
   // World 3 onward has a continuous flat floor: keep its physics body snapped
   // to that floor so the jump-ready state cannot be lost between frames.
@@ -2050,81 +2054,127 @@ const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');
 const editorShowTools=document.querySelector('#editor-show-tools');
+const editorPlatformMeta=new WeakMap();
+let editorDeletedIds=new Set(),editorAddedCounter=0;
+function editorMeta(ref,id){
+ let m=editorPlatformMeta.get(ref);
+ if(!m){m={id,leftY:null,rightY:null,invisible:false};editorPlatformMeta.set(ref,m);}
+ if(!m.id)m.id=id;
+ const base=level>=12&&level<=15?ref.y:ref[1];
+ if(!Number.isFinite(m.leftY))m.leftY=base;
+ if(!Number.isFinite(m.rightY))m.rightY=base;
+ return m;
+}
 function editorPlatformList(){
- if(level>=12&&level<=15)return world4Platforms.map((p,i)=>({x:p.x,y:p.y,w:p.w,h:p.h,ref:p,index:i,kind:'wood'}));
- return platforms.slice(1).map((p,i)=>({x:p[0],y:p[1],w:p[2],h:p[3]||18,ref:p,index:i+1,kind:'standard'}));
+ if(level>=12&&level<=15)return world4Platforms.map((p,i)=>{const m=editorMeta(p,'base-'+(i+1));return{x:p.x,y:Math.min(m.leftY,m.rightY),w:p.w,h:p.h,ref:p,index:i,kind:'wood',id:m.id,leftY:m.leftY,rightY:m.rightY,invisible:m.invisible};});
+ return platforms.slice(1).map((p,i)=>{const m=editorMeta(p,'base-'+(i+1));return{x:p[0],y:Math.min(m.leftY,m.rightY),w:p[2],h:p[3]||18,ref:p,index:i+1,kind:'standard',id:m.id,leftY:m.leftY,rightY:m.rightY,invisible:m.invisible};});
 }
+function editorSurfaceY(ref,x){
+ const m=editorPlatformMeta.get(ref);if(!m)return level>=12&&level<=15?ref.y:ref[1];
+ const px=level>=12&&level<=15?ref.x:ref[0],w=level>=12&&level<=15?ref.w:ref[2],t=Math.max(0,Math.min(1,(x-px)/Math.max(1,w)));
+ return m.leftY+(m.rightY-m.leftY)*t;
+}
+function editorIsInvisible(ref){return !!editorPlatformMeta.get(ref)?.invisible;}
+function editorHasSlope(ref){const m=editorPlatformMeta.get(ref);return !!m&&Math.abs(m.leftY-m.rightY)>1;}
 function editorSyncArtwork(before,after){
- if(level>=4&&level<=7){
-  const p=frostPlatforms.find(q=>Math.abs(q.x-before.x)<3&&Math.abs(q.y-before.y)<3);
-  if(p){p.x=after.x;p.y=after.y;p.w=after.w;}
- }else if(level>=8&&level<=11){
-  const p=world3Platforms.find(q=>Math.abs(q.x-before.x)<3&&Math.abs(q.y-(before.y+50))<4);
-  if(p){p.x=after.x;p.y=after.y+50;p.w=after.w;}
- }
+ if(level>=4&&level<=7){const p=frostPlatforms.find(q=>Math.abs(q.x-before.x)<3&&Math.abs(q.y-before.y)<3);if(p){p.x=after.x;p.y=after.y;p.w=after.w;}}
+ else if(level>=8&&level<=11){const p=world3Platforms.find(q=>Math.abs(q.x-before.x)<3&&Math.abs(q.y-(before.y+50))<4);if(p){p.x=after.x;p.y=after.y+50;p.w=after.w;}}
 }
-function editorApplyRecord(item,i){
- if(level>=12&&level<=15){
-  const p=world4Platforms[i];if(p){const before={x:p.x,y:p.y,w:p.w,h:p.h};p.x=item.x;p.y=item.y;p.w=item.w;p.h=item.h;editorSyncArtwork(before,item);}
- }else{
-  const p=platforms[i+1];if(p){const before={x:p[0],y:p[1],w:p[2],h:p[3]||18};p[0]=item.x;p[1]=item.y;p[2]=item.w;p[3]=item.h;editorSyncArtwork(before,item);}
- }
+function editorApplyRecord(item){
+ const p=item.ref,m=editorMeta(p,item.id),before={x:item.x,y:item.y,w:item.w};
+ if(level>=12&&level<=15){p.x=item.x;p.y=item.y;p.w=item.w;p.h=item.h;}
+ else{p[0]=item.x;p[1]=item.y;p[2]=item.w;p[3]=item.h;}
+ m.leftY=item.leftY;m.rightY=item.rightY;m.invisible=!!item.invisible;editorSyncArtwork(before,item);
+}
+function editorAddArtwork(x,y,w){
+ if(level>=4&&level<=7)frostPlatforms.push({x,y,w,h:42*H/416,sprite:ice2PlatformSprite});
+ if(level>=8&&level<=11)world3Platforms.push({x,y:y+50,w,h:50,sprite:desert4PlatformSprite});
+}
+function editorRemoveArtwork(item){
+ if(level>=4&&level<=7)frostPlatforms=frostPlatforms.filter(q=>Math.abs(q.x-item.x)>3||Math.abs(q.y-item.y)>3);
+ if(level>=8&&level<=11)world3Platforms=world3Platforms.filter(q=>Math.abs(q.x-item.x)>3||Math.abs(q.y-(item.y+50))>3);
 }
 function applySavedEditorLayout(index){
  try{
-  const saved=JSON.parse(localStorage.getItem(EDITOR_LAYOUT_PREFIX+index)||'null');
-  if(!Array.isArray(saved))return;
-  if(index>=12&&index<=15){
-   saved.forEach((v,i)=>{if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.w))return;const p=world4Platforms[i];if(p){p.x=v.x;p.y=v.y;p.w=v.w;p.h=v.h||p.h;}else world4Platforms.push({x:v.x,y:v.y,w:v.w,h:v.h||48});});
-  }else{
-   saved.forEach((v,i)=>{if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.w))return;const p=platforms[i+1];if(p){p[0]=v.x;p[1]=v.y;p[2]=v.w;p[3]=v.h||p[3]||18;}else{platforms.push([v.x,v.y,v.w,v.h||18]);if(index>=4&&index<=7)frostPlatforms.push({x:v.x,y:v.y,w:v.w,h:42*H/416,sprite:ice2PlatformSprite});if(index>=8&&index<=11)world3Platforms.push({x:v.x,y:v.y+50,w:v.w,h:50,sprite:desert4PlatformSprite});}});
+  const saved=JSON.parse(localStorage.getItem(EDITOR_LAYOUT_PREFIX+index)||'null');if(!saved)return;
+  const initial=editorPlatformList();
+  if(Array.isArray(saved)){
+   saved.forEach((v,i)=>{if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.w))return;const item=initial[i];if(item)editorApplyRecord({...item,x:v.x,y:v.y,w:v.w,h:v.h||item.h,leftY:v.y,rightY:v.y});else{const ref=level>=12&&level<=15?{x:v.x,y:v.y,w:v.w,h:v.h||48}:[v.x,v.y,v.w,v.h||18];if(level>=12&&level<=15)world4Platforms.push(ref);else{platforms.push(ref);editorAddArtwork(v.x,v.y,v.w);}editorMeta(ref,'added-legacy-'+i);}});editorRefreshArtwork();return;
   }
+  if(saved.version!==2||!Array.isArray(saved.records))return;
+  editorDeletedIds=new Set(Array.isArray(saved.deleted)?saved.deleted:[]);
+  for(const item of initial){if(editorDeletedIds.has(item.id)){editorRemoveArtwork(item);if(level>=12&&level<=15)world4Platforms=world4Platforms.filter(p=>p!==item.ref);else platforms=platforms.filter(p=>p!==item.ref);}}
+  const byId=new Map(editorPlatformList().map(p=>[p.id,p]));
+  saved.records.forEach(v=>{
+   if(!v||typeof v.id!=='string'||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.w))return;
+   const existing=byId.get(v.id);
+   if(existing){editorApplyRecord({...existing,...v});return;}
+   if(v.id.startsWith('added-')){
+    const ref=level>=12&&level<=15?{x:v.x,y:v.y,w:v.w,h:v.h||48}:[v.x,v.y,v.w,v.h||18];
+    if(level>=12&&level<=15)world4Platforms.push(ref);else{platforms.push(ref);editorAddArtwork(v.x,v.y,v.w);}
+    const m=editorMeta(ref,v.id);m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=!!v.invisible;
+    const n=Number(v.id.slice(6));if(Number.isFinite(n))editorAddedCounter=Math.max(editorAddedCounter,n);
+   }
+  });
   editorRefreshArtwork();
  }catch(e){}
 }
 function editorRefreshArtwork(){
- if(level>=4&&level<=7){
-  frostPlatforms.forEach(q=>{const p=platforms.slice(1).find(v=>Math.abs(v[0]-q.x)<4);if(p){q.x=p[0];q.y=p[1];q.w=p[2];}});
- }else if(level>=8&&level<=11){
-  world3Platforms.forEach(q=>{const p=platforms.slice(1).find(v=>Math.abs(v[0]-q.x)<4);if(p){q.x=p[0];q.y=p[1]+50;q.w=p[2];}});
- }
+ if(level>=4&&level<=7){frostPlatforms.forEach(q=>{const p=platforms.slice(1).find(v=>Math.abs(v[0]-q.x)<4);if(p){q.x=p[0];q.y=editorPlatformMeta.get(p)?.leftY??p[1];q.w=p[2];}});}
+ else if(level>=8&&level<=11){world3Platforms.forEach(q=>{const p=platforms.slice(1).find(v=>Math.abs(v[0]-q.x)<4);if(p){q.x=p[0];q.y=p[1]+50;q.w=p[2];}});}
 }
 function drawPlatformEditorOverlay(){
  if(!platformEditor)return;
  editorPlatformList().forEach((p,i)=>{
   const x=p.x-camera,y=p.y,w=p.w,selected=i===editorSelected;
-  ctx.save();ctx.fillStyle=selected?'rgba(255,224,94,.24)':'rgba(94,220,255,.15)';ctx.strokeStyle=selected?'#fff06a':'#8deaff';ctx.lineWidth=2;ctx.setLineDash([7,4]);ctx.fillRect(x,y-5,w,25);ctx.strokeRect(x,y-5,w,25);ctx.setLineDash([]);ctx.fillStyle=selected?'#ffcf45':'#69d8ef';ctx.fillRect(x+w-9,y-8,18,32);ctx.fillStyle='#10233a';ctx.font='bold 12px sans-serif';ctx.fillText(String(i+1),x+7,y-10);ctx.restore();
+  ctx.save();ctx.fillStyle=p.invisible?'rgba(170,170,170,.10)':selected?'rgba(255,224,94,.24)':'rgba(94,220,255,.15)';ctx.strokeStyle=selected?'#fff06a':'#8deaff';ctx.lineWidth=2;ctx.setLineDash([7,4]);
+  ctx.beginPath();ctx.moveTo(x,p.leftY);ctx.lineTo(x+w,p.rightY);ctx.lineTo(x+w,p.rightY+p.h);ctx.lineTo(x,p.leftY+p.h);ctx.closePath();ctx.fill();ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#ffcf45';ctx.beginPath();ctx.arc(x,p.leftY,8,0,Math.PI*2);ctx.arc(x+w,p.rightY,8,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#10233a';ctx.font='bold 12px sans-serif';ctx.fillText(String(i+1),x+7,y-10);ctx.restore();
+ });
+}
+function drawEditorSlopePlatforms(){
+ editorPlatformList().forEach(p=>{
+  if(!editorHasSlope(p.ref)||p.invisible)return;
+  const x=p.x-camera,y1=p.leftY,y2=p.rightY,w=p.w,bottom=Math.max(y1,y2)+p.h;
+  ctx.save();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x+w,y2);ctx.lineTo(x+w,bottom);ctx.lineTo(x,bottom);ctx.closePath();
+  ctx.fillStyle=world.soil;ctx.fill();ctx.strokeStyle=world.ground;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x+w,y2);ctx.stroke();ctx.restore();
  });
 }
 function openPlatformEditor(){
- platformEditor=true;running=false;won=false;dead=false;editorSelected=-1;editorDrag=null;camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.35));canvas.classList.add('editor-active');editorToolbar.classList.remove('hidden');editorShowTools.classList.add('hidden');document.querySelector('.touch-controls').classList.add('hidden');message.textContent='EDITOR: drag a platform to move it; drag its gold end handle to resize.';
+ platformEditor=true;running=false;won=false;dead=false;editorSelected=-1;editorDrag=null;camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.35));canvas.classList.add('editor-active');editorToolbar.classList.remove('hidden');editorShowTools.classList.add('hidden');document.querySelector('.touch-controls').classList.add('hidden');message.textContent='EDITOR: drag a platform to move; drag either end handle to set its slope.';
 }
 function closePlatformEditor(){
  platformEditor=false;editorDrag=null;canvas.classList.remove('editor-active');editorToolbar.classList.add('hidden');editorShowTools.classList.add('hidden');document.querySelector('.touch-controls').classList.remove('hidden');running=true;message.textContent='Layout applied. Play the level to test the changes.';
 }
 function editorSave(){
- try{const layout=editorPlatformList().map(p=>({x:Math.round(p.x),y:Math.round(p.y),w:Math.round(p.w),h:Math.round(p.h)}));localStorage.setItem(EDITOR_LAYOUT_PREFIX+level,JSON.stringify(layout));editorStatus.textContent='Saved on this device · Level '+(level+1);}
+ try{const layout={version:2,deleted:[...editorDeletedIds],records:editorPlatformList().map(p=>({id:p.id,x:Math.round(p.x),y:Math.round(p.y),w:Math.round(p.w),h:Math.round(p.h),leftY:Math.round(p.leftY),rightY:Math.round(p.rightY),invisible:p.invisible}))};localStorage.setItem(EDITOR_LAYOUT_PREFIX+level,JSON.stringify(layout));editorStatus.textContent='Saved on this device · Level '+(level+1);}
  catch(e){editorStatus.textContent='Could not save in this browser';}
 }
-function editorAddPlatform(){
+function editorAddPlatform(invisible=false){
  const w=190,h=level>=12&&level<=15?48:18,x=Math.max(0,Math.min(levels[level].length-w,camera+W/(2*ZOOM)-w/2)),y=Math.max(90,Math.min(GROUND-35,player.y-90));
- if(level>=12&&level<=15)world4Platforms.push({x,y,w,h});
- else{
-  platforms.push([x,y,w,h]);
-  if(level>=4&&level<=7)frostPlatforms.push({x,y,w,h:42*H/416,sprite:ice2PlatformSprite});
-  if(level>=8&&level<=11)world3Platforms.push({x,y:y+50,w,h:50,sprite:desert4PlatformSprite});
- }
- editorSelected=editorPlatformList().length-1;editorStatus.textContent='Added platform '+(editorSelected+1)+' · drag to position it.';
+ const ref=level>=12&&level<=15?{x,y,w,h}:[x,y,w,h];if(level>=12&&level<=15)world4Platforms.push(ref);else{platforms.push(ref);editorAddArtwork(x,y,w);}
+ const m=editorMeta(ref,'added-'+(++editorAddedCounter));m.leftY=y;m.rightY=y;m.invisible=!!invisible;
+ editorSelected=editorPlatformList().length-1;editorStatus.textContent=(invisible?'Added invisible platform ':'Added platform ')+(editorSelected+1)+' · drag to position it.';
+}
+function editorDeletePlatform(){
+ const items=editorPlatformList(),item=items[editorSelected];if(!item){editorStatus.textContent='Select a raised platform to delete';return;}
+ if(item.id.startsWith('base-'))editorDeletedIds.add(item.id);
+ editorRemoveArtwork(item);
+ if(level>=12&&level<=15)world4Platforms=world4Platforms.filter(p=>p!==item.ref);else platforms=platforms.filter(p=>p!==item.ref);
+ editorSelected=-1;editorDrag=null;editorStatus.textContent='Deleted platform '+(item.index+1);
 }
 function editorExportLayout(){
- const data=JSON.stringify({level:level+1,name:levels[level].name,platforms:editorPlatformList().map(p=>({x:Math.round(p.x),y:Math.round(p.y),width:Math.round(p.w),height:Math.round(p.h)}))},null,2);
+ const data=JSON.stringify({level:level+1,name:levels[level].name,platforms:editorPlatformList().map(p=>({x:Math.round(p.x),y:Math.round(p.y),width:Math.round(p.w),height:Math.round(p.h),leftHeight:Math.round(p.leftY),rightHeight:Math.round(p.rightY),invisible:p.invisible}))},null,2);
  editorExport.value=data;editorExport.classList.remove('hidden');editorStatus.textContent='Layout exported below.';
 }
 document.querySelector('#edit-level-button').addEventListener('click',openPlatformEditor);
-document.querySelector('#editor-add').addEventListener('click',editorAddPlatform);
+document.querySelector('#editor-add').addEventListener('click',()=>editorAddPlatform(false));
+document.querySelector('#editor-add-invisible').addEventListener('click',()=>editorAddPlatform(true));
+document.querySelector('#editor-delete').addEventListener('click',editorDeletePlatform);
 document.querySelector('#editor-save').addEventListener('click',editorSave);
 document.querySelector('#editor-export').addEventListener('click',editorExportLayout);
-document.querySelector('#editor-reset').addEventListener('click',()=>{localStorage.removeItem(EDITOR_LAYOUT_PREFIX+level);const current=level;startLevel(current);openPlatformEditor();editorStatus.textContent='Saved layout cleared · default platforms restored';});
+document.querySelector('#editor-reset').addEventListener('click',()=>{localStorage.removeItem(EDITOR_LAYOUT_PREFIX+level);editorDeletedIds=new Set();editorAddedCounter=0;const current=level;startLevel(current);openPlatformEditor();editorStatus.textContent='Saved layout cleared · default platforms restored';});
 document.querySelector('#editor-done').addEventListener('click',closePlatformEditor);
 document.querySelector('#editor-left').addEventListener('click',()=>{camera=Math.max(0,camera-560);});
 document.querySelector('#editor-right').addEventListener('click',()=>{camera=Math.min(levels[level].length-VIEW_W,camera+560);});
@@ -2136,20 +2186,26 @@ function editorWorldPoint(e){
 }
 canvas.addEventListener('pointerdown',e=>{
  if(!platformEditor)return;e.preventDefault();const q=editorWorldPoint(e),items=editorPlatformList(),tol=24/ZOOM;let hit=-1,mode='move';
- for(let i=items.length-1;i>=0;i--){const p=items[i];if(q.x>=p.x-tol&&q.x<=p.x+p.w+tol&&q.y>=p.y-tol&&q.y<=p.y+25+tol){hit=i;mode=Math.abs(q.x-(p.x+p.w))<22/ZOOM?'resize':'move';break;}}
- if(hit<0){editorSelected=-1;editorStatus.textContent='Select a platform to move or resize';return;}
- editorSelected=hit;const p=items[hit];editorDrag={pointerId:e.pointerId,index:hit,mode,startX:q.x,startY:q.y,original:{x:p.x,y:p.y,w:p.w,h:p.h}};canvas.setPointerCapture(e.pointerId);editorStatus.textContent='Platform '+(hit+1)+' · X '+Math.round(p.x)+' · Y '+Math.round(p.y)+' · W '+Math.round(p.w);
+ for(let i=items.length-1;i>=0;i--){const p=items[i],lh=Math.hypot(q.x-p.x,q.y-p.leftY)<18/ZOOM,rh=Math.hypot(q.x-(p.x+p.w),q.y-p.rightY)<18/ZOOM;
+  if(lh){hit=i;mode='left-height';break;}if(rh){hit=i;mode='right-height';break;}
+  if(q.x>=p.x-tol&&q.x<=p.x+p.w+tol&&q.y>=Math.min(p.leftY,p.rightY)-tol&&q.y<=Math.max(p.leftY,p.rightY)+p.h+tol){hit=i;mode='move';break;}
+ }
+ if(hit<0){editorSelected=-1;editorStatus.textContent='Select a platform to move or adjust its ends';return;}
+ editorSelected=hit;const p=items[hit];editorDrag={pointerId:e.pointerId,index:hit,mode,startX:q.x,startY:q.y,original:{x:p.x,y:p.y,w:p.w,h:p.h,leftY:p.leftY,rightY:p.rightY}};canvas.setPointerCapture(e.pointerId);editorStatus.textContent='Platform '+(hit+1)+' · left '+Math.round(p.leftY)+' · right '+Math.round(p.rightY);
 });
 canvas.addEventListener('pointermove',e=>{
  if(!platformEditor||!editorDrag||editorDrag.pointerId!==e.pointerId)return;
  const q=editorWorldPoint(e),d=editorDrag,items=editorPlatformList(),p=items[d.index];if(!p)return;
- const dx=q.x-d.startX,dy=q.y-d.startY,len=levels[level].length,next={x:p.x,y:p.y,w:p.w,h:p.h};
- if(d.mode==='resize')next.w=Math.max(60,Math.min(len-d.original.x,Math.round((d.original.w+dx)/5)*5));
- else{next.x=Math.max(0,Math.min(len-d.original.w,Math.round((d.original.x+dx)/5)*5));next.y=Math.max(65,Math.min(GROUND-12,Math.round((d.original.y+dy)/5)*5));}
- editorApplyRecord(next,d.index);editorStatus.textContent='Platform '+(d.index+1)+' · X '+Math.round(next.x)+' · Y '+Math.round(next.y)+' · W '+Math.round(next.w);
+ const dx=q.x-d.startX,dy=q.y-d.startY,len=levels[level].length,next={x:p.x,y:p.y,w:p.w,h:p.h,leftY:d.original.leftY,rightY:d.original.rightY};
+ if(d.mode==='left-height')next.leftY=Math.max(65,Math.min(GROUND-12,Math.round((d.original.leftY+dy)/5)*5));
+ else if(d.mode==='right-height')next.rightY=Math.max(65,Math.min(GROUND-12,Math.round((d.original.rightY+dy)/5)*5));
+ else{next.x=Math.max(0,Math.min(len-d.original.w,Math.round((d.original.x+dx)/5)*5));next.y=Math.max(65,Math.min(GROUND-12,Math.round((d.original.y+dy)/5)*5));next.leftY=d.original.leftY+next.y-d.original.y;next.rightY=d.original.rightY+next.y-d.original.y;}
+ next.y=Math.min(next.leftY,next.rightY);
+ const m=editorMeta(p.ref,p.id);if(level>=12&&level<=15){p.ref.x=next.x;p.ref.y=next.y;p.ref.w=next.w;p.ref.h=next.h;}else{p.ref[0]=next.x;p.ref[1]=next.y;p.ref[2]=next.w;p.ref[3]=next.h;}
+ m.leftY=next.leftY;m.rightY=next.rightY;editorSyncArtwork({x:p.x,y:p.y,w:p.w},next);
+ editorStatus.textContent='Platform '+(d.index+1)+' · left '+Math.round(next.leftY)+' · right '+Math.round(next.rightY);
 });
 ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,e=>{if(editorDrag&&editorDrag.pointerId===e.pointerId)editorDrag=null;}));
-
 function startLevel(index){buildLevel(index);applySavedEditorLayout(index);document.querySelector('#edit-level-button').classList.remove('hidden');document.querySelector('#win-eyebrow').textContent='LEVEL COMPLETE';document.querySelector('#win-title').textContent='LEVEL COMPLETE!';document.querySelector('#win-copy').textContent='You made it through the level.';document.querySelector('.advance-note').style.display='';if(index>=24&&index<=27){world7DecorFish=[];world7HeartPickups=[];world7HeartPickupsSpawned=0;world7BossSceneStarted=false;for(let i=0;i<58;i++)world7DecorFish.push({x:180+i*(levels[index].length-360)/58,y:50+(i*67)%390,layer:0,species:i%world7TropicalFishSprites.length,size:13+(i*7%10),direction:i%2?1:-1,phase:i*.7,fleeing:false,speed:0});for(let i=0;i<22;i++)world7DecorFish.push({x:300+i*(levels[index].length-520)/22,y:70+(i*83)%370,layer:1,species:(i*5+Math.floor(i/3))%world7TropicalFishSprites.length,size:(25+(i*11%13))*1.85,direction:i%2?1:-1,phase:i*1.1,fleeing:false,speed:0});const fishCount=7+Math.floor(Math.random()*4),len=levels[index].length,arenaLeft=Math.max(0,len-VIEW_W),species=['lionfish','crab','shark'];for(let i=0;i<fishCount;i++){const x=430+i*(len-700)/fishCount+Math.random()*170,size=43+Math.random()*30,direction=Math.random()<.5?-1:1,kind=species[i%species.length];if(kind==='crab'){const patrolCenter=Math.max(170,Math.min(len-170,x)),patrolHalf=85+Math.random()*65,crabY=GROUND-5;enemies.push({type:'world7Fish',species:kind,x:patrolCenter,y:crabY,baseY:crabY,v:direction*(34+Math.random()*24),phase:Math.random()*6.28,size:Math.max(48,size),min:Math.max(90,patrolCenter-patrolHalf),max:Math.min(len-90,patrolCenter+patrolHalf),alive:true});}else{const y=65+Math.random()*365;enemies.push({type:'world7Fish',species:kind,x,y,baseY:y,v:direction*(48+Math.random()*42),size,phase:Math.random()*6.28,wobble:1.1+Math.random()*1.5,amplitude:10+Math.random()*24,alive:true});}}if(index===27){const len=levels[index].length;enemies.push({type:'world7CrabBoss',x:len-365,y:GROUND-5,v:0,vy:0,size:240,hp:5,maxHp:5,shotsTaken:0,nextShotAllowedAt:0,alive:true,fightStarted:false,state:'walk',attackCooldown:1.8,phase:0,facing:-1,frameIndex:0,frameTimer:0,dashLoopCount:0,extraDashLoops:2,shotCountedThisCycle:false});}}if(index>=24&&index<=27){for(let n=0;n<24;n++){const x=480+n*(levels[index].length-900)/24+Math.random()*65,y=55+Math.random()*360;gems.push({x,y,taken:false,value:1});}}
  const world63TouchControls=index===22,world7Controls=index>=24&&index<=27;document.querySelector('#game-shell').classList.toggle('world63-touch-controls',world63TouchControls);const jumpTouchButton=document.querySelector('#jump-touch-button'),fireTouchButton=document.querySelector('#fire-touch-button');jumpTouchButton.hidden=world63TouchControls;jumpTouchButton.textContent=world7Controls?'SWIM':'JUMP';jumpTouchButton.setAttribute('aria-label',world7Controls?'Swim':'Jump');fireTouchButton.textContent=world63TouchControls?'↑':'FIRE';fireTouchButton.setAttribute('aria-label',world63TouchControls?'Rise balloon':'Fire');world6StandingPlatformIndex=null;jumpBuffer=0;world5BoarBounceTimer=0;world5BoarBounceAway=1;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;world3BossSceneLocked=false;world5FinaleSceneLocked=false;world3FallingCacti.length=0;player.ducking=false;player.h=44;world7BoostTimer=0;world7BoostCooldown=0;world7BoostDirection=1;world83Entry=null;player.x=260;player.y=index>=24&&index<=27?H/2-player.h/2:index>=21&&platforms.length?platforms[0][1]-player.h:index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:GROUND-player.h;player.vx=player.vy=0;player.onGround=!(index>=24&&index<=27);player.face=1;scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);livesEl.textContent='♥ ♥ ♥';message.textContent=index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':index===19?'Deepstone Vault: stomp the giant boar 4 times or hit it with 100 shots. Each stomp bounces Baz away; steer left or right. Blue coins grant a double jump.':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=!TEST_LEVEL_SELECT&&n>unlocked;btn.className=n===level?'current':'';btn.title=TEST_LEVEL_SELECT?'Temporary test access':'Complete earlier levels to unlock';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}

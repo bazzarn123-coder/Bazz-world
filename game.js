@@ -717,6 +717,8 @@ function buildLevel(index){
   }
   // Firepower remains on the fourth raised ledge; World 8.4 has no double-jump pickup.
   powerups.push({x:ledges[3][0]+ledges[3][2]*.55,y:ledges[3][1]-34,taken:false,type:'fire'});
+  // Eight small rats patrol the route before the final boss scene.
+  [850,1650,2450,3350,4250,5150,6000,6900].forEach((x,i)=>enemies.push({type:'world84PatrolRat',x,y:GROUND,v:i%2?-58:58,min:x-95,max:x+95,alive:true,facing:i%2?-1:1,phase:i*.37,frameTimer:0}));
   // Guard the World 8.4 end scene with the repository's rat boss sprite.
   enemies.push({type:'world8RatBoss',x:goal.x-270,y:GROUND,v:0,alive:true,fightStarted:false,bossPhase:'idle',frameIndex:0,frameTimer:0,facing:-1,hp:10,maxHp:10,stompHits:0,shotsTaken:0,nextShotAllowedAt:0});
 }
@@ -1156,6 +1158,18 @@ function drawEnemy(e){
   }
   return;
  }
+ if(e.type==='world84PatrolRat'){
+   const frames=[2,3,4,5],frame=frames[Math.floor(elapsed*12+(e.phase||0))%frames.length];
+   if(world8RatBossSprite.complete&&world8RatBossSprite.naturalWidth){
+    const cellW=world8RatBossSprite.naturalWidth/6,cellH=world8RatBossSprite.naturalHeight/2;
+    const sx=Math.round(frame*cellW),sr=Math.round((frame+1)*cellW),sh=Math.round(cellH);
+    ctx.save();ctx.translate(x,y);ctx.scale(e.facing===-1?1:-1,1);
+    ctx.drawImage(world8RatBossSprite,sx+3,3,sr-sx-6,sh-6,-47.5,-75,95,75);ctx.restore();
+   }else{
+    ctx.save();ctx.translate(x,y);ctx.scale(e.facing===-1?1:-1,1);ctx.fillStyle='#76645c';ctx.beginPath();ctx.ellipse(0,-19,23,14,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#76645c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-20,-17);ctx.quadraticCurveTo(-36,-8,-31,0);ctx.stroke();ctx.restore();
+   }
+   return;
+  }
  if(e.type==='world8RatBoss'){
    const frame=e.frameIndex||0;
    const col=frame%6,row=Math.floor(frame/6);
@@ -1566,6 +1580,10 @@ function update(dt){
   else if(e.type==='world7CrabBoss'){
    if(e.fightStarted&&e.hp>0){const arenaLeft=Math.max(0,levels[level].length-VIEW_W)+90,rightEdge=goal.x-105,playerCenter=player.x+player.w/2;e.y=GROUND-5;e.frameTimer=(e.frameTimer||0)+dt;const runSpeed=320;if(!e.bossPhase){e.bossPhase='travel-in';e.travelTarget=arenaLeft;e.facing=-1;}if(e.bossPhase==='travel-in'){e.frameIndex=Math.floor((elapsed*8)%3);e.facing=e.travelTarget<e.x?-1:1;e.x+=e.facing*runSpeed*dt;if((e.facing<0&&e.x<=e.travelTarget)||(e.facing>0&&e.x>=e.travelTarget)){e.x=e.travelTarget;e.bossPhase='claws-up';e.frameIndex=3;e.frameTimer=0;e.facing=playerCenter<e.x?-1:1;}}else if(e.bossPhase==='claws-up'){e.facing=playerCenter<e.x?-1:1;if(e.frameTimer>=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex].duration){e.frameTimer=0;if(e.frameIndex===3)e.frameIndex=4;else{e.bossPhase='travel-out';e.travelTarget=e.x<=arenaLeft+1?rightEdge:arenaLeft;e.facing=e.travelTarget<e.x?-1:1;e.frameIndex=5;}}}else if(e.bossPhase==='travel-out'){const runFrames=[5,6,7,8];e.frameIndex=runFrames[Math.floor((elapsed*10)%runFrames.length)];e.facing=e.travelTarget<e.x?-1:1;e.x+=e.facing*runSpeed*dt;if((e.facing<0&&e.x<=e.travelTarget)||(e.facing>0&&e.x>=e.travelTarget)){e.x=e.travelTarget;e.bossPhase='turn';e.frameIndex=9;e.frameTimer=0;}}else if(e.bossPhase==='turn'){if(e.frameTimer>=WORLD7_CRAB_BOSS_FRAMES[9].duration){e.frameTimer=0;e.bossPhase='claws-up';e.frameIndex=3;e.shotCountedThisCycle=false;e.facing=playerCenter<e.x?-1:1;}}e.x=Math.max(arenaLeft,Math.min(rightEdge,e.x));e.v=e.bossPhase==='travel-in'||e.bossPhase==='travel-out'?e.facing*runSpeed:0;}
   }
+  else if(e.type==='world84PatrolRat'){
+   e.frameTimer=(e.frameTimer||0)+dt;e.x+=e.v*dt;e.y=GROUND;
+   if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;e.facing=e.v<0?-1:1;}
+  }
   else if(e.type==='world8RatBoss'){
    // Keep looping frames 1-2 while BAZ is away or airborne. Once grounded nearby,
    // play four idle cycles before the two wind-up cycles and six-frame leap.
@@ -1724,6 +1742,9 @@ function update(dt){
   if(e.type==='world7CrabBoss'){
    const attackFrame=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex||0],reach=attackFrame.hitbox==='heavy'?95:65,boxW=attackFrame.hitbox==='heavy'?90:70,boxH=80,boxX=e.facing===1?e.x+reach-boxW:e.x-reach,boxY=e.y-boxH;
    hit=attackFrame.hitbox!=='none'&&player.x<boxX+boxW&&player.x+player.w>boxX&&player.y<boxY+boxH&&player.y+player.h>boxY;
+  }else if(e.type==='world84PatrolRat'){
+   // These small route rats are scenery; they do not damage or block BAZ.
+   hit=false;
   }else if(e.type==='world8RatBoss'){
    if(e.defeated){hit=false;}else{
    const stompSurface=GROUND-100,oldBottom=oldY+player.h,newBottom=player.y+player.h;

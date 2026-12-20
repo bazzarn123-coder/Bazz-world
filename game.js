@@ -844,6 +844,12 @@ function buildLevel(index){
    }
   }
  }
+ // World 8.3 – Nightfall Bridge: exact raised-platform export.
+ if(index===30){
+  platforms=[[0,GROUND,len,90],[3925,415,210,18]];
+  const m=editorMeta(platforms[1],'base-1');
+  m.leftY=474;m.rightY=415;m.invisible=true;
+ }
  // World 8.3: five hedgehogs patrol the first half, but stay clear of the start.
  // Their patrol ranges remain 630px wide and cannot come closer than x=900.
  if(index===30){
@@ -2230,7 +2236,7 @@ function update(dt){
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
 const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
-function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':EDITOR_LAYOUT_PREFIX+index;}
+function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===30?'bazworld-platform-layout-world83-nightfallbridge-export1':index===31?'bazworld-platform-layout-world84-lastbeacon-export1':EDITOR_LAYOUT_PREFIX+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');

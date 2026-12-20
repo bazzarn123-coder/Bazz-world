@@ -1576,6 +1576,7 @@ function update(dt){
  }
  if(level===31){
   for(const e of enemies){
+   if(e.type!=='world84PatrolRat'&&e.type!=='w4Bat')continue;
    if(e.active||player.x<e.spawnAt)continue;
    e.active=true;e.alive=true;
    if(e.type==='w4Bat'){

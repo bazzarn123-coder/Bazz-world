@@ -2152,7 +2152,7 @@ function drawEditorSlopePlatforms(){
  editorPlatformList().forEach(p=>{
   if(!editorHasSlope(p.ref)||p.invisible)return;
   const x=p.x-camera,y1=p.leftY,y2=p.rightY,w=p.w,bottom=Math.max(y1,y2)+p.h;
-  ctx.save();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x+w,y2);ctx.lineTo(x+w,bottom);ctx.lineTo(x,bottom);ctx.closePath();
+  ctx.save();ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x+w,y2);ctx.lineTo(x+w,y2+p.h);ctx.lineTo(x,y1+p.h);ctx.closePath();
   ctx.fillStyle=world.soil;ctx.fill();ctx.strokeStyle=world.ground;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y1);ctx.lineTo(x+w,y2);ctx.stroke();ctx.restore();
  });
 }

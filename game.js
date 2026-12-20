@@ -2079,6 +2079,7 @@ function update(dt){
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
 const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
+function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':EDITOR_LAYOUT_PREFIX+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');
@@ -2140,7 +2141,7 @@ function editorRemoveArtwork(item){
 function applySavedEditorLayout(index){
  editorDeletedIds=new Set();editorAddedCounter=0;
  try{
-  const saved=JSON.parse(localStorage.getItem(EDITOR_LAYOUT_PREFIX+index)||'null');if(!saved)return;
+  const saved=JSON.parse(localStorage.getItem(editorLayoutKey(index))||'null');if(!saved)return;
   const initial=editorPlatformList();
   if(Array.isArray(saved)){
    saved.forEach((v,i)=>{if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.w))return;const item=initial[i];if(item)editorApplyRecord({...item,x:v.x,y:v.y,w:v.w,h:v.h||item.h,leftY:v.y,rightY:v.y});else{const ref=level>=12&&level<=15?{x:v.x,y:v.y,w:v.w,h:v.h||48}:[v.x,v.y,v.w,v.h||18];if(level>=12&&level<=15)world4Platforms.push(ref);else{platforms.push(ref);editorAddArtwork(v.x,v.y,v.w);}editorMeta(ref,'added-legacy-'+i);}});editorRefreshArtwork();return;
@@ -2192,7 +2193,7 @@ function closePlatformEditor(){
  platformEditor=false;editorDrag=null;canvas.classList.remove('editor-active');editorToolbar.classList.add('hidden');editorShowTools.classList.add('hidden');document.querySelector('.touch-controls').classList.remove('hidden');running=true;message.textContent='Layout applied. Play the level to test the changes.';
 }
 function editorSave(){
- try{const layout={version:2,deleted:[...editorDeletedIds],records:editorPlatformList().map(p=>({id:p.id,x:Math.round(p.x),y:Math.round(p.y),w:Math.round(p.w),h:Math.round(p.h),leftY:Math.round(p.leftY),rightY:Math.round(p.rightY),invisible:p.invisible}))};localStorage.setItem(EDITOR_LAYOUT_PREFIX+level,JSON.stringify(layout));editorStatus.textContent='Saved on this device · Level '+(level+1);}
+ try{const layout={version:2,deleted:[...editorDeletedIds],records:editorPlatformList().map(p=>({id:p.id,x:Math.round(p.x),y:Math.round(p.y),w:Math.round(p.w),h:Math.round(p.h),leftY:Math.round(p.leftY),rightY:Math.round(p.rightY),invisible:p.invisible}))};localStorage.setItem(editorLayoutKey(level),JSON.stringify(layout));editorStatus.textContent='Saved on this device · Level '+(level+1);}
  catch(e){editorStatus.textContent='Could not save in this browser';}
 }
 function editorAddPlatform(invisible=false){
@@ -2218,7 +2219,7 @@ document.querySelector('#editor-add-invisible').addEventListener('click',()=>edi
 document.querySelector('#editor-delete').addEventListener('click',editorDeletePlatform);
 document.querySelector('#editor-save').addEventListener('click',editorSave);
 document.querySelector('#editor-export').addEventListener('click',editorExportLayout);
-document.querySelector('#editor-reset').addEventListener('click',()=>{localStorage.removeItem(EDITOR_LAYOUT_PREFIX+level);editorDeletedIds=new Set();editorAddedCounter=0;const current=level;startLevel(current);openPlatformEditor();editorStatus.textContent='Saved layout cleared · default platforms restored';});
+document.querySelector('#editor-reset').addEventListener('click',()=>{localStorage.removeItem(editorLayoutKey(level));editorDeletedIds=new Set();editorAddedCounter=0;const current=level;startLevel(current);openPlatformEditor();editorStatus.textContent='Saved layout cleared · default platforms restored';});
 document.querySelector('#editor-done').addEventListener('click',closePlatformEditor);
 document.querySelector('#editor-left').addEventListener('click',()=>{camera=Math.max(0,camera-560);});
 document.querySelector('#editor-right').addEventListener('click',()=>{camera=Math.min(levels[level].length-VIEW_W,camera+560);});

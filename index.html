@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10172b" />
   <meta name="description" content="BAZWORLD — an original 32-level platform adventure across eight worlds." />
   <title>BAZWORLD — Eight Worlds, One Adventure</title>
-  <link rel="stylesheet" href="./style.css?v=20261220-joystick-restored1" />
+  <link rel="stylesheet" href="./style.css?v=20261220-all-level-platform-editor1" />
 </head>
 <body>
   <main id="game-shell">
@@ -24,6 +24,12 @@
       <canvas id="game" width="960" height="540" aria-label="2D platform game"></canvas>
       <div id="loading">GETTING THE WORLD READY…</div>
       <div id="message" class="message">A long adventure across eight worlds awaits.</div>
+      <div id="editor-toolbar" class="hidden" aria-label="Level editor controls">
+        <div class="editor-toolbar-row"><button id="editor-left" type="button">← VIEW LEFT</button><button id="editor-right" type="button">VIEW RIGHT →</button><span id="editor-status">Drag a platform to move it; use the gold end handle to resize.</span></div>
+        <div class="editor-toolbar-row"><button id="editor-add" type="button">+ ADD PLATFORM</button><button id="editor-save" type="button">SAVE LAYOUT</button><button id="editor-export" type="button">EXPORT LAYOUT</button><button id="editor-reset" type="button" class="editor-secondary">RESET</button><button id="editor-done" type="button">DONE</button><button id="editor-hide" type="button" class="editor-secondary">HIDE TOOLS</button></div>
+        <textarea id="editor-export-data" class="hidden" readonly rows="5" aria-label="Exported platform coordinates"></textarea>
+      </div>
+      <button id="editor-show-tools" class="hidden" type="button">SHOW EDIT TOOLS</button>
       <div id="start-screen" class="overlay">
         <div class="panel">
           <div class="eyebrow">32 LEVELS · 8 ORIGINAL WORLDS</div>
@@ -56,6 +62,6 @@
       <strong>ROTATE TO PLAY</strong>
     </div>
   </div>
-  <script src="./game.js?v=20261220-joystick-restored1"></script>
+  <script src="./game.js?v=20261220-all-level-platform-editor1"></script>
 </body>
 </html>

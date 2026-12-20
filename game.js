@@ -716,6 +716,8 @@ function buildLevel(index){
   for(let groupX=firstCoinX;groupX+coinGroupSize*coinSpacing<len-180;groupX+=groupStride){
    for(let n=0;n<coinGroupSize;n++)gems.push({x:groupX+n*coinSpacing,y:GROUND-48,taken:false,value:1});
   }
+  // Determine the boss arena boundary before placing the red ten-point coins.
+  const arenaLeft=Math.max(0,len-VIEW_W);
   // Three large red ten-point coins sit above the highest platforms, well before the boss arena.
   const tenCoinPlatforms=[bonusPlatforms[0],extraPlatforms[2],extraPlatforms[5]];
   for(const [x,y,w] of tenCoinPlatforms){
@@ -727,7 +729,6 @@ function buildLevel(index){
   // Eight small rats patrol the route before the final boss scene.
   [850,1650,2450,3350,4250,5150,6000,6900].forEach((x,i)=>enemies.push({type:'world84PatrolRat',x,y:GROUND,v:i%2?-58:58,min:x-95,max:x+95,alive:true,facing:i%2?-1:1,phase:i*.37,frameTimer:0}));
   // Keep patrol rats out of the final viewport reserved for the boss arena.
-  const arenaLeft=Math.max(0,len-VIEW_W);
   enemies=enemies.filter(e=>e.type!=='world84PatrolRat'||e.max+48<arenaLeft);
   // Eight repository bats fly from right to left along the approach to the final arena.
   const batHeights=[150,225,185,265,135,245,195,275];

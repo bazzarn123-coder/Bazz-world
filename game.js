@@ -252,16 +252,71 @@ function buildLevel(index){
  // World 1-3: repeat the uploaded panorama exactly twice to create a
  // longer continuous meadow route with flat ground and separate raised ledges.
  if(index===2){
+  // World 1-3 – Old Mill Crossing: exact platform layout from the user's export.
+  // Keep the ground floor and all non-platform gameplay elements unchanged.
   platforms=[[0,GROUND,len,90],
-   [500,402,180,18],[950,374,180,18],[1450,392,190,18],
-   [1950,360,185,18],[2450,390,190,18],[2950,368,180,18],
-   [3450,400,190,18],[3950,362,185,18],[4450,392,190,18],
-   [4950,370,180,18],[5450,398,190,18],[5950,365,185,18],
-   [6450,392,190,18],[6950,370,180,18],[7450,398,190,18],
-   [7950,366,180,18]];
+   [500,375,180,18],
+   [950,374,180,18],
+   [2445,370,190,18],
+   [2950,368,180,18],
+   [3450,365,190,18],
+   [3950,362,185,18],
+   [4445,370,190,18],
+   [5950,365,185,18],
+   [6445,360,190,18],
+   [6950,360,180,18],
+   [7455,365,190,18],
+   [1008,284,112,18],
+   [2470,280,112,18],
+   [4013,278,112,18],
+   [7008,280,112,18],
+   [1800,380,100,18],
+   [1685,385,65,18],
+   [1840,310,180,18],
+   [4925,385,70,18],
+   [5045,380,105,18],
+   [5075,310,190,18],
+   [8325,310,175,18],
+   [8285,375,105,18],
+   [8170,385,65,18]];
+  const oldMillExportMeta=[
+   {leftY:375,rightY:375,invisible:false},
+   {leftY:374,rightY:374,invisible:false},
+   {leftY:370,rightY:370,invisible:false},
+   {leftY:368,rightY:368,invisible:false},
+   {leftY:365,rightY:365,invisible:false},
+   {leftY:362,rightY:362,invisible:false},
+   {leftY:370,rightY:370,invisible:false},
+   {leftY:365,rightY:365,invisible:false},
+   {leftY:360,rightY:360,invisible:false},
+   {leftY:360,rightY:360,invisible:false},
+   {leftY:365,rightY:365,invisible:false},
+   {leftY:284,rightY:284,invisible:false},
+   {leftY:280,rightY:280,invisible:false},
+   {leftY:278,rightY:278,invisible:false},
+   {leftY:280,rightY:280,invisible:false},
+   {leftY:385,rightY:380,invisible:true},
+   {leftY:390,rightY:385,invisible:true},
+   {leftY:310,rightY:310,invisible:true},
+   {leftY:390,rightY:385,invisible:true},
+   {leftY:380,rightY:380,invisible:true},
+   {leftY:310,rightY:310,invisible:true},
+   {leftY:315,rightY:310,invisible:true},
+   {leftY:375,rightY:375,invisible:true},
+   {leftY:390,rightY:385,invisible:true}
+  ];
+  platforms.slice(1).forEach((p,i)=>{const m=editorMeta(p,'base-'+(i+1)),v=oldMillExportMeta[i];m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;});
   gems=[];enemies=[];decor=[];tinyWasps=[];
-  for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
-  addMeadowUpperPlatforms(index);
+  // Three coins on large platforms (150px+) and two on smaller platforms.
+  // Coin heights follow each platform's interpolated surface, including slopes.
+  for(let i=1;i<platforms.length;i++){
+   const [x,y,w]=platforms[i],m=editorPlatformMeta.get(platforms[i]),count=w>=150?3:2;
+   for(let n=0;n<count;n++){
+    const t=count===3?(n+1)/4:(n+1)/3,coinX=x+w*t;
+    const surfaceY=m.leftY+(m.rightY-m.leftY)*t;
+    gems.push({x:coinX,y:surfaceY-34,taken:false});
+   }
+  }
   const hedgehogXs=[830,1630,2450,3270,4100,4930,5760,6600,7420,8100];
   hedgehogXs.forEach((x,i)=>enemies.push({type:'hedgehog',x,y:GROUND-3,min:x-105,max:x+105,v:i%2?-48:48,alive:true,phase:i*.63}));
   [[1250,320,72,32],[2850,315,82,38],[4550,325,78,35],[6250,315,85,38],[7750,320,75,34]].forEach((p,i)=>
@@ -2110,7 +2165,7 @@ function update(dt){
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
 const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
-function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':EDITOR_LAYOUT_PREFIX+index;}
+function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':EDITOR_LAYOUT_PREFIX+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');

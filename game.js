@@ -716,6 +716,12 @@ function buildLevel(index){
   for(let groupX=firstCoinX;groupX+coinGroupSize*coinSpacing<len-180;groupX+=groupStride){
    for(let n=0;n<coinGroupSize;n++)gems.push({x:groupX+n*coinSpacing,y:GROUND-48,taken:false,value:1});
   }
+  // Three large red ten-point coins sit above the highest platforms, well before the boss arena.
+  const tenCoinPlatforms=[bonusPlatforms[0],extraPlatforms[2],extraPlatforms[5]];
+  for(const [x,y,w] of tenCoinPlatforms){
+   const coinX=x+w/2;
+   if(coinX<arenaLeft-250)gems.push({x:coinX,y:y-52,taken:false,value:10,redTen:true});
+  }
   // Firepower remains on the fourth raised ledge; World 8.4 has no double-jump pickup.
   powerups.push({x:ledges[3][0]+ledges[3][2]*.55,y:ledges[3][1]-34,taken:false,type:'fire'});
   // Eight small rats patrol the route before the final boss scene.
@@ -1047,6 +1053,15 @@ function drawFirepowerPickup(p){
 }
 function drawGem(g){
  const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob+(level>=16&&level<=19?-30:0)+(level>=12&&level<=15?-39:0),spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
+ if(g.redTen){
+  ctx.save();ctx.translate(x,y);ctx.scale(spin,1);
+  ctx.shadowColor='#ff5364';ctx.shadowBlur=22;
+  ctx.fillStyle='#791d2c';ctx.beginPath();ctx.arc(0,0,30,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#e52f45';ctx.beginPath();ctx.arc(0,0,26,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#ffb4b9';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,20,0,Math.PI*2);ctx.stroke();
+  ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='bold 19px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('10',0,1);
+  ctx.restore();return;
+ }
  if(g.value===20){
   ctx.save();ctx.translate(x,y);ctx.scale(spin,1);
   ctx.shadowColor='#ffe47a';ctx.shadowBlur=20;
@@ -1877,7 +1892,7 @@ function update(dt){
    }
   });
  }else{
-  gems.forEach(g=>{if(g.taken||(g.green&&!balloonBoarded))return;const coinHitboxOffset=level===22?80:0;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-(g.y+coinHitboxOffset),reach=g.basketOffset!==undefined?86:g.green?52:g.value===20?55:32;if(dx*dx+dy*dy<reach*reach){g.taken=true;score+=g.value||1;handleWorld7CoinCollection();scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10'}else if(g.blue){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='BLUE COIN ACQUIRED — DOUBLE JUMP UNLOCKED!'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}}});
+  gems.forEach(g=>{if(g.taken||(g.green&&!balloonBoarded))return;const coinHitboxOffset=level===22?80:0;const dx=player.x+player.w/2-g.x,dy=player.y+player.h/2-(g.y+coinHitboxOffset),reach=g.basketOffset!==undefined?86:g.green?52:(g.value===20||g.redTen)?55:32;if(dx*dx+dy*dy<reach*reach){g.taken=true;score+=g.value||1;handleWorld7CoinCollection();scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10'}else if(g.blue){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='BLUE COIN ACQUIRED — DOUBLE JUMP UNLOCKED!'}else if(g.redTen){message.textContent='RED COIN! +10 COINS'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}}});
  }
  if(player.onGround&&hasDoubleJump)doubleJumpAvailable=true;
  if(level===21&&player.y>cameraY+H+80){

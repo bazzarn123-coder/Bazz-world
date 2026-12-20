@@ -40,6 +40,8 @@ const WORLD5_BOAR_ASSET_VERSION='20261217-wild-boar1';
 const world5BoarSprite=new Image();world5BoarSprite.src='wild%20bore.png?v='+WORLD5_BOAR_ASSET_VERSION;
 const WORLD5_CROW_ASSET_VERSION='20261217-crow-flights1';
 const world5CrowSprite=new Image();world5CrowSprite.src='crow.png?v='+WORLD5_CROW_ASSET_VERSION;
+const WORLD8_RAVEN_ASSET_VERSION='20261220-raven-swoop1';
+const world8RavenSprite=new Image();world8RavenSprite.src='raven.png?v='+WORLD8_RAVEN_ASSET_VERSION;
 const WORLD6_BALLOON_ASSET_VERSION='20261217-world6-balloon1';
 const world6BalloonSprite=new Image();world6BalloonSprite.src='baloon.png?v='+WORLD6_BALLOON_ASSET_VERSION;
 const WORLD6_TRIP_BALLOON_VERSION='20261217-world63-trip-balloon1';
@@ -696,6 +698,11 @@ function buildLevel(index){
    enemies.push({type:'hedgehog',x,y:GROUND-3,min:Math.max(90,x-range),max:Math.min(len/2-90,x+range),v:n%2===0?48:-48,alive:true,phase:n*.7,world83Small:true});
   }
  }
+ // One raven patrols each of Worlds 8.2–8.4, flying from right to left and
+ // diving toward Baz when it gets close enough to attack.
+ if(index>=29&&index<=31){
+  enemies.push({type:'world8Raven',x:VIEW_W+160,y:145,baseY:145,v:-210,state:'fly',attackCooldown:1.4,attackTimer:0,phase:index*.73,alive:true});
+ }
  // World 8.4: leave a jumpable opening in the timber floor. The background
  // supplies the artwork; these invisible floor segments supply collision only.
  if(index===31){
@@ -1201,6 +1208,13 @@ function drawEnemy(e){
    ctx.restore();
   }else{
    ctx.save();ctx.translate(x,y);ctx.scale(dir,1);ctx.fillStyle='#f3a65b';ctx.beginPath();ctx.ellipse(0,0,size*.52,size*.28,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+  return;
+ }
+ if(e.type==='world8Raven'){
+  const frame=Math.floor(elapsed*10+(e.phase||0))%12;
+  if(!drawSheetSprite(world8RavenSprite,12,frame,x,y,126,104,-1,0,null,.012)){
+   ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.fillStyle='#171b28';ctx.beginPath();ctx.ellipse(0,0,35,15,-.12,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(8,-2);ctx.lineTo(31,2);ctx.lineTo(8,5);ctx.fill();ctx.beginPath();ctx.moveTo(-8,-2);ctx.lineTo(-42,-25);ctx.lineTo(-23,8);ctx.fill();ctx.restore();
   }
   return;
  }
@@ -1739,6 +1753,25 @@ function update(dt){
    e.x+=e.v*dt;
    if(e.x<e.min||e.x>e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
   }
+  else if(e.type==='world8Raven'){
+   e.attackCooldown=Math.max(0,(e.attackCooldown||0)-dt);
+   if(e.state==='fly'){
+    e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*2.7+e.phase)*9;
+    const distance=e.x-(player.x+player.w/2);
+    if(distance>0&&distance<440&&e.attackCooldown<=0&&e.x>=camera-30&&e.x<=camera+VIEW_W+80){
+     e.state='dive';e.attackTimer=.62;e.startX=e.x;e.startY=e.y;e.targetX=player.x+player.w/2;e.targetY=GROUND-38;
+    }
+    if(e.x<camera-145){e.x=camera+VIEW_W+220;e.state='fly';e.attackCooldown=1.4;}
+   }else if(e.state==='dive'){
+    e.attackTimer=Math.max(0,e.attackTimer-dt);const p=1-e.attackTimer/.62,ease=p*p*(3-2*p);
+    e.x=e.startX+(e.targetX-e.startX)*ease;e.y=e.startY+(e.targetY-e.startY)*ease;
+    if(e.attackTimer<=0){e.state='rise';e.attackTimer=.55;e.startX=e.x;e.startY=e.y;}
+   }else if(e.state==='rise'){
+    e.attackTimer=Math.max(0,e.attackTimer-dt);const p=1-e.attackTimer/.55,ease=p*p*(3-2*p);
+    e.x=e.startX-95*ease;e.y=e.startY+(e.baseY-e.startY)*ease;
+    if(e.attackTimer<=0){e.state='fly';e.v=-210;e.attackCooldown=1.7;}
+   }
+  }
   else if(e.type==='w4Bat'){
    e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*4+e.phase)*12;
    if(level===31){
@@ -1900,6 +1933,11 @@ function update(dt){
      hit=false;
     }else if(crossedBossTop)hit=false;
     else hit=bodyOverlap&&playerOnBeakSide; // Back contact is safe; beak/front contact damages BAZ.
+  }else if(e.type==='world8Raven'){
+   const nearX=Math.max(player.x,Math.min(e.x,player.x+player.w));
+   const nearY=Math.max(player.y,Math.min(e.y,player.y+player.h));
+   const dx=(nearX-e.x)/48,dy=(nearY-e.y)/38;
+   hit=dx*dx+dy*dy<1;
   }else if(e.type==='bossWasp'){
    // The Queen's sprite is oval, not a full rectangular hazard. Only its
    // patrol and committed dive can hurt BAZ; telegraph/rise/recovery are safe.

@@ -327,17 +327,53 @@ function buildLevel(index){
   document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-3';document.querySelector('#level-name').textContent='Old Mill Crossing';return;
  }
  if(index===3){
-  // World 1-4 meadow finale: a longer run with dense wasp traffic and a
-  // large wasp boss guarding the chequered finish flag.
+  // World 1-4 – The Wasp Queen: exact platform layout from the user's export.
+  // Preserve the ground floor and all existing non-platform gameplay elements.
   platforms=[[0,GROUND,len,90],
-   [500,405,185,18],[900,378,180,18],[1320,398,190,18],
-   [1760,365,185,18],[2200,394,190,18],[2640,370,180,18],
-   [3080,402,190,18],[3520,366,185,18],[3960,394,190,18],
-   [4400,370,180,18],[4840,400,190,18],[5280,365,185,18],
-   [5720,394,190,18],[6160,368,185,18],[6600,398,190,18]];
+   [900,378,180,18],
+   [1355,360,190,18],
+   [4400,360,180,18],
+   [958,288,112,18],
+   [325,365,310,18],
+   [1885,355,50,18],
+   [2630,320,230,18],
+   [2525,385,130,18],
+   [2885,385,90,18],
+   [3575,355,280,18],
+   [5120,360,50,18],
+   [5745,385,155,18],
+   [5880,315,230,18],
+   [6110,385,100,18],
+   [6805,365,295,18]];
+  const waspQueenExportMeta=[
+   {leftY:378,rightY:378,invisible:false},
+   {leftY:360,rightY:360,invisible:false},
+   {leftY:360,rightY:360,invisible:false},
+   {leftY:288,rightY:288,invisible:false},
+   {leftY:365,rightY:365,invisible:true},
+   {leftY:360,rightY:355,invisible:true},
+   {leftY:320,rightY:320,invisible:true},
+   {leftY:385,rightY:390,invisible:true},
+   {leftY:390,rightY:385,invisible:true},
+   {leftY:355,rightY:355,invisible:true},
+   {leftY:360,rightY:360,invisible:true},
+   {leftY:385,rightY:390,invisible:true},
+   {leftY:315,rightY:315,invisible:true},
+   {leftY:385,rightY:385,invisible:true},
+   {leftY:365,rightY:365,invisible:true}
+  ];
+  platforms.slice(1).forEach((p,i)=>{const m=editorMeta(p,'base-'+(i+1)),v=waspQueenExportMeta[i];m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;});
   gems=[];enemies=[];decor=[];tinyWasps=[];
-  for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
-  addMeadowUpperPlatforms(index);
+  // Three coins on large platforms (150px+) and two on smaller platforms.
+  // Coin heights follow each platform's interpolated surface, including slopes.
+  for(let i=1;i<platforms.length;i++){
+   const [x,y,w]=platforms[i],m=editorPlatformMeta.get(platforms[i]),count=w>=150?3:2;
+   for(let n=0;n<count;n++){
+    const t=count===3?(n+1)/4:(n+1)/3,coinX=x+w*t;
+    const surfaceY=m.leftY+(m.rightY-m.leftY)*t;
+    gems.push({x:coinX,y:surfaceY-34,taken:false});
+   }
+  }
   const hedgehogXs=[720,1320,1940,2560,3180,3800,4420,5040,5660,6280,6860];
   hedgehogXs.forEach((x,i)=>enemies.push({type:'hedgehog',x,y:GROUND-3,min:x-90,max:x+90,v:i%2?-58:58,alive:true,phase:i*.57}));
   [[1080,300,78,34],[1850,280,86,40],[2580,305,82,36],[3330,275,90,42],[4100,300,84,38],[4880,278,92,42],[5600,300,86,38],[6320,278,90,42],[6900,305,80,36]].forEach((p,i)=>
@@ -2165,7 +2201,7 @@ function update(dt){
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
 const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
-function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':EDITOR_LAYOUT_PREFIX+index;}
+function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':EDITOR_LAYOUT_PREFIX+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');

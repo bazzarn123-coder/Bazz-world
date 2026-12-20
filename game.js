@@ -1774,7 +1774,7 @@ function update(dt){
    }else if(e.state==='fly'){
     e.v=-100;e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*1.5+e.phase)*5;
     const distance=e.x-(player.x+player.w/2);
-    const anotherRavenAttacking=enemies.some(other=>other!==e&&other.type==='world8Raven'&&(other.state==='dive'||other.state==='rise'));
+    const anotherRavenAttacking=enemies.some(other=>other!==e&&other.type==='world8Raven'&&other.alive&&(other.state==='dive'||other.state==='rise'));
     if(!e.hasDived&&distance<600&&!anotherRavenAttacking){
      e.hasDived=true;e.state='dive';e.attackTimer=1.6;e.attackDuration=1.6;e.attackProgress=0;e.startX=e.x;e.startY=e.y;e.targetX=player.x+player.w/2;e.targetY=player.y+player.h/2;
     }

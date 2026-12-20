@@ -1778,8 +1778,11 @@ function update(dt){
    const attackFrame=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex||0],reach=attackFrame.hitbox==='heavy'?95:65,boxW=attackFrame.hitbox==='heavy'?90:70,boxH=80,boxX=e.facing===1?e.x+reach-boxW:e.x-reach,boxY=e.y-boxH;
    hit=attackFrame.hitbox!=='none'&&player.x<boxX+boxW&&player.x+player.w>boxX&&player.y<boxY+boxH&&player.y+player.h>boxY;
   }else if(e.type==='world84PatrolRat'){
-   // These small route rats are scenery; they do not damage or block BAZ.
-   hit=false;
+   // World 8.4 patrol rats are hazards: touching one damages BAZ.
+   hit=player.x<e.x+48&&player.x+player.w>e.x-48&&player.y<e.y&&player.y+player.h>e.y-75;
+  }else if(e.type==='w4Bat'&&level===31){
+   // World 8.4 bats are hazards too; use their visible flying body for contact.
+   hit=player.x<e.x+29&&player.x+player.w>e.x-29&&player.y<e.y+29&&player.y+player.h>e.y-29;
   }else if(e.type==='world8RatBoss'){
    if(e.defeated){hit=false;}else{
    const stompSurface=GROUND-100,oldBottom=oldY+player.h,newBottom=player.y+player.h;

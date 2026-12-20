@@ -1959,7 +1959,7 @@ function update(dt){
     const ravenTop=e.y-38,oldBottom=oldY+player.h,newBottom=player.y+player.h;
     const overlapsRaven=player.x+player.w>e.x-48&&player.x<e.x+48;
     const landedOnRaven=e.alive&&overlapsRaven&&player.vy>80&&oldBottom<=ravenTop+9&&newBottom>=ravenTop;
-    if(landedOnRaven){player.y=ravenTop-player.h;player.vy=-560;player.onGround=false;doubleJumpAvailable=false;hit=false;}
+    if(landedOnRaven){player.y=ravenTop-player.h;player.vy=-560;player.onGround=false;doubleJumpAvailable=false;e.alive=false;hit=false;}
     else{
      const nearX=Math.max(player.x,Math.min(e.x,player.x+player.w));
      const nearY=Math.max(player.y,Math.min(e.y,player.y+player.h));

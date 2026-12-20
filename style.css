@@ -467,3 +467,19 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 
 /* Touch-slide steering replaces the on-screen joystick. */
 @media (hover:none){#stage{touch-action:none;}.touch-controls .action-buttons{margin-left:auto;}}
+
+
+/* Restored analogue joystick: larger footprint with reduced visual opacity. */
+@media (hover:none){
+  .touch-controls .move-joystick{
+    width:clamp(170px,29vw,220px);
+    height:clamp(170px,29vw,220px);
+    opacity:.18;
+  }
+}
+@media (orientation:landscape) and (max-height:600px) and (hover:none){
+  .touch-controls .move-joystick{
+    width:clamp(145px,29vh,185px);
+    height:clamp(145px,29vh,185px);
+  }
+}

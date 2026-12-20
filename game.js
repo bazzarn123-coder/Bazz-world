@@ -677,6 +677,17 @@ function buildLevel(index){
  }
  // World 8.1 is an introductory, enemy-free stage; keep its platforms and coins.
  if(index===28)enemies.length=0;
+ // World 8.3: ten small patrol rats enter in five staged pairs, using the same sprite, patrol movement and contact damage as World 8.4.
+ if(index===30){
+  const routeStart=700,routeEnd=len-600;
+  for(let pair=0;pair<5;pair++){
+   const stageX=Math.round(routeStart+(routeEnd-routeStart)*pair/4);
+   for(let member=0;member<2;member++){
+    const x=stageX+(member===0?-72:72),speed=member===0?64:82,direction=member===0?1:-1;
+    enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min:x-58,max:x+58,alive:false,active:false,spawnAt:stageX-320,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
+   }
+  }
+ }
  // World 8.4: leave a jumpable opening in the timber floor. The background
  // supplies the artwork; these invisible floor segments supply collision only.
  if(index===31){
@@ -1572,6 +1583,12 @@ function update(dt){
     camera=arenaLeft;
     player.x=Math.max(arenaLeft+20,Math.min(levels[level].length-player.w-20,player.x));
    }
+  }
+ }
+ if(level===30){
+  for(const e of enemies){
+   if(e.type!=='world84PatrolRat'||e.active||player.x<e.spawnAt)continue;
+   e.active=true;e.alive=true;
   }
  }
  if(level===31){

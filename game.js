@@ -758,7 +758,7 @@ function buildLevel(index){
    }
   }
   // Two owls circle the World 8.4 barn in opposite directions.
-  const barnOwlMin=goal.x-1150,barnOwlMax=goal.x-380;
+  const barnOwlMin=goal.x-1150,barnOwlMax=Math.min(goal.x-380,arenaLeft-100);
   enemies.push(
    {type:'snowOwl',x:barnOwlMin+150,y:155,baseY:155,state:'barnPatrol',vx:190,minX:barnOwlMin,maxX:barnOwlMax,phase:0,alive:true},
    {type:'snowOwl',x:barnOwlMax-150,y:245,baseY:245,state:'barnPatrol',vx:-190,minX:barnOwlMin,maxX:barnOwlMax,phase:2.1,alive:true}

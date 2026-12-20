@@ -933,7 +933,7 @@ function drawPlatforms(){
  // World 5 uses visible timber walkways aligned to its platform collision surfaces.
  if(level>=16&&level<=19){
   platforms.forEach((ref,platformIndex)=>{
-   if(platformIndex>0&&(editorIsInvisible(ref)||editorHasSlope(ref)))return;const [x,y,w,h]=ref;
+   if(editorIsInvisible(ref)||editorHasSlope(ref))return;const [x,y,w,h]=ref;
    const sx=x-camera;
    if(sx+w< -24||sx>W+24)return;
    const plankY=y-2,plankH=19;
@@ -1599,7 +1599,7 @@ function update(dt){
  if(balloonBoarded){player.x=world6TripBalloon.x-player.w/2;player.y=world6TripBalloon.y+58-player.h/2;player.vy=0;player.onGround=false;}
  else{if(level>=24&&level<=27){player.vy=Math.min(125,player.vy+95*dt);player.vy*=Math.pow(.985,dt*60);if(keys.KeyAimUp)player.vy=Math.max(-160,player.vy-380*dt);if(keys.ArrowDown)player.vy=Math.min(160,player.vy+380*dt);}else{player.vy=Math.min(950,player.vy+1550*dt);}player.y+=player.vy*dt;if(level>=24&&level<=27&&player.y<0){player.y=0;player.vy=0;}player.onGround=false;}
  if(!balloonBoarded&&player.vy>=0){
-  for(let platformIndex=0;platformIndex<platforms.length;platformIndex++){const ref=platforms[platformIndex],[x,y,w]=ref,state=world6PlatformStates.find(p=>p.index===platformIndex);if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))continue;const footX=Math.max(x,Math.min(x+w,player.x+player.w/2)),hitboxY=platformIndex>0?editorSurfaceY(ref,footX)+(level>=16&&level<=19?40:0):y+(level>=16&&level<=19?40:0);if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=hitboxY+9&&player.y+player.h>=hitboxY){player.y=hitboxY-player.h;player.vy=0;player.onGround=true;if(state?.crumble&&state.vanishAt===null)state.vanishAt=elapsed+1.5;if(level===21)world6StandingPlatformIndex=platformIndex;}}
+  for(let platformIndex=0;platformIndex<platforms.length;platformIndex++){const ref=platforms[platformIndex],[x,y,w]=ref,state=world6PlatformStates.find(p=>p.index===platformIndex);if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))continue;const footX=Math.max(x,Math.min(x+w,player.x+player.w/2)),hitboxY=editorPlatformMeta.has(ref)?editorSurfaceY(ref,footX)+(level>=16&&level<=19?40:0):y+(level>=16&&level<=19?40:0);if(player.x+player.w>x&&player.x<x+w&&oldY+player.h<=hitboxY+9&&player.y+player.h>=hitboxY){player.y=hitboxY-player.h;player.vy=0;player.onGround=true;if(state?.crumble&&state.vanishAt===null)state.vanishAt=elapsed+1.5;if(level===21)world6StandingPlatformIndex=platformIndex;}}
   if(level>=12&&level<=15){
    for(const p of world4Platforms){const footX=Math.max(p.x,Math.min(p.x+p.w,player.x+player.w/2)),top=editorSurfaceY(p,footX);if(player.x+player.w>p.x&&player.x<p.x+p.w&&oldY+player.h<=top+9&&player.y+player.h>=top){player.y=top-player.h;player.vy=0;player.onGround=true}}
   }
@@ -2065,9 +2065,15 @@ function editorMeta(ref,id){
  if(!Number.isFinite(m.rightY))m.rightY=base;
  return m;
 }
+function editorIsProtectedFloor(ref){
+ if(level>=12&&level<=15)return false;
+ const [x,y,w]=ref;
+ if(level===22&&y===420)return true; // World 6.3 has a two-section ground walkway.
+ return x===0&&y>=GROUND-1&&w>=levels[level].length*.6;
+}
 function editorPlatformList(){
  if(level>=12&&level<=15)return world4Platforms.map((p,i)=>{const m=editorMeta(p,'base-'+(i+1));return{x:p.x,y:Math.min(m.leftY,m.rightY),w:p.w,h:p.h,ref:p,index:i,kind:'wood',id:m.id,leftY:m.leftY,rightY:m.rightY,invisible:m.invisible};});
- return platforms.slice(1).map((p,i)=>{const m=editorMeta(p,'base-'+(i+1));return{x:p[0],y:Math.min(m.leftY,m.rightY),w:p[2],h:p[3]||18,ref:p,index:i+1,kind:'standard',id:m.id,leftY:m.leftY,rightY:m.rightY,invisible:m.invisible};});
+ return platforms.map((p,i)=>{if(editorIsProtectedFloor(p))return null;const m=editorMeta(p,'base-'+i);return{x:p[0],y:Math.min(m.leftY,m.rightY),w:p[2],h:p[3]||18,ref:p,index:i,kind:'standard',id:m.id,leftY:m.leftY,rightY:m.rightY,invisible:m.invisible};}).filter(Boolean);
 }
 function editorSurfaceY(ref,x){
  const m=editorPlatformMeta.get(ref);if(!m)return level>=12&&level<=15?ref.y:ref[1];

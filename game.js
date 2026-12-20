@@ -687,6 +687,12 @@ function buildLevel(index){
     enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min:x-58,max:x+58,alive:false,active:false,spawnAt:stageX-320,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
    }
   }
+  // Five repository owls fly across World 8.3, using the existing World 2 owl flight behaviour.
+  const owlHeights=[145,225,175,255,195];
+  for(let i=0;i<5;i++){
+   const x=Math.round(len*(i+1)/6),y=owlHeights[i];
+   enemies.push({type:'snowOwl',x,y,baseY:y,state:'waiting',vx:-360,phase:i*.8,diveOnPass:i%2===0,alive:true});
+  }
  }
  // World 8.4: leave a jumpable opening in the timber floor. The background
  // supplies the artwork; these invisible floor segments supply collision only.

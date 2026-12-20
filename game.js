@@ -690,20 +690,18 @@ function buildLevel(index){
    }
   }
  }
- // World 8.3: five hedgehogs patrol only the first half of the level.
- // Each patrol spans three times the standard 105-pixel range on either side.
+ // World 8.3: five hedgehogs patrol the first half, but stay clear of the start.
+ // Their patrol ranges remain 630px wide and cannot come closer than x=900.
  if(index===30){
+  const firstHedgehogX=1200,lastHedgehogX=Math.max(1200,len/2-500),range=315;
   for(let n=0;n<5;n++){
-   const x=Math.round(len*(n+1)/12),range=315;
-   enemies.push({type:'hedgehog',x,y:GROUND-3,min:Math.max(90,x-range),max:Math.min(len/2-90,x+range),v:n%2===0?48:-48,alive:true,phase:n*.7,world83Small:true});
+   const x=Math.round(firstHedgehogX+(lastHedgehogX-firstHedgehogX)*n/4);
+   enemies.push({type:'hedgehog',x,y:GROUND-3,min:Math.max(900,x-range),max:Math.min(len/2-90,x+range),v:n%2===0?48:-48,alive:true,phase:n*.7,world83Small:true});
   }
  }
- // World 8.2 and 8.4 have no ravens. World 8.3 has five spaced ravens.
+ // World 8.2 and 8.4 have no ravens. World 8.3 has one raven at a time.
  if(index===30){
-  for(let n=0;n<5;n++){
-   const x=VIEW_W+160+n*1100;
-   enemies.push({type:'world8Raven',x,y:145,baseY:145,v:-210,state:'fly',attackCooldown:1.4,attackTimer:0,phase:index*.73+n*.61,alive:true});
-  }
+  enemies.push({type:'world8Raven',x:VIEW_W+160,y:145,baseY:145,v:-210,state:'fly',attackCooldown:1.4,attackTimer:0,phase:index*.73,alive:true});
  }
  // World 8.4: leave a jumpable opening in the timber floor. The background
  // supplies the artwork; these invisible floor segments supply collision only.
@@ -1758,13 +1756,16 @@ function update(dt){
   }
   else if(e.type==='world8Raven'){
    e.attackCooldown=Math.max(0,(e.attackCooldown||0)-dt);
-   if(e.state==='fly'){
+   if(e.state==='waiting'){
+    e.respawnTimer=Math.max(0,(e.respawnTimer||0)-dt);
+    if(e.respawnTimer<=0){e.x=camera+VIEW_W+160;e.y=e.baseY;e.state='fly';e.attackCooldown=1.4;e.phase=Math.random()*Math.PI*2;}
+   }else if(e.state==='fly'){
     e.v=-165;e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*2.1+e.phase)*7;
     const distance=e.x-(player.x+player.w/2);
     if(distance>0&&distance<600&&e.attackCooldown<=0&&e.x>=camera-30&&e.x<=camera+VIEW_W+80){
      e.state='dive';e.attackTimer=1.05;e.attackDuration=1.05;e.attackProgress=0;e.startX=e.x;e.startY=e.y;e.targetX=player.x+player.w/2;e.targetY=GROUND-38;
     }
-    if(e.x<camera-145){e.x=camera+VIEW_W+220;e.state='fly';e.attackCooldown=1.4;}
+    if(e.x<camera-145){e.state='waiting';e.respawnTimer=2.5+Math.random()*4.5;e.x=camera+VIEW_W+220;}
    }else if(e.state==='dive'){
     e.attackTimer=Math.max(0,e.attackTimer-dt);e.attackProgress=1-e.attackTimer/e.attackDuration;const p=e.attackProgress,ease=p*p*(3-2*p);
     e.x=e.startX+(e.targetX-e.startX)*ease;e.y=e.startY+(e.targetY-e.startY)*ease;

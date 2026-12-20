@@ -464,3 +464,6 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
  .hud-label{font-size:7px;}
  .hud-item strong{font-size:9px;}
 }
+
+/* Touch-slide steering replaces the on-screen joystick. */
+@media (hover:none){#stage{touch-action:none;}.touch-controls .action-buttons{margin-left:auto;}}

@@ -1955,10 +1955,23 @@ function update(dt){
     }else if(crossedBossTop)hit=false;
     else hit=bodyOverlap&&playerOnBeakSide; // Back contact is safe; beak/front contact damages BAZ.
   }else if(e.type==='world8Raven'){
-   const nearX=Math.max(player.x,Math.min(e.x,player.x+player.w));
-   const nearY=Math.max(player.y,Math.min(e.y,player.y+player.h));
-   const dx=(nearX-e.x)/48,dy=(nearY-e.y)/38;
-   hit=dx*dx+dy*dy<1;
+   if(level===30){
+    const ravenTop=e.y-38,oldBottom=oldY+player.h,newBottom=player.y+player.h;
+    const overlapsRaven=player.x+player.w>e.x-48&&player.x<e.x+48;
+    const landedOnRaven=e.alive&&overlapsRaven&&player.vy>80&&oldBottom<=ravenTop+9&&newBottom>=ravenTop;
+    if(landedOnRaven){player.y=ravenTop-player.h;player.vy=-560;player.onGround=false;doubleJumpAvailable=false;hit=false;}
+    else{
+     const nearX=Math.max(player.x,Math.min(e.x,player.x+player.w));
+     const nearY=Math.max(player.y,Math.min(e.y,player.y+player.h));
+     const dx=(nearX-e.x)/48,dy=(nearY-e.y)/38;
+     hit=dx*dx+dy*dy<1;
+    }
+   }else{
+    const nearX=Math.max(player.x,Math.min(e.x,player.x+player.w));
+    const nearY=Math.max(player.y,Math.min(e.y,player.y+player.h));
+    const dx=(nearX-e.x)/48,dy=(nearY-e.y)/38;
+    hit=dx*dx+dy*dy<1;
+   }
   }else if(e.type==='bossWasp'){
    // The Queen's sprite is oval, not a full rectangular hazard. Only its
    // patrol and committed dive can hurt BAZ; telegraph/rise/recovery are safe.

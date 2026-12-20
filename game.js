@@ -1220,7 +1220,7 @@ function drawEnemy(e){
  }
  if(e.type==='world8Raven'){
   // Six-frame sheet: 1-2 flying, 3-4 diving, 5-6 pulling back up.
-  const frame=e.state==='dive'?2+Math.min(1,Math.floor((e.attackProgress||0)*2)):e.state==='rise'?4+Math.min(1,Math.floor((e.riseProgress||0)*2)):Math.floor(elapsed*3+(e.phase||0))%2;
+  const frame=e.state==='dive'?2+Math.min(1,Math.floor((e.attackProgress||0)*2)):e.state==='rise'?4+Math.min(1,Math.floor((e.riseProgress||0)*2)):Math.floor(elapsed*5+(e.phase||0))%2;
   const frameCropY=[220,320,320,360,280,250][frame],frameCropH=200;
   if(!drawSheetSprite(world8RavenSprite,6,frame,x,y,110,92,-1,frameCropY,frameCropH,.03)){
    ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.fillStyle='#171b28';ctx.beginPath();ctx.ellipse(0,0,35,15,-.12,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(8,-2);ctx.lineTo(31,2);ctx.lineTo(8,5);ctx.fill();ctx.beginPath();ctx.moveTo(-8,-2);ctx.lineTo(-42,-25);ctx.lineTo(-23,8);ctx.fill();ctx.restore();
@@ -1775,7 +1775,7 @@ function update(dt){
     e.v=-100;e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*1.5+e.phase)*5;
     const distance=e.x-(player.x+player.w/2);
     const anotherRavenAttacking=enemies.some(other=>other!==e&&other.type==='world8Raven'&&(other.state==='dive'||other.state==='rise'));
-    if(!e.hasDived&&distance>-250&&distance<600&&!anotherRavenAttacking&&e.x>=camera-30&&e.x<=camera+VIEW_W+80){
+    if(!e.hasDived&&distance<600&&!anotherRavenAttacking){
      e.hasDived=true;e.state='dive';e.attackTimer=1.6;e.attackDuration=1.6;e.attackProgress=0;e.startX=e.x;e.startY=e.y;e.targetX=player.x+player.w/2;e.targetY=player.y+player.h/2;
     }
     if(e.x<camera-145){

@@ -968,7 +968,7 @@ function drawPlatforms(){
   // later-world early return, using strong contrast against the sky.
   if(level>=20&&level<=23)platforms.forEach(([x,y,w,h],platformIndex)=>{
    const state=world6PlatformStates.find(p=>p.index===platformIndex);
-   if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))return;const ref=platforms[platformIndex];if(platformIndex>0&&(editorIsInvisible(ref)||editorHasSlope(ref)))return;
+   if(state&&(state.hiddenUntil>elapsed||state.vanishAt!==null&&state.vanishAt<=elapsed))return;const ref=platforms[platformIndex];if(editorIsInvisible(ref)||editorHasSlope(ref))return;
    const sx=x-camera;
    if(sx+w< -24||sx>W+24)return;
    if(y>=GROUND-1&&x===0)return;
@@ -1002,7 +1002,7 @@ function drawPlatforms(){
   return;
  }
  const theme=level>>2;
- platforms.forEach((ref,platformIndex)=>{const [x,y,w,h]=ref;if(platformIndex>0&&(editorIsInvisible(ref)||editorHasSlope(ref)))return;if((level<=3||level>=28&&level<=30)&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
+ platforms.forEach((ref,platformIndex)=>{const [x,y,w,h]=ref;if(editorIsInvisible(ref)||editorHasSlope(ref))return;if((level<=3||level>=28&&level<=30)&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
  // World 6 cloud ledges need a strong silhouette against the pale sky.
  // Draw a deep blue underside, saturated cyan body, and bright white cloud
  // lobes so every landing surface is distinct from the background clouds.

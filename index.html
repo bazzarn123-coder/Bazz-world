@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10172b" />
   <meta name="description" content="BAZWORLD — an original 32-level platform adventure across eight worlds." />
   <title>BAZWORLD — Eight Worlds, One Adventure</title>
-  <link rel="stylesheet" href="./style.css?v=20261220-editor-platform-tools-slopes-final2" />
+  <link rel="stylesheet" href="./style.css?v=20261220-platform-editor-resize-handles1" />
 </head>
 <body>
   <main id="game-shell">
@@ -26,7 +26,7 @@
       <div id="loading">GETTING THE WORLD READY…</div>
       <div id="message" class="message">A long adventure across eight worlds awaits.</div>
       <div id="editor-toolbar" class="hidden" aria-label="Level editor controls">
-        <div class="editor-toolbar-row"><button id="editor-left" type="button">← VIEW LEFT</button><button id="editor-right" type="button">VIEW RIGHT →</button><span id="editor-status">Drag a platform to move it; drag either end handle to set its height.</span></div>
+        <div class="editor-toolbar-row"><button id="editor-left" type="button">← VIEW LEFT</button><button id="editor-right" type="button">VIEW RIGHT →</button><span id="editor-status">Drag a platform to move it; drag either end handle sideways to resize it or vertically to adjust its slope.</span></div>
         <div class="editor-toolbar-row"><button id="editor-add" type="button">+ ADD PLATFORM</button><button id="editor-add-invisible" type="button">+ INVISIBLE</button><button id="editor-delete" type="button">DELETE SELECTED</button><button id="editor-save" type="button">SAVE LAYOUT</button><button id="editor-export" type="button">EXPORT LAYOUT</button><button id="editor-reset" type="button" class="editor-secondary">RESET</button><button id="editor-done" type="button">DONE</button><button id="editor-hide" type="button" class="editor-secondary">HIDE TOOLS</button></div>
         <textarea id="editor-export-data" class="hidden" readonly rows="5" aria-label="Exported platform coordinates"></textarea>
       </div>
@@ -63,6 +63,6 @@
       <strong>ROTATE TO PLAY</strong>
     </div>
   </div>
-  <script src="./game.js?v=20261220-editor-platform-tools-slopes-final2"></script>
+  <script src="./game.js?v=20261220-platform-editor-resize-handles1"></script>
 </body>
 </html>

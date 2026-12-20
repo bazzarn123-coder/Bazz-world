@@ -734,7 +734,7 @@ function buildLevel(index){
   // Firepower remains on the fourth raised ledge; World 8.4 has no double-jump pickup.
   powerups.push({x:ledges[3][0]+ledges[3][2]*.55,y:ledges[3][1]-34,taken:false,type:'fire'});
   // Four pairs of rats enter in stages along the route, all clear of the final boss arena.
-  const routeStart=850,routeEnd=arenaLeft-600,gapStart=Math.round(len*.49)+460,gapWidth=270;
+  const routeStart=850,routeEnd=arenaLeft-600;
   for(let pair=0;pair<4;pair++){
    const stageX=Math.round(routeStart+(routeEnd-routeStart)*pair/3);
    for(let member=0;member<2;member++){

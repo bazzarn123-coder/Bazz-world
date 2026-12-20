@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10172b" />
   <meta name="description" content="BAZWORLD — an original 32-level platform adventure across eight worlds." />
   <title>BAZWORLD — Eight Worlds, One Adventure</title>
-  <link rel="stylesheet" href="./style.css?v=20261220-touch-slide-controls1" />
+  <link rel="stylesheet" href="./style.css?v=20261220-joystick-restored1" />
 </head>
 <body>
   <main id="game-shell">
@@ -31,7 +31,7 @@
           <p>Run, leap, explore. Eight worlds stand between you and the final beacon.</p>
           <button id="start-button">START WORLD 1-1</button>
           <button id="map-button" class="secondary">WORLD MAP</button>
-          <small>MOVE: TOUCH AND SLIDE / A / D &nbsp; JUMP: SPACE &nbsp; FIRE: F / X</small>
+          <small>MOVE: JOYSTICK / A / D &nbsp; JUMP: SPACE &nbsp; FIRE: F / X</small>
         </div>
       </div>
       <div id="win-screen" class="overlay hidden">
@@ -44,10 +44,11 @@
         <div class="panel map-panel"><div class="eyebrow">YOUR ADVENTURE</div><h2>WORLD MAP</h2><p>Complete levels to unlock the next stages.</p><div id="level-grid"></div><button id="map-close" class="secondary">BACK TO GAME</button></div>
       </div>
       <div class="touch-controls" aria-label="Touch controls">
+        <div id="move-joystick" class="move-joystick" aria-label="Joystick"><span class="joystick-arrow joystick-up">▲</span><span class="joystick-arrow joystick-left">◀</span><span class="joystick-arrow joystick-right">▶</span><span class="joystick-arrow joystick-down">▼</span><span class="joystick-ring"></span><span id="joystick-knob" class="joystick-center"></span></div>
         <div class="action-buttons"><button id="jump-touch-button" class="jump" data-key="Space" aria-label="Jump">JUMP</button><button id="fire-touch-button" class="fire" data-key="KeyF" aria-label="Fire">FIRE</button></div>
       </div>
     </section>
-    <footer><span><i>MOVE</i> TOUCH AND SLIDE · A / D</span><span><i>JUMP</i> SPACE · W</span><span><i>FIRE</i> F · X</span><span><i>RESTART</i> R</span><span>32 LEVELS · REACH EACH FLAG</span></footer>
+    <footer><span><i>MOVE</i> JOYSTICK · A / D</span><span><i>JUMP</i> SPACE · W</span><span><i>FIRE</i> F · X</span><span><i>RESTART</i> R</span><span>32 LEVELS · REACH EACH FLAG</span></footer>
   </main>
   <div id="rotate-screen" role="status" aria-live="polite">
     <div class="rotate-card">
@@ -55,6 +56,6 @@
       <strong>ROTATE TO PLAY</strong>
     </div>
   </div>
-  <script src="./game.js?v=20261220-fire-held-boost1"></script>
+  <script src="./game.js?v=20261220-joystick-restored1"></script>
 </body>
 </html>

@@ -2083,8 +2083,8 @@ function editorSurfaceY(ref,x){
 function editorIsInvisible(ref){return !!editorPlatformMeta.get(ref)?.invisible;}
 function editorHasSlope(ref){const m=editorPlatformMeta.get(ref);return !!m&&Math.abs(m.leftY-m.rightY)>1;}
 function editorSyncArtwork(before,after){
- if(level>=4&&level<=7){const p=frostPlatforms.find(q=>Math.abs(q.x-before.x)<3&&Math.abs(q.y-before.y)<3);if(p){p.x=after.x;p.y=after.y;p.w=after.w;}}
- else if(level>=8&&level<=11){const p=world3Platforms.find(q=>Math.abs(q.x-before.x)<3&&Math.abs(q.y-(before.y+50))<4);if(p){p.x=after.x;p.y=after.y+50;p.w=after.w;}}
+ if(level>=4&&level<=7){const p=frostPlatforms.find(q=>Math.abs(q.x-before.x)<3);if(p){p.x=after.x;p.y=after.y;p.w=after.w;}}
+ else if(level>=8&&level<=11){const p=world3Platforms.find(q=>Math.abs(q.x-before.x)<3);if(p){p.x=after.x;p.y=after.y+50;p.w=after.w;}}
 }
 function editorApplyRecord(item){
  const p=item.ref,m=editorMeta(p,item.id),before=level>=12&&level<=15?{x:p.x,y:p.y,w:p.w}:{x:p[0],y:p[1],w:p[2]};
@@ -2105,8 +2105,8 @@ function editorAddArtwork(x,y,w){
  if(level>=8&&level<=11)world3Platforms.push({x,y:y+50,w,h:50,sprite:desert4PlatformSprite});
 }
 function editorRemoveArtwork(item){
- if(level>=4&&level<=7)frostPlatforms=frostPlatforms.filter(q=>Math.abs(q.x-item.x)>3||Math.abs(q.y-item.y)>3);
- if(level>=8&&level<=11)world3Platforms=world3Platforms.filter(q=>Math.abs(q.x-item.x)>3||Math.abs(q.y-(item.y+50))>3);
+ if(level>=4&&level<=7)frostPlatforms=frostPlatforms.filter(q=>Math.abs(q.x-item.x)>3);
+ if(level>=8&&level<=11)world3Platforms=world3Platforms.filter(q=>Math.abs(q.x-item.x)>3);
 }
 function applySavedEditorLayout(index){
  editorDeletedIds=new Set();editorAddedCounter=0;

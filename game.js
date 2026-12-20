@@ -684,7 +684,7 @@ function buildLevel(index){
    const stageX=Math.round(routeStart+(routeEnd-routeStart)*pair/4);
    for(let member=0;member<2;member++){
     const x=stageX+(member===0?-72:72),speed=member===0?64:82,direction=member===0?1:-1;
-    enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min:x-58,max:x+58,alive:true,active:true,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
+    if(x>=len/2)enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min:Math.max(len/2,x-58),max:x+58,alive:true,active:true,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
    }
   }
  }
@@ -693,7 +693,7 @@ function buildLevel(index){
  if(index===30){
   for(let n=0;n<5;n++){
    const x=Math.round(len*(n+1)/12),range=315;
-   enemies.push({type:'hedgehog',x,y:GROUND-3,min:Math.max(90,x-range),max:Math.min(len/2-90,x+range),v:n%2===0?48:-48,alive:true,phase:n*.7});
+   enemies.push({type:'hedgehog',x,y:GROUND-3,min:Math.max(90,x-range),max:Math.min(len/2-90,x+range),v:n%2===0?48:-48,alive:true,phase:n*.7,world83Small:true});
   }
  }
  // World 8.4: leave a jumpable opening in the timber floor. The background
@@ -1280,7 +1280,8 @@ function drawEnemy(e){
  }
  if(e.type==='hedgehog'){
   const frame=Math.floor(elapsed*9+(e.phase||0))%2;
-  if(!drawSheetSprite(hedgehogSprite,2,frame,x,y-35,76,76,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,y-25,34,23,0,0,Math.PI*2);ctx.fill();}
+  const size=e.world83Small?64:76,centerY=e.world83Small?y-31:y-35;
+  if(!drawSheetSprite(hedgehogSprite,2,frame,x,centerY,size,size,e.v>=0?1:-1)){ctx.fillStyle='#79543d';ctx.beginPath();ctx.ellipse(x,e.world83Small?y-22:y-25,e.world83Small?29:34,e.world83Small?19:23,0,0,Math.PI*2);ctx.fill();}
   return;
  }
  if(e.type==='frostBoss'){

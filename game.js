@@ -698,11 +698,7 @@ function buildLevel(index){
    enemies.push({type:'hedgehog',x,y:GROUND-3,min:Math.max(90,x-range),max:Math.min(len/2-90,x+range),v:n%2===0?48:-48,alive:true,phase:n*.7,world83Small:true});
   }
  }
- // World 8.2 has one raven. World 8.3 has five spaced ravens.
- // World 8.4 has no ravens.
- if(index===29){
-  enemies.push({type:'world8Raven',x:VIEW_W+160,y:145,baseY:145,v:-210,state:'fly',attackCooldown:1.4,attackTimer:0,phase:index*.73,alive:true});
- }
+ // World 8.2 and 8.4 have no ravens. World 8.3 has five spaced ravens.
  if(index===30){
   for(let n=0;n<5;n++){
    const x=VIEW_W+160+n*1100;
@@ -781,8 +777,7 @@ function buildLevel(index){
   // Two owls circle the World 8.4 barn in opposite directions.
   const barnOwlMin=goal.x-1150,barnOwlMax=Math.min(goal.x-380,arenaLeft-100);
   enemies.push(
-   {type:'snowOwl',x:barnOwlMin+150,y:155,baseY:155,state:'barnPatrol',vx:190,minX:barnOwlMin,maxX:barnOwlMax,phase:0,alive:true},
-   {type:'snowOwl',x:barnOwlMax-150,y:245,baseY:245,state:'barnPatrol',vx:-190,minX:barnOwlMin,maxX:barnOwlMax,phase:2.1,alive:true}
+   {type:'snowOwl',x:barnOwlMin+150,y:155,baseY:155,state:'barnPatrol',vx:190,minX:barnOwlMin,maxX:barnOwlMax,phase:0,alive:true}
   );
   // Guard the World 8.4 end scene with the repository's rat boss sprite.
   enemies.push({type:'world8RatBoss',x:goal.x-270,y:GROUND,v:0,alive:true,fightStarted:false,bossPhase:'idle',frameIndex:0,frameTimer:0,facing:-1,hp:10,maxHp:10,stompHits:0,shotsTaken:0,nextShotAllowedAt:0});

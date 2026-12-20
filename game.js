@@ -684,7 +684,7 @@ function buildLevel(index){
    const stageX=Math.round(routeStart+(routeEnd-routeStart)*pair/4);
    for(let member=0;member<2;member++){
     const x=stageX+(member===0?-72:72),speed=member===0?64:82,direction=member===0?1:-1;
-    enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min:x-58,max:x+58,alive:false,active:false,spawnAt:stageX-320,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
+    enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min:x-58,max:x+58,alive:true,active:true,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
    }
   }
   // Five repository owls fly across World 8.3, using the existing World 2 owl flight behaviour.
@@ -745,7 +745,7 @@ function buildLevel(index){
    const stageX=Math.round(routeStart+(routeEnd-routeStart)*pair/3);
    for(let member=0;member<2;member++){
     const x=stageX+(member===0?-72:72),speed=member===0?64:82,direction=member===0?1:-1;
-    enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min:x-58,max:x+58,alive:false,active:false,spawnAt:stageX-320,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
+    enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min:x-58,max:x+58,alive:true,active:true,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
    }
   }
   // Four pairs of repository bats enter at later stages and fly right-to-left past BAZ.
@@ -1591,20 +1591,11 @@ function update(dt){
    }
   }
  }
- if(level===30){
-  for(const e of enemies){
-   if(e.type!=='world84PatrolRat'||e.active||player.x<e.spawnAt)continue;
-   e.active=true;e.alive=true;
-  }
- }
  if(level===31){
   for(const e of enemies){
-   if(e.type!=='world84PatrolRat'&&e.type!=='w4Bat')continue;
-   if(e.active||player.x<e.spawnAt)continue;
+   if(e.type!=='w4Bat'||e.active||player.x<e.spawnAt)continue;
    e.active=true;e.alive=true;
-   if(e.type==='w4Bat'){
-    e.x=Math.min(player.x+VIEW_W*.68+e.pairMember*90,levels[level].length-180);
-   }
+   e.x=Math.min(player.x+VIEW_W*.68+e.pairMember*90,levels[level].length-180);
   }
  }
  enemies.forEach(e=>{if(!e.alive)return;

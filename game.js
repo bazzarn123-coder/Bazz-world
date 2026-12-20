@@ -941,20 +941,17 @@ function buildLevel(index){
   [[1665,113],[3915,138],[2032,138]].forEach(([x,y])=>gems.push({x,y,taken:false,value:10,redTen:true}));
   // Firepower remains on the fourth raised ledge; World 8.4 has no double-jump pickup.
   powerups.push({x:ledges[3][0]+ledges[3][2]*.55,y:ledges[3][1]-34,taken:false,type:'fire'});
-  // Four pairs of rats enter in stages along the route, all clear of the final boss arena.
+  // Four single rats enter at spaced intervals along the route; never spawn them in pairs.
   const routeStart=850,routeEnd=arenaLeft-600;
-  for(let pair=0;pair<4;pair++){
-   const stageX=Math.round(routeStart+(routeEnd-routeStart)*pair/3);
-   for(let member=0;member<2;member++){
-    let x=stageX+(member===0?-72:72);
-    const speed=member===0?64:82,direction=member===0?1:-1;
-    // Keep each patrol entirely on its side of the floor opening.
-    const onLeftSide=x<gapStart+gapWidth/2;
-    if(x>gapStart-58&&x<gapStart+gapWidth+58)x=onLeftSide?gapStart-60:gapStart+gapWidth+60;
-    const min=onLeftSide?Math.max(routeStart,x-58):Math.max(gapStart+gapWidth+53,x-58);
-    const max=onLeftSide?Math.min(gapStart-53,x+58):Math.min(routeEnd,x+58);
-    enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min,max,alive:true,active:true,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
-   }
+  for(let n=0;n<4;n++){
+   let x=Math.round(routeStart+(routeEnd-routeStart)*n/3);
+   // Keep each patrol entirely on its side of the floor opening.
+   const onLeftSide=x<gapStart+gapWidth/2;
+   if(x>gapStart-58&&x<gapStart+gapWidth+58)x=onLeftSide?gapStart-60:gapStart+gapWidth+60;
+   const min=onLeftSide?Math.max(routeStart,x-58):Math.max(gapStart+gapWidth+53,x-58);
+   const max=onLeftSide?Math.min(gapStart-53,x+58):Math.min(routeEnd,x+58);
+   const direction=n%2===0?1:-1,speed=72;
+   enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min,max,alive:true,active:true,facing:direction,phase:n*.8,frameTimer:0});
   }
   // Four pairs of repository bats enter at later stages and fly right-to-left past BAZ.
   const batHeights=[150,225,185,265,135,245,195,275];
@@ -965,10 +962,10 @@ function buildLevel(index){
     enemies.push({type:'w4Bat',x:0,y:batHeights[i],baseY:batHeights[i],v:-(150+member*38+pair*7),min:0,max:0,phase:i*.83,pairMember:member,alive:false,active:false,spawnAt:stageX});
    }
   }
-  // Two owls circle the World 8.4 barn in opposite directions.
-  const barnOwlMin=goal.x-1150,barnOwlMax=Math.min(goal.x-380,arenaLeft-100);
+  // One owl flies continuously from right to left through the main windmill route,
+  // and is kept well away from the final boss scene.
   enemies.push(
-   {type:'snowOwl',x:barnOwlMin+150,y:155,baseY:155,state:'barnPatrol',vx:190,minX:barnOwlMin,maxX:barnOwlMax,phase:0,alive:true}
+   {type:'snowOwl',x:routeEnd,y:155,baseY:155,state:'flying',vx:-190,flightClock:0,diveOnPass:false,phase:0,alive:true}
   );
   // Guard the World 8.4 end scene with the repository's rat boss sprite.
   enemies.push({type:'world8RatBoss',x:goal.x-270,y:GROUND,v:0,alive:true,fightStarted:false,bossPhase:'idle',frameIndex:0,frameTimer:0,facing:-1,hp:10,maxHp:10,stompHits:0,shotsTaken:0,nextShotAllowedAt:0});

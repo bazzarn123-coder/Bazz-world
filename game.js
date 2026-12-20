@@ -2092,6 +2092,14 @@ function editorApplyRecord(item){
  else{p[0]=item.x;p[1]=item.y;p[2]=item.w;p[3]=item.h;}
  m.leftY=item.leftY;m.rightY=item.rightY;m.invisible=!!item.invisible;editorSyncArtwork(before,item);
 }
+function editorRemoveStandardRef(ref){
+ const index=platforms.indexOf(ref);if(index<0)return;
+ platforms.splice(index,1);
+ world6PlatformStates=world6PlatformStates.filter(state=>state.index!==index);
+ world6PlatformStates.forEach(state=>{if(state.index>index)state.index--;});
+ if(world6StandingPlatformIndex===index)world6StandingPlatformIndex=null;
+ else if(world6StandingPlatformIndex!==null&&world6StandingPlatformIndex>index)world6StandingPlatformIndex--;
+}
 function editorAddArtwork(x,y,w){
  if(level>=4&&level<=7)frostPlatforms.push({x,y,w,h:42*H/416,sprite:ice2PlatformSprite});
  if(level>=8&&level<=11)world3Platforms.push({x,y:y+50,w,h:50,sprite:desert4PlatformSprite});
@@ -2110,7 +2118,7 @@ function applySavedEditorLayout(index){
   }
   if(saved.version!==2||!Array.isArray(saved.records))return;
   editorDeletedIds=new Set(Array.isArray(saved.deleted)?saved.deleted:[]);
-  for(const item of initial){if(editorDeletedIds.has(item.id)){editorRemoveArtwork(item);if(level>=12&&level<=15)world4Platforms=world4Platforms.filter(p=>p!==item.ref);else platforms=platforms.filter(p=>p!==item.ref);}}
+  for(const item of initial){if(editorDeletedIds.has(item.id)){editorRemoveArtwork(item);if(level>=12&&level<=15)world4Platforms=world4Platforms.filter(p=>p!==item.ref);else editorRemoveStandardRef(item.ref);}}
   const byId=new Map(editorPlatformList().map(p=>[p.id,p]));
   saved.records.forEach(v=>{
    if(!v||typeof v.id!=='string'||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.w))return;
@@ -2168,7 +2176,7 @@ function editorDeletePlatform(){
  const items=editorPlatformList(),item=items[editorSelected];if(!item){editorStatus.textContent='Select a raised platform to delete';return;}
  if(item.id.startsWith('base-'))editorDeletedIds.add(item.id);
  editorRemoveArtwork(item);
- if(level>=12&&level<=15)world4Platforms=world4Platforms.filter(p=>p!==item.ref);else platforms=platforms.filter(p=>p!==item.ref);
+ if(level>=12&&level<=15)world4Platforms=world4Platforms.filter(p=>p!==item.ref);else editorRemoveStandardRef(item.ref);
  editorSelected=-1;editorDrag=null;editorStatus.textContent='Deleted platform '+(item.index+1);
 }
 function editorExportLayout(){

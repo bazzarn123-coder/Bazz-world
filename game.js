@@ -846,9 +846,9 @@ function buildLevel(index){
  }
  // World 8.3 – Nightfall Bridge: exact raised-platform export.
  if(index===30){
-  platforms=[[0,GROUND,len,90],[3925,415,210,18]];
+  platforms=[[0,GROUND,len,90],[3965,405,210,18]];
   const m=editorMeta(platforms[1],'base-1');
-  m.leftY=474;m.rightY=415;m.invisible=true;
+  m.leftY=471;m.rightY=405;m.invisible=true;
  }
  // World 8.3: five hedgehogs patrol the first half, but stay clear of the start.
  // Their patrol ranges remain 630px wide and cannot come closer than x=900.

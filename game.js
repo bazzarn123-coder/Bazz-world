@@ -688,6 +688,14 @@ function buildLevel(index){
    }
   }
  }
+ // World 8.3: five hedgehogs patrol only the first half of the level.
+ // Each patrol spans three times the standard 105-pixel range on either side.
+ if(index===30){
+  for(let n=0;n<5;n++){
+   const x=Math.round(len*(n+1)/12),range=315;
+   enemies.push({type:'hedgehog',x,y:GROUND-3,min:Math.max(90,x-range),max:Math.min(len/2-90,x+range),v:n%2===0?48:-48,alive:true,phase:n*.7});
+  }
+ }
  // World 8.4: leave a jumpable opening in the timber floor. The background
  // supplies the artwork; these invisible floor segments supply collision only.
  if(index===31){

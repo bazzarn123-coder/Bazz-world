@@ -2095,6 +2095,7 @@ function editorRemoveArtwork(item){
  if(level>=8&&level<=11)world3Platforms=world3Platforms.filter(q=>Math.abs(q.x-item.x)>3||Math.abs(q.y-(item.y+50))>3);
 }
 function applySavedEditorLayout(index){
+ editorDeletedIds=new Set();editorAddedCounter=0;
  try{
   const saved=JSON.parse(localStorage.getItem(EDITOR_LAYOUT_PREFIX+index)||'null');if(!saved)return;
   const initial=editorPlatformList();

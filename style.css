@@ -498,3 +498,55 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-shell.phone-fullscreen #editor-toolbar{bottom:8px;left:8px;right:8px;}
 #game-shell.phone-fullscreen .editor-launch{position:absolute;top:54px;right:10px;z-index:5;}
 @media(max-width:700px){.editor-launch{padding:7px 8px;font-size:9px;}#editor-toolbar{left:5px;right:5px;bottom:5px;padding:6px;}#editor-toolbar button{padding:7px 8px;font-size:9px;}#editor-status{flex-basis:100%;order:3;}}
+
+
+/* Compact editor HUD: keep the play area visible and the collapsed control unobtrusive. */
+#editor-toolbar{
+  left:10px;
+  right:auto;
+  top:10px;
+  bottom:auto;
+  width:min(540px,calc(100% - 20px));
+  gap:4px;
+  padding:5px;
+  border-width:1px;
+  border-radius:7px;
+  background:#173b59d9;
+  box-shadow:0 2px 0 #6b452e;
+  font-size:8px;
+}
+#editor-toolbar .editor-toolbar-row{gap:4px;}
+#editor-toolbar button{
+  padding:5px 7px;
+  border-width:1px;
+  border-radius:5px;
+  font-size:8px;
+}
+#editor-status{flex-basis:150px;font-size:8px;}
+#editor-toolbar #editor-export-data{max-height:64px;padding:4px;font-size:9px;}
+#editor-show-tools{
+  left:8px;
+  bottom:8px;
+  top:auto;
+  padding:5px 8px;
+  border-width:1px;
+  border-radius:5px;
+  font-size:8px;
+  box-shadow:0 2px 0 #a85b32;
+}
+#game-shell.phone-fullscreen #editor-toolbar{top:8px;bottom:auto;left:8px;right:auto;width:min(540px,calc(100% - 16px));}
+#game-shell.phone-fullscreen #editor-show-tools{top:auto;bottom:8px;left:8px;}
+@media(max-width:700px){
+  #editor-toolbar{top:5px;left:5px;right:auto;bottom:auto;width:min(440px,calc(100% - 10px));max-height:30%;overflow:auto;padding:4px;gap:3px;}
+  #editor-toolbar .editor-toolbar-row{gap:3px;}
+  #editor-toolbar button{padding:4px 5px;font-size:7px;}
+  #editor-status{flex-basis:100%;font-size:7px;}
+  #editor-toolbar #editor-export-data{max-height:52px;font-size:8px;}
+  #editor-show-tools{left:5px;bottom:5px;padding:4px 7px;font-size:7px;}
+}
+@media (orientation:landscape) and (max-height:600px){
+  #editor-toolbar{max-height:34%;width:min(520px,calc(100% - 16px));}
+  #editor-toolbar .editor-toolbar-row{gap:3px;}
+  #editor-toolbar button{padding:4px 6px;font-size:7px;}
+  #editor-status{flex-basis:130px;font-size:7px;}
+}

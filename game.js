@@ -698,10 +698,16 @@ function buildLevel(index){
    enemies.push({type:'hedgehog',x,y:GROUND-3,min:Math.max(90,x-range),max:Math.min(len/2-90,x+range),v:n%2===0?48:-48,alive:true,phase:n*.7,world83Small:true});
   }
  }
- // One raven patrols each of Worlds 8.2–8.4, flying from right to left and
- // diving toward Baz when it gets close enough to attack.
- if(index>=29&&index<=31){
+ // World 8.2 has one raven. World 8.3 has five spaced ravens.
+ // World 8.4 has no ravens.
+ if(index===29){
   enemies.push({type:'world8Raven',x:VIEW_W+160,y:145,baseY:145,v:-210,state:'fly',attackCooldown:1.4,attackTimer:0,phase:index*.73,alive:true});
+ }
+ if(index===30){
+  for(let n=0;n<5;n++){
+   const x=VIEW_W+160+n*1100;
+   enemies.push({type:'world8Raven',x,y:145,baseY:145,v:-210,state:'fly',attackCooldown:1.4,attackTimer:0,phase:index*.73+n*.61,alive:true});
+  }
  }
  // World 8.4: leave a jumpable opening in the timber floor. The background
  // supplies the artwork; these invisible floor segments supply collision only.

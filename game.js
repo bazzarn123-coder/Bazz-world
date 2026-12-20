@@ -2087,7 +2087,7 @@ function editorSyncArtwork(before,after){
  else if(level>=8&&level<=11){const p=world3Platforms.find(q=>Math.abs(q.x-before.x)<3&&Math.abs(q.y-(before.y+50))<4);if(p){p.x=after.x;p.y=after.y+50;p.w=after.w;}}
 }
 function editorApplyRecord(item){
- const p=item.ref,m=editorMeta(p,item.id),before={x:item.x,y:item.y,w:item.w};
+ const p=item.ref,m=editorMeta(p,item.id),before=level>=12&&level<=15?{x:p.x,y:p.y,w:p.w}:{x:p[0],y:p[1],w:p[2]};
  if(level>=12&&level<=15){p.x=item.x;p.y=item.y;p.w=item.w;p.h=item.h;}
  else{p[0]=item.x;p[1]=item.y;p[2]=item.w;p[3]=item.h;}
  m.leftY=item.leftY;m.rightY=item.rightY;m.invisible=!!item.invisible;editorSyncArtwork(before,item);

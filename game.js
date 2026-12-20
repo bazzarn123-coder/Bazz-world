@@ -708,7 +708,7 @@ function buildLevel(index){
  if(index===30){
   for(let n=0;n<5;n++){
    const baseY=145+(n%2)*34;
-   enemies.push({type:'world8Raven',x:n===0?VIEW_W+160:-10000,y:baseY,baseY,v:-165,state:n===0?'fly':'queued',spawnTimer:0,attackCooldown:1.5+Math.random()*7,attackTimer:0,phase:Math.random()*Math.PI*2,alive:true});
+   enemies.push({type:'world8Raven',number:n+1,x:n===0?VIEW_W+160:-10000,y:baseY,baseY,v:-165,state:n===0?'fly':'queued',spawnTimer:0,attackCooldown:0,attackTimer:0,hasDived:false,phase:Math.random()*Math.PI*2,alive:true});
   }
  }
  // World 8.4: leave a jumpable opening in the timber floor. The background
@@ -1767,7 +1767,7 @@ function update(dt){
    if(e.state==='queued'){
     e.spawnTimer=Math.max(0,(e.spawnTimer||0)-dt);
     if(e.spawnTimer<=0&&!enemies.some(other=>other!==e&&other.type==='world8Raven'&&other.alive&&other.state!=='queued')){
-     e.x=camera+VIEW_W+160;e.y=e.baseY;e.state='fly';e.attackCooldown=1.5+Math.random()*5;e.phase=Math.random()*Math.PI*2;
+     e.x=camera+VIEW_W+160;e.y=e.baseY;e.state='fly';e.attackCooldown=0;e.hasDived=false;e.phase=Math.random()*Math.PI*2;
     }
    }else if(e.state==='waiting'){
     e.alive=false;
@@ -1775,8 +1775,8 @@ function update(dt){
     e.v=-165;e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*2.1+e.phase)*7;
     const distance=e.x-(player.x+player.w/2);
     const anotherRavenAttacking=enemies.some(other=>other!==e&&other.type==='world8Raven'&&(other.state==='dive'||other.state==='rise'));
-    if(distance>0&&distance<600&&e.attackCooldown<=0&&!anotherRavenAttacking&&e.x>=camera-30&&e.x<=camera+VIEW_W+80){
-     e.state='dive';e.attackTimer=1.05;e.attackDuration=1.05;e.attackProgress=0;e.startX=e.x;e.startY=e.y;e.targetX=player.x+player.w/2;e.targetY=player.y+player.h/2;
+    if(!e.hasDived&&distance>-250&&distance<600&&!anotherRavenAttacking&&e.x>=camera-30&&e.x<=camera+VIEW_W+80){
+     e.hasDived=true;e.state='dive';e.attackTimer=1.05;e.attackDuration=1.05;e.attackProgress=0;e.startX=e.x;e.startY=e.y;e.targetX=player.x+player.w/2;e.targetY=player.y+player.h/2;
     }
     if(e.x<camera-145){
      e.alive=false;

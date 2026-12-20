@@ -1212,7 +1212,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='world8Raven'){
-  const frame=Math.floor(elapsed*10+(e.phase||0))%12;
+  const frame=e.state==='dive'?3+Math.min(1,Math.floor((e.attackProgress||0)*2)):e.state==='rise'?5+Math.min(6,Math.floor((e.riseProgress||0)*7)):Math.floor(elapsed*5+(e.phase||0))%3;
   if(!drawSheetSprite(world8RavenSprite,12,frame,x,y,126,104,-1,0,null,.012)){
    ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.fillStyle='#171b28';ctx.beginPath();ctx.ellipse(0,0,35,15,-.12,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(8,-2);ctx.lineTo(31,2);ctx.lineTo(8,5);ctx.fill();ctx.beginPath();ctx.moveTo(-8,-2);ctx.lineTo(-42,-25);ctx.lineTo(-23,8);ctx.fill();ctx.restore();
   }
@@ -1756,20 +1756,20 @@ function update(dt){
   else if(e.type==='world8Raven'){
    e.attackCooldown=Math.max(0,(e.attackCooldown||0)-dt);
    if(e.state==='fly'){
-    e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*2.7+e.phase)*9;
+    e.v=-165;e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*2.1+e.phase)*7;
     const distance=e.x-(player.x+player.w/2);
-    if(distance>0&&distance<440&&e.attackCooldown<=0&&e.x>=camera-30&&e.x<=camera+VIEW_W+80){
-     e.state='dive';e.attackTimer=.62;e.startX=e.x;e.startY=e.y;e.targetX=player.x+player.w/2;e.targetY=GROUND-38;
+    if(distance>0&&distance<600&&e.attackCooldown<=0&&e.x>=camera-30&&e.x<=camera+VIEW_W+80){
+     e.state='dive';e.attackTimer=1.05;e.attackDuration=1.05;e.attackProgress=0;e.startX=e.x;e.startY=e.y;e.targetX=player.x+player.w/2;e.targetY=GROUND-38;
     }
     if(e.x<camera-145){e.x=camera+VIEW_W+220;e.state='fly';e.attackCooldown=1.4;}
    }else if(e.state==='dive'){
-    e.attackTimer=Math.max(0,e.attackTimer-dt);const p=1-e.attackTimer/.62,ease=p*p*(3-2*p);
+    e.attackTimer=Math.max(0,e.attackTimer-dt);e.attackProgress=1-e.attackTimer/e.attackDuration;const p=e.attackProgress,ease=p*p*(3-2*p);
     e.x=e.startX+(e.targetX-e.startX)*ease;e.y=e.startY+(e.targetY-e.startY)*ease;
-    if(e.attackTimer<=0){e.state='rise';e.attackTimer=.55;e.startX=e.x;e.startY=e.y;}
+    if(e.attackTimer<=0){e.state='rise';e.attackTimer=.9;e.riseDuration=.9;e.riseProgress=0;e.startX=e.x;e.startY=e.y;}
    }else if(e.state==='rise'){
-    e.attackTimer=Math.max(0,e.attackTimer-dt);const p=1-e.attackTimer/.55,ease=p*p*(3-2*p);
-    e.x=e.startX-95*ease;e.y=e.startY+(e.baseY-e.startY)*ease;
-    if(e.attackTimer<=0){e.state='fly';e.v=-210;e.attackCooldown=1.7;}
+    e.attackTimer=Math.max(0,e.attackTimer-dt);e.riseProgress=1-e.attackTimer/e.riseDuration;const p=e.riseProgress,ease=p*p*(3-2*p);
+    e.x=e.startX-130*ease;e.y=e.startY+(e.baseY-e.startY)*ease;
+    if(e.attackTimer<=0){e.state='fly';e.v=-165;e.attackCooldown=1.7;}
    }
   }
   else if(e.type==='w4Bat'){

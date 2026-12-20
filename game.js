@@ -699,11 +699,12 @@ function buildLevel(index){
    enemies.push({type:'hedgehog',x,y:GROUND-3,min:Math.max(900,x-range),max:Math.min(len/2-90,x+range),v:n%2===0?48:-48,alive:true,phase:n*.7,world83Small:true});
   }
  }
- // World 8.2 and 8.4 have no ravens. World 8.3 keeps all five;
- // their dives are independently randomized but globally serialized.
+ // World 8.3 has exactly five ravens across the entire level.
+ // They are queued and enter one at a time; each raven is used only once.
  if(index===30){
   for(let n=0;n<5;n++){
-   enemies.push({type:'world8Raven',x:VIEW_W+160+n*285,y:145+(n%2)*34,baseY:145+(n%2)*34,v:-165,state:'fly',attackCooldown:1.5+Math.random()*7,attackTimer:0,phase:Math.random()*Math.PI*2,alive:true});
+   const baseY=145+(n%2)*34;
+   enemies.push({type:'world8Raven',x:n===0?VIEW_W+160:-10000,y:baseY,baseY,v:-165,state:n===0?'fly':'queued',spawnTimer:0,attackCooldown:1.5+Math.random()*7,attackTimer:0,phase:Math.random()*Math.PI*2,alive:true});
   }
  }
  // World 8.4: leave a jumpable opening in the timber floor. The background
@@ -1759,9 +1760,13 @@ function update(dt){
   }
   else if(e.type==='world8Raven'){
    e.attackCooldown=Math.max(0,(e.attackCooldown||0)-dt);
-   if(e.state==='waiting'){
-    e.respawnTimer=Math.max(0,(e.respawnTimer||0)-dt);
-    if(e.respawnTimer<=0){e.x=camera+VIEW_W+160;e.y=e.baseY;e.state='fly';e.attackCooldown=1.4;e.phase=Math.random()*Math.PI*2;}
+   if(e.state==='queued'){
+    e.spawnTimer=Math.max(0,(e.spawnTimer||0)-dt);
+    if(e.spawnTimer<=0&&!enemies.some(other=>other!==e&&other.type==='world8Raven'&&other.alive&&other.state!=='queued')){
+     e.x=camera+VIEW_W+160;e.y=e.baseY;e.state='fly';e.attackCooldown=1.5+Math.random()*5;e.phase=Math.random()*Math.PI*2;
+    }
+   }else if(e.state==='waiting'){
+    e.alive=false;
    }else if(e.state==='fly'){
     e.v=-165;e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*2.1+e.phase)*7;
     const distance=e.x-(player.x+player.w/2);
@@ -1769,7 +1774,11 @@ function update(dt){
     if(distance>0&&distance<600&&e.attackCooldown<=0&&!anotherRavenAttacking&&Math.random()<dt*.85&&e.x>=camera-30&&e.x<=camera+VIEW_W+80){
      e.state='dive';e.attackTimer=1.05;e.attackDuration=1.05;e.attackProgress=0;e.startX=e.x;e.startY=e.y;e.targetX=player.x+player.w/2;e.targetY=GROUND-38;
     }
-    if(e.x<camera-145){e.state='waiting';e.respawnTimer=2.5+Math.random()*4.5;e.x=camera+VIEW_W+220;}
+    if(e.x<camera-145){
+     e.alive=false;
+     const nextRaven=enemies.find(other=>other.type==='world8Raven'&&other.alive&&other.state==='queued');
+     if(nextRaven)nextRaven.spawnTimer=1.5+Math.random()*2.5;
+    }
    }else if(e.state==='dive'){
     e.attackTimer=Math.max(0,e.attackTimer-dt);e.attackProgress=1-e.attackTimer/e.attackDuration;const p=e.attackProgress,ease=p*p*(3-2*p);
     e.x=e.startX+(e.targetX-e.startX)*ease;e.y=e.startY+(e.targetY-e.startY)*ease;

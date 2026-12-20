@@ -687,12 +687,6 @@ function buildLevel(index){
     enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min:x-58,max:x+58,alive:true,active:true,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
    }
   }
-  // Five repository owls fly across World 8.3, using the existing World 2 owl flight behaviour.
-  const owlHeights=[145,225,175,255,195];
-  for(let i=0;i<5;i++){
-   const x=Math.round(len*(i+1)/6),y=owlHeights[i];
-   enemies.push({type:'snowOwl',x,y,baseY:y,state:'waiting',vx:-360,phase:i*.8,diveOnPass:i%2===0,alive:true});
-  }
  }
  // World 8.4: leave a jumpable opening in the timber floor. The background
  // supplies the artwork; these invisible floor segments supply collision only.
@@ -757,6 +751,12 @@ function buildLevel(index){
     enemies.push({type:'w4Bat',x:0,y:batHeights[i],baseY:batHeights[i],v:-(150+member*38+pair*7),min:0,max:0,phase:i*.83,pairMember:member,alive:false,active:false,spawnAt:stageX});
    }
   }
+  // Two owls circle the World 8.4 barn in opposite directions.
+  const barnOwlMin=goal.x-1150,barnOwlMax=goal.x-380;
+  enemies.push(
+   {type:'snowOwl',x:barnOwlMin+150,y:155,baseY:155,state:'barnPatrol',vx:190,minX:barnOwlMin,maxX:barnOwlMax,phase:0,alive:true},
+   {type:'snowOwl',x:barnOwlMax-150,y:245,baseY:245,state:'barnPatrol',vx:-190,minX:barnOwlMin,maxX:barnOwlMax,phase:2.1,alive:true}
+  );
   // Guard the World 8.4 end scene with the repository's rat boss sprite.
   enemies.push({type:'world8RatBoss',x:goal.x-270,y:GROUND,v:0,alive:true,fightStarted:false,bossPhase:'idle',frameIndex:0,frameTimer:0,facing:-1,hp:10,maxHp:10,stompHits:0,shotsTaken:0,nextShotAllowedAt:0});
 }
@@ -1211,9 +1211,9 @@ function drawEnemy(e){
     const cellW=world8RatBossSprite.naturalWidth/6,cellH=world8RatBossSprite.naturalHeight/2;
     const sx=Math.round(frame*cellW),sr=Math.round((frame+1)*cellW),sh=Math.round(cellH);
     ctx.save();ctx.translate(x,y);ctx.scale(e.facing===-1?1:-1,1);
-    ctx.drawImage(world8RatBossSprite,sx+3,3,sr-sx-6,sh-6,-47.5,-75,95,75);ctx.restore();
+    ctx.drawImage(world8RatBossSprite,sx+3,3,sr-sx-6,sh-6,-52.5,-83,105,83);ctx.restore();
    }else{
-    ctx.save();ctx.translate(x,y);ctx.scale(e.facing===-1?1:-1,1);ctx.fillStyle='#76645c';ctx.beginPath();ctx.ellipse(0,-19,23,14,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#76645c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-20,-17);ctx.quadraticCurveTo(-36,-8,-31,0);ctx.stroke();ctx.restore();
+    ctx.save();ctx.translate(x,y);ctx.scale(e.facing===-1?1:-1,1);ctx.fillStyle='#76645c';ctx.beginPath();ctx.ellipse(0,-21,25,15,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#76645c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-20,-17);ctx.quadraticCurveTo(-36,-8,-31,0);ctx.stroke();ctx.restore();
    }
    return;
   }
@@ -1315,7 +1315,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='snowOwl'){
-  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='waiting'?0:Math.floor(elapsed*9+(e.phase||0)),x,y,150,112,-1,0,140);
+  const drawn=drawSheetSprite(snowOwlSprite,6,e.state==='waiting'?0:Math.floor(elapsed*9+(e.phase||0)),x,y,150,112,e.vx>=0?1:-1,0,140);
   if(!drawn){ctx.save();ctx.translate(x,y);ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,0,24,18,0,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(-10,-11,12,0,Math.PI*2);ctx.arc(10,-11,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#263a50';ctx.beginPath();ctx.arc(-10,-11,3,0,Math.PI*2);ctx.arc(10,-11,3,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e9a33c';ctx.beginPath();ctx.moveTo(-3,-6);ctx.lineTo(3,-6);ctx.lineTo(0,1);ctx.fill();ctx.restore();}
   return;
  }
@@ -1769,7 +1769,12 @@ function update(dt){
    else if(e.type==='hedgehog'||e.type==='snowmanWalker'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
   else if(e.type==='snowmanThrower'){e.throwCooldown-=dt;if(e.throwCooldown<=0){const dir=Math.sign(player.x+player.w/2-e.x)||1;snowballs.push({x:e.x+dir*24,y:e.y-42,vx:dir*225,vy:-135,life:3.2});e.throwCooldown=2.4;}}
   else if(e.type==='snowOwl'){
-    if(e.state==='waiting'){
+    if(e.state==='barnPatrol'){
+     e.x+=e.vx*dt;
+     if(e.x>e.maxX)e.x=e.minX;
+     else if(e.x<e.minX)e.x=e.maxX;
+     e.y=e.baseY+Math.sin(elapsed*3.2+(e.phase||0))*5;
+    }else if(e.state==='waiting'){
      if(e.x>=camera-30&&e.x<=camera+VIEW_W+30){e.state='flying';e.flightClock=0;e.vx=-360;}
     }else{
      e.flightClock+=dt;e.x+=e.vx*dt;
@@ -1806,8 +1811,12 @@ function update(dt){
    const attackFrame=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex||0],reach=attackFrame.hitbox==='heavy'?95:65,boxW=attackFrame.hitbox==='heavy'?90:70,boxH=80,boxX=e.facing===1?e.x+reach-boxW:e.x-reach,boxY=e.y-boxH;
    hit=attackFrame.hitbox!=='none'&&player.x<boxX+boxW&&player.x+player.w>boxX&&player.y<boxY+boxH&&player.y+player.h>boxY;
   }else if(e.type==='world84PatrolRat'){
-   // World 8.4 patrol rats are hazards: touching one damages BAZ.
-   hit=player.x<e.x+48&&player.x+player.w>e.x-48&&player.y<e.y&&player.y+player.h>e.y-75;
+   // Rats can be defeated by landing on top; side contact remains harmful.
+   const ratTop=GROUND-83,oldBottom=oldY+player.h,newBottom=player.y+player.h;
+   const overlapsRat=player.x<e.x+53&&player.x+player.w>e.x-53;
+   const landedOnRat=overlapsRat&&player.vy>80&&oldBottom<=ratTop+9&&newBottom>=ratTop;
+   hit=overlapsRat&&player.y<GROUND&&player.y+player.h>ratTop;
+   if(landedOnRat){player.y=ratTop-player.h;hit=true;}
   }else if(e.type==='w4Bat'&&level===31){
    // World 8.4 bats are hazards too; use their visible flying body for contact.
    hit=player.x<e.x+29&&player.x+player.w>e.x-29&&player.y<e.y+29&&player.y+player.h>e.y-29;

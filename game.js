@@ -723,6 +723,12 @@ function buildLevel(index){
   // Keep patrol rats out of the final viewport reserved for the boss arena.
   const arenaLeft=Math.max(0,len-VIEW_W);
   enemies=enemies.filter(e=>e.type!=='world84PatrolRat'||e.max+48<arenaLeft);
+  // Eight repository bats fly from right to left along the approach to the final arena.
+  const batHeights=[150,225,185,265,135,245,195,275];
+  for(let i=0;i<8;i++){
+   const x=arenaLeft-250-i*175;
+   enemies.push({type:'w4Bat',x,y:batHeights[i],baseY:batHeights[i],v:-(145+(i%3)*18),min:arenaLeft-1750,max:arenaLeft-120,phase:i*.83,alive:true});
+  }
   // Guard the World 8.4 end scene with the repository's rat boss sprite.
   enemies.push({type:'world8RatBoss',x:goal.x-270,y:GROUND,v:0,alive:true,fightStarted:false,bossPhase:'idle',frameIndex:0,frameTimer:0,facing:-1,hp:10,maxHp:10,stompHits:0,shotsTaken:0,nextShotAllowedAt:0});
 }
@@ -1676,7 +1682,10 @@ function update(dt){
   }
   else if(e.type==='w4Bat'){
    e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*4+e.phase)*12;
-   if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
+   if(level===31){
+    const arenaLeft=Math.max(0,levels[level].length-VIEW_W);
+    if(e.x<arenaLeft-1750)e.alive=false;
+   }else if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
   }
   else if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}
    else if(e.type==='frostBoss'){

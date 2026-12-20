@@ -145,13 +145,42 @@ function buildLevel(index){
  level=index;if(index===23)world64Splash=null;const info=levels[index];world=worlds[info.world];let len=info.length;world6TripBalloon=null;
  platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world6Crows=[];world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
  if(index===0){
-  // World 1-1 platform layout saved from the user's exported editor coordinates.
+  // World 1-1 platform layout from the user's latest editor export.
+  // The ground floor remains fixed; the 15 raised platforms follow the export order.
   platforms=[[0,GROUND,len,90],
-   [990,320,90,18],[760,374,166,18],[2035,245,110,18],
-   [1645,390,180,18],[1860,320,190,18],[2580,374,176,18],
-   [3100,394,190,18],[3145,320,100,18],[4110,398,190,18],
-   [4620,374,180,18],[5120,394,190,18],[5600,370,170,18],
-   [1085,240,112,18],[2220,310,112,18],[3235,245,112,18],[5130,312,112,18]];
+   [780,365,145,18],
+   [2185,310,190,18],
+   [1995,385,176,18],
+   [4425,310,190,18],
+   [4620,370,180,18],
+   [5550,370,210,18],
+   [3080,380,112,18],
+   [980,320,105,18],
+   [1075,240,120,18],
+   [2035,240,105,18],
+   [2580,360,200,18],
+   [3150,315,190,18],
+   [4340,240,95,18],
+   [5295,240,110,18],
+   [5395,315,100,18]];
+  const meadow11ExportMeta=[
+   {leftY:365,rightY:365,invisible:false},
+   {leftY:310,rightY:310,invisible:false},
+   {leftY:385,rightY:385,invisible:false},
+   {leftY:310,rightY:310,invisible:false},
+   {leftY:370,rightY:370,invisible:false},
+   {leftY:375,rightY:370,invisible:false},
+   {leftY:380,rightY:380,invisible:false},
+   {leftY:320,rightY:320,invisible:true},
+   {leftY:240,rightY:240,invisible:true},
+   {leftY:240,rightY:245,invisible:true},
+   {leftY:360,rightY:360,invisible:false},
+   {leftY:315,rightY:315,invisible:true},
+   {leftY:240,rightY:245,invisible:true},
+   {leftY:241,rightY:240,invisible:true},
+   {leftY:315,rightY:320,invisible:true}
+  ];
+  platforms.slice(1).forEach((p,i)=>{const m=editorMeta(p,'base-'+(i+1)),v=meadow11ExportMeta[i];m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;});
   gems=[];enemies=[];decor=[];tinyWasps=[];
   for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
   // World 1-1 wildlife: seven ground patrols and three looping aerial wasps.

@@ -194,16 +194,16 @@ function buildLevel(index){
   document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-1';document.querySelector('#level-name').textContent='The Long Meadow';return;
  }
  if(index===1){
-  // World 1-2 – Old Mill Crossing: exact platform layout from the user's export.
+  // World 1-2 – Daisy Run: exact platform layout from the user's latest export.
   platforms=[[0,GROUND,len,90],
    [500,402,180,18],[950,374,180,18],[1450,392,190,18],
    [2440,380,190,18],[2950,368,180,18],[3445,365,190,18],
    [3950,362,185,18],[4470,380,190,18],[5950,365,185,18],
-   [6440,360,190,18],[7450,370,190,18],
-   [1008,284,112,18],[2440,310,190,18],[4013,278,112,18],
-   [1840,310,180,18],[1805,380,105,18],[5085,310,175,18],
-   [5040,380,105,18],[8320,310,175,18],[8285,380,105,18]];
-  const millCrossingExportMeta=[
+   [7450,370,190,18],[1008,284,112,18],[2440,310,190,18],
+   [4013,278,112,18],[1845,355,80,18],[2180,305,105,18],
+   [5425,310,90,18],[5075,360,105,18],[8320,310,175,18],
+   [8285,380,105,18]];
+  const daisyRunExportMeta=[
    {leftY:402,rightY:402,invisible:false},
    {leftY:374,rightY:374,invisible:false},
    {leftY:392,rightY:392,invisible:false},
@@ -213,21 +213,20 @@ function buildLevel(index){
    {leftY:362,rightY:362,invisible:false},
    {leftY:380,rightY:380,invisible:false},
    {leftY:365,rightY:365,invisible:false},
-   {leftY:360,rightY:360,invisible:false},
    {leftY:370,rightY:370,invisible:false},
    {leftY:284,rightY:284,invisible:false},
    {leftY:313,rightY:310,invisible:false},
    {leftY:278,rightY:278,invisible:false},
-   {leftY:310,rightY:310,invisible:true},
-   {leftY:380,rightY:380,invisible:true},
-   {leftY:310,rightY:310,invisible:true},
-   {leftY:380,rightY:380,invisible:true},
+   {leftY:355,rightY:365,invisible:true},
+   {leftY:305,rightY:305,invisible:true},
+   {leftY:310,rightY:315,invisible:true},
+   {leftY:360,rightY:360,invisible:true},
    {leftY:310,rightY:310,invisible:true},
    {leftY:380,rightY:380,invisible:true}
   ];
-  platforms.slice(1).forEach((p,i)=>{const m=editorMeta(p,'base-'+(i+1)),v=millCrossingExportMeta[i];m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;});
+  platforms.slice(1).forEach((p,i)=>{const m=editorMeta(p,'base-'+(i+1)),v=daisyRunExportMeta[i];m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;});
   gems=[];enemies=[];decor=[];tinyWasps=[];
-  // Three coins on wide platforms (150px+); two on narrow platforms.
+  // Keep the previously requested coin rule: three on wide (150px+) and two on narrow platforms.
   for(let i=1;i<platforms.length;i++){
    const [x,y,w]=platforms[i],m=editorPlatformMeta.get(platforms[i]),count=w>=150?3:2;
    for(let n=0;n<count;n++){
@@ -2111,7 +2110,7 @@ function update(dt){
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
 const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
-function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-world12-export1':EDITOR_LAYOUT_PREFIX+index;}
+function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':EDITOR_LAYOUT_PREFIX+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');

@@ -992,7 +992,7 @@ function drawPlatforms(){
   return;
  }
  const theme=level>>2;
- platforms.forEach(([x,y,w,h])=>{if(level<=3&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
+ platforms.forEach(([x,y,w,h])=>{if((level<=3||level>=28&&level<=30)&&x===0&&y===GROUND)return;let sx=x-camera;if(sx+w< -20||sx>W+20)return;
  // World 6 cloud ledges need a strong silhouette against the pale sky.
  // Draw a deep blue underside, saturated cyan body, and bright white cloud
  // lobes so every landing surface is distinct from the background clouds.

@@ -194,16 +194,48 @@ function buildLevel(index){
   document.querySelector('#world-label').textContent='01 — MEADOW';document.querySelector('#level-label').textContent='1-1';document.querySelector('#level-name').textContent='The Long Meadow';return;
  }
  if(index===1){
-  // World 1-2: use its own uploaded meadow panorama with a flat floor and
-  // separate, grass-topped platforms. Wildlife is deliberately arranged in pairs.
+  // World 1-2 – Old Mill Crossing: exact platform layout from the user's export.
   platforms=[[0,GROUND,len,90],
-   [480,405,180,18],[820,372,180,18],[1220,398,190,18],
-   [1680,360,180,18],[2150,390,190,18],[2640,370,180,18],
-   [3130,400,190,18],[3620,365,180,18],[4120,395,190,18],
-   [4620,368,180,18],[5120,398,190,18],[5620,370,180,18]];
+   [500,402,180,18],[950,374,180,18],[1450,392,190,18],
+   [2440,380,190,18],[2950,368,180,18],[3445,365,190,18],
+   [3950,362,185,18],[4470,380,190,18],[5950,365,185,18],
+   [6440,360,190,18],[7450,370,190,18],
+   [1008,284,112,18],[2440,310,190,18],[4013,278,112,18],
+   [1840,310,180,18],[1805,380,105,18],[5085,310,175,18],
+   [5040,380,105,18],[8320,310,175,18],[8285,380,105,18]];
+  const millCrossingExportMeta=[
+   {leftY:402,rightY:402,invisible:false},
+   {leftY:374,rightY:374,invisible:false},
+   {leftY:392,rightY:392,invisible:false},
+   {leftY:380,rightY:380,invisible:false},
+   {leftY:368,rightY:368,invisible:false},
+   {leftY:365,rightY:365,invisible:false},
+   {leftY:362,rightY:362,invisible:false},
+   {leftY:380,rightY:380,invisible:false},
+   {leftY:365,rightY:365,invisible:false},
+   {leftY:360,rightY:360,invisible:false},
+   {leftY:370,rightY:370,invisible:false},
+   {leftY:284,rightY:284,invisible:false},
+   {leftY:313,rightY:310,invisible:false},
+   {leftY:278,rightY:278,invisible:false},
+   {leftY:310,rightY:310,invisible:true},
+   {leftY:380,rightY:380,invisible:true},
+   {leftY:310,rightY:310,invisible:true},
+   {leftY:380,rightY:380,invisible:true},
+   {leftY:310,rightY:310,invisible:true},
+   {leftY:380,rightY:380,invisible:true}
+  ];
+  platforms.slice(1).forEach((p,i)=>{const m=editorMeta(p,'base-'+(i+1)),v=millCrossingExportMeta[i];m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;});
   gems=[];enemies=[];decor=[];tinyWasps=[];
-  for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
-  addMeadowUpperPlatforms(index);
+  // Three coins on wide platforms (150px+); two on narrow platforms.
+  for(let i=1;i<platforms.length;i++){
+   const [x,y,w]=platforms[i],m=editorPlatformMeta.get(platforms[i]),count=w>=150?3:2;
+   for(let n=0;n<count;n++){
+    const t=count===3?(n+1)/4:(n+1)/3,coinX=x+w*t;
+    const surfaceY=m.leftY+(m.rightY-m.leftY)*t;
+    gems.push({x:coinX,y:surfaceY-34,taken:false});
+   }
+  }
   const hedgehogPairs=[760,1760,2760,3820,4880,5860];
   hedgehogPairs.forEach((x,i)=>{
    const direction=i%2?-52:52;
@@ -2079,7 +2111,7 @@ function update(dt){
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
 const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
-function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':EDITOR_LAYOUT_PREFIX+index;}
+function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-world12-export1':EDITOR_LAYOUT_PREFIX+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');

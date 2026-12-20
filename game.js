@@ -718,23 +718,27 @@ function buildLevel(index){
   }
   // Determine the boss arena boundary before placing the red ten-point coins.
   const arenaLeft=Math.max(0,len-VIEW_W);
-  // Three large red ten-point coins sit above the highest platforms, well before the boss arena.
-  const tenCoinPlatforms=[bonusPlatforms[0],extraPlatforms[2],extraPlatforms[5]];
-  for(const [x,y,w] of tenCoinPlatforms){
-   const coinX=x+w/2;
-   if(coinX<arenaLeft-250)gems.push({x:coinX,y:y-52,taken:false,value:10,redTen:true});
-  }
+  // Three large red ten-point coins, each fixed above one of the highest platforms.
+  [[1665,113],[3915,138],[2032,138]].forEach(([x,y])=>gems.push({x,y,taken:false,value:10,redTen:true}));
   // Firepower remains on the fourth raised ledge; World 8.4 has no double-jump pickup.
   powerups.push({x:ledges[3][0]+ledges[3][2]*.55,y:ledges[3][1]-34,taken:false,type:'fire'});
-  // Eight small rats patrol the route before the final boss scene.
-  [850,1650,2450,3350,4250,5150,6000,6900].forEach((x,i)=>enemies.push({type:'world84PatrolRat',x,y:GROUND,v:i%2?-58:58,min:x-95,max:x+95,alive:true,facing:i%2?-1:1,phase:i*.37,frameTimer:0}));
-  // Keep patrol rats out of the final viewport reserved for the boss arena.
-  enemies=enemies.filter(e=>e.type!=='world84PatrolRat'||e.max+48<arenaLeft);
-  // Eight repository bats fly from right to left along the approach to the final arena.
+  // Four pairs of rats enter in stages along the route, all clear of the final boss arena.
+  const routeStart=850,routeEnd=arenaLeft-600;
+  for(let pair=0;pair<4;pair++){
+   const stageX=Math.round(routeStart+(routeEnd-routeStart)*pair/3);
+   for(let member=0;member<2;member++){
+    const x=stageX+(member===0?-72:72),speed=member===0?64:82,direction=member===0?1:-1;
+    enemies.push({type:'world84PatrolRat',x,y:GROUND,v:speed*direction,min:x-58,max:x+58,alive:false,active:false,spawnAt:stageX-320,facing:direction,phase:pair*.8+member*.37,frameTimer:0});
+   }
+  }
+  // Four pairs of repository bats enter at later stages and fly right-to-left past BAZ.
   const batHeights=[150,225,185,265,135,245,195,275];
-  for(let i=0;i<8;i++){
-   const x=arenaLeft-250-i*175;
-   enemies.push({type:'w4Bat',x,y:batHeights[i],baseY:batHeights[i],v:-(145+(i%3)*18),min:arenaLeft-1750,max:arenaLeft-120,phase:i*.83,alive:true});
+  for(let pair=0;pair<4;pair++){
+   const stageX=Math.round(routeStart+(routeEnd-routeStart)*(pair+.45)/4);
+   for(let member=0;member<2;member++){
+    const i=pair*2+member;
+    enemies.push({type:'w4Bat',x:0,y:batHeights[i],baseY:batHeights[i],v:-(150+member*38+pair*7),min:0,max:0,phase:i*.83,alive:false,active:false,spawnAt:stageX});
+   }
   }
   // Guard the World 8.4 end scene with the repository's rat boss sprite.
   enemies.push({type:'world8RatBoss',x:goal.x-270,y:GROUND,v:0,alive:true,fightStarted:false,bossPhase:'idle',frameIndex:0,frameTimer:0,facing:-1,hp:10,maxHp:10,stompHits:0,shotsTaken:0,nextShotAllowedAt:0});
@@ -1570,6 +1574,16 @@ function update(dt){
    }
   }
  }
+ if(level===31){
+  for(const e of enemies){
+   if(e.active||player.x<e.spawnAt)continue;
+   e.active=true;e.alive=true;
+   if(e.type==='w4Bat'){
+    const pairMember=e.phase%1>.4?1:0;
+    e.x=Math.min(player.x+VIEW_W*.68+pairMember*90,levels[level].length-180);
+   }
+  }
+ }
  enemies.forEach(e=>{if(!e.alive)return;
   if(e.type==='frostBoss'){e.prevX=e.x;if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;}
   if(e.type==='world3Boss'){
@@ -1699,8 +1713,7 @@ function update(dt){
   else if(e.type==='w4Bat'){
    e.x+=e.v*dt;e.y=e.baseY+Math.sin(elapsed*4+e.phase)*12;
    if(level===31){
-    const arenaLeft=Math.max(0,levels[level].length-VIEW_W);
-    if(e.x<arenaLeft-1750)e.alive=false;
+    if(e.x<camera-110)e.alive=false;
    }else if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
   }
   else if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}

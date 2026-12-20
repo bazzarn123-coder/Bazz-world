@@ -2202,7 +2202,7 @@ function editorWorldPoint(e){
 canvas.addEventListener('pointerdown',e=>{
  if(!platformEditor)return;e.preventDefault();const q=editorWorldPoint(e),items=editorPlatformList(),tol=24/ZOOM;let hit=-1,mode='move';
  for(let i=items.length-1;i>=0;i--){const p=items[i],lh=Math.hypot(q.x-p.x,q.y-p.leftY)<18/ZOOM,rh=Math.hypot(q.x-(p.x+p.w),q.y-p.rightY)<18/ZOOM;
-  if(lh){hit=i;mode='left-height';break;}if(rh){hit=i;mode='right-height';break;}
+  if(lh){hit=i;mode='resize-left';break;}if(rh){hit=i;mode='resize-right';break;}
   if(q.x>=p.x-tol&&q.x<=p.x+p.w+tol&&q.y>=Math.min(p.leftY,p.rightY)-tol&&q.y<=Math.max(p.leftY,p.rightY)+p.h+tol){hit=i;mode='move';break;}
  }
  if(hit<0){editorSelected=-1;editorStatus.textContent='Select a platform to move or adjust its ends';return;}
@@ -2212,12 +2212,26 @@ canvas.addEventListener('pointermove',e=>{
  if(!platformEditor||!editorDrag||editorDrag.pointerId!==e.pointerId)return;
  const q=editorWorldPoint(e),d=editorDrag,items=editorPlatformList(),p=items[d.index];if(!p)return;
  const dx=q.x-d.startX,dy=q.y-d.startY,len=levels[level].length,next={x:p.x,y:p.y,w:p.w,h:p.h,leftY:d.original.leftY,rightY:d.original.rightY};
- if(d.mode==='left-height')next.leftY=Math.max(65,Math.min(GROUND-12,Math.round((d.original.leftY+dy)/5)*5));
- else if(d.mode==='right-height')next.rightY=Math.max(65,Math.min(GROUND-12,Math.round((d.original.rightY+dy)/5)*5));
- else{next.x=Math.max(0,Math.min(len-d.original.w,Math.round((d.original.x+dx)/5)*5));next.y=Math.max(65,Math.min(GROUND-12,Math.round((d.original.y+dy)/5)*5));next.leftY=d.original.leftY+next.y-d.original.y;next.rightY=d.original.rightY+next.y-d.original.y;}
+ if(d.mode==='resize-left'){
+  const fixedRight=d.original.x+d.original.w;
+  next.x=Math.max(0,Math.min(fixedRight-36,Math.round((d.original.x+dx)/5)*5));
+  next.w=fixedRight-next.x;
+  next.leftY=Math.max(65,Math.min(GROUND-12,Math.round((d.original.leftY+dy)/5)*5));
+ }else if(d.mode==='resize-right'){
+  next.w=Math.max(36,Math.min(len-d.original.x,Math.round((d.original.w+dx)/5)*5));
+  next.rightY=Math.max(65,Math.min(GROUND-12,Math.round((d.original.rightY+dy)/5)*5));
+ }else{
+  next.x=Math.max(0,Math.min(len-d.original.w,Math.round((d.original.x+dx)/5)*5));
+  next.y=Math.max(65,Math.min(GROUND-12,Math.round((d.original.y+dy)/5)*5));
+  next.leftY=d.original.leftY+next.y-d.original.y;
+  next.rightY=d.original.rightY+next.y-d.original.y;
+ }
  next.y=Math.min(next.leftY,next.rightY);
- const m=editorMeta(p.ref,p.id);if(level>=12&&level<=15){p.ref.x=next.x;p.ref.y=next.y;p.ref.w=next.w;p.ref.h=next.h;}else{p.ref[0]=next.x;p.ref[1]=next.y;p.ref[2]=next.w;p.ref[3]=next.h;}
- m.leftY=next.leftY;m.rightY=next.rightY;editorSyncArtwork({x:p.x,y:p.y,w:p.w},next);
+ const m=editorMeta(p.ref,p.id);
+ if(level>=12&&level<=15){p.ref.x=next.x;p.ref.y=next.y;p.ref.w=next.w;p.ref.h=next.h;}
+ else{p.ref[0]=next.x;p.ref[1]=next.y;p.ref[2]=next.w;p.ref[3]=next.h;}
+ m.leftY=next.leftY;m.rightY=next.rightY;
+ editorSyncArtwork({x:d.original.x,y:d.original.y,w:d.original.w},next);
  editorStatus.textContent='Platform '+(d.index+1)+' · left '+Math.round(next.leftY)+' · right '+Math.round(next.rightY);
 });
 ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,e=>{if(editorDrag&&editorDrag.pointerId===e.pointerId)editorDrag=null;}));

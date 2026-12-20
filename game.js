@@ -861,39 +861,68 @@ function buildLevel(index){
    enemies.push({type:'world8Raven',number:n+1,x:n===0?VIEW_W+600:-10000,y:baseY,baseY,v:-165,state:n===0?'fly':'queued',spawnTimer:0,attackCooldown:0,attackTimer:0,hasDived:false,phase:Math.random()*Math.PI*2,alive:true});
   }
  }
- // World 8.4: leave a jumpable opening in the timber floor. The background
- // supplies the artwork; these invisible floor segments supply collision only.
+ // World 8.4 – The Last Beacon: exact platform export (level 32).
+ // The two floor sections preserve the 270px gap at x=2578–2848.
  if(index===31){
-  const gapStart=Math.round(len*.49)+460,gapWidth=270;
-  platforms=[[0,GROUND,gapStart,90],[gapStart+gapWidth,GROUND,Math.max(0,len-gapStart-gapWidth),90]];
-  // Raised walkways follow the visible timber mezzanines in the background.
-  // World 8.4 layout exported from the level editor.
-  const ledges=[
+  const gapStart=2578,gapWidth=270;
+  platforms=[
+   [0,468,2578,90],
+   [2848,468,1475,90],
    [560,245,413,18],
    [1240,350,220,18],
    [1810,355,240,18],
    [1600,400,110,18],
-   [3480,365,205,18]
-  ];
-  const entrySteps=[[490,305,60,18],[475,375,60,18]];
-  const bonusPlatforms=[
+   [3480,365,205,18],
+   [490,305,60,18],
+   [475,375,60,18],
    [1550,165,230,18],
    [4095,370,220,18],
    [4500,305,180,18],
-   [5900,315,180,18]
-  ];
-  const extraPlatforms=[
+   [5900,315,180,18],
    [1465,285,60,18],
    [1780,275,60,18],
    [3870,190,90,18],
-   [2240,365,60,18],
-   [2295,250,215,18],
    [1970,190,125,18],
-   [2580,250,200,18],
-   [2700,235,210,18],
-   [3750,295,140,18]
+   [3750,295,140,18],
+   [2345,230,230,18],
+   [2195,245,455,18],
+   [2250,310,40,18],
+   [2255,370,36,18],
+   [2755,230,155,18],
+   [2650,230,105,18],
+   [3170,360,200,18]
   ];
-  platforms.push(...ledges,...entrySteps,...bonusPlatforms,...extraPlatforms);
+  const world84ExportMeta=[
+   {leftY:245,rightY:245,invisible:false},
+   {leftY:350,rightY:350,invisible:false},
+   {leftY:355,rightY:355,invisible:false},
+   {leftY:400,rightY:400,invisible:false},
+   {leftY:365,rightY:365,invisible:false},
+   {leftY:305,rightY:305,invisible:false},
+   {leftY:375,rightY:375,invisible:false},
+   {leftY:165,rightY:165,invisible:false},
+   {leftY:370,rightY:370,invisible:false},
+   {leftY:305,rightY:305,invisible:false},
+   {leftY:315,rightY:315,invisible:false},
+   {leftY:285,rightY:285,invisible:false},
+   {leftY:275,rightY:275,invisible:false},
+   {leftY:190,rightY:190,invisible:false},
+   {leftY:190,rightY:190,invisible:false},
+   {leftY:295,rightY:295,invisible:false},
+   {leftY:400,rightY:230,invisible:true},
+   {leftY:255,rightY:245,invisible:true},
+   {leftY:310,rightY:310,invisible:true},
+   {leftY:370,rightY:370,invisible:true},
+   {leftY:230,rightY:230,invisible:true},
+   {leftY:245,rightY:230,invisible:true},
+   {leftY:360,rightY:360,invisible:true}
+  ];
+  platforms.slice(2).forEach((p,i)=>{
+   const m=editorMeta(p,'base-'+(i+2)),v=world84ExportMeta[i];
+   m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;
+  });
+  // Retain the existing firepower pickup's platform anchor.
+  const ledges=[[560,245,413,18],[1240,350,220,18],[1810,355,240,18],[1600,400,110,18],[3480,365,205,18]];
   // World 8.4: clear every previously generated/high coin and lay out five-coin groups along the ground route, with ten coin-spacings between groups.
   gems.length=0;
   const coinSpacing=36,firstCoinX=420,coinGroupSize=5,groupStride=15*coinSpacing;
@@ -2221,6 +2250,7 @@ function editorIsProtectedFloor(ref){
  if(level>=12&&level<=15)return false;
  const [x,y,w]=ref;
  if(level===22&&y===420)return true; // World 6.3 has a two-section ground walkway.
+ if(level===31&&y===GROUND)return true; // World 8.4 has two protected ground-floor sections.
  return x===0&&y>=GROUND-1&&w>=levels[level].length*.6;
 }
 function editorPlatformList(){

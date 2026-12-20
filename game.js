@@ -725,7 +725,7 @@ function buildLevel(index){
 }function drawBackground(){
  if(level>=28&&level<=31){
   const bg=world8Backgrounds[level-28];
-  ctx.fillStyle='#18233d';ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=level===31?'#6b452e':'#18233d';ctx.fillRect(0,0,W,H);
   if(bg.complete&&bg.naturalWidth){
    const iw=bg.naturalWidth,ih=bg.naturalHeight,drawW=iw*(H/ih);
    if(level===28||level===29){

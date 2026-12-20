@@ -2078,7 +2078,7 @@ function applySavedEditorLayout(index){
   if(index>=12&&index<=15){
    saved.forEach((v,i)=>{if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.w))return;const p=world4Platforms[i];if(p){p.x=v.x;p.y=v.y;p.w=v.w;p.h=v.h||p.h;}else world4Platforms.push({x:v.x,y:v.y,w:v.w,h:v.h||48});});
   }else{
-   saved.forEach((v,i)=>{if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.w))return;const p=platforms[i+1];if(p){p[0]=v.x;p[1]=v.y;p[2]=v.w;p[3]=v.h||p[3]||18;}else platforms.push([v.x,v.y,v.w,v.h||18]);});
+   saved.forEach((v,i)=>{if(!v||!Number.isFinite(v.x)||!Number.isFinite(v.y)||!Number.isFinite(v.w))return;const p=platforms[i+1];if(p){p[0]=v.x;p[1]=v.y;p[2]=v.w;p[3]=v.h||p[3]||18;}else{platforms.push([v.x,v.y,v.w,v.h||18]);if(index>=4&&index<=7)frostPlatforms.push({x:v.x,y:v.y,w:v.w,h:42*H/416,sprite:ice2PlatformSprite});if(index>=8&&index<=11)world3Platforms.push({x:v.x,y:v.y+50,w:v.w,h:50,sprite:desert4PlatformSprite});}});
   }
   editorRefreshArtwork();
  }catch(e){}

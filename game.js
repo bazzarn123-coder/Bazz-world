@@ -40,7 +40,7 @@ const WORLD5_BOAR_ASSET_VERSION='20261217-wild-boar1';
 const world5BoarSprite=new Image();world5BoarSprite.src='wild%20bore.png?v='+WORLD5_BOAR_ASSET_VERSION;
 const WORLD5_CROW_ASSET_VERSION='20261217-crow-flights1';
 const world5CrowSprite=new Image();world5CrowSprite.src='crow.png?v='+WORLD5_CROW_ASSET_VERSION;
-const WORLD8_RAVEN_ASSET_VERSION='20261220-raven-swoop1';
+const WORLD8_RAVEN_ASSET_VERSION='20261220-raven-six-frame1';
 const world8RavenSprite=new Image();world8RavenSprite.src='raven.png?v='+WORLD8_RAVEN_ASSET_VERSION;
 const WORLD6_BALLOON_ASSET_VERSION='20261217-world6-balloon1';
 const world6BalloonSprite=new Image();world6BalloonSprite.src='baloon.png?v='+WORLD6_BALLOON_ASSET_VERSION;
@@ -1212,8 +1212,10 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='world8Raven'){
-  const frame=e.state==='dive'?3+Math.min(1,Math.floor((e.attackProgress||0)*2)):e.state==='rise'?5+Math.min(6,Math.floor((e.riseProgress||0)*7)):Math.floor(elapsed*5+(e.phase||0))%3;
-  if(!drawSheetSprite(world8RavenSprite,12,frame,x,y,110,92,-1,0,null,.09)){
+  // Six-frame sheet: 1-2 flying, 3-4 diving, 5-6 pulling back up.
+  const frame=e.state==='dive'?2+Math.min(1,Math.floor((e.attackProgress||0)*2)):e.state==='rise'?4+Math.min(1,Math.floor((e.riseProgress||0)*2)):Math.floor(elapsed*5+(e.phase||0))%2;
+  const frameCropY=[220,320,320,360,280,250][frame],frameCropH=200;
+  if(!drawSheetSprite(world8RavenSprite,6,frame,x,y,110,92,-1,frameCropY,frameCropH,.03)){
    ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.fillStyle='#171b28';ctx.beginPath();ctx.ellipse(0,0,35,15,-.12,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.moveTo(8,-2);ctx.lineTo(31,2);ctx.lineTo(8,5);ctx.fill();ctx.beginPath();ctx.moveTo(-8,-2);ctx.lineTo(-42,-25);ctx.lineTo(-23,8);ctx.fill();ctx.restore();
   }
   return;

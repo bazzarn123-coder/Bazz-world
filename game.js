@@ -145,16 +145,15 @@ function buildLevel(index){
  level=index;if(index===23)world64Splash=null;const info=levels[index];world=worlds[info.world];let len=info.length;world6TripBalloon=null;
  platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world6Crows=[];world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
  if(index===0){
-  // Test layout: one uninterrupted flat floor plus simple, separate meadow ledges.
-  // The first pass is deliberately adjustable after the user's playtest.
+  // World 1-1 platform layout saved from the user's exported editor coordinates.
   platforms=[[0,GROUND,len,90],
-   [520,400,176,18],[760,374,166,18],[1080,392,190,18],
-   [1580,366,180,18],[2070,398,190,18],[2580,374,176,18],
-   [3100,394,190,18],[3600,368,180,18],[4110,398,190,18],
-   [4620,374,180,18],[5120,394,190,18],[5600,370,170,18]];
+   [990,320,90,18],[760,374,166,18],[2035,245,110,18],
+   [1645,390,180,18],[1860,320,190,18],[2580,374,176,18],
+   [3100,394,190,18],[3145,320,100,18],[4110,398,190,18],
+   [4620,374,180,18],[5120,394,190,18],[5600,370,170,18],
+   [1085,240,112,18],[2220,310,112,18],[3235,245,112,18],[5130,312,112,18]];
   gems=[];enemies=[];decor=[];tinyWasps=[];
   for(const [x,y,w] of platforms.slice(1))gems.push({x:x+w/2,y:y-34,taken:false});
-  addMeadowUpperPlatforms(index);
   // World 1-1 wildlife: seven ground patrols and three looping aerial wasps.
   const hedgehogXs=[690,1450,2220,3000,3780,4620,5420];
   hedgehogXs.forEach((x,i)=>enemies.push({type:'hedgehog',x,y:GROUND-3,min:x-105,max:x+105,v:i%2?-48:48,alive:true,phase:i*.7}));
@@ -869,7 +868,7 @@ function buildLevel(index){
  if(level===3&&meadow4Background.complete&&meadow4Background.naturalWidth){const iw=meadow4Background.naturalWidth,ih=meadow4Background.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadow4Background,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);return;}
  if(level===2&&meadow3Background.complete&&meadow3Background.naturalWidth){const iw=meadow3Background.naturalWidth,ih=meadow3Background.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadow3Background,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);return;}
  if(level===1&&meadow2Background.complete&&meadow2Background.naturalWidth){const iw=meadow2Background.naturalWidth,ih=meadow2Background.naturalHeight,scale=H/ih,drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadow2Background,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);return;}
- if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight,scale=meadowBackgroundScale(),drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++)ctx.drawImage(meadowBackground,0,0,iw,ih,tile*drawW-camera,30,drawW,drawH);return;}
+ if(level===0&&meadowBackground.complete&&meadowBackground.naturalWidth){const iw=meadowBackground.naturalWidth,ih=meadowBackground.naturalHeight,scale=meadowBackgroundScale(),drawW=iw*scale,drawH=ih*scale;ctx.fillStyle='#39b9ed';ctx.fillRect(0,0,W,H);for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++){const tileX=tile*drawW-camera;if(Math.abs(tile%2)===1){ctx.save();ctx.translate(tileX+drawW,0);ctx.scale(-1,1);ctx.drawImage(meadowBackground,0,0,iw,ih,0,30,drawW+1,drawH);ctx.restore();}else ctx.drawImage(meadowBackground,0,0,iw,ih,tileX,30,drawW+1,drawH);}return;}
  const g=ctx.createLinearGradient(0,0,0,H);g.addColorStop(0,world.sky[0]);g.addColorStop(.72,world.sky[1]);g.addColorStop(1,world.sky[2]);ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
  const theme=level>>2;
  if(level>=4&&level<=7){ctx.fillStyle='#c9eaf5';ctx.fillRect(0,0,W,H);return;} // Never show the old desert fallback over an ice-world panorama.

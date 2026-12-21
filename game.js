@@ -523,6 +523,57 @@ function buildLevel(index){
     }
    });
   }
+  // World 2.4 — Icebound Gate: apply the supplied platform-editor layout.
+  if(index===7){
+   const iceboundGatePlatforms=[
+    {x:600,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:1381,y:299,width:187,height:12,leftHeight:299,rightHeight:299,invisible:false},
+    {x:2425,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:2811,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:3840,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:4621,y:299,width:187,height:12,leftHeight:299,rightHeight:299,invisible:false},
+    {x:5665,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:6051,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:7080,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:7861,y:299,width:187,height:12,leftHeight:299,rightHeight:299,invisible:false},
+    {x:8905,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:9291,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:225,y:310,width:55,height:18,leftHeight:325,rightHeight:310,invisible:true},
+    {x:280,y:310,width:55,height:18,leftHeight:310,rightHeight:325,invisible:true},
+    {x:320,y:370,width:45,height:18,leftHeight:370,rightHeight:370,invisible:true},
+    {x:440,y:415,width:75,height:18,leftHeight:415,rightHeight:415,invisible:true},
+    {x:1735,y:415,width:55,height:18,leftHeight:415,rightHeight:420,invisible:true},
+    {x:1850,y:365,width:55,height:18,leftHeight:375,rightHeight:365,invisible:true},
+    {x:1895,y:305,width:60,height:18,leftHeight:330,rightHeight:305,invisible:true},
+    {x:1955,y:305,width:56,height:18,leftHeight:305,rightHeight:319,invisible:true},
+    {x:3560,y:370,width:45,height:18,leftHeight:370,rightHeight:370,invisible:true},
+    {x:3520,y:310,width:36,height:18,leftHeight:310,rightHeight:325,invisible:true},
+    {x:3465,y:310,width:55,height:18,leftHeight:319,rightHeight:310,invisible:true},
+    {x:3675,y:410,width:80,height:18,leftHeight:410,rightHeight:415,invisible:true},
+    {x:5195,y:310,width:55,height:18,leftHeight:310,rightHeight:325,invisible:true},
+    {x:5145,y:310,width:50,height:18,leftHeight:324,rightHeight:310,invisible:true},
+    {x:4955,y:415,width:70,height:18,leftHeight:415,rightHeight:420,invisible:true},
+    {x:5095,y:370,width:40,height:18,leftHeight:375,rightHeight:370,invisible:true},
+    {x:6715,y:320,width:90,height:18,leftHeight:325,rightHeight:320,invisible:true},
+    {x:6805,y:370,width:40,height:18,leftHeight:370,rightHeight:376,invisible:true},
+    {x:6920,y:420,width:85,height:18,leftHeight:420,rightHeight:420,invisible:true}
+   ];
+   platforms=[[0,FROST_GROUND,len,90]];
+   frostPlatforms=[];
+   gems=[];
+   iceboundGatePlatforms.forEach((v,i)=>{
+    const ref=[v.x,v.y,v.width,v.height];
+    platforms.push(ref);
+    const m=editorMeta(ref,'base-'+(i+1));
+    m.leftY=v.leftHeight;
+    m.rightY=v.rightHeight;
+    m.invisible=v.invisible;
+    if(!v.invisible){
+     frostPlatforms.push({x:v.x,y:v.y,w:v.width,h:42*H/416,sprite:ice2PlatformSprite});
+     gems.push({x:v.x+v.width/2,y:Math.min(v.leftHeight,v.rightHeight)-24,got:false});
+    }
+   });
+  }
   // Four walking snowmen patrol separate sections of the snow floor.
   // Each turns around at its own pair of bounds instead of roaming the full stage.
   for(let n=0;n<4;n++){

@@ -844,11 +844,41 @@ function buildLevel(index){
    }
   }
  }
- // World 8.3 – Nightfall Bridge: exact raised-platform export.
+ // World 8.3 – Nightfall Bridge: 24 invisible collision platforms from
+ // the supplied level-31 editor export. Each top is interpolated between
+ // leftHeight and rightHeight so the exported slopes remain walkable.
  if(index===30){
-  platforms=[[0,GROUND,len,90],[3855,400,375,18]];
-  const m=editorMeta(platforms[1],'base-1');
-  m.leftY=476;m.rightY=400;m.invisible=true;
+  const nightfallBridgePlatforms=[
+   {x:3860,y:390,w:250,left:486,right:390},
+   {x:940,y:270,w:395,left:330,right:270},
+   {x:925,y:160,w:120,left:210,right:160},
+   {x:875,y:175,w:55,left:175,right:210},
+   {x:785,y:180,w:85,left:205,right:180},
+   {x:1195,y:145,w:375,left:145,right:190},
+   {x:1405,y:265,w:150,left:265,right:275},
+   {x:1580,y:245,w:170,left:245,right:250},
+   {x:1655,y:310,w:265,left:310,right:310},
+   {x:1925,y:320,w:145,left:365,right:320},
+   {x:2000,y:355,w:226,left:405,right:355},
+   {x:2545,y:315,w:271,left:395,right:315},
+   {x:2865,y:300,w:150,left:300,right:320},
+   {x:2955,y:345,w:340,left:345,right:345},
+   {x:2805,y:375,w:116,left:376,right:375},
+   {x:2855,y:115,w:160,left:115,right:135},
+   {x:3105,y:160,w:36,left:190,right:160},
+   {x:3695,y:365,w:60,left:365,right:375},
+   {x:70,y:365,w:155,left:370,right:365},
+   {x:425,y:370,w:240,left:370,right:380},
+   {x:210,y:380,w:195,left:380,right:385},
+   {x:1315,y:320,w:97,left:320,right:340},
+   {x:1590,y:355,w:120,left:405,right:355},
+   {x:870,y:385,w:80,left:390,right:385}
+  ];
+  platforms=[[0,GROUND,len,90],...nightfallBridgePlatforms.map(p=>[p.x,p.y,p.w,18])];
+  nightfallBridgePlatforms.forEach((p,i)=>{
+   const ref=platforms[i+1],m=editorMeta(ref,'base-'+(i+1));
+   m.leftY=p.left;m.rightY=p.right;m.invisible=true;
+  });
  }
  // World 8.3: five hedgehogs patrol the first half, but stay clear of the start.
  // Their patrol ranges remain 630px wide and cannot come closer than x=900.
@@ -2234,7 +2264,7 @@ function update(dt){
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
 const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
-function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===30?'bazworld-platform-layout-world83-nightfallbridge-export1':index===31?'bazworld-platform-layout-world84-lastbeacon-export1':EDITOR_LAYOUT_PREFIX+index;}
+function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===30?'bazworld-platform-layout-world83-nightfallbridge-export2':index===31?'bazworld-platform-layout-world84-lastbeacon-export1':EDITOR_LAYOUT_PREFIX+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');

@@ -481,6 +481,48 @@ function buildLevel(index){
     }
    });
   }
+  // World 2.3 — Frozen Ruins: apply the supplied platform-editor layout.
+  if(index===6){
+   const frozenRuinsPlatforms=[
+    {x:242,y:310,width:187,height:12,leftHeight:310,rightHeight:310,invisible:false},
+    {x:241,y:410,width:129,height:12,leftHeight:410,rightHeight:410,invisible:false},
+    {x:710,y:310,width:242,height:12,leftHeight:310,rightHeight:310,invisible:false},
+    {x:1427,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:2378,y:310,width:187,height:12,leftHeight:310,rightHeight:310,invisible:false},
+    {x:2432,y:410,width:129,height:12,leftHeight:410,rightHeight:410,invisible:false},
+    {x:3482,y:310,width:187,height:12,leftHeight:310,rightHeight:310,invisible:false},
+    {x:3481,y:410,width:129,height:12,leftHeight:410,rightHeight:410,invisible:false},
+    {x:3950,y:310,width:242,height:12,leftHeight:310,rightHeight:310,invisible:false},
+    {x:4667,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:5618,y:310,width:187,height:12,leftHeight:310,rightHeight:310,invisible:false},
+    {x:5672,y:410,width:129,height:12,leftHeight:410,rightHeight:410,invisible:false},
+    {x:6722,y:310,width:187,height:12,leftHeight:310,rightHeight:310,invisible:false},
+    {x:6721,y:410,width:129,height:12,leftHeight:410,rightHeight:410,invisible:false},
+    {x:7190,y:310,width:242,height:12,leftHeight:310,rightHeight:310,invisible:false},
+    {x:7907,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:8858,y:310,width:187,height:12,leftHeight:310,rightHeight:310,invisible:false},
+    {x:8912,y:410,width:129,height:12,leftHeight:410,rightHeight:410,invisible:false},
+    {x:4460,y:410,width:60,height:18,leftHeight:410,rightHeight:411,invisible:true},
+    {x:5405,y:415,width:60,height:18,leftHeight:415,rightHeight:416,invisible:true},
+    {x:2165,y:410,width:60,height:18,leftHeight:410,rightHeight:411,invisible:true},
+    {x:1220,y:415,width:50,height:18,leftHeight:415,rightHeight:416,invisible:true},
+    {x:740,y:410,width:190,height:18,leftHeight:410,rightHeight:410,invisible:false},
+    {x:4035,y:420,width:150,height:18,leftHeight:420,rightHeight:420,invisible:false}
+   ];
+   platforms=[[0,FROST_GROUND,len,90]];
+   frostPlatforms=[];
+   gems=[];
+   frozenRuinsPlatforms.forEach((v,i)=>{
+    const ref=[v.x,v.y,v.width,v.height];
+    platforms.push(ref);
+    const meta=editorMeta(ref,'base-'+(i+1));
+    meta.leftY=v.leftHeight;meta.rightY=v.rightHeight;meta.invisible=v.invisible;
+    if(!v.invisible){
+     frostPlatforms.push({x:v.x,y:v.y,w:v.width,h:42*H/416,sprite:ice2PlatformSprite});
+     gems.push({x:v.x+v.width/2,y:Math.min(v.leftHeight,v.rightHeight)-24,taken:false});
+    }
+   });
+  }
   // Four walking snowmen patrol separate sections of the snow floor.
   // Each turns around at its own pair of bounds instead of roaming the full stage.
   for(let n=0;n<4;n++){

@@ -436,6 +436,51 @@ function buildLevel(index){
   platforms=[[0,FROST_GROUND,len,90]];
   gems=[]; // World 2 coins come only from the fixed ice-block layout below.
   addFrostIcePlatforms(info.stage,len);
+  // World 2.2 — Glacier Pass: use the exact platform layout from the supplied editor export.
+  if(index===5){
+   const glacierPassPlatforms=[
+    {x:264,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:590,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:1350,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:1682,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:2835,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:3504,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:3830,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:4590,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:4922,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:6075,y:355,width:129,height:12,leftHeight:355,rightHeight:355,invisible:false},
+    {x:6744,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:7070,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:7830,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:8162,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:9315,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
+    {x:1175,y:430,width:80,height:18,leftHeight:430,rightHeight:430,invisible:true},
+    {x:6235,y:410,width:60,height:18,leftHeight:410,rightHeight:415,invisible:true},
+    {x:5830,y:425,width:125,height:18,leftHeight:425,rightHeight:425,invisible:true},
+    {x:6115,y:210,width:150,height:18,leftHeight:210,rightHeight:210,invisible:false},
+    {x:5935,y:295,width:190,height:18,leftHeight:295,rightHeight:295,invisible:false},
+    {x:5340,y:415,width:65,height:18,leftHeight:415,rightHeight:415,invisible:true},
+    {x:4425,y:425,width:70,height:18,leftHeight:425,rightHeight:425,invisible:true},
+    {x:4025,y:405,width:50,height:18,leftHeight:405,rightHeight:405,invisible:true},
+    {x:2995,y:415,width:55,height:18,leftHeight:415,rightHeight:415,invisible:true},
+    {x:2590,y:420,width:120,height:18,leftHeight:420,rightHeight:420,invisible:true},
+    {x:2100,y:420,width:65,height:18,leftHeight:420,rightHeight:420,invisible:true},
+    {x:780,y:410,width:55,height:18,leftHeight:410,rightHeight:410,invisible:true}
+   ];
+   platforms=[[0,FROST_GROUND,len,90]];
+   frostPlatforms=[];
+   gems=[];
+   glacierPassPlatforms.forEach((v,i)=>{
+    const ref=[v.x,v.y,v.width,v.height];
+    platforms.push(ref);
+    const meta=editorMeta(ref,'base-'+(i+1));
+    meta.leftY=v.leftHeight;meta.rightY=v.rightHeight;meta.invisible=v.invisible;
+    if(!v.invisible){
+     frostPlatforms.push({x:v.x,y:v.y,w:v.width,h:42*H/416,sprite:ice2PlatformSprite});
+     gems.push({x:v.x+v.width/2,y:Math.min(v.leftHeight,v.rightHeight)-24,taken:false});
+    }
+   });
+  }
   // Four walking snowmen patrol separate sections of the snow floor.
   // Each turns around at its own pair of bounds instead of roaming the full stage.
   for(let n=0;n<4;n++){

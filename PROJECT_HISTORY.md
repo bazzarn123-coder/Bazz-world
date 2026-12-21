@@ -2113,3 +2113,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Green coins can now only be collected while Baz is boarded in the Trip Balloon basket. Walking or jumping near a coin before boarding does not collect it.
 - Kept the ten-coin exit requirement. Updated progress and exit messaging to describe scattered green coins and basket collection accurately.
 - Validation: JavaScript syntax parsed successfully with `new Function(gameJsText)`; source checks confirmed ten fixed green coin positions, basket-only pickup gating, and the 10/10 exit lock. Browser gameplay was not run.
+
+
+## 2026-12-21 — Integrate Nightfall Bridge level 31 platform export
+
+- User supplied the level 31 `Nightfall Bridge` editor export containing 24 invisible platforms, with X/Y/width/height and independent left/right surface heights.
+- Replaced the previous single raised invisible slope in World 8.3 (level index 30) with all 24 exported platform definitions. Each platform is 18px high, remains invisible, and uses its supplied left/right heights for interpolated collision and slope-following.
+- Kept the continuous ground collider, Nightfall Bridge background, existing hedgehogs/ravens, level length, windmill-entry sequence, and automatic progression to World 8.4 unchanged. No other level was intentionally changed.
+- Changed the Nightfall Bridge editor-layout storage key from `...export1` to `...export2` so an older locally saved editor layout cannot overwrite the newly integrated default export.
+- Files changed: `game.js` and `index.html` (script cache key).
+- Validation: JavaScript syntax parsing passed with `new Function(updatedGameJs)`; source replacement and 24-platform count were checked. No browser/device gameplay or visual alignment test has been performed.
+- Game commit: `be0c77d2eff9a5a6e40576da875a5cd8a8143501`. Index cache-bust commit: `e228b9b6974ae4d19be9d671e09a43927400294b`.
+- GitHub Pages deployment must be verified from the latest Actions run before describing this layout as live.
+- Reversibility: revert the level-index-30 platform block and restore the editor key to `bazworld-platform-layout-world83-nightfallbridge-export1`; all other level content is retained.

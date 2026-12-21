@@ -2441,7 +2441,7 @@ function editorSave(){
 }
 function editorAddPlatform(invisible=false){
  const w=190,h=level>=12&&level<=15?48:18,x=Math.max(0,Math.min(levels[level].length-w,camera+W/(2*ZOOM)-w/2)),y=Math.max(90,Math.min(GROUND-35,player.y-90));
- const ref=level>=12&&level<=15?{x,y,w,h}:[x,y,w,h];if(level>=12&&level<=15)world4Platforms.push(ref);else{platforms.push(ref);editorAddArtwork(x,y,w);}
+ const ref=level>=12&&level<=15?{x,y,w,h}:[x,y,w,h];if(level>=12&&level<=15)world4Platforms.push(ref);else{platforms.push(ref);if(!invisible)editorAddArtwork(x,y,w);}
  const m=editorMeta(ref,'added-'+(++editorAddedCounter));m.leftY=y;m.rightY=y;m.invisible=!!invisible;
  editorSelected=editorPlatformList().length-1;editorStatus.textContent=(invisible?'Added invisible platform ':'Added platform ')+(editorSelected+1)+' · drag to position it.';
 }

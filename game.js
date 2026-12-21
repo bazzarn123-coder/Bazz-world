@@ -833,6 +833,63 @@ function buildLevel(index){
  }
  // World 8.1 is an introductory, enemy-free stage; keep its platforms and coins.
  if(index===28)enemies.length=0;
+ // World 8.2 – permanent invisible platform layout from the supplied level-30 export.
+ // Coordinates are stored in game.js so they persist across devices and sessions.
+ if(index===29){
+  const world82Platforms=[
+   {x:615,y:375,w:135,left:455,right:375},
+   {x:405,y:390,w:90,left:390,right:425},
+   {x:1070,y:330,w:190,left:405,right:330},
+   {x:1275,y:335,w:190,left:335,right:365},
+   {x:1290,y:175,w:110,left:210,right:175},
+   {x:1395,y:300,w:190,left:300,right:300},
+   {x:1545,y:240,w:190,left:240,right:240},
+   {x:1690,y:305,w:205,left:305,right:305},
+   {x:1905,y:310,w:125,left:340,right:310},
+   {x:1980,y:365,w:285,left:405,right:365},
+   {x:2375,y:440,w:140,left:440,right:450},
+   {x:1970,y:125,w:165,left:140,right:125},
+   {x:1870,y:140,w:95,left:165,right:140},
+   {x:2560,y:440,w:145,left:455,right:440},
+   {x:2885,y:315,w:95,left:315,right:340},
+   {x:2785,y:360,w:130,left:360,right:390},
+   {x:2975,y:350,w:280,left:354,right:350},
+   {x:3225,y:270,w:265,left:270,right:270},
+   {x:2855,y:135,w:180,left:135,right:165},
+   {x:3100,y:180,w:50,left:202,right:180},
+   {x:2720,y:120,w:190,left:120,right:135},
+   {x:3530,y:365,w:265,left:370,right:365},
+   {x:3645,y:190,w:110,left:225,right:190},
+   {x:3750,y:210,w:180,left:210,right:225},
+   {x:3905,y:360,w:210,left:360,right:415},
+   {x:4525,y:355,w:195,left:411,right:355},
+   {x:4840,y:365,w:295,left:365,right:370},
+   {x:4715,y:210,w:170,left:210,right:220},
+   {x:4885,y:210,w:85,left:210,right:230},
+   {x:5150,y:270,w:260,left:270,right:275},
+   {x:5340,y:350,w:340,left:360,right:350},
+   {x:5645,y:320,w:120,left:330,right:320},
+   {x:5620,y:145,w:100,left:165,right:145},
+   {x:5485,y:170,w:60,left:170,right:174},
+   {x:5735,y:370,w:140,left:405,right:370},
+   {x:5725,y:135,w:205,left:150,right:135},
+   {x:5925,y:440,w:155,left:440,right:460},
+   {x:6130,y:440,w:125,left:465,right:440},
+   {x:6405,y:370,w:250,left:370,right:410},
+   {x:6610,y:310,w:105,left:310,right:335},
+   {x:6720,y:325,w:280,left:325,right:325},
+   {x:6895,y:245,w:220,left:250,right:245},
+   {x:7065,y:305,w:190,left:305,right:305},
+   {x:6690,y:140,w:110,left:140,right:170},
+   {x:6495,y:145,w:190,left:145,right:145},
+   {x:7195,y:330,w:150,left:370,right:330}
+  ];
+  platforms=[[0,GROUND,len,90],...world82Platforms.map(p=>[p.x,p.y,p.w,18])];
+  world82Platforms.forEach((p,i)=>{
+   const ref=platforms[i+1],m=editorMeta(ref,'base-'+(i+1));
+   m.leftY=p.left;m.rightY=p.right;m.invisible=true;
+  });
+ }
  // World 8.3: ten small patrol rats enter in five staged pairs, using the same sprite, patrol movement and contact damage as World 8.4.
  if(index===30){
   const routeStart=700,routeEnd=len-600;

@@ -68,12 +68,12 @@ const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].m
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
 const WORLD7_ASSET_VERSION='20261219-world74-boss-scene-clear-hazards2';
 const world7Backgrounds=['w701.jpg','w702.jpg','w703.jpg','w704.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
-const WORLD8_BACKGROUND_VERSION='20261219-world83-windmill-entry1';
+const WORLD8_BACKGROUND_VERSION='20261221-world82-new-background1';
 const WORLD8_RAT_BOSS_VERSION='20261219-world84-rat-boss1';
 const world8RatBossSprite=new Image();world8RatBossSprite.src='rat%20boss.png?v='+WORLD8_RAT_BOSS_VERSION;
 const world8CelebrateSprite=new Image();world8CelebrateSprite.src='celebrate.png?v=20261219-world84-celebration1';
 const WORLD8_CELEBRATION_DURATION=30/9;
-const world8Backgrounds=['w801.jpg','w802.jpg','w803.jpg','w804.jpg'].map((src,i)=>{const img=new Image();img.onload=()=>{if(i>=2)levels[28+i].length=img.naturalWidth*(H/img.naturalHeight);};img.src=src+'?v='+WORLD8_BACKGROUND_VERSION;return img;});
+const world8Backgrounds=['w801.jpg','w8.2.jpg','w803.jpg','w804.jpg'].map((src,i)=>{const img=new Image();img.onload=()=>{if(i>=2)levels[28+i].length=img.naturalWidth*(H/img.naturalHeight);};img.src=src+'?v='+WORLD8_BACKGROUND_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish1.png?v='+WORLD7_ASSET_VERSION;
 const world7CrabSprite=new Image();world7CrabSprite.src='crab.png?v='+WORLD7_ASSET_VERSION;

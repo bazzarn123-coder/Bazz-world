@@ -1846,7 +1846,7 @@ function updateLisaInteraction(dt){
   lisaScene.timer+=dt;lisaScene.x-=145*dt;
   if(lisaScene.x< -100)lisaScene.mode='gone';
  }
- const close=Math.abs(player.x+player.w/2-lisaScene.x)<=250;
+ const close=Math.abs(player.x+player.w/2-lisaScene.x)<=75;
  button.hidden=!(close&&lisaScene.mode==='idle');
 }
 function drawEnemy(e){
@@ -2966,7 +2966,7 @@ startButton.addEventListener('pointerup',e=>{
 
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);
 const speakTouchButton=document.querySelector('#speak-touch-button');
-speakTouchButton.addEventListener('click',e=>{e.preventDefault();if(level!==0||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>100)return;lisaScene.count++;
+speakTouchButton.addEventListener('click',e=>{e.preventDefault();if(level!==0||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>75)return;lisaScene.count++;
  if(lisaScene.count===1){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Hi Baz, have you heard about what’s happening in the town?';}
  else if(lisaScene.count===2){lisaScene.dialogueSpeaker='baz';lisaScene.dialogueText='Hi Lisa, no, what’s going on?';}
  else if(lisaScene.count===3){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='A large rodent has taken over the town. And all the animals are hiding away. The hedgehogs don’t know where to go. So don’t shoot them and don’t jump on them. They’re scared.';}

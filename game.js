@@ -882,7 +882,7 @@ function buildLevel(index){
    });
    // Guaranteed firepower immediately before the boss arena.
    powerups.push({x:bossX-470,y:GROUND-34,taken:false,bossApproach:true});
-   enemies.push({type:'world3Boss',x:bossX,y:220,homeY:220,minX:len-VIEW_W*.82,maxX:len-150,patrolDir:-1,attackState:'patrol',attackTimer:1.4,attackTargetX:bossX,phase:0,hp:30,maxHp:30,stompHits:0,stompReady:true,active:false,alive:true});
+   enemies.push({type:'world3Boss',x:bossX,y:280,homeX:bossX,homeY:280,minX:len-VIEW_W*.82,maxX:len-150,patrolDir:-1,attackState:'patrol',attackTimer:1.6,attackTargetX:bossX,attackTargetY:GROUND-90,phase:0,hp:30,maxHp:30,stompHits:0,stompReady:true,active:false,alive:true});
   }
  }
  // World 4 woodland platforms: three rising steps, then isolated ledges.
@@ -1873,7 +1873,7 @@ function updateLisaInteraction(dt){
 function drawEnemy(e){
  const bossTypes=['world3Boss','bossWasp','frostBoss','w5FinalBoar','world7CrabBoss','world8RatBoss'];
  if(!e.alive||(!bossTypes.includes(e.type)&&e.type!=='w3Scorpion'&&Number.isFinite(goal?.x)&&e.x>=goal.x-450))return;const x=e.x-camera,y=e.y,theme=level>>2;
- if(e.type==='world3Boss'){const frame=e.defeated?5:Math.floor(elapsed*7)%5;drawWorld3BossFrame(frame,x,e.defeated?GROUND-118:y);if(e.active&&!e.defeated){rounded(x-60,y-132,120,9,4,'#26313a');rect(x-58,y-130,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
+ if(e.type==='world3Boss'){const frame=e.defeated?5:Math.floor(elapsed*7)%5;drawWorld3BossFrame(frame,x,e.defeated?GROUND-118:y);if(e.active&&!e.defeated){rounded(x-60,y-132,120,9,4,'#26313a');rect(x-58,y-130,116*(e.hp/e.maxHp),5,'#e85c45');if(e.attackState==='telegraph'){ctx.save();ctx.globalAlpha=.8;ctx.strokeStyle='#ffd65a';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(e.attackTargetX-camera,e.attackTargetY,24+Math.sin(elapsed*18)*5,12,0,0,Math.PI*2);ctx.stroke();ctx.restore();}}return;}
  if(e.type==='w3Scorpion'){
   const frame=Math.floor(elapsed*9+(e.animPhase||0))%6;
   if(!drawGridSprite(scorpionSprite,3,2,frame,x,y-27,87,54,e.v>=0?-1:1,.025)){
@@ -2381,23 +2381,45 @@ function update(dt){
  enemies.forEach(e=>{if(!e.alive)return;
   if(e.type==='frostBoss'){e.prevX=e.x;if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;}
   if(e.type==='world3Boss'){
+   e.prevX=Number.isFinite(e.prevX)?e.x:e.x;
+   e.prevY=Number.isFinite(e.prevY)?e.y:e.y;
    if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;
-   if(!e.defeated&&!e.active&&player.x>e.x-250){e.active=true;message.textContent='DESERT VULTURE — use the firepower pickup, or jump on it three times!';}
+   if(!e.defeated&&!e.active&&player.x>e.x-250){e.active=true;message.textContent='DESERT VULTURE — dodge its dive, then stomp its back 3 times or use firepower!';}
    if(e.active&&!e.defeated){
-    // Patrol the arena independently of BAZ, then dive toward his last position.
     if(e.attackState==='patrol'){
-     e.x+=e.patrolDir*112*dt;
+     e.x+=e.patrolDir*96*dt;
      if(e.x<=e.minX||e.x>=e.maxX){e.x=Math.max(e.minX,Math.min(e.maxX,e.x));e.patrolDir*=-1;}
-     e.y=e.homeY+Math.sin(elapsed*2.1+e.phase)*9;
+     e.y=e.homeY+Math.sin(elapsed*2.1+e.phase)*8;
      e.attackTimer-=dt;
-     if(e.attackTimer<=0){e.attackState='dive';e.attackTimer=.82;e.attackTargetX=Math.max(e.minX,Math.min(e.maxX,player.x+player.w/2));e.diveStartY=e.y;}
+     if(e.attackTimer<=0){
+      e.attackState='telegraph';e.attackTimer=.68;
+      e.attackTargetX=Math.max(e.minX+55,Math.min(e.maxX-55,player.x+player.w/2));
+      e.attackTargetY=Math.min(GROUND-12,Math.max(e.homeY+80,player.y+player.h+70));
+      e.telegraphStartY=e.y;
+     }
+    }else if(e.attackState==='telegraph'){
+     e.attackTimer-=dt;
+     e.y=e.homeY-20+Math.sin(elapsed*12)*2;
+     if(e.attackTimer<=0){
+      e.attackState='dive';e.attackTimer=.78;
+      e.diveStartX=e.x;e.diveStartY=e.y;
+     }
     }else if(e.attackState==='dive'){
-     e.attackTimer-=dt;const progress=Math.min(1,1-e.attackTimer/.82);
-     e.x+=(e.attackTargetX-e.x)*Math.min(1,dt*5);e.y=e.diveStartY+progress*145;
-     if(e.attackTimer<=0){e.attackState='recover';e.attackTimer=.72;}
-    }else{
-     e.attackTimer-=dt;e.y+=(e.homeY-e.y)*Math.min(1,dt*4);
-     if(e.attackTimer<=0){e.attackState='patrol';e.attackTimer=1.25;}
+     e.attackTimer-=dt;
+     const progress=Math.max(0,Math.min(1,1-e.attackTimer/.78));
+     const eased=progress*progress*(3-2*progress);
+     e.x=e.diveStartX+(e.attackTargetX-e.diveStartX)*eased;
+     e.y=e.diveStartY+(e.attackTargetY-e.diveStartY)*eased;
+     if(e.attackTimer<=0){
+      e.attackState='recover';e.attackTimer=.82;
+      e.recoverStartX=e.x;e.recoverStartY=e.y;
+     }
+    }else if(e.attackState==='recover'){
+     e.attackTimer-=dt;
+     const progress=Math.max(0,Math.min(1,1-e.attackTimer/.82));
+     e.x=e.recoverStartX+(e.homeX-e.recoverStartX)*progress;
+     e.y=e.recoverStartY+(e.homeY-e.recoverStartY)*progress;
+     if(e.attackTimer<=0){e.x=e.homeX;e.y=e.homeY;e.attackState='patrol';e.attackTimer=1.15;e.patrolDir=-1;}
     }
    }
   }
@@ -2677,22 +2699,23 @@ function update(dt){
    if(landedOnBoss){world5BoarBounceAway=player.x+player.w/2<e.x?-1:1;world5BoarBounceTimer=.28;player.vx=(dir||world5BoarBounceAway)*430;player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;doubleJumpAvailable=false;e.stompHits++;if(e.stompHits>=4){e.alive=false;playGameSound('defeat');message.textContent='WILD BOAR DEFEATED — THE FLAG GATE IS OPEN!';}else message.textContent='WILD BOAR HIT! '+e.stompHits+'/4 — steer to bounce away.';hit=false;}
    else hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
   }else if(e.type==='world3Boss'){
-   // The boss artwork is 236px tall, centred on e.y. Use its visible upper
-   // surface and a forgiving crossing window so a descending jump registers.
+   const previousBossX=Number.isFinite(e.prevX)?e.prevX:e.x;
+   const previousBossTop=(Number.isFinite(e.prevY)?e.prevY:e.y)-108;
    const stompSurface=e.y-108,oldBottom=oldY+player.h,newBottom=player.y+player.h;
-   const overlapsBoss=player.x+player.w>e.x-62&&player.x<e.x+62;
-   const landedOnBoss=overlapsBoss&&player.vy>0&&oldBottom<=stompSurface+24&&newBottom>=stompSurface-4;
+   const sweptLeft=Math.min(previousBossX,e.x)-62,sweptRight=Math.max(previousBossX,e.x)+62;
+   const overlapsBoss=player.x+player.w>sweptLeft&&player.x<sweptRight;
+   const landedOnBoss=overlapsBoss&&player.vy>0&&oldBottom<=previousBossTop+30&&newBottom>=stompSurface-4;
    if(!e.defeated&&landedOnBoss&&e.stompReady){
     player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;
     doubleJumpAvailable=false;e.stompReady=false;e.stompHits++;e.hp=Math.max(0,e.hp-10);
-    e.attackState='recover';e.attackTimer=.8;e.y=e.homeY;
+    e.attackState='recover';e.attackTimer=.82;e.recoverStartX=e.x;e.recoverStartY=e.y;
     playGameSound('stomp');
     if(e.hp<=0){e.defeated=true;e.active=false;message.textContent='DESERT VULTURE DEFEATED — THE FLAG IS CLEAR!';}
     else message.textContent='VULTURE STOMPED! '+Math.ceil(e.hp/e.maxHp*100)+'% ENERGY LEFT — '+(3-e.stompHits)+' more jump'+(3-e.stompHits===1?'':'s')+' to defeat it.';
     hit=false;
    }else if(!e.defeated){
-    // Only the vulture's central body is dangerous; wings and tail are safe.
-    hit=player.x<e.x+48&&player.x+player.w>e.x-48&&player.y<e.y+34&&player.y+player.h>e.y-48;
+    // Keep the upper back safe to land on; body/side contact remains hazardous.
+    hit=player.x<e.x+48&&player.x+player.w>e.x-48&&player.y<e.y+34&&player.y+player.h>e.y-48&&!(player.vy<0&&player.y+player.h<stompSurface+28);
    }
   }
   else if(e.type==='frostBoss'){
@@ -3021,7 +3044,7 @@ canvas.addEventListener('pointermove',e=>{
 });
 ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,e=>{if(editorDrag&&editorDrag.pointerId===e.pointerId)editorDrag=null;}));
 function startLevel(index){buildLevel(index);applySavedEditorLayout(index);window.BazForegroundEditor?.loadLevel(index);window.BazInvisibleBoundaryEditor?.loadLevel(index);document.querySelector('#edit-level-button').classList.remove('hidden');document.querySelector('#win-eyebrow').textContent='LEVEL COMPLETE';document.querySelector('#win-title').textContent='LEVEL COMPLETE!';document.querySelector('#win-copy').textContent='You made it through the level.';document.querySelector('.advance-note').style.display='';if(index>=24&&index<=27){world7DecorFish=[];world7HeartPickups=[];world7HeartPickupsSpawned=0;world7BossSceneStarted=false;for(let i=0;i<58;i++)world7DecorFish.push({x:180+i*(levels[index].length-360)/58,y:50+(i*67)%390,layer:0,species:i%world7TropicalFishSprites.length,size:13+(i*7%10),direction:i%2?1:-1,phase:i*.7,fleeing:false,speed:0});for(let i=0;i<22;i++)world7DecorFish.push({x:300+i*(levels[index].length-520)/22,y:70+(i*83)%370,layer:1,species:(i*5+Math.floor(i/3))%world7TropicalFishSprites.length,size:(25+(i*11%13))*1.85,direction:i%2?1:-1,phase:i*1.1,fleeing:false,speed:0});const fishCount=7+Math.floor(Math.random()*4),len=levels[index].length,arenaLeft=Math.max(0,len-VIEW_W),species=['lionfish','crab','shark'];for(let i=0;i<fishCount;i++){const x=430+i*(len-700)/fishCount+Math.random()*170,size=43+Math.random()*30,direction=Math.random()<.5?-1:1,kind=species[i%species.length];if(kind==='crab'){const patrolCenter=Math.max(170,Math.min(len-170,x)),patrolHalf=85+Math.random()*65,crabY=GROUND-5;enemies.push({type:'world7Fish',species:kind,x:patrolCenter,y:crabY,baseY:crabY,v:direction*(34+Math.random()*24),phase:Math.random()*6.28,size:Math.max(48,size),min:Math.max(90,patrolCenter-patrolHalf),max:Math.min(len-90,patrolCenter+patrolHalf),alive:true});}else{const y=65+Math.random()*365;enemies.push({type:'world7Fish',species:kind,x,y,baseY:y,v:direction*(48+Math.random()*42),size,phase:Math.random()*6.28,wobble:1.1+Math.random()*1.5,amplitude:10+Math.random()*24,alive:true});}}if(index===27){const len=levels[index].length;enemies.push({type:'world7CrabBoss',x:len-365,y:GROUND-5,v:0,vy:0,size:240,hp:5,maxHp:5,shotsTaken:0,nextShotAllowedAt:0,alive:true,fightStarted:false,state:'walk',attackCooldown:1.8,phase:0,facing:-1,frameIndex:0,frameTimer:0,dashLoopCount:0,extraDashLoops:2,shotCountedThisCycle:false});}}if(index>=24&&index<=27){for(let n=0;n<24;n++){const x=480+n*(levels[index].length-900)/24+Math.random()*65,y=55+Math.random()*360;gems.push({x,y,taken:false,value:1});}}
- const world63TouchControls=index===22,world7Controls=index>=24&&index<=27;document.querySelector('#game-shell').classList.toggle('world63-touch-controls',world63TouchControls);document.querySelector('#speak-touch-button').hidden=true;const jumpTouchButton=document.querySelector('#jump-touch-button'),fireTouchButton=document.querySelector('#fire-touch-button');jumpTouchButton.hidden=world63TouchControls;jumpTouchButton.textContent=world7Controls?'SWIM':'JUMP';jumpTouchButton.setAttribute('aria-label',world7Controls?'Swim':'Jump');fireTouchButton.textContent=world63TouchControls?'↑':'FIRE';fireTouchButton.setAttribute('aria-label',world63TouchControls?'Rise balloon':'Fire');world6StandingPlatformIndex=null;jumpBuffer=0;world5BoarBounceTimer=0;world5BoarBounceAway=1;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;world3BossSceneLocked=false;world5FinaleSceneLocked=false;world3FallingCacti.length=0;player.ducking=false;player.h=44;world7BoostTimer=0;world7BoostCooldown=0;world7BoostDirection=1;world83Entry=null;player.x=260;player.y=index>=24&&index<=27?H/2-player.h/2:index>=21&&platforms.length?platforms[0][1]-player.h:index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:GROUND-player.h;player.vx=player.vy=0;player.onGround=!(index>=24&&index<=27);player.face=1;player.iceRunup=0;scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);livesEl.textContent='♥ ♥ ♥';message.textContent=index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':index===19?'Deepstone Vault: stomp the giant boar 4 times or hit it with 100 shots. Each stomp bounces Baz away; steer left or right. Blue coins grant a double jump.':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
+ const world63TouchControls=index===22,world7Controls=index>=24&&index<=27;document.querySelector('#game-shell').classList.toggle('world63-touch-controls',world63TouchControls);document.querySelector('#speak-touch-button').hidden=true;const jumpTouchButton=document.querySelector('#jump-touch-button'),fireTouchButton=document.querySelector('#fire-touch-button');jumpTouchButton.hidden=world63TouchControls;jumpTouchButton.textContent=world7Controls?'SWIM':'JUMP';jumpTouchButton.setAttribute('aria-label',world7Controls?'Swim':'Jump');fireTouchButton.textContent=world63TouchControls?'↑':'FIRE';fireTouchButton.setAttribute('aria-label',world63TouchControls?'Rise balloon':'Fire');world6StandingPlatformIndex=null;jumpBuffer=0;world5BoarBounceTimer=0;world5BoarBounceAway=1;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;world3BossSceneLocked=false;world5FinaleSceneLocked=false;world3FallingCacti.length=0;player.ducking=false;player.h=44;world7BoostTimer=0;world7BoostCooldown=0;world7BoostDirection=1;world83Entry=null;player.x=260;player.y=index>=24&&index<=27?H/2-player.h/2:index>=21&&platforms.length?platforms[0][1]-player.h:index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:GROUND-player.h;player.vx=player.vy=0;player.onGround=!(index>=24&&index<=27);player.face=1;player.iceRunup=0;scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);livesEl.textContent='♥ ♥ ♥';message.textContent=index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':index===19?'Deepstone Vault: stomp the giant boar 4 times or hit it with 100 shots. Each stomp bounces Baz away; steer left or right. Blue coins grant a double jump.':index===11?'Desert Vulture: climb the three sandstone steps, dodge its swoops, then stomp it 3 times or defeat it with firepower.':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=!TEST_LEVEL_SELECT&&n>unlocked;btn.className=n===level?'current':'';btn.title=TEST_LEVEL_SELECT?'Temporary test access':'Complete earlier levels to unlock';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}
 function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}

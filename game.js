@@ -2214,12 +2214,12 @@ function drawWorld7Bubbles(){
 }
 
 function drawDebugHitboxes(){
-  const rect=(x,y,w,h,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(x-camera,y-cameraY,w,h);ctx.restore();};
-  const line=(x1,y1,x2,y2,color='#ffb52e')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x1-camera,y1-cameraY);ctx.lineTo(x2-camera,y2-cameraY);ctx.stroke();ctx.restore();};
-  const ellipse=(x,y,rx,ry,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.ellipse(x-camera,y-cameraY,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.restore();};
+  const rect=(x,y,w,h,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(x-camera,y,w,h);ctx.restore();};
+  const line=(x1,y1,x2,y2,color='#ffb52e')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x1-camera,y1);ctx.lineTo(x2-camera,y2);ctx.stroke();ctx.restore();};
+  const ellipse=(x,y,rx,ry,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.ellipse(x-camera,y,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.restore();};
   rect(player.x,player.y,player.w,player.h,'#39e6ff');
   for(const e of enemies){
-   if(!e.alive||e.defeated)continue;
+   if(!e.alive||e.defeated||e.type==='w5Crow')continue;
    const x=e.x,y=e.y;
    if(e.type==='world7CrabBoss'){
     const frame=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex||0];

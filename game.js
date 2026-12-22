@@ -1867,13 +1867,17 @@ function drawEnemy(e){
  if(!e.alive||(!bossTypes.includes(e.type)&&Number.isFinite(goal?.x)&&e.x>=goal.x-450))return;const x=e.x-camera,y=e.y,theme=level>>2;
  if(e.type==='world3Boss'){const frame=e.defeated?5:Math.floor(elapsed*7)%5;drawWorld3BossFrame(frame,x,e.defeated?GROUND-118:y);if(e.active&&!e.defeated){rounded(x-60,y-132,120,9,4,'#26313a');rect(x-58,y-130,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
  if(e.type==='w3Scorpion'){
-  if(scorpionSprite.complete&&scorpionSprite.naturalWidth)ctx.drawImage(scorpionSprite,x-58,y-66,116,66);
-  else{ctx.fillStyle='#9b542d';ctx.beginPath();ctx.ellipse(x,y-18,34,15,0,0,Math.PI*2);ctx.fill();}
+  const frame=Math.floor(elapsed*9+(e.animPhase||0))%6;
+  if(!drawSheetSprite(scorpionSprite,6,frame,x,y-36,116,72,e.v>=0?1:-1,0,null,.035)){
+   ctx.fillStyle='#9b542d';ctx.beginPath();ctx.ellipse(x,y-18,34,15,0,0,Math.PI*2);ctx.fill();
+  }
   return;
  }
  if(e.type==='w3Snake'){
-  if(snakeSprite.complete&&snakeSprite.naturalWidth)ctx.drawImage(snakeSprite,x-58,y-43,116,43);
-  else{ctx.strokeStyle='#b5a34a';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(x-48,y-12);ctx.quadraticCurveTo(x,y-42,x+48,y-12);ctx.stroke();}
+  const frame=Math.floor(elapsed*5+(e.animPhase||0))%6;
+  if(!drawSheetSprite(snakeSprite,6,frame,x,y-24,116,48,1,0,null,.035)){
+   ctx.strokeStyle='#b5a34a';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(x-48,y-12);ctx.quadraticCurveTo(x,y-42,x+48,y-12);ctx.stroke();
+  }
   return;
  }
  if(e.type==='cactus'){

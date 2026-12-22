@@ -1965,6 +1965,13 @@ function drawEnemy(e){
    ctx.fillStyle='#756d68';ctx.beginPath();ctx.ellipse(x,y-38,43.5,37.5,0,0,Math.PI*2);ctx.fill();
    ctx.fillStyle='#d6b36d';ctx.fillRect(x-19.5,y-48,10.5,9);ctx.fillRect(x+9,y-48,10.5,9);
   }
+  // TEMP DEBUG: show the exact World 4 rock-monster collision rectangle.
+  ctx.save();
+  ctx.strokeStyle='#ff2bd6';
+  ctx.lineWidth=3;
+  ctx.setLineDash([7,4]);
+  ctx.strokeRect(x-42,y-108,84,e.type==='w4RockFloor'?165:108);
+  ctx.restore();
   return;
  }
  if(e.type==='w4Bat'){

@@ -2152,3 +2152,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Follow-up review caught the same arena clamp in the initial lock-entry branch as well as the steady-state branch. Updated both branches to enforce the wall only while the vulture remains undefeated; the defeated boss now permits Baz to pass the exit trigger.
 - Final arena-lock correction commit: fb216b173fe447ca61c6b226069546a2a2819207.
+
+
+## 2026-12-22 — Level 13 Mosslight Path permanent platform layout
+
+- Integrated the user's 11-platform editor export into Level 13 (World 4.1, Mosslight Path) as the default built-in layout. All supplied X positions, collision heights, widths, 48px heights, and visibility flags are preserved.
+- The exported layout replaces the previous generated platform geometry only in Level 13. The other three Whispering Woods stages retain their existing platform generation, enemy rosters, and gameplay rules.
+- Added one collectible above each exported platform and retained the existing blue-coin double-jump unlock on the first platform.
+- Updated the game-script cache key to `20261222-mosslight-layout1`.
+- Validation: source replacement and 11-platform data checks completed. Browser gameplay and visual alignment have not been independently tested.

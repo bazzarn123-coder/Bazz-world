@@ -901,48 +901,59 @@ function buildLevel(index){
    world4Platforms.push({x,y,w:platformWidth,h:platformHeight});
    gems.push({x:x+platformWidth/2,y:topY-24,taken:false});
   };
-  // Stage-specific staircase geometry; the first raised ledge carries the blue coin.
+  // Level 13 — Mosslight Path: permanent platform layout from the supplied editor export.
+  // Export Y values are the collision surface heights; artwork remains rendered by the
+  // existing woodland platform renderer. Other World 4 stages retain their generated layouts.
   const stage=index-12;
-  const stairLayouts=[{x:.12,gap:226,rise:[88,145,202]},{x:.19,gap:188,rise:[112,178,238]},{x:.10,gap:252,rise:[76,158,220]},{x:.22,gap:204,rise:[96,166,252]}];
-  const stair=stairLayouts[stage]||stairLayouts[0],stairX=Math.round(len*stair.x);
-  stair.rise.forEach((rise,i)=>addWoodlandPlatform(stairX+i*stair.gap,GROUND-rise));
-  // Every World 4 stage starts with a blue coin on the first raised platform.
-  // Collecting it unlocks the double jump for the rest of that stage.
-  if(index>=12&&index<=15){const first=world4Platforms[0];const coin=gems.find(g=>g.x===first.x+first.w/2&&g.y===first.y-first.h/2-24);if(coin)coin.blue=true;}
-  // A mid-level double-jump route climbs to a large 20-point coin.
-  // The staggered ledges make the height gain deliberate and reachable.
-  const bonusLayouts=[
-   [[.47,125,190],[.50,185,190],[.53,245,220]],
-   [[.43,145,190],[.475,210,190],[.52,275,220]],
-   [[.49,112,190],[.535,178,190],[.58,238,220]],
-   [[.44,132,190],[.49,202,190],[.55,268,220]]
-  ];
-  const bonusSteps=bonusLayouts[stage].map(([x,rise,w])=>[Math.round(len*x),GROUND-rise,w]);
-  bonusSteps.forEach(([x,topY,w],i)=>{
-   world4Platforms.push({x,y:topY+platformHeight/2,w,h:platformHeight});
-   if(i<2)gems.push({x:x+w/2,y:topY-25,taken:false});
-  });
-  const bonusTop=bonusSteps[2][1],bonusX=bonusSteps[2][0]+bonusSteps[2][2]/2;
-  // Keep the mega coin well above the final ledge: double-jump is required.
-  gems.push({x:bonusX,y:bonusTop-205,taken:false,value:20});
-  // Ordinary coins trace the high-jump route around the bonus coin.
-  [[bonusX-92,bonusTop-48],[bonusX-48,bonusTop-88],[bonusX+48,bonusTop-88],[bonusX+92,bonusTop-48]].forEach(([x,y])=>gems.push({x,y,taken:false}));
-  // Separate platforms at irregular intervals and heights across the rest of the stage.
-  const ledgeLayouts=[
-   [[.39,126],[.62,72],[.75,174],[.88,108]],
-   [[.34,92],[.60,188],[.72,112],[.86,210]],
-   [[.42,178],[.65,96],[.78,220],[.90,132]],
-   [[.36,150],[.63,214],[.76,84],[.89,186]]
-  ];
-  ledgeLayouts[stage].forEach(([x,rise])=>addWoodlandPlatform(Math.round(x),GROUND-rise));
-  // Add reachable intermediate footholds beneath the higher woodland ledges.
-  world4Platforms.filter(p=>p.y<GROUND-125).forEach((p,i)=>{
-   const stepX=p.x>len*.72?p.x-178:p.x+p.w+18;
-   const stepY=Math.min(GROUND-55,p.y+70);
-   if(stepX>=80&&stepX+190<=len-80&&!world4Platforms.some(q=>Math.abs(q.x-stepX)<145&&Math.abs(q.y-stepY)<34)){
-    world4Platforms.push({x:stepX,y:stepY,w:190,h:48});
-   }
-  });
+  if(index===12){
+   const mosslightExport=[
+    {x:791,y:404,w:304,h:48,leftY:404,rightY:404,invisible:false},
+    {x:1017,y:347,w:304,h:48,leftY:347,rightY:347,invisible:false},
+    {x:1243,y:290,w:304,h:48,leftY:290,rightY:290,invisible:false},
+    {x:3097,y:367,w:190,h:48,leftY:367,rightY:367,invisible:false},
+    {x:3295,y:307,w:190,h:48,leftY:307,rightY:307,invisible:false},
+    {x:3493,y:247,w:220,h:48,leftY:247,rightY:247,invisible:false},
+    {x:0,y:320,w:304,h:48,leftY:320,rightY:320,invisible:false},
+    {x:1565,y:360,w:190,h:48,leftY:360,rightY:360,invisible:false},
+    {x:3503,y:377,w:190,h:48,leftY:377,rightY:377,invisible:false},
+    {x:3731,y:317,w:190,h:48,leftY:317,rightY:317,invisible:false},
+    {x:323,y:388,w:190,h:48,leftY:388,rightY:388,invisible:false}
+   ];
+   world4Platforms=mosslightExport.map((v,i)=>{
+    const p={x:v.x,y:v.y,w:v.w,h:v.h};
+    const m=editorMeta(p,'base-'+(i+1));m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;
+    return p;
+   });
+   mosslightExport.forEach(v=>gems.push({x:v.x+v.w/2,y:v.y-48,taken:false}));
+   if(gems.length)gems[0].blue=true;
+  }else{
+   const stairLayouts=[{x:.12,gap:226,rise:[88,145,202]},{x:.19,gap:188,rise:[112,178,238]},{x:.10,gap:252,rise:[76,158,220]},{x:.22,gap:204,rise:[96,166,252]}];
+   const stair=stairLayouts[stage]||stairLayouts[0],stairX=Math.round(len*stair.x);
+   stair.rise.forEach((rise,i)=>addWoodlandPlatform(stairX+i*stair.gap,GROUND-rise));
+   if(index>=12&&index<=15){const first=world4Platforms[0];const coin=gems.find(g=>g.x===first.x+first.w/2&&g.y===first.y-first.h/2-24);if(coin)coin.blue=true;}
+   const bonusLayouts=[
+    [[.47,125,190],[.50,185,190],[.53,245,220]],
+    [[.43,145,190],[.475,210,190],[.52,275,220]],
+    [[.49,112,190],[.535,178,190],[.58,238,220]],
+    [[.44,132,190],[.49,202,190],[.55,268,220]]
+   ];
+   const bonusSteps=bonusLayouts[stage].map(([x,rise,w])=>[Math.round(len*x),GROUND-rise,w]);
+   bonusSteps.forEach(([x,topY,w],i)=>{world4Platforms.push({x,y:topY+platformHeight/2,w,h:platformHeight});if(i<2)gems.push({x:x+w/2,y:topY-25,taken:false});});
+   const bonusTop=bonusSteps[2][1],bonusX=bonusSteps[2][0]+bonusSteps[2][2]/2;
+   gems.push({x:bonusX,y:bonusTop-205,taken:false,value:20});
+   [[bonusX-92,bonusTop-48],[bonusX-48,bonusTop-88],[bonusX+48,bonusTop-88],[bonusX+92,bonusTop-48]].forEach(([x,y])=>gems.push({x,y,taken:false}));
+   const ledgeLayouts=[
+    [[.39,126],[.62,72],[.75,174],[.88,108]],
+    [[.34,92],[.60,188],[.72,112],[.86,210]],
+    [[.42,178],[.65,96],[.78,220],[.90,132]],
+    [[.36,150],[.63,214],[.76,84],[.89,186]]
+   ];
+   ledgeLayouts[stage].forEach(([x,rise])=>addWoodlandPlatform(Math.round(x),GROUND-rise));
+   world4Platforms.filter(p=>p.y<GROUND-125).forEach(p=>{
+    const stepX=p.x>len*.72?p.x-178:p.x+p.w+18,stepY=Math.min(GROUND-55,p.y+70);
+    if(stepX>=80&&stepX+190<=len-80&&!world4Platforms.some(q=>Math.abs(q.x-stepX)<145&&Math.abs(q.y-stepY)<34))world4Platforms.push({x:stepX,y:stepY,w:190,h:48});
+   });
+  }
  }
  // Worlds 4–8 are cleared of generic hazards before their dedicated rosters.
  if(info.world>=3){enemies.length=0;world3Vultures=[];world3FallingCacti.length=0;}

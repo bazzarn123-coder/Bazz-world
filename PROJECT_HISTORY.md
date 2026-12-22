@@ -2161,3 +2161,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added one collectible above each exported platform and retained the existing blue-coin double-jump unlock on the first platform.
 - Updated the game-script cache key to `20261222-mosslight-layout1`.
 - Validation: source replacement and 11-platform data checks completed. Browser gameplay and visual alignment have not been independently tested.
+
+
+## 2026-12-22 — Level 14 Bramble Run permanent platform layout
+
+- Integrated the user's 15-platform editor export into Level 14 (World 4.2, Bramble Run) as the default built-in platform layout. Preserved each supplied X position, collision height, width, 48px height, and visibility flag, including the closely stacked platforms at the start.
+- This replaces generated platform geometry only for Level 14. Level 13 Mosslight Path and the remaining World 4 stages retain their existing layouts and gameplay rules.
+- Added one collectible above each exported platform and retained the blue-coin double-jump unlock on the first platform.
+- Updated the game-script cache key to `20261222-bramble-layout1`.
+- Validation: JavaScript syntax and the 15 platform definitions checked. Browser gameplay and visual alignment have not been independently tested.

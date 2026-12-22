@@ -1746,9 +1746,9 @@ function drawWorld3BossFrame(frame,x,y){
 function drawLisa(){
  if(level!==0||lisaScene.mode==='gone')return;
  let frame=0;
- if(lisaScene.mode==='speaking'){
-  const frameDuration=.54/lisaScene.talkFrames.length;
-  frame=lisaScene.talkFrames[Math.min(lisaScene.talkFrames.length-1,Math.floor(lisaScene.timer/frameDuration))];
+ if(lisaScene.mode==='speaking'&&lisaScene.dialogueSpeaker==='lisa'){
+  const frameDuration=1.08/3;
+  frame=[1,2,3][Math.min(2,Math.floor(lisaScene.timer/frameDuration))];
  }else if(lisaScene.mode==='walking')frame=4+(Math.floor(lisaScene.timer/.14)%3);
  const bazFace=player.x+player.w/2<lisaScene.x?-1:1;
  // Keep Lisa oriented toward Baz during idle and speech; only her walk-off animation overrides this.
@@ -1786,7 +1786,8 @@ function updateLisaInteraction(dt){
  if(level!==0){button.hidden=true;return;}
  if(lisaScene.mode==='speaking'){
   lisaScene.timer+=dt;
-  if(lisaScene.timer>=.54){lisaScene.timer=0;lisaScene.mode=lisaScene.count>=6?'walking':'idle';}
+  const speechDuration=lisaScene.dialogueSpeaker==='lisa'?1.08:.54;
+  if(lisaScene.timer>=speechDuration){lisaScene.timer=0;lisaScene.mode=lisaScene.count>=6?'walking':'idle';}
  }else if(lisaScene.mode==='walking'){
   lisaScene.timer+=dt;lisaScene.x-=145*dt;
   if(lisaScene.x< -100)lisaScene.mode='gone';
@@ -2915,9 +2916,7 @@ speakTouchButton.addEventListener('click',e=>{e.preventDefault();if(level!==0||l
  else if(lisaScene.count===4){lisaScene.dialogueSpeaker='baz';lisaScene.dialogueText='I’ll see if I can find the rat.';}
  else if(lisaScene.count===5){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Good luck Baz.';}
  else{lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.mode='walking';lisaScene.timer=0;message.textContent='LISA · 6/6';return;}
- const frames=Math.random()<.5?[1,2]:[1,2,3];
- for(let i=frames.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[frames[i],frames[j]]=[frames[j],frames[i]];}
- lisaScene.talkFrames=frames;lisaScene.mode='speaking';lisaScene.timer=0;message.textContent=(lisaScene.dialogueSpeaker==='lisa'?'LISA':'BAZ')+' · '+lisaScene.count+'/6';});
+ lisaScene.talkFrames=[1,2,3];lisaScene.mode='speaking';lisaScene.timer=0;message.textContent=(lisaScene.dialogueSpeaker==='lisa'?'LISA':'BAZ')+' · '+lisaScene.count+'/6';});
 const mapButton=document.querySelector('#map-button');
 let lastTouchMap=0;
 function activateMap(e){

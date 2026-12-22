@@ -926,6 +926,32 @@ function buildLevel(index){
    });
    mosslightExport.forEach(v=>gems.push({x:v.x+v.w/2,y:v.y-48,taken:false}));
    if(gems.length)gems[0].blue=true;
+  }else if(index===13){
+   // Level 14 — Bramble Run: permanent platform layout from the supplied editor export.
+   const brambleExport=[
+    {x:1332,y:380,w:304,h:48,leftY:380,rightY:380,invisible:false},
+    {x:1520,y:314,w:304,h:48,leftY:314,rightY:314,invisible:false},
+    {x:1708,y:254,w:304,h:48,leftY:254,rightY:254,invisible:false},
+    {x:3014,y:347,w:190,h:48,leftY:347,rightY:347,invisible:false},
+    {x:3330,y:282,w:190,h:48,leftY:282,rightY:282,invisible:false},
+    {x:3645,y:217,w:220,h:48,leftY:217,rightY:217,invisible:false},
+    {x:0,y:400,w:304,h:48,leftY:400,rightY:400,invisible:false},
+    {x:1,y:304,w:304,h:48,leftY:304,rightY:304,invisible:false},
+    {x:1,y:380,w:304,h:48,leftY:380,rightY:380,invisible:false},
+    {x:1,y:282,w:304,h:48,leftY:282,rightY:282,invisible:false},
+    {x:1842,y:384,w:190,h:48,leftY:384,rightY:384,invisible:false},
+    {x:2030,y:324,w:190,h:48,leftY:324,rightY:324,invisible:false},
+    {x:3538,y:352,w:190,h:48,leftY:352,rightY:352,invisible:false},
+    {x:3883,y:287,w:190,h:48,leftY:287,rightY:287,invisible:false},
+    {x:323,y:374,w:190,h:48,leftY:374,rightY:374,invisible:false}
+   ];
+   world4Platforms=brambleExport.map((v,i)=>{
+    const p={x:v.x,y:v.y,w:v.w,h:v.h};
+    const m=editorMeta(p,'base-'+(i+1));m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;
+    return p;
+   });
+   brambleExport.forEach(v=>gems.push({x:v.x+v.w/2,y:v.y-48,taken:false}));
+   if(gems.length)gems[0].blue=true;
   }else{
    const stairLayouts=[{x:.12,gap:226,rise:[88,145,202]},{x:.19,gap:188,rise:[112,178,238]},{x:.10,gap:252,rise:[76,158,220]},{x:.22,gap:204,rise:[96,166,252]}];
    const stair=stairLayouts[stage]||stairLayouts[0],stairX=Math.round(len*stair.x);

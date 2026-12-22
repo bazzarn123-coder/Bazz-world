@@ -19,7 +19,7 @@
         <div class="hud-item"><span class="hud-label">LEVEL</span><strong id="level-label">1-1</strong></div>
         <div class="hud-item"><span class="hud-label">STAGE</span><strong id="level-name">The Long Meadow</strong></div>
       </div>
-      <button id="edit-level-button" class="editor-launch" type="button">PLATFORM EDITOR</button><button id="foreground-editor-button" class="editor-launch" type="button">FOREGROUND EDITOR</button>
+      <button id="edit-level-button" class="editor-launch" type="button">PLATFORM EDITOR</button><button id="foreground-editor-button" class="editor-launch" type="button">FOREGROUND IMAGE</button><button id="boundary-editor-button" class="editor-launch" type="button">INVISIBLE BOUNDARY</button>
     </header>
     <section id="stage" aria-label="BAZWORLD game">
       <canvas id="game" width="960" height="540" aria-label="2D platform game"></canvas>
@@ -31,6 +31,12 @@
         <textarea id="editor-export-data" class="hidden" readonly rows="5" aria-label="Exported platform coordinates"></textarea>
       </div>
       <button id="editor-show-tools" class="hidden" type="button">SHOW EDIT TOOLS</button>
+      <div id="boundary-toolbar" class="hidden" aria-label="Invisible boundary editor controls">
+        <div class="editor-toolbar-row"><span id="boundary-status">Add a boundary, then drag it or its corner handle. Baz disappears inside each boundary during play.</span></div>
+        <div class="editor-toolbar-row"><button id="boundary-add" type="button">+ ADD BOUNDARY</button><button id="boundary-delete" type="button">DELETE SELECTED</button><button id="boundary-save" type="button">SAVE LAYOUT</button><button id="boundary-export" type="button">EXPORT DATA</button><button id="boundary-reset" type="button" class="editor-secondary">RESET</button><button id="boundary-done" type="button">DONE</button><button id="boundary-hide" type="button" class="editor-secondary">HIDE TOOLS</button></div>
+        <textarea id="boundary-export-data" class="hidden" readonly rows="5" aria-label="Exported invisible boundary data"></textarea>
+      </div>
+      <button id="boundary-show-tools" class="hidden" type="button">SHOW BOUNDARY TOOLS</button>
       <div id="foreground-toolbar" class="hidden" aria-label="Foreground image editor controls">
         <div class="editor-toolbar-row"><span id="foreground-status">Add a foreground image, then drag it or its corner handles.</span></div>
         <div class="editor-toolbar-row"><button id="foreground-add-image" type="button">+ ADD IMAGE</button><button id="foreground-delete" type="button">DELETE SELECTED</button><button id="foreground-save" type="button">SAVE LAYOUT</button><button id="foreground-export" type="button">EXPORT DATA</button><button id="foreground-reset" type="button" class="editor-secondary">RESET</button><button id="foreground-done" type="button">DONE</button><button id="foreground-hide" type="button" class="editor-secondary">HIDE TOOLS</button></div>
@@ -71,6 +77,7 @@
     </div>
   </div>
   <script src="./foreground-editor.js?v=20261222-foreground-editor1"></script>
-  <script src="./game.js?v=20261222-foreground-editor1"></script>
+  <script src="./invisible-boundary-editor.js?v=20261222-boundary-editor1"></script>
+  <script src="./game.js?v=20261222-boundary-editor1"></script>
 </body>
 </html>

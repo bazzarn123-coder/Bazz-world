@@ -2268,7 +2268,7 @@ function drawDebugHitboxes(){
     if(e.fightStarted&&!e.stompLock){rect(x-165,GROUND-100,330,1,'#ffb52e');rect(x-120,GROUND-95,42,58);rect(x+78,GROUND-95,42,58);}
     continue;
    }
-   if(e.type==='world3Boss'){line(x-110,y-108,x+110,y-108,'#ffb52e');continue;}
+   if(e.type==='world3Boss'){ellipse(x,y-8,48,40);continue;}
    if(e.type==='world8Raven'){ellipse(x,y,48,38);continue;}
    if(e.type==='bossWasp'){if(e.attackState==='patrol'||e.attackState==='dive')ellipse(x,y,32,23);continue;}
    if(e.type==='frostBoss'){if(!e.defeated){rect(x-75,y-148,150,148);line(x-75,y-176,x+75,y-176,'#ffb52e');}continue;}
@@ -2412,6 +2412,10 @@ function update(dt){
   else if(e.type==='w3Scorpion'){
    e.x+=e.v*dt;
    if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
+  }
+  else if(e.type==='w3Snake'){
+   // Snakes are stationary hazards; do not send them through the generic
+   // movement fallback, which expects a numeric velocity and makes x NaN.
   }
   else if(e.type==='cactus'){
    if(e.pauseTimer>0)e.pauseTimer-=dt;
@@ -2688,7 +2692,7 @@ function update(dt){
    // The boss artwork is 236px tall, centred on e.y. Use its visible upper
    // surface and a forgiving crossing window so a descending jump registers.
    const stompSurface=e.y-108,oldBottom=oldY+player.h,newBottom=player.y+player.h;
-   const overlapsBoss=player.x+player.w>e.x-110&&player.x<e.x+110;
+   const overlapsBoss=player.x+player.w>e.x-62&&player.x<e.x+62;
    const landedOnBoss=overlapsBoss&&player.vy>0&&oldBottom<=stompSurface+24&&newBottom>=stompSurface-4;
    if(!e.defeated&&landedOnBoss&&e.stompReady){
     player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;
@@ -2699,7 +2703,8 @@ function update(dt){
     else message.textContent='VULTURE STOMPED! '+Math.ceil(e.hp/e.maxHp*100)+'% ENERGY LEFT — '+(3-e.stompHits)+' more jump'+(3-e.stompHits===1?'':'s')+' to defeat it.';
     hit=false;
    }else if(!e.defeated){
-    hit=player.x<e.x+92&&player.x+player.w>e.x-92&&player.y<e.y+65&&player.y+player.h>e.y-88;
+    // Only the vulture's central body is dangerous; wings and tail are safe.
+    hit=player.x<e.x+48&&player.x+player.w>e.x-48&&player.y<e.y+34&&player.y+player.h>e.y-48;
    }
   }
   else if(e.type==='frostBoss'){

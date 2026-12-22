@@ -1791,7 +1791,7 @@ function updateLisaInteraction(dt){
   lisaScene.timer+=dt;lisaScene.x-=145*dt;
   if(lisaScene.x< -100)lisaScene.mode='gone';
  }
- const close=Math.abs(player.x+player.w/2-lisaScene.x)<=100;
+ const close=Math.abs(player.x+player.w/2-lisaScene.x)<=250;
  button.hidden=!(close&&lisaScene.mode==='idle');
 }
 function drawEnemy(e){

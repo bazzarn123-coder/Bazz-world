@@ -2149,3 +2149,6 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game cache key to `20261222-world34-vulture-fix2`.
 - Validation: source substitutions completed. Browser gameplay, sprite loading on device, and live deployment are not yet verified.
 - Game commit: 98857b1feef52e42025de078f1d958ee20ce9097. Index and project-history commits follow.
+
+- Follow-up review caught the same arena clamp in the initial lock-entry branch as well as the steady-state branch. Updated both branches to enforce the wall only while the vulture remains undefeated; the defeated boss now permits Baz to pass the exit trigger.
+- Final arena-lock correction commit: fb216b173fe447ca61c6b226069546a2a2819207.

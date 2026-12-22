@@ -2234,7 +2234,7 @@ function drawDebugHitboxes(){
    }
    if(e.type==='world3Boss'){line(x-110,y-108,x+110,y-108,'#ffb52e');continue;}
    if(e.type==='world8Raven'){ellipse(x,y,48,38);continue;}
-   if(e.type==='bossWasp'){if(e.attackState==='patrol'||e.attackState==='dive')ellipse(x,y,58,44);continue;}
+   if(e.type==='bossWasp'){if(e.attackState==='patrol'||e.attackState==='dive')ellipse(x,y,32,23);continue;}
    if(e.type==='frostBoss'){if(!e.defeated){rect(x-75,y-148,150,148);line(x-75,y-176,x+75,y-176,'#ffb52e');}continue;}
    if(e.type==='world7Fish'){
     const half=e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55,top=y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3),bottom=y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3);

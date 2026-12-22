@@ -22,10 +22,41 @@ const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,
 const TEST_LEVEL_SELECT=true; // Restore World Select access to all stages.
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,levelTransitionTimer=0,unlocked=0,jumpBuffer=0,world5BoarBounceTimer=0,world5BoarBounceAway=1,world7BoostTimer=0,world7BoostCooldown=0,world7BoostDirection=1;
 const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=false,fireButtonHeld=false;
-let gameAudioContext=null;
+let gameAudioContext=null,audioUnlocked=false,backgroundMusicTimer=null,backgroundMusicActive=false,backgroundMusicStep=0;
 function playGameSound(kind){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;gameAudioContext=gameAudioContext||new AudioCtx();const ac=gameAudioContext;if(ac.state==='suspended')ac.resume();const presets={jump:[720,1120,.13,'triangle',.0175],doubleJump:[980,1480,.15,'sine',.0175],fire:[1120,720,.1,'triangle',.0175],coin:[980,1540,.17,'sine',.075],powerup:[740,1580,.34,'sine',.085],damage:[440,245,.2,'triangle',.065],stomp:[520,330,.12,'sine',.06],defeat:[620,1480,.36,'triangle',.075],finish:[920,1840,.5,'sine',.08]};const p=presets[kind];if(!p)return;const [start,end,duration,wave,volume]=p,now=ac.currentTime,osc=ac.createOscillator(),gain=ac.createGain();osc.type=wave;osc.frequency.setValueAtTime(start,now);osc.frequency.exponentialRampToValueAtTime(Math.max(1,end),now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain);gain.connect(ac.destination);osc.start(now);osc.stop(now+duration+.01);if(kind==='coin'||kind==='powerup'||kind==='defeat'||kind==='finish'){const second=ac.createOscillator(),g2=ac.createGain();second.type='sine';second.frequency.setValueAtTime(end*1.33,now+duration*.24);g2.gain.setValueAtTime(.0001,now);g2.gain.linearRampToValueAtTime(volume*.48,now+duration*.24+.01);g2.gain.exponentialRampToValueAtTime(.001,now+duration*.88);second.connect(g2);g2.connect(ac.destination);second.start(now+duration*.24);second.stop(now+duration*.92);}}catch(e){}}
-window.addEventListener('pointerdown',()=>{if(gameAudioContext?.state==='suspended')gameAudioContext.resume();},{passive:true});
-window.addEventListener('keydown',()=>{if(gameAudioContext?.state==='suspended')gameAudioContext.resume();},{passive:true});
+function playBackgroundMusicNote(){
+ if(!backgroundMusicActive||!gameAudioContext)return;
+ const melody=[523.25,659.25,783.99,659.25,587.33,659.25,880,783.99];
+ const note=melody[backgroundMusicStep%melody.length],now=gameAudioContext.currentTime;
+ try{
+  const osc=gameAudioContext.createOscillator(),gain=gameAudioContext.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(note,now);
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.linearRampToValueAtTime(.008,now+.035);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.29);
+  osc.connect(gain);gain.connect(gameAudioContext.destination);
+  osc.start(now);osc.stop(now+.3);
+ }catch(e){}
+ backgroundMusicStep++;
+ backgroundMusicTimer=window.setTimeout(playBackgroundMusicNote,360);
+}
+function syncBackgroundMusic(){
+ const shouldPlay=audioUnlocked&&running&&!won&&!dead;
+ if(shouldPlay&&gameAudioContext?.state==='suspended')gameAudioContext.resume();
+ if(shouldPlay&&!backgroundMusicActive&&gameAudioContext){
+  backgroundMusicActive=true;backgroundMusicStep=0;playBackgroundMusicNote();
+ }else if(!shouldPlay&&backgroundMusicActive){
+  backgroundMusicActive=false;
+  if(backgroundMusicTimer!==null)window.clearTimeout(backgroundMusicTimer);
+  backgroundMusicTimer=null;
+ }
+}
+function unlockGameAudio(){
+ audioUnlocked=true;
+ if(gameAudioContext?.state==='suspended')gameAudioContext.resume();
+}
+window.addEventListener('pointerdown',unlockGameAudio,{passive:true});
+window.addEventListener('keydown',unlockGameAudio,{passive:true});
 const bazSprite=new Image();bazSprite.src='Bazz3.png?v=20261218-baz-sprite-proportions-temporary1';
 const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
 const lisaSprite=new Image();lisaSprite.src='lisa.png?v=20261222-lisa1';
@@ -2164,6 +2195,7 @@ function bazInsideInvisibleBoundary(){return !!window.BazInvisibleBoundaryEditor
 function hurtByCrow(){if(bazInsideInvisibleBoundary()||invuln>0)return;playGameSound('damage');lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();invuln=1.6;message.textContent='A crow hit Baz — one heart lost.';if(lives===0){dead=true;gameOver.classList.remove('hidden');}}
 function hurt(){if(bazInsideInvisibleBoundary()||invuln>0)return;playGameSound('damage');player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;if(lostFirepower&&[3,7,11,19,27].includes(level)){const direction=Math.random()<.5?1:-1,minX=level===27?Math.max(100,levels[level].length-VIEW_W+100):100,x=Math.max(minX,Math.min(levels[level].length-140,player.x+direction*(360+Math.random()*150))),y=level>=24?Math.max(55,Math.min(H-90,player.y+(Math.random()-.5)*210)):Math.max(90,Math.min(GROUND-75,player.y-80));powerups.push({x,y,taken:false,type:'firepower',replacement:true});}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower&&[3,7,11,19,27].includes(level)?'Firepower dropped! Find the replacement pickup in the arena.':'Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
+ syncBackgroundMusic();
  if(won){elapsed+=dt;if(level===23){if(world64Splash){world64Splash.age+=dt;if(world64Splash.age>=.72)startLevel(24);}return;}player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;updateWorld7DecorFish(dt);updateLisaInteraction(dt);if(level===30&&bazInsideInvisibleBoundary()){startLevel(31);return;}if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level===21){for(const state of world6PlatformStates){const p=platforms[state.index];if(state.moving&&state.hiddenUntil<=elapsed){const oldX=p[0];p[0]=state.originX+Math.sin(elapsed*state.speed+state.phase)*state.amplitude;if(world6StandingPlatformIndex===state.index&&player.onGround)player.x+=p[0]-oldX;}if(state.vanishAt!==null&&state.vanishAt<=elapsed){state.hiddenUntil=elapsed+3;state.vanishAt=null;if(world6StandingPlatformIndex===state.index){world6StandingPlatformIndex=null;player.onGround=false;}}else if(state.hiddenUntil>0&&state.hiddenUntil<=elapsed){state.hiddenUntil=0;}}}
  if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;});}
   if(level===22&&world6TripBalloon){

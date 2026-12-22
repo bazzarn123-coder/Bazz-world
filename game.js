@@ -1196,7 +1196,7 @@ function buildLevel(index){
  // leftHeight and rightHeight so the exported slopes remain walkable.
  if(index===30){
   const nightfallBridgePlatforms=[
-   {x:3860,y:390,w:250,left:486,right:390},
+   {x:3860,y:350,w:345,left:486,right:350},
    {x:940,y:270,w:395,left:330,right:270},
    {x:925,y:160,w:120,left:210,right:160},
    {x:875,y:175,w:55,left:175,right:210},

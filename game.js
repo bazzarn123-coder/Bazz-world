@@ -109,6 +109,8 @@ const world4BatSprite=new Image();world4BatSprite.src='w4%20bat.png?v='+WORLD4_A
 const world4RockMonsterSprite=new Image();world4RockMonsterSprite.src='w4%20rock%20monster.png?v='+WORLD4_ASSET_VERSION;
 let world4Platforms=[];
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
+const scorpionSprite=new Image();scorpionSprite.src='scorpion.png?v='+WORLD3_ASSET_VERSION;
+const snakeSprite=new Image();snakeSprite.src='snake.png?v='+WORLD3_ASSET_VERSION;
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
 const coyoteSprite=new Image();coyoteSprite.src='coyote.png?v='+WORLD3_ASSET_VERSION;
@@ -823,6 +825,15 @@ function buildLevel(index){
   }
   // Four animated vultures cross the desert at varied heights in alternating directions.
   world3Vultures=Array.from({length:4},(_,i)=>({x:len*(i+1)/5,y:[178,238,202,270][i],vx:i%2===0?92:-108,dir:i%2===0?1:-1,phase:i*1.7,alive:true}));
+  // Five ground-patrolling scorpions and five stationary snakes in every World 3 stage.
+  for(let n=0;n<5;n++){
+   const slot=(n+1)/6,baseX=Math.round(len*slot);
+   const spread=Math.min(95,len/18),x=Math.max(150,Math.min(len-150,baseX+(Math.random()-.5)*spread));
+   const patrol=Math.min(105,Math.max(55,len/35));
+   enemies.push({type:'w3Scorpion',x,y:GROUND,v:(n%2===0?1:-1)*(34+Math.random()*20),min:Math.max(120,x-patrol),max:Math.min(len-120,x+patrol),alive:true});
+   const snakeX=Math.max(130,Math.min(len-130,Math.round(len*slot+(Math.random()-.5)*Math.min(180,len/15))));
+   enemies.push({type:'w3Snake',x:snakeX,y:GROUND,alive:true});
+  }
   // Five cactuses across World 3: two in the first stage and one in each later stage.
   const cactusCount=info.stage===0?2:1;
   for(let n=0;n<cactusCount;n++){
@@ -1855,6 +1866,16 @@ function drawEnemy(e){
  const bossTypes=['world3Boss','bossWasp','frostBoss','w5FinalBoar','world7CrabBoss','world8RatBoss'];
  if(!e.alive||(!bossTypes.includes(e.type)&&Number.isFinite(goal?.x)&&e.x>=goal.x-450))return;const x=e.x-camera,y=e.y,theme=level>>2;
  if(e.type==='world3Boss'){const frame=e.defeated?5:Math.floor(elapsed*7)%5;drawWorld3BossFrame(frame,x,e.defeated?GROUND-118:y);if(e.active&&!e.defeated){rounded(x-60,y-132,120,9,4,'#26313a');rect(x-58,y-130,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
+ if(e.type==='w3Scorpion'){
+  if(scorpionSprite.complete&&scorpionSprite.naturalWidth)ctx.drawImage(scorpionSprite,x-58,y-66,116,66);
+  else{ctx.fillStyle='#9b542d';ctx.beginPath();ctx.ellipse(x,y-18,34,15,0,0,Math.PI*2);ctx.fill();}
+  return;
+ }
+ if(e.type==='w3Snake'){
+  if(snakeSprite.complete&&snakeSprite.naturalWidth)ctx.drawImage(snakeSprite,x-58,y-43,116,43);
+  else{ctx.strokeStyle='#b5a34a';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(x-48,y-12);ctx.quadraticCurveTo(x,y-42,x+48,y-12);ctx.stroke();}
+  return;
+ }
  if(e.type==='cactus'){
   if(cactusSprite.complete&&cactusSprite.naturalWidth){ctx.drawImage(cactusSprite,x-73,y-185,146,185);}
   else{ctx.save();ctx.translate(x,y);ctx.scale(2.15,2.15);ctx.fillStyle='#368b48';ctx.fillRect(-13,-72,26,72);ctx.fillRect(-31,-55,18,9);ctx.fillRect(-31,-55,9,28);ctx.fillRect(13,-43,18,9);ctx.fillRect(22,-43,9,25);ctx.restore();}
@@ -2242,9 +2263,9 @@ function drawDebugHitboxes(){
     const half=e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55,top=y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3),bottom=y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3);
     rect(x-half,top,half*2,bottom-top);continue;
    }
-   const halfW=e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?32:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:e.type==='world84PatrolRat'?53:e.type==='w5Crow'?56:29;
-   const top=e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-57:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?GROUND-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?GROUND-56:e.type==='world84PatrolRat'?GROUND-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
-   const bottom=e.type==='cactus'||e.type==='coyote'?y:e.type==='w4RockFloor'?y+57:e.type==='w4RockPlatform'?y:e.type==='w4Badger'||e.type==='w5Boar'||e.type==='hedgehog'||e.type==='world84PatrolRat'?GROUND:e.type==='w4Bat'?y+29:e.type==='w5FinalBoar'?GROUND:e.type==='snowOwl'?y+44:e.type==='penguin'?y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y+2:e.type==='w5Crow'?y+39:e.type==='w6Crow'?y+23:e.type==='w6Wasp'?y+15:e.type==='wasp'?y+31:y+2;
+   const halfW=e.type==='w3Scorpion'?43:e.type==='w3Snake'?39:e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?32:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:e.type==='world84PatrolRat'?53:e.type==='w5Crow'?56:29;
+   const top=e.type==='w3Scorpion'?y-55:e.type==='w3Snake'?y-34:e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-57:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?GROUND-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?GROUND-56:e.type==='world84PatrolRat'?GROUND-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
+   const bottom=e.type==='w3Scorpion'||e.type==='w3Snake'?y:e.type==='cactus'||e.type==='coyote'?y:e.type==='w4RockFloor'?y+57:e.type==='w4RockPlatform'?y:e.type==='w4Badger'||e.type==='w5Boar'||e.type==='hedgehog'||e.type==='world84PatrolRat'?GROUND:e.type==='w4Bat'?y+29:e.type==='w5FinalBoar'?GROUND:e.type==='snowOwl'?y+44:e.type==='penguin'?y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y+2:e.type==='w5Crow'?y+39:e.type==='w6Crow'?y+23:e.type==='w6Wasp'?y+15:e.type==='wasp'?y+31:y+2;
    rect(x-halfW,top,halfW*2,bottom-top);
   }
   if(level>=8&&level<=11)for(const v of world3Vultures)if(v.alive)ellipse(v.x,v.y+Math.sin(elapsed*2.3+v.phase)*5,57,40.5);
@@ -2364,6 +2385,10 @@ function update(dt){
     e.x+=(targetX-e.x)*Math.min(1,dt*2.8);
     e.y=e.hoverY+Math.sin(elapsed*2.4+e.phase)*13;
    }
+  }
+  else if(e.type==='w3Scorpion'){
+   e.x+=e.v*dt;
+   if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
   }
   else if(e.type==='cactus'){
    if(e.pauseTimer>0)e.pauseTimer-=dt;
@@ -2691,6 +2716,9 @@ function update(dt){
     const dx=(nearX-e.x)/48,dy=(nearY-e.y)/38;
     hit=dx*dx+dy*dy<1;
    }
+  }else if(e.type==='w3Scorpion'||e.type==='w3Snake'){
+   const half=e.type==='w3Scorpion'?43:39,top=e.type==='w3Scorpion'?GROUND-55:GROUND-34;
+   hit=player.x<e.x+half&&player.x+player.w>e.x-half&&player.y+player.h>top&&player.y<GROUND;
   }else if(e.type==='bossWasp'){
    // Tight body-only collision; the wings and decorative sprite do not hurt BAZ.
    const canDamage=e.attackState==='patrol'||e.attackState==='dive';

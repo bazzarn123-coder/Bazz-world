@@ -872,18 +872,29 @@ function buildLevel(index){
    // The finale is a dedicated one-on-one arena: remove any ambient wildlife.
    enemies.length=0;
    world3Vultures=[];
-   // Three fixed, ascending steps lead toward the vulture's stomp height.
-   const stairPlatforms=[
-    [bossX-650,GROUND-90,180,18],
-    [bossX-470,GROUND-160,180,18],
-    [bossX-290,GROUND-230,190,18]
+   // Level 12 — Frostpeak Keep: permanent platform layout from the supplied editor export.
+   const frostpeakKeepExport=[
+    {x:3100,y:376,width:253,height:12,leftHeight:376,rightHeight:376,invisible:false},
+    {x:3290,y:326,width:203,height:12,leftHeight:326,rightHeight:326,invisible:false},
+    {x:3480,y:276,width:253,height:12,leftHeight:276,rightHeight:276,invisible:false},
+    {x:3670,y:216,width:203,height:12,leftHeight:216,rightHeight:216,invisible:false},
+    {x:3985,y:186,width:253,height:12,leftHeight:186,rightHeight:186,invisible:false},
+    {x:4180,y:246,width:203,height:12,leftHeight:246,rightHeight:246,invisible:false},
+    {x:6865,y:378,width:180,height:18,leftHeight:378,rightHeight:378,invisible:false},
+    {x:7385,y:310,width:195,height:18,leftHeight:310,rightHeight:310,invisible:false},
+    {x:7525,y:390,width:160,height:18,leftHeight:390,rightHeight:390,invisible:false},
+    {x:7005,y:310,width:190,height:18,leftHeight:310,rightHeight:310,invisible:false}
    ];
-   platforms.push(...stairPlatforms);
-   stairPlatforms.forEach(([sx,sy,sw],i)=>{
-    gems.push({x:sx+sw/2,y:sy-30,taken:false});
-    // World 3 renders supplied platform artwork from this separate list.
-    const sprite=i%2===0?desert4PlatformSprite:desert5PlatformSprite;
-    world3Platforms.push({x:sx,y:sy+50,w:sw,h:50,sprite});
+   frostpeakKeepExport.forEach((v,i)=>{
+    const ref=[v.x,v.y,v.width,v.height];
+    platforms.push(ref);
+    const meta=editorMeta(ref,'base-'+(i+1));meta.leftY=v.leftHeight;meta.rightY=v.rightHeight;meta.invisible=v.invisible;
+    if(!v.invisible){
+     // Preserve the established World 3 platform-art renderer.
+     const sprite=v.width>=240?desert5PlatformSprite:desert4PlatformSprite;
+     world3Platforms.push({x:v.x,y:v.y+50,w:v.width,h:50,sprite});
+     gems.push({x:v.x+v.width/2,y:v.y-30,taken:false});
+    }
    });
    // Guaranteed firepower immediately before the boss arena.
    powerups.push({x:bossX-470,y:GROUND-34,taken:false,bossApproach:true});

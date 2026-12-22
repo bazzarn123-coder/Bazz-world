@@ -2196,3 +2196,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the Frostpeak Keep platform export, boss encounter, and firepower pickup unchanged.
 - Updated the game-script cache key to `20261222-world34-enemies-restored1`.
 - Validation: JavaScript syntax passed and the World 3.4 setup/arena-entry cleanup was checked. Browser gameplay has not been independently tested.
+
+
+## 2026-12-22 — Frostpeak Keep platform layout revision
+
+- Updated Level 12 — Frostpeak Keep from the prior 10-platform export to the user's revised 11-platform export. Preserved every supplied position, dimension, left/right surface height, and visibility flag, including the added platform at X=7190, Y=240.
+- Kept the World 3.4 enemy restoration, vulture boss encounter, boss arena cleanup, and boss-approach firepower pickup unchanged.
+- Updated the game-script cache key to `20261222-frostpeak-layout2`.
+- Validation: JavaScript syntax passed and all 11 Frostpeak platform definitions were verified. Browser gameplay and visual alignment have not been independently tested.

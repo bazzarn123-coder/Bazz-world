@@ -22,11 +22,11 @@ const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,
 const TEST_LEVEL_SELECT=true; // Restore World Select access to all stages.
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,levelTransitionTimer=0,unlocked=0,jumpBuffer=0,world5BoarBounceTimer=0,world5BoarBounceAway=1,world7BoostTimer=0,world7BoostCooldown=0,world7BoostDirection=1;
 const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=false,fireButtonHeld=false;
-let gameAudioContext=null,audioUnlocked=false,backgroundMusicTimer=null,backgroundMusicActive=false,backgroundMusicStep=0;
-function playGameSound(kind){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;gameAudioContext=gameAudioContext||new AudioCtx();const ac=gameAudioContext;if(ac.state==='suspended')ac.resume();const presets={jump:[720,1120,.13,'triangle',.0175],doubleJump:[980,1480,.15,'sine',.0175],fire:[1120,720,.1,'triangle',.0175],coin:[980,1540,.17,'sine',.075],powerup:[740,1580,.34,'sine',.085],damage:[440,245,.2,'triangle',.065],stomp:[520,330,.12,'sine',.06],defeat:[620,1480,.36,'triangle',.075],finish:[920,1840,.5,'sine',.08]};const p=presets[kind];if(!p)return;const [start,end,duration,wave,volume]=p,now=ac.currentTime,osc=ac.createOscillator(),gain=ac.createGain();osc.type=wave;osc.frequency.setValueAtTime(start,now);osc.frequency.exponentialRampToValueAtTime(Math.max(1,end),now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain);gain.connect(ac.destination);osc.start(now);osc.stop(now+duration+.01);if(kind==='coin'||kind==='powerup'||kind==='defeat'||kind==='finish'){const second=ac.createOscillator(),g2=ac.createGain();second.type='sine';second.frequency.setValueAtTime(end*1.33,now+duration*.24);g2.gain.setValueAtTime(.0001,now);g2.gain.linearRampToValueAtTime(volume*.48,now+duration*.24+.01);g2.gain.exponentialRampToValueAtTime(.001,now+duration*.88);second.connect(g2);g2.connect(ac.destination);second.start(now+duration*.24);second.stop(now+duration*.92);}}catch(e){}}
+let gameAudioContext=null,audioUnlocked=false,backgroundMusicTimer=null,backgroundMusicActive=false,backgroundMusicStep=0,musicEnabled=true,soundEffectsEnabled=true;
+function playGameSound(kind){if(!soundEffectsEnabled)return;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;gameAudioContext=gameAudioContext||new AudioCtx();const ac=gameAudioContext;if(ac.state==='suspended')ac.resume();const presets={jump:[720,1120,.13,'triangle',.0175],doubleJump:[980,1480,.15,'sine',.0175],fire:[1120,720,.1,'triangle',.0175],coin:[980,1540,.17,'sine',.075],powerup:[740,1580,.34,'sine',.085],damage:[440,245,.2,'triangle',.065],stomp:[520,330,.12,'sine',.06],defeat:[620,1480,.36,'triangle',.075],finish:[920,1840,.5,'sine',.08]};const p=presets[kind];if(!p)return;const [start,end,duration,wave,volume]=p,now=ac.currentTime,osc=ac.createOscillator(),gain=ac.createGain();osc.type=wave;osc.frequency.setValueAtTime(start,now);osc.frequency.exponentialRampToValueAtTime(Math.max(1,end),now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain);gain.connect(ac.destination);osc.start(now);osc.stop(now+duration+.01);if(kind==='coin'||kind==='powerup'||kind==='defeat'||kind==='finish'){const second=ac.createOscillator(),g2=ac.createGain();second.type='sine';second.frequency.setValueAtTime(end*1.33,now+duration*.24);g2.gain.setValueAtTime(.0001,now);g2.gain.linearRampToValueAtTime(volume*.48,now+duration*.24+.01);g2.gain.exponentialRampToValueAtTime(.001,now+duration*.88);second.connect(g2);g2.connect(ac.destination);second.start(now+duration*.24);second.stop(now+duration*.92);}}catch(e){}}
 function playBackgroundMusicNote(){
  if(!backgroundMusicActive||!gameAudioContext)return;
- const melody=[523.25,659.25,783.99,659.25,587.33,659.25,880,783.99];
+ const melody=[523.25,659.25,783.99,659.25,587.33,659.25,880,783.99,1046.5,880,783.99,659.25,587.33,523.25,659.25,783.99];
  const note=melody[backgroundMusicStep%melody.length],now=gameAudioContext.currentTime;
  try{
   const osc=gameAudioContext.createOscillator(),gain=gameAudioContext.createGain();
@@ -41,7 +41,7 @@ function playBackgroundMusicNote(){
  backgroundMusicTimer=window.setTimeout(playBackgroundMusicNote,360);
 }
 function syncBackgroundMusic(){
- const shouldPlay=audioUnlocked&&running&&!won&&!dead;
+ const shouldPlay=musicEnabled&&audioUnlocked&&running&&!won&&!dead;
  if(shouldPlay&&gameAudioContext?.state==='suspended')gameAudioContext.resume();
  if(shouldPlay&&!backgroundMusicActive&&gameAudioContext){
   backgroundMusicActive=true;backgroundMusicStep=0;playBackgroundMusicNote();
@@ -2919,6 +2919,11 @@ async function enterFullscreen(){
   }
  }
 }
+const musicToggle=document.querySelector('#music-toggle'),soundToggle=document.querySelector('#sound-toggle');
+function refreshAudioToggleLabels(){musicToggle.textContent='MUSIC '+(musicEnabled?'ON':'OFF');musicToggle.setAttribute('aria-pressed',String(musicEnabled));musicToggle.setAttribute('aria-label',musicEnabled?'Turn music off':'Turn music on');soundToggle.textContent='SFX '+(soundEffectsEnabled?'ON':'OFF');soundToggle.setAttribute('aria-pressed',String(soundEffectsEnabled));soundToggle.setAttribute('aria-label',soundEffectsEnabled?'Turn sound effects off':'Turn sound effects on');}
+musicToggle.addEventListener('click',()=>{musicEnabled=!musicEnabled;refreshAudioToggleLabels();syncBackgroundMusic();});
+soundToggle.addEventListener('click',()=>{soundEffectsEnabled=!soundEffectsEnabled;refreshAudioToggleLabels();});
+refreshAudioToggleLabels();
 const startButton=document.querySelector('#start-button');
 let lastTouchStart=0;
 function activateStart(e){

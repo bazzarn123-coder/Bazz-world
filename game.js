@@ -952,6 +952,29 @@ function buildLevel(index){
    });
    brambleExport.forEach(v=>gems.push({x:v.x+v.w/2,y:v.y-48,taken:false}));
    if(gems.length)gems[0].blue=true;
+  }else if(index===15){
+   // Level 16 — Thornroot Hall: permanent platform layout from the supplied editor export.
+   const thornrootExport=[
+    {x:1727,y:396,w:304,h:48,leftY:396,rightY:396,invisible:false},
+    {x:1931,y:326,w:304,h:48,leftY:326,rightY:326,invisible:false},
+    {x:2135,y:240,w:304,h:48,leftY:240,rightY:240,invisible:false},
+    {x:3454,y:360,w:190,h:48,leftY:360,rightY:360,invisible:false},
+    {x:3847,y:290,w:190,h:48,leftY:290,rightY:290,invisible:false},
+    {x:4318,y:224,w:220,h:48,leftY:224,rightY:224,invisible:false},
+    {x:1,y:408,w:304,h:48,leftY:408,rightY:408,invisible:false},
+    {x:2253,y:396,w:190,h:48,leftY:396,rightY:396,invisible:false},
+    {x:2457,y:310,w:190,h:48,leftY:310,rightY:310,invisible:false},
+    {x:4055,y:360,w:190,h:48,leftY:360,rightY:360,invisible:false},
+    {x:4556,y:294,w:190,h:48,leftY:294,rightY:294,invisible:false},
+    {x:323,y:348,w:190,h:48,leftY:348,rightY:348,invisible:false}
+   ];
+   world4Platforms=thornrootExport.map((v,i)=>{
+    const p={x:v.x,y:v.y,w:v.w,h:v.h};
+    const m=editorMeta(p,'base-'+(i+1));m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;
+    return p;
+   });
+   thornrootExport.forEach(v=>gems.push({x:v.x+v.w/2,y:v.y-48,taken:false}));
+   if(gems.length)gems[0].blue=true;
   }else{
    const stairLayouts=[{x:.12,gap:226,rise:[88,145,202]},{x:.19,gap:188,rise:[112,178,238]},{x:.10,gap:252,rise:[76,158,220]},{x:.22,gap:204,rise:[96,166,252]}];
    const stair=stairLayouts[stage]||stairLayouts[0],stairX=Math.round(len*stair.x);

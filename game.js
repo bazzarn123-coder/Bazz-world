@@ -239,7 +239,7 @@ function buildLevel(index){
    [3950,362,185,18],[4470,380,190,18],[5950,365,185,18],
    [7450,370,190,18],[1008,284,112,18],[2440,310,190,18],
    [4013,278,112,18],[1845,355,80,18],[2180,305,105,18],
-   [5425,310,90,18],[5075,360,105,18],[8320,310,175,18],
+   [5415,315,100,18],[5075,355,115,18],[8320,310,175,18],
    [8285,380,105,18]];
   const daisyRunExportMeta=[
    {leftY:402,rightY:402,invisible:false},
@@ -257,8 +257,8 @@ function buildLevel(index){
    {leftY:278,rightY:278,invisible:false},
    {leftY:355,rightY:365,invisible:true},
    {leftY:305,rightY:305,invisible:true},
-   {leftY:310,rightY:315,invisible:true},
-   {leftY:360,rightY:360,invisible:true},
+   {leftY:320,rightY:315,invisible:true},
+   {leftY:360,rightY:355,invisible:true},
    {leftY:310,rightY:310,invisible:true},
    {leftY:380,rightY:380,invisible:true}
   ];

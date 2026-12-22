@@ -132,6 +132,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   box-shadow:0 3px 0 #78432f,0 3px 10px #0008;
   pointer-events:none;
 }
+ .touch-controls .fire-stack{display:flex;flex-direction:column;align-items:center;gap:8px;}
+.touch-controls .speak{width:clamp(64px,10vw,82px);height:46px;border-radius:15px;background:linear-gradient(#75b9e8,#356caa);font-size:11px;}
 .touch-controls .action-buttons{
   position:absolute;
   top:50%;

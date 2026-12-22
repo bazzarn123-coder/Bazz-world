@@ -2016,7 +2016,7 @@ function drawEnemy(e){
   const img=e.type==='snowmanThrower'?snowmanThrowingSprite:snowmanWalkingSprite;
   const drawn=e.type==='snowmanThrower'
     ?drawSheetSprite(img,6,Math.floor(elapsed*7+(e.phase||0)),x,y-56,96,112,player.x<e.x?-1:1,0,null,.055)
-    :drawSheetSprite(img,6,Math.floor(elapsed*9+(e.phase||0)),x,y-56,96,112,e.v>=0?1:-1,132,170);
+    :drawSheetSprite(img,6,Math.floor(elapsed*9+(e.phase||0)),x,y-56,96,112,e.v>=0?1:-1,132,170,.055);
   if(!drawn){ctx.save();ctx.translate(x,y-29);ctx.fillStyle='#f8fdff';ctx.strokeStyle='#6b9eb4';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-17,15,0,Math.PI*2);ctx.arc(0,5,22,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle='#263b4b';ctx.beginPath();ctx.arc(-5,-20,2.5,0,Math.PI*2);ctx.arc(5,-20,2.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f39a39';ctx.beginPath();ctx.moveTo(0,-14);ctx.lineTo(13,-11);ctx.lineTo(0,-8);ctx.fill();ctx.strokeStyle='#42677c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-17,2);ctx.lineTo(-28,-7);ctx.moveTo(17,2);ctx.lineTo(28,-7);ctx.stroke();ctx.restore();}
   return;
  }

@@ -25,7 +25,7 @@ const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=fals
 const bazSprite=new Image();bazSprite.src='Bazz3.png?v=20261218-baz-sprite-proportions-temporary1';
 const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
 const lisaSprite=new Image();lisaSprite.src='lisa.png?v=20261222-lisa1';
-const lisaScene={x:690,y:GROUND,mode:'idle',count:0,timer:0};
+const lisaScene={x:690,y:GROUND,mode:'idle',count:0,timer:0,talkFrames:[1,2]};
 const waspSprite=new Image();waspSprite.src='wasp.png';
 let tinyWasps=[],world6Crows=[],world6PlatformStates=[],world6StandingPlatformIndex=null;let world64Splash=null,world64AudioContext=null;
 const world64SeaSprite=new Image();world64SeaSprite.src='sea.jpg?v=20261218-world64-water1';let world5CrowSpawnTimer=0,world5FinaleSceneLocked=false;
@@ -188,7 +188,7 @@ function buildLevel(index){
   // World 1-1 wildlife: seven ground patrols and three looping aerial wasps.
   const hedgehogXs=[6060,1450,2220,3000,3780,4620,5420];
   hedgehogXs.forEach((x,i)=>enemies.push({type:'hedgehog',x,y:GROUND-3,min:i===0?5980:x-105,max:i===0?6120:x+105,v:i%2?-48:48,alive:true,phase:i*.7}));
-  lisaScene.x=690;lisaScene.y=GROUND;lisaScene.mode='idle';lisaScene.count=0;lisaScene.timer=0;
+  lisaScene.x=690;lisaScene.y=GROUND;lisaScene.mode='idle';lisaScene.count=0;lisaScene.timer=0;lisaScene.talkFrames=[1,2];
   const waspHomes=[{x:1250,y:265,r:92,a:48},{x:3050,y:225,r:108,a:58},{x:4860,y:275,r:96,a:52}];
   waspHomes.forEach((p,i)=>enemies.push({type:'wasp',x:p.x,y:p.y,cx:p.x,cy:p.y,r:p.r,a:p.a,phase:i*2.1,alive:true}));
   waspHomes.forEach((p,i)=>{for(let j=0;j<3;j++)tinyWasps.push({cx:p.x,cy:p.y,phase:i*2.1+j*2.094,r:30+j*8,a:13+j*4,size:17+(j%2)*3})});
@@ -1745,8 +1745,12 @@ function drawWorld3BossFrame(frame,x,y){
 }
 function drawLisa(){
  if(level!==0||lisaScene.mode==='gone')return;
- const frame=lisaScene.mode==='speaking'?1+Math.min(2,Math.floor(lisaScene.timer/.18)):lisaScene.mode==='walking'?4+(Math.floor(lisaScene.timer/.14)%3):0;
- drawSheetSprite(lisaSprite,7,frame,lisaScene.x-camera,GROUND-91,110,182,lisaScene.mode==='walking'?-1:1,0,null,.025);
+ let frame=0;
+ if(lisaScene.mode==='speaking'){
+  const frameDuration=.54/lisaScene.talkFrames.length;
+  frame=lisaScene.talkFrames[Math.min(lisaScene.talkFrames.length-1,Math.floor(lisaScene.timer/frameDuration))];
+ }else if(lisaScene.mode==='walking')frame=4+(Math.floor(lisaScene.timer/.14)%3);
+ drawSheetSprite(lisaSprite,7,frame,lisaScene.x-camera,GROUND-80,47,80,(lisaScene.mode==='walking'||lisaScene.mode==='speaking')?-1:1,0,null,.025);
 }
 function updateLisaInteraction(dt){
  const button=document.querySelector('#speak-touch-button');
@@ -2875,7 +2879,11 @@ startButton.addEventListener('pointerup',e=>{
 
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);
 const speakTouchButton=document.querySelector('#speak-touch-button');
-speakTouchButton.addEventListener('click',e=>{e.preventDefault();if(level!==0||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>100)return;lisaScene.count++;lisaScene.mode='speaking';lisaScene.timer=0;message.textContent='LISA · '+lisaScene.count+'/6';});
+speakTouchButton.addEventListener('click',e=>{e.preventDefault();if(level!==0||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>100)return;lisaScene.count++;
+ const frames=Math.random()<.5?[1,2]:[1,2,3];
+ for(let i=frames.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[frames[i],frames[j]]=[frames[j],frames[i]];}
+ lisaScene.talkFrames=frames;
+ lisaScene.mode='speaking';lisaScene.timer=0;message.textContent='LISA · '+lisaScene.count+'/6';});
 const mapButton=document.querySelector('#map-button');
 let lastTouchMap=0;
 function activateMap(e){

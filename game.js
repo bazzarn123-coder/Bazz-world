@@ -110,7 +110,7 @@ const world4RockMonsterSprite=new Image();world4RockMonsterSprite.src='w4%20rock
 let world4Platforms=[];
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const scorpionSprite=new Image();scorpionSprite.src='scorpion.png?v='+WORLD3_ASSET_VERSION;
-const snakeSprite=new Image();snakeSprite.src='snake.png?v='+WORLD3_ASSET_VERSION;
+const snakeSprite=new Image();snakeSprite.src='snake.png?v=20261222-single-frame';
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
 const coyoteSprite=new Image();coyoteSprite.src='coyote.png?v='+WORLD3_ASSET_VERSION;
@@ -1885,10 +1885,8 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='w3Snake'){
-  const frame=Math.floor(elapsed*5+(e.animPhase||0))%6;
-  if(!drawGridSprite(snakeSprite,3,2,frame,x,y-24,116,48,1,.025)){
-   ctx.strokeStyle='#b5a34a';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(x-48,y-12);ctx.quadraticCurveTo(x,y-42,x+48,y-12);ctx.stroke();
-  }
+  if(snakeSprite.complete&&snakeSprite.naturalWidth){ctx.drawImage(snakeSprite,x-58,y-48,116,48);}
+  else{ctx.strokeStyle='#b5a34a';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(x-48,y-12);ctx.quadraticCurveTo(x,y-42,x+48,y-12);ctx.stroke();}
   return;
  }
  if(e.type==='cactus'){

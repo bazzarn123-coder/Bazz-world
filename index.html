@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10172b" />
   <meta name="description" content="BAZWORLD — an original 32-level platform adventure across eight worlds." />
   <title>BAZWORLD — Eight Worlds, One Adventure</title>
-  <link rel="stylesheet" href="./style.css?v=20261222-editor-buttons2" />
+  <link rel="stylesheet" href="./style.css?v=20261222-lisa-interaction1" />
 </head>
 <body>
   <main id="game-shell">
@@ -65,7 +65,7 @@
       </div>
       <div class="touch-controls" aria-label="Touch controls">
         <div id="move-joystick" class="move-joystick" aria-label="Joystick"><span class="joystick-arrow joystick-up">▲</span><span class="joystick-arrow joystick-left">◀</span><span class="joystick-arrow joystick-right">▶</span><span class="joystick-arrow joystick-down">▼</span><span class="joystick-ring"></span><span id="joystick-knob" class="joystick-center"></span></div>
-        <div class="action-buttons"><button id="jump-touch-button" class="jump" data-key="Space" aria-label="Jump">JUMP</button><button id="fire-touch-button" class="fire" data-key="KeyF" aria-label="Fire">FIRE</button></div>
+        <div class="action-buttons"><button id="jump-touch-button" class="jump" data-key="Space" aria-label="Jump">JUMP</button><div class="fire-stack"><button id="fire-touch-button" class="fire" data-key="KeyF" aria-label="Fire">FIRE</button><button id="speak-touch-button" class="speak" type="button" hidden>SPEAK</button></div></div>
       </div>
     </section>
     <footer><span><i>MOVE</i> JOYSTICK · A / D</span><span><i>JUMP</i> SPACE · W</span><span><i>FIRE</i> F · X</span><span><i>RESTART</i> R</span><span>32 LEVELS · REACH EACH FLAG</span></footer>
@@ -78,6 +78,6 @@
   </div>
   <script src="./foreground-editor.js?v=20261222-foreground-editor1"></script>
   <script src="./invisible-boundary-editor.js?v=20261222-boundary-editor1"></script>
-  <script src="./game.js?v=20261222-boundary-editor1"></script>
+  <script src="./game.js?v=20261222-lisa-interaction1"></script>
 </body>
 </html>

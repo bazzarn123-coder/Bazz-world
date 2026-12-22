@@ -2593,12 +2593,15 @@ function update(dt){
    if(landedOnBoss){world5BoarBounceAway=player.x+player.w/2<e.x?-1:1;world5BoarBounceTimer=.28;player.vx=(dir||world5BoarBounceAway)*430;player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;doubleJumpAvailable=false;e.stompHits++;if(e.stompHits>=4){e.alive=false;playGameSound('defeat');message.textContent='WILD BOAR DEFEATED — THE FLAG GATE IS OPEN!';}else message.textContent='WILD BOAR HIT! '+e.stompHits+'/4 — steer to bounce away.';hit=false;}
    else hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
   }else if(e.type==='world3Boss'){
-   const stompSurface=e.y-82,oldBottom=oldY+player.h,newBottom=player.y+player.h;
-   const overlapsBoss=player.x+player.w>e.x-104&&player.x<e.x+104;
-   const landedOnBoss=overlapsBoss&&player.vy>0&&oldBottom<=stompSurface+8&&newBottom>=stompSurface;
+   // The boss artwork is 236px tall, centred on e.y. Use its visible upper
+   // surface and a forgiving crossing window so a descending jump registers.
+   const stompSurface=e.y-108,oldBottom=oldY+player.h,newBottom=player.y+player.h;
+   const overlapsBoss=player.x+player.w>e.x-110&&player.x<e.x+110;
+   const landedOnBoss=overlapsBoss&&player.vy>0&&oldBottom<=stompSurface+24&&newBottom>=stompSurface-4;
    if(!e.defeated&&landedOnBoss&&e.stompReady){
     player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;
-    e.stompReady=false;e.stompHits++;
+    doubleJumpAvailable=false;e.stompReady=false;e.stompHits++;
+    playGameSound('stomp');
     if(e.stompHits>=3){e.defeated=true;e.active=false;message.textContent='DESERT VULTURE DEFEATED — THE FLAG IS CLEAR!';}
     else message.textContent='VULTURE STOMPED! '+(3-e.stompHits)+' more jump'+(3-e.stompHits===1?'':'s')+' to defeat it.';
    }

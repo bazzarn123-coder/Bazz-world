@@ -2213,7 +2213,9 @@ function drawWorld7Bubbles(){
  }
 }
 
+let debugHitboxesEnabled=true;
 function drawDebugHitboxes(){
+  if(!debugHitboxesEnabled)return;
   const rect=(x,y,w,h,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(x-camera,y,w,h);ctx.restore();};
   const line=(x1,y1,x2,y2,color='#ffb52e')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x1-camera,y1);ctx.lineTo(x2-camera,y2);ctx.stroke();ctx.restore();};
   const ellipse=(x,y,rx,ry,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.ellipse(x-camera,y,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.restore();};
@@ -2909,6 +2911,7 @@ window.__bazPlayerY=()=>player.y;
 window.__bazEditorWorldPoint=e=>editorWorldPoint(e);
 window.__bazPauseGame=()=>{running=false;won=false;dead=false;camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.35));message.textContent='FOREGROUND EDITOR: add an image, then drag it in front of Baz.';};
 window.__bazResumeGame=()=>{running=true;message.textContent='Foreground layout applied. Play the level to test the changes.';};
+document.querySelector('#hitbox-toggle').addEventListener('click',()=>{debugHitboxesEnabled=!debugHitboxesEnabled;const b=document.querySelector('#hitbox-toggle');b.textContent=debugHitboxesEnabled?'HITBOXES ON':'HITBOXES OFF';b.setAttribute('aria-pressed',String(debugHitboxesEnabled));});
 document.querySelector('#foreground-editor-button').addEventListener('click',()=>{if(platformEditor)closePlatformEditor();window.BazForegroundEditor?.open();window.__bazPauseGame();});
 document.querySelector('#boundary-editor-button').addEventListener('click',()=>{if(platformEditor)closePlatformEditor();if(window.BazForegroundEditor?.active)window.BazForegroundEditor.close();window.BazInvisibleBoundaryEditor?.open();window.__bazPauseGame();});
 document.querySelector('#edit-level-button').addEventListener('click',openPlatformEditor);

@@ -568,3 +568,10 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #boundary-toolbar #boundary-export-data{width:100%;box-sizing:border-box;resize:vertical;border:1px solid #ffc0d9;border-radius:6px;background:#30172a;color:#fff;padding:7px;font:11px 'DM Mono',monospace;}
 #boundary-show-tools{position:absolute;z-index:7;top:106px;left:10px;border:2px solid #ffc0d9;border-radius:7px;padding:9px 12px;background:linear-gradient(#ffe0ed,#f28db9);color:#49213b;font:900 10px 'DM Mono',monospace;}
 @media(max-width:700px){#boundary-toolbar{left:5px;right:5px;top:5px;padding:5px;max-height:45%;overflow:auto;}#boundary-toolbar button{padding:7px 8px;font-size:9px;}#boundary-status{flex-basis:100%;order:3;}#boundary-show-tools{top:90px;left:5px;}}
+
+
+/* Keep the three editor launch buttons separate in phone immersive mode.
+   They share the topbar, so each needs its own vertical position. */
+#game-shell.phone-fullscreen #edit-level-button{top:54px;right:10px;}
+#game-shell.phone-fullscreen #foreground-editor-button{top:94px;right:10px;}
+#game-shell.phone-fullscreen #boundary-editor-button{top:134px;right:10px;}

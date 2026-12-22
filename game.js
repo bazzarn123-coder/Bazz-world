@@ -1761,7 +1761,7 @@ function drawGem(g){
   for(let i=0;i<3;i++){
    const a=angle+i*Math.PI*2/3,radius=15+i*8;
    const x=screenX+Math.cos(a)*radius,y=128+Math.sin(a)*radius*.52;
-   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*5+i*1.8),x,y,25.5,18,Math.sin(a)>=0?1:-1,0,null,.055);
+   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*5+i*1.8),x,y,25.5,18,Math.sin(a)>=0?1:-1);
   }
   ctx.restore();
  });

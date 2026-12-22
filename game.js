@@ -963,6 +963,42 @@ function buildLevel(index){
     enemies.push({type:'w5Boar',x:Math.round(len*fraction),y:GROUND,v:-144,phase:info.stage*.9+n*.7,alive:true});
    });
  }
+ // World 5.1 — Glowworm Grotto: apply the supplied invisible platform layout.
+ if(index===16){
+  const glowwormGrottoPlatforms=[
+   {x:570,y:345,width:36,height:18,leftHeight:355,rightHeight:345,invisible:true},
+   {x:430,y:380,width:80,height:18,leftHeight:380,rightHeight:380,invisible:true},
+   {x:225,y:255,width:120,height:18,leftHeight:255,rightHeight:260,invisible:true},
+   {x:1725,y:375,width:80,height:18,leftHeight:375,rightHeight:375,invisible:true},
+   {x:1980,y:360,width:120,height:18,leftHeight:371,rightHeight:360,invisible:true},
+   {x:2790,y:375,width:70,height:18,leftHeight:380,rightHeight:375,invisible:true},
+   {x:2930,y:275,width:55,height:18,leftHeight:280,rightHeight:275,invisible:true},
+   {x:3000,y:260,width:235,height:18,leftHeight:270,rightHeight:260,invisible:true},
+   {x:2795,y:215,width:120,height:18,leftHeight:215,rightHeight:215,invisible:true},
+   {x:3225,y:260,width:250,height:18,leftHeight:260,rightHeight:265,invisible:true},
+   {x:3490,y:275,width:50,height:18,leftHeight:275,rightHeight:280,invisible:true},
+   {x:3585,y:220,width:95,height:18,leftHeight:220,rightHeight:220,invisible:true},
+   {x:4375,y:365,width:130,height:18,leftHeight:365,rightHeight:380,invisible:true},
+   {x:4690,y:380,width:65,height:18,leftHeight:380,rightHeight:385,invisible:true},
+   {x:4580,y:295,width:70,height:18,leftHeight:295,rightHeight:300,invisible:true},
+   {x:4675,y:145,width:120,height:18,leftHeight:145,rightHeight:195,invisible:true},
+   {x:4795,y:190,width:95,height:18,leftHeight:190,rightHeight:205,invisible:true},
+   {x:4890,y:195,width:115,height:18,leftHeight:205,rightHeight:195,invisible:true},
+   {x:5015,y:160,width:85,height:18,leftHeight:190,rightHeight:160,invisible:true},
+   {x:5950,y:375,width:95,height:18,leftHeight:380,rightHeight:375,invisible:true},
+   {x:6125,y:255,width:140,height:18,leftHeight:265,rightHeight:255,invisible:true}
+  ];
+  platforms=[[0,GROUND,len,90]];
+  gems=[];
+  glowwormGrottoPlatforms.forEach((v,i)=>{
+   const ref=[v.x,v.y,v.width,v.height];
+   platforms.push(ref);
+   const m=editorMeta(ref,'base-'+(i+1));
+   m.leftY=v.leftHeight;
+   m.rightY=v.rightHeight;
+   m.invisible=true;
+  });
+ }
  // Spawn the World 5.4 finale boss only after all World 5 roster setup is complete. (deployment trigger)
  // Earlier placement was erased by the World 5 enemy-list reset above.
  if(index===19){

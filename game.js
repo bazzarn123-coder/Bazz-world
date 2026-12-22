@@ -1761,7 +1761,7 @@ function drawGem(g){
   for(let i=0;i<3;i++){
    const a=angle+i*Math.PI*2/3,radius=15+i*8;
    const x=screenX+Math.cos(a)*radius,y=128+Math.sin(a)*radius*.52;
-   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*5+i*1.8),x,y,25.5,18,Math.sin(a)>=0?1:-1);
+   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*5+i*1.8),x,y,25.5,18,Math.sin(a)>=0?1:-1,0,null,.055);
   }
   ctx.restore();
  });
@@ -1770,7 +1770,7 @@ function drawWorld3Vultures(){
   if(level<8||level>11)return;
   world3Vultures.forEach(v=>{
    if(v.x>=goal.x-450||v.x-camera< -90||v.x-camera>W+90)return;
-   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*9+v.phase),v.x-camera,v.y+Math.sin(elapsed*2.3+v.phase)*5,114,81,v.dir);
+   drawSheetSprite(vultureSprite,6,Math.floor(elapsed*9+v.phase),v.x-camera,v.y+Math.sin(elapsed*2.3+v.phase)*5,114,81,v.dir,0,null,.055);
   });
  }
  function drawCoyoteFrame(img,frame,x,y,w,h,flip=-1){

@@ -1879,7 +1879,7 @@ function drawEnemy(e){
  if(e.type==='world3Boss'){const frame=e.defeated?5:Math.floor(elapsed*7)%5;drawWorld3BossFrame(frame,x,e.defeated?GROUND-118:y);if(e.active&&!e.defeated){rounded(x-60,y-132,120,9,4,'#26313a');rect(x-58,y-130,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
  if(e.type==='w3Scorpion'){
   const frame=Math.floor(elapsed*9+(e.animPhase||0))%6;
-  if(!drawGridSprite(scorpionSprite,3,2,frame,x,y-36,116,72,e.v>=0?-1:1,.025)){
+  if(!drawGridSprite(scorpionSprite,3,2,frame,x,y-27,87,54,e.v>=0?-1:1,.025)){
    ctx.fillStyle='#9b542d';ctx.beginPath();ctx.ellipse(x,y-18,34,15,0,0,Math.PI*2);ctx.fill();
   }
   return;
@@ -2278,8 +2278,8 @@ function drawDebugHitboxes(){
     const half=e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55,top=y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3),bottom=y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3);
     rect(x-half,top,half*2,bottom-top);continue;
    }
-   const halfW=e.type==='w3Scorpion'?43:e.type==='w3Snake'?39:e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?32:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:e.type==='world84PatrolRat'?53:e.type==='w5Crow'?56:29;
-   const top=e.type==='w3Scorpion'?y-55:e.type==='w3Snake'?y-34:e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-57:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?GROUND-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?GROUND-56:e.type==='world84PatrolRat'?GROUND-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
+   const halfW=e.type==='w3Scorpion'?32:e.type==='w3Snake'?39:e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?32:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:e.type==='world84PatrolRat'?53:e.type==='w5Crow'?56:29;
+   const top=e.type==='w3Scorpion'?y-41:e.type==='w3Snake'?y-34:e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-57:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?GROUND-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?GROUND-56:e.type==='world84PatrolRat'?GROUND-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
    const bottom=e.type==='w3Scorpion'||e.type==='w3Snake'?y:e.type==='cactus'||e.type==='coyote'?y:e.type==='w4RockFloor'?y+57:e.type==='w4RockPlatform'?y:e.type==='w4Badger'||e.type==='w5Boar'||e.type==='hedgehog'||e.type==='world84PatrolRat'?GROUND:e.type==='w4Bat'?y+29:e.type==='w5FinalBoar'?GROUND:e.type==='snowOwl'?y+44:e.type==='penguin'?y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y+2:e.type==='w5Crow'?y+39:e.type==='w6Crow'?y+23:e.type==='w6Wasp'?y+15:e.type==='wasp'?y+31:y+2;
    rect(x-halfW,top,halfW*2,bottom-top);
   }
@@ -2732,7 +2732,7 @@ function update(dt){
     hit=dx*dx+dy*dy<1;
    }
   }else if(e.type==='w3Scorpion'||e.type==='w3Snake'){
-   const half=e.type==='w3Scorpion'?43:39,top=e.type==='w3Scorpion'?GROUND-55:GROUND-34;
+   const half=e.type==='w3Scorpion'?32:39,top=e.type==='w3Scorpion'?GROUND-41:GROUND-34;
    hit=player.x<e.x+half&&player.x+player.w>e.x-half&&player.y+player.h>top&&player.y<GROUND;
   }else if(e.type==='bossWasp'){
    // Tight body-only collision; the wings and decorative sprite do not hurt BAZ.

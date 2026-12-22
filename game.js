@@ -2690,17 +2690,21 @@ function update(dt){
     hit=dx*dx+dy*dy<1;
    }
   }else if(e.type==='bossWasp'){
-   // The Queen's sprite is oval, not a full rectangular hazard. Only its
-   // patrol and committed dive can hurt BAZ; telegraph/rise/recovery are safe.
+   // Tight body-only collision; the wings and decorative sprite do not hurt BAZ.
    const canDamage=e.attackState==='patrol'||e.attackState==='dive';
    const nearX=Math.max(player.x,Math.min(e.x,player.x+player.w));
    const nearY=Math.max(player.y,Math.min(e.y,player.y+player.h));
-   const nx=(nearX-e.x)/58,ny=(nearY-e.y)/44;
+   const nx=(nearX-e.x)/32,ny=(nearY-e.y)/23;
    hit=canDamage&&nx*nx+ny*ny<1;
   }else{
    hit=!(e.type==='world7Fish'&&e.fleeing)&&player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
   }
-  if(hit&&e.type!=='world7Fish'&&e.type!=='world7CrabBoss'&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&player.vy>80&&oldY+player.h<top+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){playGameSound('stomp');e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false;playGameSound('stomp')}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
+  const stompedBossWasp=e.type==='bossWasp'&&player.vy>80&&oldY+player.h<=e.y-18&&player.y+player.h>=e.y-18&&player.x+player.w>e.x-32&&player.x<e.x+32;
+  if(stompedBossWasp){
+   e.hp=Math.max(0,e.hp-1);player.y=e.y-18-player.h;player.vy=-470;player.onGround=false;doubleJumpAvailable=false;playGameSound('stomp');
+   if(e.hp<=0){e.alive=false;playGameSound('defeat');message.textContent='WASP QUEEN DEFEATED!';}
+   else message.textContent='WASP QUEEN STOMPED! '+e.hp+'/'+e.maxHp+' LEFT';
+  }else if(hit&&e.type!=='world7Fish'&&e.type!=='world7CrabBoss'&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&player.vy>80&&oldY+player.h<top+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){playGameSound('stomp');e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false;playGameSound('stomp')}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
  });
  // Large flying vultures are independent of the ground-enemy list.
  // Use an ellipse matching their enlarged 114 x 81 pixel sprite for contact damage.

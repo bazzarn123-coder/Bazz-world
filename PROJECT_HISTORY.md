@@ -2187,3 +2187,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the existing vulture boss encounter, arena, and boss-approach firepower pickup. Added a collectible above each visible exported platform.
 - Updated the game-script cache key to `20261222-frostpeak-layout1`.
 - Validation: JavaScript syntax and the 10 platform definitions checked. Browser gameplay and visual alignment have not been independently tested.
+
+
+## 2026-12-22 — Restore World 3.4 regular enemies
+
+- Restored the five scorpions, cactus hazard, two coyotes, and flying vultures across the World 3.4 approach.
+- Ambient enemies and flying vultures are now cleared only when Baz enters the final vulture boss arena; the boss remains in the encounter.
+- Kept the Frostpeak Keep platform export, boss encounter, and firepower pickup unchanged.
+- Updated the game-script cache key to `20261222-world34-enemies-restored1`.
+- Validation: JavaScript syntax passed and the World 3.4 setup/arena-entry cleanup was checked. Browser gameplay has not been independently tested.

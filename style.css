@@ -588,8 +588,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 
 
 /* Four editor controls: one vertical stack against the upper-left edge of the game. */
-#editor-launchers{position:absolute;z-index:30;top:8px;left:8px;display:flex;flex-direction:column;align-items:stretch;gap:5px;width:150px;pointer-events:none;}
+#editor-launchers{position:absolute;z-index:30;top:clamp(88px,15vh,142px);left:8px;display:flex;flex-direction:column;align-items:stretch;gap:5px;width:150px;pointer-events:none;}
 #editor-launchers .editor-launch{position:relative!important;inset:auto!important;display:block;width:100%;min-height:30px;box-sizing:border-box;text-align:left;pointer-events:auto;padding:6px 8px;font-size:9px;line-height:1.15;}
 #editor-launchers .hitbox-toggle{background:linear-gradient(#b8f3ff,#65b7d5);border-color:#d8fbff;color:#123b52;}
 #editor-launchers .hitbox-toggle[aria-pressed="false"]{background:linear-gradient(#4e83b2,#31577f);border-color:#a7d8ff;color:#fff;}
-@media(max-width:700px){#editor-launchers{top:6px;left:6px;width:clamp(112px,29vw,142px);gap:4px;}#editor-launchers .editor-launch{min-height:27px;padding:5px 6px;font-size:8px;}}
+@media(max-width:700px){#editor-launchers{top:clamp(76px,13vh,112px);left:6px;width:clamp(112px,29vw,142px);gap:4px;}#editor-launchers .editor-launch{min-height:27px;padding:5px 6px;font-size:8px;}}

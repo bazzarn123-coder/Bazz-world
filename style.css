@@ -559,3 +559,12 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #foreground-toolbar #foreground-export-data{width:100%;box-sizing:border-box;resize:vertical;border:1px solid #a7d8ff;border-radius:6px;background:#102b43;color:#fff;padding:7px;font:11px 'DM Mono',monospace;}
 #foreground-show-tools{position:absolute;z-index:7;top:58px;left:10px;border:2px solid #b6f4ff;border-radius:7px;padding:9px 12px;background:linear-gradient(#d7fbff,#7fc7dc);color:#123b52;font:900 10px 'DM Mono',monospace;}
 @media(max-width:700px){#foreground-toolbar{left:5px;right:5px;top:5px;padding:5px;max-height:45%;overflow:auto;}#foreground-toolbar button{padding:7px 8px;font-size:9px;}#foreground-status{flex-basis:100%;order:3;}#foreground-show-tools{top:48px;left:5px;}}
+
+/* Independent invisible-boundary editor */
+#boundary-toolbar{position:absolute;z-index:6;left:10px;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;padding:7px;border:2px solid #ff9fc7;border-radius:10px;background:#49213bed;box-shadow:0 4px 0 #713653;color:#fff;font:10px 'DM Mono',monospace;}
+#boundary-toolbar button{border:2px solid #ffc0d9;border-radius:7px;padding:8px 10px;background:linear-gradient(#ffe0ed,#f28db9);color:#49213b;font:900 10px 'DM Mono',monospace;cursor:pointer;}
+#boundary-toolbar button.editor-secondary{background:linear-gradient(#4e83b2,#31577f);color:#fff;border-color:#a7d8ff;}
+#boundary-status{flex:1 1 220px;text-align:center;color:#fff0f6;}
+#boundary-toolbar #boundary-export-data{width:100%;box-sizing:border-box;resize:vertical;border:1px solid #ffc0d9;border-radius:6px;background:#30172a;color:#fff;padding:7px;font:11px 'DM Mono',monospace;}
+#boundary-show-tools{position:absolute;z-index:7;top:106px;left:10px;border:2px solid #ffc0d9;border-radius:7px;padding:9px 12px;background:linear-gradient(#ffe0ed,#f28db9);color:#49213b;font:900 10px 'DM Mono',monospace;}
+@media(max-width:700px){#boundary-toolbar{left:5px;right:5px;top:5px;padding:5px;max-height:45%;overflow:auto;}#boundary-toolbar button{padding:7px 8px;font-size:9px;}#boundary-status{flex-basis:100%;order:3;}#boundary-show-tools{top:90px;left:5px;}}

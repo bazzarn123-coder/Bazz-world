@@ -22,33 +22,51 @@ const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,
 const TEST_LEVEL_SELECT=true; // Restore World Select access to all stages.
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,levelTransitionTimer=0,unlocked=0,jumpBuffer=0,world5BoarBounceTimer=0,world5BoarBounceAway=1,world7BoostTimer=0,world7BoostCooldown=0,world7BoostDirection=1;
 const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=false,fireButtonHeld=false;
-let gameAudioContext=null,audioUnlocked=false,backgroundMusicTimer=null,backgroundMusicActive=false,backgroundMusicStep=0,musicEnabled=true,soundEffectsEnabled=true;
+let gameAudioContext=null,audioUnlocked=false,backgroundMusicTimer=null,backgroundMusicActive=false,backgroundMusicStep=0,backgroundMusicBossMode=false,musicEnabled=true,soundEffectsEnabled=true;
 function playGameSound(kind){if(!soundEffectsEnabled)return;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;gameAudioContext=gameAudioContext||new AudioCtx();const ac=gameAudioContext;if(ac.state==='suspended')ac.resume();const presets={jump:[720,1120,.13,'triangle',.0175],doubleJump:[980,1480,.15,'sine',.0175],fire:[1120,720,.1,'triangle',.0175],coin:[980,1540,.17,'sine',.075],powerup:[740,1580,.34,'sine',.085],damage:[440,245,.2,'triangle',.065],stomp:[520,330,.12,'sine',.06],defeat:[620,1480,.36,'triangle',.075],finish:[920,1840,.5,'sine',.08]};const p=presets[kind];if(!p)return;const [start,end,duration,wave,volume]=p,now=ac.currentTime,osc=ac.createOscillator(),gain=ac.createGain();osc.type=wave;osc.frequency.setValueAtTime(start,now);osc.frequency.exponentialRampToValueAtTime(Math.max(1,end),now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain);gain.connect(ac.destination);osc.start(now);osc.stop(now+duration+.01);if(kind==='coin'||kind==='powerup'||kind==='defeat'||kind==='finish'){const second=ac.createOscillator(),g2=ac.createGain();second.type='sine';second.frequency.setValueAtTime(end*1.33,now+duration*.24);g2.gain.setValueAtTime(.0001,now);g2.gain.linearRampToValueAtTime(volume*.48,now+duration*.24+.01);g2.gain.exponentialRampToValueAtTime(.001,now+duration*.88);second.connect(g2);g2.connect(ac.destination);second.start(now+duration*.24);second.stop(now+duration*.92);}}catch(e){}}
+function isBossMusicActive(){
+ const bossTypes=['bossWasp','world3Boss','frostBoss','w5FinalBoar','world7CrabBoss','world8RatBoss'];
+ return enemies.some(e=>bossTypes.includes(e.type)&&e.alive!==false&&(e.fightStarted||e.active||Math.abs((e.x||0)-(player?.x||0))<VIEW_W*.72));
+}
 function playBackgroundMusicNote(){
  if(!backgroundMusicActive||!gameAudioContext)return;
- const melody=[523.25,659.25,783.99,659.25,587.33,659.25,880,783.99,1046.5,880,783.99,659.25,587.33,523.25,659.25,783.99];
+ const normalMelody=[523.25,659.25,783.99,659.25,587.33,659.25,880,783.99,1046.5,880,783.99,659.25,587.33,523.25,659.25,783.99];
+ const bossMelody=[196,246.94,293.66,369.99,329.63,293.66,246.94,220,196,293.66,369.99,440,392,329.63,293.66,246.94];
+ const melody=backgroundMusicBossMode?bossMelody:normalMelody;
  const note=melody[backgroundMusicStep%melody.length],now=gameAudioContext.currentTime;
  try{
   const osc=gameAudioContext.createOscillator(),gain=gameAudioContext.createGain();
-  osc.type='sine';osc.frequency.setValueAtTime(note,now);
+  osc.type=backgroundMusicBossMode?'triangle':'sine';osc.frequency.setValueAtTime(note,now);
   gain.gain.setValueAtTime(.0001,now);
-  gain.gain.linearRampToValueAtTime(.008,now+.035);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+.29);
+  gain.gain.linearRampToValueAtTime(backgroundMusicBossMode?.006:.008,now+.025);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+(backgroundMusicBossMode?.19:.29));
   osc.connect(gain);gain.connect(gameAudioContext.destination);
-  osc.start(now);osc.stop(now+.3);
+  osc.start(now);osc.stop(now+(backgroundMusicBossMode?.2:.3));
+  if(backgroundMusicBossMode){
+   const bass=gameAudioContext.createOscillator(),bassGain=gameAudioContext.createGain();
+   bass.type='sawtooth';bass.frequency.setValueAtTime(backgroundMusicStep%4===0?note/2:note/4,now);
+   bassGain.gain.setValueAtTime(.0001,now);bassGain.gain.linearRampToValueAtTime(.0028,now+.018);
+   bassGain.gain.exponentialRampToValueAtTime(.0001,now+.17);
+   bass.connect(bassGain);bassGain.connect(gameAudioContext.destination);bass.start(now);bass.stop(now+.18);
+  }
  }catch(e){}
  backgroundMusicStep++;
- backgroundMusicTimer=window.setTimeout(playBackgroundMusicNote,360);
+ backgroundMusicTimer=window.setTimeout(playBackgroundMusicNote,backgroundMusicBossMode?220:360);
 }
 function syncBackgroundMusic(){
  const shouldPlay=musicEnabled&&audioUnlocked&&running&&!won&&!dead;
+ const bossMode=shouldPlay&&isBossMusicActive();
  if(shouldPlay&&gameAudioContext?.state==='suspended')gameAudioContext.resume();
  if(shouldPlay&&!backgroundMusicActive&&gameAudioContext){
-  backgroundMusicActive=true;backgroundMusicStep=0;playBackgroundMusicNote();
+  backgroundMusicActive=true;backgroundMusicBossMode=bossMode;backgroundMusicStep=0;playBackgroundMusicNote();
  }else if(!shouldPlay&&backgroundMusicActive){
   backgroundMusicActive=false;
   if(backgroundMusicTimer!==null)window.clearTimeout(backgroundMusicTimer);
   backgroundMusicTimer=null;
+ }else if(shouldPlay&&backgroundMusicActive&&bossMode!==backgroundMusicBossMode){
+  backgroundMusicBossMode=bossMode;backgroundMusicStep=0;
+  if(backgroundMusicTimer!==null)window.clearTimeout(backgroundMusicTimer);
+  backgroundMusicTimer=null;playBackgroundMusicNote();
  }
 }
 function unlockGameAudio(){

@@ -1733,6 +1733,7 @@ function drawGem(g){
  // Two circling flocks are anchored to level coordinates, not the screen.
  const len=levels[level].length;
  [len*.34,len*.72].forEach((center,index)=>{
+  if(center>=goal.x-450)return;
   const screenX=center-camera;
   if(screenX< -150||screenX>W+150)return;
   const proximity=Math.max(0,Math.min(1,(player.x-(center-430))/180,(center+430-player.x)/180));
@@ -1750,7 +1751,7 @@ function drawGem(g){
 function drawWorld3Vultures(){
   if(level<8||level>11)return;
   world3Vultures.forEach(v=>{
-   if(v.x-camera< -90||v.x-camera>W+90)return;
+   if(v.x>=goal.x-450||v.x-camera< -90||v.x-camera>W+90)return;
    drawSheetSprite(vultureSprite,6,Math.floor(elapsed*9+v.phase),v.x-camera,v.y+Math.sin(elapsed*2.3+v.phase)*5,114,81,v.dir);
   });
  }
@@ -1831,7 +1832,8 @@ function updateLisaInteraction(dt){
  button.hidden=!(close&&lisaScene.mode==='idle');
 }
 function drawEnemy(e){
- if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
+ const bossTypes=['world3Boss','bossWasp','frostBoss','w5FinalBoar','world7CrabBoss','world8RatBoss'];
+ if(!e.alive||(!bossTypes.includes(e.type)&&Number.isFinite(goal?.x)&&e.x>=goal.x-450))return;const x=e.x-camera,y=e.y,theme=level>>2;
  if(e.type==='world3Boss'){const frame=e.defeated?5:Math.floor(elapsed*7)%5;drawWorld3BossFrame(frame,x,e.defeated?GROUND-118:y);if(e.active&&!e.defeated){rounded(x-60,y-132,120,9,4,'#26313a');rect(x-58,y-130,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
  if(e.type==='cactus'){
   if(cactusSprite.complete&&cactusSprite.naturalWidth){ctx.drawImage(cactusSprite,x-73,y-185,146,185);}
@@ -2027,13 +2029,9 @@ function drawEnemy(e){
  else{ctx.fillStyle='#9ba7c7';ctx.beginPath();ctx.arc(0,-8,18,Math.PI,0);ctx.lineTo(18,5);ctx.quadraticCurveTo(0,17,-18,5);ctx.closePath();ctx.fill();rect(-9,-11,5,7,'#ff777c');rect(5,-11,5,7,'#ff777c')}
  ctx.restore();
 }function drawPlayer(){if(level===23&&world64Splash)return;if(level===22&&world6TripBalloon&&(world6TripBalloon.mode!=='idle'&&world6TripBalloon.mode!=='landed'||world6TripBalloon.mode==='landed'&&!world6TripBalloon.exitAnimationDone))return;const celebrationBoss=level===31?enemies.find(e=>e.type==='world8RatBoss'&&e.defeated&&e.celebrationStarted&&e.deathTimer>0):null;if(celebrationBoss&&world8CelebrateSprite.complete&&world8CelebrateSprite.naturalWidth){const frame=Math.min(29,Math.floor((WORLD8_CELEBRATION_DURATION-celebrationBoss.deathTimer)*9)),col=frame%10,row=Math.floor(frame/10),sw=world8CelebrateSprite.naturalWidth/10,sh=world8CelebrateSprite.naturalHeight/3,sx=Math.round(col*sw),sy=Math.round(row*sh),sr=Math.round((col+1)*sw),sb=Math.round((row+1)*sh),baseSize=player.ducking?60:76,size=baseSize*1.05*(level===0?1:1.15)*1.6,drawW=size*(sr-sx)/(sb-sy);ctx.save();ctx.imageSmoothingEnabled=true;ctx.translate(celebrationBoss.celebrateX-camera,celebrationBoss.celebrateY);ctx.scale(celebrationBoss.celebrateFace||1,1);ctx.drawImage(world8CelebrateSprite,sx,sy,sr-sx,sb-sy,-drawW/2,-size/2,drawW,size);ctx.restore();return;}const x=player.x-camera,platformVisualDrop=level>=4&&level<=11&&player.onGround&&player.y+player.h<GROUND-1?6:0,world4VisualDrop=level>=12&&level<=15?-39:0,world5VisualDrop=level>=16&&level<=19?-36:0,world8VisualLift=level===28?-26:level===29?-26:level===30?-24:level===31?-16:0,y=player.y+platformVisualDrop+world4VisualDrop+world5VisualDrop+world8VisualLift;if(level>=24&&level<=27&&swimmingSprite.complete&&swimmingSprite.naturalWidth>=6){const fw=swimmingSprite.naturalWidth/6,fh=swimmingSprite.naturalHeight;const boosting=!!keys.Space;const frame=boosting?Math.floor(elapsed*4)%6:4;const size=101*(level===0?1:1.15);ctx.save();ctx.translate(x+player.w/2,y+player.h+8);ctx.scale(player.face,1);ctx.drawImage(swimmingSprite,frame*fw,0,fw,fh,-size/2,-size/2,size,size);ctx.restore();return;}if(bazSprite.complete&&bazSprite.naturalWidth>=8){const fw=bazSprite.naturalWidth/8,fh=bazSprite.naturalHeight;const moving=Math.abs(player.vx)>8||(level>=4&&level<=7&&player.iceRunup>.06);const firingUp=hasFirepower&&!!keys.KeyAimUp&&(keys.KeyF||keys.KeyX);const frame=player.ducking?7:firingUp?6:(player.onGround?(moving?1+Math.floor(elapsed*10)%5:0):1);const baseSize=player.ducking?60:76,size=baseSize*(level===0?1.3125:1.05*1.15);ctx.save();ctx.imageSmoothingEnabled=true;const drawW=size*fw/fh,drawH=size;ctx.translate(x+player.w/2,y+player.h-baseSize+player.h/2+16-(size-baseSize)/2);ctx.scale(player.face,1);ctx.drawImage(bazSprite,frame*fw,0,fw,fh,-drawW/2,-drawH/2,drawW,drawH);ctx.restore();return;}const step=Math.sin(player.anim*12)*3;ctx.save();ctx.translate(x+player.w/2,y+player.h/2);ctx.scale(player.face,1);rounded(-14,-6,28,24,6,'#187b78');rounded(-12,-14,24,30,6,'#f2a447');rect(-13,-8,26,6,'#25d8bd');rect(7,-4,10,7,'#25d8bd');rounded(-13,-25,26,23,7,'#f6c99a');rounded(-16,-30,32,12,5,'#176f79');rect(-17,-25,34,5,'#2abca8');rect(-5,-36,12,8,'#176f79');ctx.fillStyle='#fff';ctx.fillRect(2,-19,7,8);ctx.fillStyle='#18263a';ctx.fillRect(5,-17,3,5);ctx.fillStyle='#7b4734';ctx.fillRect(-7,-10,10,2);rounded(-14,14+step,14,10,3,'#253c62');rounded(1,14-step,15,10,3,'#253c62');rect(-14,21+step,16,4,'#f4c45f');rect(1,21-step,17,4,'#f4c45f');ctx.restore();}
-function drawGoal(){if(level===23||level===30||level===31)return;const base=level>=21&&platforms.length?platforms[platforms.length-1][1]:floorY(),x=goal.x-camera;rect(x,goal.y,9,base-goal.y,'#e8e4d5');rect(x+2,goal.y,3,base-goal.y,'#fff');
- // Every level ends with the same clear black-and-white chequered finish flag.
- // Finish flag cloth intentionally hidden; retain the pole and finish trigger.
- rect(x-17,base-5,43,7,world.soil);rect(x-14,base-2,37,4,'#c18a55');
-}
+function drawGoal(){/* Finish markers and all flag-related artwork are hidden; the invisible goal trigger remains active. */}
 function drawTinyWasps(){
- tinyWasps.forEach((w)=>{const t=elapsed*1.45+w.phase,x=w.cx+Math.sin(t)*w.r,y=w.cy+Math.sin(t*2)*w.a;drawSheetSprite(waspSprite,5,Math.floor(elapsed*9+w.phase*3),x-camera,y,w.size,w.size*.82,Math.cos(t)>=0?1:-1);});
+ tinyWasps.forEach((w)=>{if(w.cx>=goal.x-450)return;const t=elapsed*1.45+w.phase,x=w.cx+Math.sin(t)*w.r,y=w.cy+Math.sin(t*2)*w.a;drawSheetSprite(waspSprite,5,Math.floor(elapsed*9+w.phase*3),x-camera,y,w.size,w.size*.82,Math.cos(t)>=0?1:-1);});
 }
 function drawPowerupStatus(){ctx.save();rounded(14,12,230,30,8,'#182b3dcc');ctx.fillStyle=hasDoubleJump?'#70f4ff':hasFirepower?'#ffe27a':'#c7d4dc';ctx.font='bold 13px sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(hasDoubleJump?'DOUBLE JUMP READY':hasFirepower?'FIREPOWER READY':'NO POWER-UP',25,27);ctx.restore();}
 function drawBullets(){bullets.forEach(b=>{const x=b.x-camera,y=b.y;ctx.save();ctx.translate(x,y);ctx.rotate(b.angle||0);ctx.scale(b.dir||1,1);ctx.shadowColor='#ff9a35';ctx.shadowBlur=11;ctx.fillStyle='#ff8b32';ctx.beginPath();ctx.moveTo(-16,0);ctx.lineTo(-6,-8);ctx.quadraticCurveTo(8,-10,15,0);ctx.quadraticCurveTo(8,10,-6,8);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.fillStyle='#ffd45f';ctx.beginPath();ctx.ellipse(3,0,10,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff9cf';ctx.beginPath();ctx.ellipse(6,-1,5,3.5,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(7,-2,1.8,0,Math.PI*2);ctx.fill();ctx.restore()})}
@@ -2093,7 +2091,7 @@ function drawWorld6TripBalloon(){
   if(!c.alive||Boolean(c.hazard)===backgroundOnly)return;
   if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;
   const x=c.x-camera,y=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
-  if(x< -130||x>W+130||y-cameraY< -130||y-cameraY>H+130)return;
+  if(c.x>=goal.x-450||x< -130||x>W+130||y-cameraY< -130||y-cameraY>H+130)return;
   const direction=c.vx>=0?1:-1;
   if(!drawSheetSprite(world5CrowSprite,6,Math.floor(elapsed*9+c.phase),x,y,c.size,c.size*.78,direction)){
    // Always render a visible fallback while the sprite sheet is loading or unavailable.
@@ -2120,7 +2118,7 @@ function drawWorld7BackgroundFish(){
 }
 function drawWorld7ForegroundFish(){
  if(level<24||level>27||(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.fightStarted)))return;
- for(const f of world7DecorFish){if(f.layer!==1)continue;const x=f.x-camera;if(x< -90||x>W+90)continue;drawWorld7FishImage(world7TropicalFishSprites[f.species],x,f.y,f.size,f.direction,.96);}
+ for(const f of world7DecorFish){if(f.layer!==1||f.x>=goal.x-450)continue;const x=f.x-camera;if(x< -90||x>W+90)continue;drawWorld7FishImage(world7TropicalFishSprites[f.species],x,f.y,f.size,f.direction,.96);}
 }
 function updateWorld7DecorFish(dt){
  if(level<24||level>27)return;

@@ -1816,7 +1816,7 @@ function drawGridSprite(img,columns,rows,frame,x,y,w,h,flip=1,insetFraction=0){
 function drawWorld3Snakes(){
  if(level<8||level>11)return;
  for(const snake of world3Snakes){
-  const x=snake.x-camera,y=snake.y-cameraY;
+  const x=snake.x-camera,y=snake.y;
   if(x< -90||x>W+90)continue;
   if(snakeSprite.complete&&snakeSprite.naturalWidth)ctx.drawImage(snakeSprite,x-58,y-48,116,48);
   else{ctx.save();ctx.strokeStyle='#b5a34a';ctx.lineWidth=12;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-48,y-12);ctx.quadraticCurveTo(x,y-42,x+48,y-12);ctx.stroke();ctx.restore();}

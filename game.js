@@ -139,7 +139,7 @@ const world7CreatureSprites={lionfish:world7LionfishSprite,crab:world7CrabSprite
 const world7TropicalFishFiles=['clown%20fish.png','yellow%20tang.png','blue%20tang.png','Butterflyfish.png','Angelfish.png','Anthias.png'];
 const world7TropicalFishSprites=world7TropicalFishFiles.map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
 const snowmanWalkingSprite=new Image();snowmanWalkingSprite.src='snowman%20walking.png?v='+WORLD2_ASSET_VERSION;
-const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwing.png?v='+WORLD2_ASSET_VERSION;
+const snowmanThrowingSprite=new Image();snowmanThrowingSprite.src='snowman%20throwin.png?v='+WORLD2_ASSET_VERSION;
 const snowOwlSprite=new Image();snowOwlSprite.src='owl.png?v='+WORLD2_ASSET_VERSION;
 const penguinSprite=new Image();penguinSprite.src='penguin.png?v='+WORLD2_ASSET_VERSION;
 const frostBossSprite=new Image();frostBossSprite.src='w2%20boss.png?v='+WORLD2_ASSET_VERSION;

@@ -1040,6 +1040,40 @@ function buildLevel(index){
    }
   });
  }
+ // World 5.3 — Crystal River: apply the supplied platform-editor layout.
+ if(index===18){
+  const crystalRiverPlatforms=[
+   {x:1345,y:270,width:182,height:18,leftHeight:270,rightHeight:270,invisible:false},
+   {x:1925,y:325,width:267,height:18,leftHeight:325,rightHeight:326,invisible:false},
+   {x:2709,y:216,width:176,height:18,leftHeight:216,rightHeight:216,invisible:false},
+   {x:5514,y:236,width:160,height:18,leftHeight:236,rightHeight:236,invisible:false},
+   {x:6948,y:280,width:166,height:18,leftHeight:280,rightHeight:280,invisible:false},
+   {x:1675,y:265,width:125,height:18,leftHeight:265,rightHeight:265,invisible:true},
+   {x:2785,y:335,width:36,height:18,leftHeight:335,rightHeight:336,invisible:true},
+   {x:3010,y:265,width:455,height:18,leftHeight:270,rightHeight:265,invisible:true},
+   {x:3605,y:225,width:135,height:18,leftHeight:225,rightHeight:230,invisible:true},
+   {x:3660,y:315,width:36,height:18,leftHeight:315,rightHeight:315,invisible:true},
+   {x:4690,y:265,width:140,height:18,leftHeight:265,rightHeight:270,invisible:true},
+   {x:4950,y:340,width:50,height:18,leftHeight:340,rightHeight:355,invisible:true},
+   {x:5760,y:300,width:145,height:18,leftHeight:350,rightHeight:300,invisible:true},
+   {x:6215,y:260,width:90,height:18,leftHeight:260,rightHeight:265,invisible:true},
+   {x:6650,y:255,width:85,height:18,leftHeight:265,rightHeight:255,invisible:true}
+  ];
+  platforms=[[0,GROUND,len,90]];
+  frostPlatforms=[];
+  gems=[];
+  crystalRiverPlatforms.forEach((v,i)=>{
+   const ref=[v.x,v.y,v.width,v.height];
+   platforms.push(ref);
+   const m=editorMeta(ref,'base-'+(i+1));
+   m.leftY=v.leftHeight;
+   m.rightY=v.rightHeight;
+   m.invisible=v.invisible;
+   if(!v.invisible){
+    gems.push({x:v.x+v.width/2,y:Math.min(v.leftHeight,v.rightHeight)-24,taken:false});
+   }
+  });
+ }
  // Spawn the World 5.4 finale boss only after all World 5 roster setup is complete. (deployment trigger)
  // Earlier placement was erased by the World 5 enemy-list reset above.
  if(index===19){

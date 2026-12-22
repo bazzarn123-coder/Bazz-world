@@ -999,6 +999,47 @@ function buildLevel(index){
    m.invisible=true;
   });
  }
+ // World 5.2 — Prism Passage: apply the supplied platform-editor layout.
+ if(index===17){
+  const prismPassagePlatforms=[
+   {x:5035,y:255,width:198,height:18,leftHeight:255,rightHeight:255,invisible:false},
+   {x:6420,y:265,width:172,height:18,leftHeight:265,rightHeight:265,invisible:false},
+   {x:560,y:340,width:45,height:18,leftHeight:350,rightHeight:340,invisible:true},
+   {x:1660,y:260,width:50,height:18,leftHeight:260,rightHeight:260,invisible:true},
+   {x:1460,y:320,width:80,height:18,leftHeight:389,rightHeight:320,invisible:true},
+   {x:2250,y:305,width:190,height:18,leftHeight:305,rightHeight:305,invisible:false},
+   {x:2345,y:200,width:80,height:18,leftHeight:225,rightHeight:200,invisible:true},
+   {x:2810,y:225,width:85,height:18,leftHeight:225,rightHeight:225,invisible:true},
+   {x:2940,y:290,width:45,height:18,leftHeight:290,rightHeight:290,invisible:true},
+   {x:3015,y:255,width:245,height:18,leftHeight:255,rightHeight:270,invisible:true},
+   {x:3260,y:260,width:205,height:18,leftHeight:270,rightHeight:260,invisible:true},
+   {x:3480,y:290,width:65,height:18,leftHeight:290,rightHeight:290,invisible:true},
+   {x:3600,y:225,width:75,height:18,leftHeight:230,rightHeight:225,invisible:true},
+   {x:2775,y:385,width:40,height:18,leftHeight:385,rightHeight:385,invisible:true},
+   {x:3645,y:385,width:45,height:18,leftHeight:385,rightHeight:390,invisible:true},
+   {x:4775,y:260,width:50,height:18,leftHeight:260,rightHeight:261,invisible:true},
+   {x:4445,y:320,width:180,height:18,leftHeight:320,rightHeight:320,invisible:false},
+   {x:5870,y:350,width:45,height:18,leftHeight:350,rightHeight:355,invisible:true},
+   {x:5970,y:385,width:90,height:18,leftHeight:385,rightHeight:385,invisible:true},
+   {x:6135,y:255,width:40,height:18,leftHeight:275,rightHeight:255,invisible:true},
+   {x:6180,y:255,width:67,height:18,leftHeight:255,rightHeight:284,invisible:true},
+   {x:6300,y:350,width:36,height:18,leftHeight:350,rightHeight:360,invisible:true}
+  ];
+  platforms=[[0,GROUND,len,90]];
+  frostPlatforms=[];
+  gems=[];
+  prismPassagePlatforms.forEach((v,i)=>{
+   const ref=[v.x,v.y,v.width,v.height];
+   platforms.push(ref);
+   const m=editorMeta(ref,'base-'+(i+1));
+   m.leftY=v.leftHeight;
+   m.rightY=v.rightHeight;
+   m.invisible=v.invisible;
+   if(!v.invisible){
+    gems.push({x:v.x+v.width/2,y:Math.min(v.leftHeight,v.rightHeight)-24,taken:false});
+   }
+  });
+ }
  // Spawn the World 5.4 finale boss only after all World 5 roster setup is complete. (deployment trigger)
  // Earlier placement was erased by the World 5 enemy-list reset above.
  if(index===19){

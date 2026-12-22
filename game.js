@@ -1750,7 +1750,8 @@ function drawLisa(){
   const frameDuration=.54/lisaScene.talkFrames.length;
   frame=lisaScene.talkFrames[Math.min(lisaScene.talkFrames.length-1,Math.floor(lisaScene.timer/frameDuration))];
  }else if(lisaScene.mode==='walking')frame=4+(Math.floor(lisaScene.timer/.14)%3);
- drawSheetSprite(lisaSprite,7,frame,lisaScene.x-camera,GROUND-50,58.75,100,(lisaScene.mode==='walking'||lisaScene.mode==='speaking')?-1:1,0,null,.025);
+ const speakingFace=player.x+player.w/2<lisaScene.x?-1:1;
+ drawSheetSprite(lisaSprite,7,frame,lisaScene.x-camera,GROUND-50,58.75,100,lisaScene.mode==='walking'?-1:lisaScene.mode==='speaking'?speakingFace:1,0,null,.025);
 }
 function drawDialogueBubble(centerX,anchorY,text){
  if(!text)return;

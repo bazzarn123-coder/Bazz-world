@@ -577,3 +577,11 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-shell.phone-fullscreen #edit-level-button{top:54px;right:10px;}
 #game-shell.phone-fullscreen #foreground-editor-button{top:94px;right:10px;}
 #game-shell.phone-fullscreen #boundary-editor-button{top:134px;right:10px;}
+
+
+/* Audio controls stay directly accessible in the HUD, including immersive mobile mode. */
+.audio-toggle{flex:0 0 auto;align-self:center;border:1px solid #9bdcf2;border-radius:7px;padding:6px 8px;background:#17496a;color:#eafaff;font:900 9px 'DM Mono',monospace;letter-spacing:.04em;cursor:pointer;pointer-events:auto;}
+.audio-toggle[aria-pressed="false"]{background:#29354b;border-color:#71809b;color:#bdc7d8;}
+#game-shell.phone-fullscreen .hud .audio-toggle,#game-shell:fullscreen .hud .audio-toggle{pointer-events:auto;position:relative;z-index:8;padding:5px 6px;font-size:8px;}
+@media(max-width:700px){.audio-toggle{padding:5px 6px;font-size:8px;}}
+@media(max-width:430px){.audio-toggle{padding:4px 5px;font-size:7px;letter-spacing:0;}}

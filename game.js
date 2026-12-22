@@ -110,11 +110,10 @@ const world4RockMonsterSprite=new Image();world4RockMonsterSprite.src='w4%20rock
 let world4Platforms=[];
 const cactusSprite=new Image();cactusSprite.src='cactus.png?v='+WORLD3_ASSET_VERSION;
 const scorpionSprite=new Image();scorpionSprite.src='scorpion.png?v='+WORLD3_ASSET_VERSION;
-const snakeSprite=new Image();snakeSprite.src='snake.png?v=20261222-single-frame';
 const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_VERSION;
 const COYOTE_FRAME_COUNT=6;
 const coyoteSprite=new Image();coyoteSprite.src='coyote.png?v='+WORLD3_ASSET_VERSION;
-let world3Vultures=[],world3Snakes=[],world3BossSceneLocked=false;
+let world3Vultures=[],world3BossSceneLocked=false;
 const world3BossSprite=new Image();world3BossSprite.src='w3.4%20boss.png?v=20261222-spaced-frames';
 const desert4PlatformSprite=new Image();desert4PlatformSprite.src='w3%204%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
 const desert5PlatformSprite=new Image();desert5PlatformSprite.src='w3%205%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
@@ -199,7 +198,7 @@ function addMeadowUpperPlatforms(index){
  }
 }
 function buildLevel(index){
- world3Snakes=[];level=index;if(index===23)world64Splash=null;const info=levels[index];world=worlds[info.world];let len=info.length;world6TripBalloon=null;
+ level=index;if(index===23)world64Splash=null;const info=levels[index];world=worlds[info.world];let len=info.length;world6TripBalloon=null;
  platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world6Crows=[];world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
  if(index===0){
   // World 1-1 platform layout from the user's latest editor export.
@@ -825,8 +824,6 @@ function buildLevel(index){
   }
   // Four animated vultures cross the desert at varied heights in alternating directions.
   world3Vultures=Array.from({length:4},(_,i)=>({x:len*(i+1)/5,y:[178,238,202,270][i],vx:i%2===0?92:-108,dir:i%2===0?1:-1,phase:i*1.7,alive:true}));
-  // Draw snakes from a dedicated World 3 list, independent of enemy AI and culling.
-  world3Snakes=Array.from({length:5},(_,n)=>({x:Math.round(len*(n+1)/6),y:GROUND}));
   // Five ground-patrolling scorpions in every World 3 stage.
   for(let n=0;n<5;n++){
    const slot=(n+1)/6,baseX=Math.round(len*slot);
@@ -885,7 +882,7 @@ function buildLevel(index){
    });
    // Guaranteed firepower immediately before the boss arena.
    powerups.push({x:bossX-470,y:GROUND-34,taken:false,bossApproach:true});
-   enemies.push({type:'world3Boss',x:bossX,y:220,homeY:220,minX:bossX-245,maxX:bossX+75,patrolDir:-1,attackState:'patrol',attackTimer:1.4,attackTargetX:bossX,phase:0,hp:30,maxHp:30,stompHits:0,stompReady:true,active:false,alive:true});
+   enemies.push({type:'world3Boss',x:bossX,y:220,homeY:220,minX:len-280,maxX:len-150,patrolDir:-1,attackState:'patrol',attackTimer:1.4,attackTargetX:bossX,phase:0,hp:30,maxHp:30,stompHits:0,stompReady:true,active:false,alive:true});
   }
  }
  // World 4 woodland platforms: three rising steps, then isolated ledges.
@@ -1813,15 +1810,6 @@ function drawGridSprite(img,columns,rows,frame,x,y,w,h,flip=1,insetFraction=0){
  ctx.save();ctx.translate(x,y);ctx.scale(flip,1);
  ctx.drawImage(img,sx,sy,sw,sh,-w/2,-h/2,w,h);ctx.restore();return true;
 }
-function drawWorld3Snakes(){
- if(level<8||level>11)return;
- for(const snake of world3Snakes){
-  const x=snake.x-camera,y=snake.y;
-  if(x< -90||x>W+90)continue;
-  if(snakeSprite.complete&&snakeSprite.naturalWidth)ctx.drawImage(snakeSprite,x-58,y-48,116,48);
-  else{ctx.save();ctx.strokeStyle='#b5a34a';ctx.lineWidth=12;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-48,y-12);ctx.quadraticCurveTo(x,y-42,x+48,y-12);ctx.stroke();ctx.restore();}
- }
-}
 function drawWorld3BossFrame(frame,x,y){
  if(!world3BossSprite.complete||!world3BossSprite.naturalWidth)return;
  // The revised sheet uses 260px frame cells with 40px transparent gutters.
@@ -1884,18 +1872,13 @@ function updateLisaInteraction(dt){
 }
 function drawEnemy(e){
  const bossTypes=['world3Boss','bossWasp','frostBoss','w5FinalBoar','world7CrabBoss','world8RatBoss'];
- if(!e.alive||(!bossTypes.includes(e.type)&&e.type!=='w3Snake'&&e.type!=='w3Scorpion'&&Number.isFinite(goal?.x)&&e.x>=goal.x-450))return;const x=e.x-camera,y=e.y,theme=level>>2;
+ if(!e.alive||(!bossTypes.includes(e.type)&&e.type!=='w3Scorpion'&&Number.isFinite(goal?.x)&&e.x>=goal.x-450))return;const x=e.x-camera,y=e.y,theme=level>>2;
  if(e.type==='world3Boss'){const frame=e.defeated?5:Math.floor(elapsed*7)%5;drawWorld3BossFrame(frame,x,e.defeated?GROUND-118:y);if(e.active&&!e.defeated){rounded(x-60,y-132,120,9,4,'#26313a');rect(x-58,y-130,116*(e.hp/e.maxHp),5,'#e85c45');}return;}
  if(e.type==='w3Scorpion'){
   const frame=Math.floor(elapsed*9+(e.animPhase||0))%6;
   if(!drawGridSprite(scorpionSprite,3,2,frame,x,y-27,87,54,e.v>=0?-1:1,.025)){
    ctx.fillStyle='#9b542d';ctx.beginPath();ctx.ellipse(x,y-18,34,15,0,0,Math.PI*2);ctx.fill();
   }
-  return;
- }
- if(e.type==='w3Snake'){
-  if(snakeSprite.complete&&snakeSprite.naturalWidth){ctx.drawImage(snakeSprite,x-58,y-48,116,48);}
-  else{ctx.strokeStyle='#b5a34a';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(x-48,y-12);ctx.quadraticCurveTo(x,y-42,x+48,y-12);ctx.stroke();}
   return;
  }
  if(e.type==='cactus'){
@@ -2285,15 +2268,15 @@ function drawDebugHitboxes(){
     const half=e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55,top=y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3),bottom=y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3);
     rect(x-half,top,half*2,bottom-top);continue;
    }
-   const halfW=e.type==='w3Scorpion'?32:e.type==='w3Snake'?39:e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?32:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:e.type==='world84PatrolRat'?53:e.type==='w5Crow'?56:29;
-   const top=e.type==='w3Scorpion'?y-41:e.type==='w3Snake'?y-34:e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-57:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?GROUND-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?GROUND-56:e.type==='world84PatrolRat'?GROUND-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
-   const bottom=e.type==='w3Scorpion'||e.type==='w3Snake'?y:e.type==='cactus'||e.type==='coyote'?y:e.type==='w4RockFloor'?y+57:e.type==='w4RockPlatform'?y:e.type==='w4Badger'||e.type==='w5Boar'||e.type==='hedgehog'||e.type==='world84PatrolRat'?GROUND:e.type==='w4Bat'?y+29:e.type==='w5FinalBoar'?GROUND:e.type==='snowOwl'?y+44:e.type==='penguin'?y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y+2:e.type==='w5Crow'?y+39:e.type==='w6Crow'?y+23:e.type==='w6Wasp'?y+15:e.type==='wasp'?y+31:y+2;
+   const halfW=e.type==='w3Scorpion'?32:e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?32:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:e.type==='world84PatrolRat'?53:e.type==='w5Crow'?56:29;
+   const top=e.type==='w3Scorpion'?y-41:e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-57:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?GROUND-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?GROUND-56:e.type==='world84PatrolRat'?GROUND-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
+   const bottom=e.type==='w3Scorpion'?y:e.type==='cactus'||e.type==='coyote'?y:e.type==='w4RockFloor'?y+57:e.type==='w4RockPlatform'?y:e.type==='w4Badger'||e.type==='w5Boar'||e.type==='hedgehog'||e.type==='world84PatrolRat'?GROUND:e.type==='w4Bat'?y+29:e.type==='w5FinalBoar'?GROUND:e.type==='snowOwl'?y+44:e.type==='penguin'?y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y+2:e.type==='w5Crow'?y+39:e.type==='w6Crow'?y+23:e.type==='w6Wasp'?y+15:e.type==='wasp'?y+31:y+2;
    rect(x-halfW,top,halfW*2,bottom-top);
   }
   if(level>=8&&level<=11)for(const v of world3Vultures)if(v.alive)ellipse(v.x,v.y+Math.sin(elapsed*2.3+v.phase)*5,57,40.5);
   if(level>=20&&level<=23)for(const c of world6Crows)if(c.alive&&c.hazard)ellipse(c.x,c.baseY+Math.sin(elapsed*1.8+c.phase)*24,c.size*.32,c.size*.28);
 }
-function draw(){const celebrationBoss=level===31?enemies.find(e=>e.type==='world8RatBoss'&&e.defeated&&e.celebrationStarted&&e.deathTimer>0):null;const celebrationProgress=celebrationBoss?Math.max(0,Math.min(1,(5-celebrationBoss.deathTimer)/(30/9))):0;const easedCelebrationProgress=celebrationProgress*celebrationProgress*(3-2*celebrationProgress);const celebrationFocusX=celebrationBoss?celebrationBoss.celebrateX-camera:W/2;const celebrationSize=(player.ducking?60:76)*1.05*1.6;const celebrationTop=celebrationBoss?celebrationBoss.celebrateY-cameraY-celebrationSize/2:H/2;const celebrationTopLimit=H/2+(16-H/2)/ZOOM;const celebrationMaxZoom=celebrationBoss?Math.max(1,Math.min(3.1,(H-celebrationTopLimit)/(H-celebrationTop))):3.1;const celebrationZoom=1+(celebrationMaxZoom-1)*easedCelebrationProgress;const celebrationFocusY=H;ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);ctx.translate(celebrationFocusX,celebrationFocusY);ctx.scale(celebrationZoom,celebrationZoom);ctx.translate(-celebrationFocusX,-celebrationFocusY);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawWorld3Snakes();drawEditorSlopePlatforms();drawPlatformEditorOverlay();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);if(level===0)drawLisa();drawWorld7ForegroundFish();world7HeartPickups.forEach(p=>{if(!p.taken&&p.x-camera>-30&&p.x-camera<W+30)drawWorld7HeartPickup(p)});drawWorld3Vultures();if(level===0)drawTinyWasps();if(!window.BazInvisibleBoundaryEditor?.hidesPlayer(player))drawPlayer();drawDebugHitboxes();if(level===0&&lisaScene.dialogueText){const speakerX=lisaScene.dialogueSpeaker==='lisa'?lisaScene.x-camera:player.x-camera+player.w/2;const speakerY=lisaScene.dialogueSpeaker==='lisa'?GROUND-166:player.y-78;drawDialogueBubble(speakerX,speakerY,lisaScene.dialogueText);}window.BazForegroundEditor?.draw(camera);window.BazInvisibleBoundaryEditor?.draw(camera);ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function draw(){const celebrationBoss=level===31?enemies.find(e=>e.type==='world8RatBoss'&&e.defeated&&e.celebrationStarted&&e.deathTimer>0):null;const celebrationProgress=celebrationBoss?Math.max(0,Math.min(1,(5-celebrationBoss.deathTimer)/(30/9))):0;const easedCelebrationProgress=celebrationProgress*celebrationProgress*(3-2*celebrationProgress);const celebrationFocusX=celebrationBoss?celebrationBoss.celebrateX-camera:W/2;const celebrationSize=(player.ducking?60:76)*1.05*1.6;const celebrationTop=celebrationBoss?celebrationBoss.celebrateY-cameraY-celebrationSize/2:H/2;const celebrationTopLimit=H/2+(16-H/2)/ZOOM;const celebrationMaxZoom=celebrationBoss?Math.max(1,Math.min(3.1,(H-celebrationTopLimit)/(H-celebrationTop))):3.1;const celebrationZoom=1+(celebrationMaxZoom-1)*easedCelebrationProgress;const celebrationFocusY=H;ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);ctx.translate(celebrationFocusX,celebrationFocusY);ctx.scale(celebrationZoom,celebrationZoom);ctx.translate(-celebrationFocusX,-celebrationFocusY);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawEditorSlopePlatforms();drawPlatformEditorOverlay();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);if(level===0)drawLisa();drawWorld7ForegroundFish();world7HeartPickups.forEach(p=>{if(!p.taken&&p.x-camera>-30&&p.x-camera<W+30)drawWorld7HeartPickup(p)});drawWorld3Vultures();if(level===0)drawTinyWasps();if(!window.BazInvisibleBoundaryEditor?.hidesPlayer(player))drawPlayer();drawDebugHitboxes();if(level===0&&lisaScene.dialogueText){const speakerX=lisaScene.dialogueSpeaker==='lisa'?lisaScene.x-camera:player.x-camera+player.w/2;const speakerY=lisaScene.dialogueSpeaker==='lisa'?GROUND-166:player.y-78;drawDialogueBubble(speakerX,speakerY,lisaScene.dialogueText);}window.BazForegroundEditor?.draw(camera);window.BazInvisibleBoundaryEditor?.draw(camera);ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function bazInsideInvisibleBoundary(){return !!window.BazInvisibleBoundaryEditor?.hidesPlayer(player);}
 function hurtByCrow(){if(bazInsideInvisibleBoundary()||invuln>0)return;playGameSound('damage');lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();invuln=1.6;message.textContent='A crow hit Baz — one heart lost.';if(lives===0){dead=true;gameOver.classList.remove('hidden');}}
 function hurt(){if(bazInsideInvisibleBoundary()||invuln>0)return;playGameSound('damage');player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;if(lostFirepower&&[3,7,11,19,27].includes(level)){const direction=Math.random()<.5?1:-1,minX=level===27?Math.max(100,levels[level].length-VIEW_W+100):100,x=Math.max(minX,Math.min(levels[level].length-140,player.x+direction*(360+Math.random()*150))),y=level>=24?Math.max(55,Math.min(H-90,player.y+(Math.random()-.5)*210)):Math.max(90,Math.min(GROUND-75,player.y-80));powerups.push({x,y,taken:false,type:'firepower',replacement:true});}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower&&[3,7,11,19,27].includes(level)?'Firepower dropped! Find the replacement pickup in the arena.':'Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
@@ -2421,10 +2404,6 @@ function update(dt){
   else if(e.type==='w3Scorpion'){
    e.x+=e.v*dt;
    if(e.x<=e.min||e.x>=e.max){e.x=Math.max(e.min,Math.min(e.max,e.x));e.v*=-1;}
-  }
-  else if(e.type==='w3Snake'){
-   // Snakes are stationary hazards; do not send them through the generic
-   // movement fallback, which expects a numeric velocity and makes x NaN.
   }
   else if(e.type==='cactus'){
    if(e.pauseTimer>0)e.pauseTimer-=dt;
@@ -2756,8 +2735,8 @@ function update(dt){
     const dx=(nearX-e.x)/48,dy=(nearY-e.y)/38;
     hit=dx*dx+dy*dy<1;
    }
-  }else if(e.type==='w3Scorpion'||e.type==='w3Snake'){
-   const half=e.type==='w3Scorpion'?32:39,top=e.type==='w3Scorpion'?GROUND-41:GROUND-34;
+  }else if(e.type==='w3Scorpion'){
+   const half=32,top=GROUND-41;
    hit=player.x<e.x+half&&player.x+player.w>e.x-half&&player.y+player.h>top&&player.y<GROUND;
   }else if(e.type==='bossWasp'){
    // Tight body-only collision; the wings and decorative sprite do not hurt BAZ.
@@ -2840,7 +2819,7 @@ function update(dt){
  const reachedLevelExit=level===23||level===30?false:level===31?ratBossDefeated&&player.x+player.w>=goal.x+80:level===27?crabBossDefeated&&player.x+player.w>=goal.x+80:level===22?world6TripBalloon?.mode==='landed'&&greenCoinsCollected>=10&&player.x+player.w>=goal.x+80:level===21?(player.x+player.w>=goal.x+80&&player.y+player.h<=goal.y+110):player.x+player.w>=goal.x+80;
  if(level===22&&world6TripBalloon?.mode==='landed'&&greenCoinsCollected<10)message.textContent='COLLECT 10 GREEN COINS TO ACTIVATE THE FLAG — '+greenCoinsCollected+'/10';
  if(!(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.alive))&&!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive&&!e.defeated))&&!(level===11&&enemies.some(e=>e.type==='world3Boss'&&e.alive&&!e.defeated))&&!(level===19&&enemies.some(e=>e.type==='w5FinalBoar'&&e.alive))&&reachedLevelExit){won=true;playGameSound('finish');player.vx=420;player.face=1;message.textContent='Level complete!';const next=level+1;if(!TEST_LEVEL_SELECT){if(next<LEVEL_COUNT)unlocked=Math.max(unlocked,next);else unlocked=31;try{localStorage.setItem('bazworld-unlocked',String(unlocked))}catch(e){}}}
- const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;if(level===31&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.38){const ratBoss=enemies.find(e=>e.type==='world8RatBoss');if(ratBoss&&!ratBoss.fightStarted){ratBoss.fightStarted=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);hasFirepower=true;message.textContent='RAT BOSS — JUMP ON ITS BACK TEN TIMES TO DEFEAT IT!';}}else if(level===27&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.38){const crabBoss=enemies.find(e=>e.type==='world7CrabBoss');if(crabBoss&&!crabBoss.fightStarted){crabBoss.fightStarted=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);hasFirepower=true;message.textContent='CRAB BOSS — WAIT FOR HIS CLAWS TO RISE, THEN FIRE! 5 HITS TO DEFEAT HIM.';}}else if(level===11&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.34){world3BossSceneLocked=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(level===31&&enemies.some(e=>e.type==='world8RatBoss'&&e.fightStarted)){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,Math.min(goal.x-player.w-8,player.x));}else if(world3BossSceneLocked&&level===11){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,player.x);}else if(level===19&&world5FinaleSceneLocked){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);}else if(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.fightStarted)){camera=Math.max(0,levels[level].length-VIEW_W);}else camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level===23?Math.max(-12600,Math.min(0,player.y-H*.5)):level===21?Math.max(-13200,Math.min(cameraY,player.y-H*.5)):level===22&&world6TripBalloon?Math.max(-H*4,Math.min(0,world6TripBalloon.y-H*.5)):level>=20&&level<=23?Math.max(-1320,Math.min(0,player.y-H*.5)):0;if(level===22&&world6TripBalloon){camera=Math.max(0,Math.min(levels[level].length-VIEW_W,world6TripBalloon.x-VIEW_W*.38));}
+ const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;if(level===31&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.38){const ratBoss=enemies.find(e=>e.type==='world8RatBoss');if(ratBoss&&!ratBoss.fightStarted){ratBoss.fightStarted=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);hasFirepower=true;message.textContent='RAT BOSS — JUMP ON ITS BACK TEN TIMES TO DEFEAT IT!';}}else if(level===27&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.38){const crabBoss=enemies.find(e=>e.type==='world7CrabBoss');if(crabBoss&&!crabBoss.fightStarted){crabBoss.fightStarted=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);hasFirepower=true;message.textContent='CRAB BOSS — WAIT FOR HIS CLAWS TO RISE, THEN FIRE! 5 HITS TO DEFEAT HIM.';}}else if(level===11&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.34){world3BossSceneLocked=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,Math.min(camera+VIEW_W*.22,player.x));}else if(level===31&&enemies.some(e=>e.type==='world8RatBoss'&&e.fightStarted)){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,Math.min(goal.x-player.w-8,player.x));}else if(world3BossSceneLocked&&level===11){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+20,Math.min(camera+VIEW_W*.22,player.x));}else if(level===19&&world5FinaleSceneLocked){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);}else if(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.fightStarted)){camera=Math.max(0,levels[level].length-VIEW_W);}else camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level===23?Math.max(-12600,Math.min(0,player.y-H*.5)):level===21?Math.max(-13200,Math.min(cameraY,player.y-H*.5)):level===22&&world6TripBalloon?Math.max(-H*4,Math.min(0,world6TripBalloon.y-H*.5)):level>=20&&level<=23?Math.max(-1320,Math.min(0,player.y-H*.5)):0;if(level===22&&world6TripBalloon){camera=Math.max(0,Math.min(levels[level].length-VIEW_W,world6TripBalloon.x-VIEW_W*.38));}
 }
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;

@@ -1746,9 +1746,10 @@ function drawWorld3BossFrame(frame,x,y){
 function drawLisa(){
  if(level!==0||lisaScene.mode==='gone')return;
  let frame=0;
- if(lisaScene.mode==='speaking'){
-  const frameDuration=.54/lisaScene.talkFrames.length;
+ if(lisaScene.mode==='speaking'&&lisaScene.dialogueSpeaker==='lisa'){
+  const frameDuration=1.08/lisaScene.talkFrames.length;
   frame=lisaScene.talkFrames[Math.min(lisaScene.talkFrames.length-1,Math.floor(lisaScene.timer/frameDuration))];
+ }else if(lisaScene.mode==='speaking')frame=0;
  }else if(lisaScene.mode==='walking')frame=4+(Math.floor(lisaScene.timer/.14)%3);
  const bazFace=player.x+player.w/2<lisaScene.x?-1:1;
  // Keep Lisa oriented toward Baz during idle and speech; only her walk-off animation overrides this.
@@ -1786,7 +1787,7 @@ function updateLisaInteraction(dt){
  if(level!==0){button.hidden=true;return;}
  if(lisaScene.mode==='speaking'){
   lisaScene.timer+=dt;
-  if(lisaScene.timer>=.54){lisaScene.timer=0;lisaScene.mode=lisaScene.count>=6?'walking':'idle';}
+  if(lisaScene.timer>=(lisaScene.dialogueSpeaker==='lisa'?1.08:.54)){lisaScene.timer=0;lisaScene.mode=lisaScene.count>=6?'walking':'idle';}
  }else if(lisaScene.mode==='walking'){
   lisaScene.timer+=dt;lisaScene.x-=145*dt;
   if(lisaScene.x< -100)lisaScene.mode='gone';
@@ -2908,7 +2909,7 @@ startButton.addEventListener('pointerup',e=>{
 
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);
 const speakTouchButton=document.querySelector('#speak-touch-button');
-speakTouchButton.addEventListener('click',e=>{e.preventDefault();if(level!==0||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>100)return;lisaScene.count++;
+speakTouchButton.addEventListener('click',e=>{e.preventDefault();if(level!==0||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>250)return;lisaScene.count++;
  if(lisaScene.count===1){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Hi Baz, have you heard about what’s happening in the town?';}
  else if(lisaScene.count===2){lisaScene.dialogueSpeaker='baz';lisaScene.dialogueText='Hi Lisa, no, what’s going on?';}
  else if(lisaScene.count===3){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='A large rodent has taken over the town. And all the animals are hiding away. The hedgehogs don’t know where to go. So don’t shoot them and don’t jump on them. They’re scared.';}

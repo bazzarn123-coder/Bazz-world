@@ -2126,3 +2126,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `be0c77d2eff9a5a6e40576da875a5cd8a8143501`. Index cache-bust commit: `e228b9b6974ae4d19be9d671e09a43927400294b`.
 - GitHub Pages deployment must be verified from the latest Actions run before describing this layout as live.
 - Reversibility: revert the level-index-30 platform block and restore the editor key to `bazworld-platform-layout-world83-nightfallbridge-export1`; all other level content is retained.
+
+
+## 2026-12-22 — World 3.4 vulture attack pattern and reachable stomp route
+
+- User requested that the final vulture in World 3.4 perform a recognisable attack pattern and that Baz be able to climb to its height and jump onto its back.
+- Changed only the World 3.4 boss encounter in `game.js`: raised the vulture's home position so its visible top/stomp surface is within a normal jump from the highest of the three ascending sandstone steps; retained the three-step approach, boss arena lock, 30-point health, three-stomp route, and firepower alternative.
+- Replaced the simple patrol-to-dive transition with a repeating patrol → telegraph → committed swoop → recovery cycle. The telegraph locks the target position and displays a visible warning ring; the vulture then swoops toward that position and returns to its home height/position before repeating.
+- Made the stomp collision account for the vulture's previous and current position, so Baz can land on the moving bird during its swoop. A successful stomp still bounces Baz and removes one-third of the boss health; the upper back is protected during an upward approach.
+- Updated the World 3.4 start instruction and the `index.html` game-script cache key to `20261222-world34-vulture-pattern1`. No other level or world was intentionally changed.
+- Validation: source replacement checks passed. JavaScript syntax and live browser/gameplay testing have not yet been completed; specifically verify all three steps are reachable, the warning/swoop/recovery cycle is readable, three separate stomps register, and the firepower route still works.
+- Deployment: not yet verified. Check the GitHub Actions Pages workflow and its Deploy site step before describing this change as live.
+- Reversibility: revert the World 3.4-specific boss spawn, AI, collision, instruction, and script cache-key changes; the other 31 levels remain unchanged.

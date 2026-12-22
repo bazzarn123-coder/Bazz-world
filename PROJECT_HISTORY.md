@@ -2170,3 +2170,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added one collectible above each exported platform and retained the blue-coin double-jump unlock on the first platform.
 - Updated the game-script cache key to `20261222-bramble-layout1`.
 - Validation: JavaScript syntax and the 15 platform definitions checked. Browser gameplay and visual alignment have not been independently tested.
+
+
+## 2026-12-22 — Level 16 Thornroot Hall permanent platform layout
+
+- Integrated the user's 12-platform editor export into Level 16 (World 4.4, Thornroot Hall) as the default built-in layout. Preserved all supplied X/Y positions, widths, 48px heights, left/right surface heights, and visibility flags.
+- Replaced generated platform geometry only for Level 16. Levels 13–15 and the remaining World 4 stages retain their existing layouts and gameplay rules.
+- Added one collectible above each exported platform and retained the first-coin blue-coin unlock convention.
+- Updated the game-script cache key to `20261222-thornroot-layout1`.
+- Validation: JavaScript syntax and the 12 platform definitions checked. Browser gameplay and visual alignment have not been independently tested.

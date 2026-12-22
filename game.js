@@ -885,7 +885,7 @@ function buildLevel(index){
    });
    // Guaranteed firepower immediately before the boss arena.
    powerups.push({x:bossX-470,y:GROUND-34,taken:false,bossApproach:true});
-   enemies.push({type:'world3Boss',x:bossX,y:220,hoverY:220,phase:0,hp:30,maxHp:30,stompHits:0,stompReady:true,active:false,alive:true});
+   enemies.push({type:'world3Boss',x:bossX,y:220,homeY:220,minX:bossX-245,maxX:bossX+75,patrolDir:-1,attackState:'patrol',attackTimer:1.4,attackTargetX:bossX,phase:0,hp:30,maxHp:30,stompHits:0,stompReady:true,active:false,alive:true});
   }
  }
  // World 4 woodland platforms: three rising steps, then isolated ledges.
@@ -2392,11 +2392,21 @@ function update(dt){
    if(!e.defeated&&!e.stompReady&&player.onGround)e.stompReady=true;
    if(!e.defeated&&!e.active&&player.x>e.x-250){e.active=true;message.textContent='DESERT VULTURE — use the firepower pickup, or jump on it three times!';}
    if(e.active&&!e.defeated){
-    // Gentle horizontal tracking and a small vertical bob keep the boss
-    // hovering above BAZ. It never dives, swoops, or drops hazards.
-    const targetX=Math.max(camera+125,Math.min(camera+VIEW_W-125,player.x+player.w/2+92));
-    e.x+=(targetX-e.x)*Math.min(1,dt*2.8);
-    e.y=e.hoverY+Math.sin(elapsed*2.4+e.phase)*13;
+    // Patrol the arena independently of BAZ, then dive toward his last position.
+    if(e.attackState==='patrol'){
+     e.x+=e.patrolDir*112*dt;
+     if(e.x<=e.minX||e.x>=e.maxX){e.x=Math.max(e.minX,Math.min(e.maxX,e.x));e.patrolDir*=-1;}
+     e.y=e.homeY+Math.sin(elapsed*2.1+e.phase)*9;
+     e.attackTimer-=dt;
+     if(e.attackTimer<=0){e.attackState='dive';e.attackTimer=.82;e.attackTargetX=Math.max(e.minX,Math.min(e.maxX,player.x+player.w/2));e.diveStartY=e.y;}
+    }else if(e.attackState==='dive'){
+     e.attackTimer-=dt;const progress=Math.min(1,1-e.attackTimer/.82);
+     e.x+=(e.attackTargetX-e.x)*Math.min(1,dt*5);e.y=e.diveStartY+progress*145;
+     if(e.attackTimer<=0){e.attackState='recover';e.attackTimer=.72;}
+    }else{
+     e.attackTimer-=dt;e.y+=(e.homeY-e.y)*Math.min(1,dt*4);
+     if(e.attackTimer<=0){e.attackState='patrol';e.attackTimer=1.25;}
+    }
    }
   }
   else if(e.type==='w3Scorpion'){
@@ -2683,11 +2693,14 @@ function update(dt){
    if(!e.defeated&&landedOnBoss&&e.stompReady){
     player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;
     doubleJumpAvailable=false;e.stompReady=false;e.stompHits++;e.hp=Math.max(0,e.hp-10);
+    e.attackState='recover';e.attackTimer=.8;e.y=e.homeY;
     playGameSound('stomp');
     if(e.hp<=0){e.defeated=true;e.active=false;message.textContent='DESERT VULTURE DEFEATED — THE FLAG IS CLEAR!';}
     else message.textContent='VULTURE STOMPED! '+Math.ceil(e.hp/e.maxHp*100)+'% ENERGY LEFT — '+(3-e.stompHits)+' more jump'+(3-e.stompHits===1?'':'s')+' to defeat it.';
+    hit=false;
+   }else if(!e.defeated){
+    hit=player.x<e.x+92&&player.x+player.w>e.x-92&&player.y<e.y+65&&player.y+player.h>e.y-88;
    }
-   hit=false;
   }
   else if(e.type==='frostBoss'){
     const previousBossX=Number.isFinite(e.prevX)?e.prevX:e.x;
@@ -2748,7 +2761,7 @@ function update(dt){
    e.hp=Math.max(0,e.hp-1);player.y=waspStompSurface-player.h;player.vy=-560;player.onGround=false;doubleJumpAvailable=false;playGameSound('stomp');hit=false;
    if(e.hp<=0){e.alive=false;playGameSound('defeat');message.textContent='WASP QUEEN DEFEATED!';}
    else message.textContent='WASP QUEEN STOMPED! '+e.hp+'/'+e.maxHp+' LEFT';
-  }else if(hit&&e.type!=='world7Fish'&&e.type!=='world7CrabBoss'&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&player.vy>80&&oldY+player.h<top+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){playGameSound('stomp');e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false;playGameSound('stomp')}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
+  }else if(hit&&e.type!=='world7Fish'&&e.type!=='world7CrabBoss'&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&e.type!=='world3Boss'&&player.vy>80&&oldY+player.h<top+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){playGameSound('stomp');e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false;playGameSound('stomp')}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
  });
  // Large flying vultures are independent of the ground-enemy list.
  // Use an ellipse matching their enlarged 114 x 81 pixel sprite for contact damage.

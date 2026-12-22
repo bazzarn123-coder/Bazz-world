@@ -113,7 +113,7 @@ const vultureSprite=new Image();vultureSprite.src='vulture.png?v='+WORLD3_ASSET_
 const COYOTE_FRAME_COUNT=6;
 const coyoteSprite=new Image();coyoteSprite.src='coyote.png?v='+WORLD3_ASSET_VERSION;
 let world3Vultures=[],world3BossSceneLocked=false;
-const world3BossSprite=new Image();world3BossSprite.src='world%203%20boss.png?v=20261216-world3-boss-hover1';
+const world3BossSprite=new Image();world3BossSprite.src='w3.4%20boss.png?v=20261222-spaced-frames';
 const desert4PlatformSprite=new Image();desert4PlatformSprite.src='w3%204%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
 const desert5PlatformSprite=new Image();desert5PlatformSprite.src='w3%205%20block%20platform.png?v='+WORLD3_ASSET_VERSION;
 let world3Platforms=[];
@@ -1793,10 +1793,10 @@ function drawSheetSprite(img,frameCount,frame,x,y,w,h,flip=1,cropY=0,cropH=null,
 }
 function drawWorld3BossFrame(frame,x,y){
  if(!world3BossSprite.complete||!world3BossSprite.naturalWidth)return;
- const count=6,fw=world3BossSprite.naturalWidth/count,index=Math.max(0,Math.min(count-1,frame));
- // Trim the transparent/inter-frame edge margin so a neighbouring wing
- // cannot bleed into the displayed animation cel.
- const inset=Math.min(12,Math.round(fw*.045)),sx=Math.round(index*fw)+inset,sw=Math.max(1,Math.round((index+1)*fw)-sx);
+ // The revised sheet uses 260px frame cells with 40px transparent gutters.
+ const count=6,cellWidth=260,frameStride=300,index=Math.max(0,Math.min(count-1,frame));
+ const sx=index*frameStride,sw=Math.min(cellWidth,world3BossSprite.naturalWidth-sx);
+ if(sw<=0)return;
  ctx.save();ctx.translate(x,y);ctx.scale(-1,1);ctx.drawImage(world3BossSprite,sx,0,sw,world3BossSprite.naturalHeight,-110,-118,220,236);ctx.restore();
 }
 function drawLisa(){

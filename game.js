@@ -400,7 +400,8 @@ function buildLevel(index){
    [5745,385,155,18],
    [5880,315,230,18],
    [6110,385,100,18],
-   [6805,365,295,18]];
+   [6805,365,295,18],
+   [7495,360,140,18]];
   const waspQueenExportMeta=[
    {leftY:378,rightY:378,invisible:false},
    {leftY:360,rightY:360,invisible:false},
@@ -416,7 +417,8 @@ function buildLevel(index){
    {leftY:385,rightY:390,invisible:true},
    {leftY:315,rightY:315,invisible:true},
    {leftY:385,rightY:385,invisible:true},
-   {leftY:365,rightY:365,invisible:true}
+   {leftY:365,rightY:365,invisible:true},
+   {leftY:360,rightY:360,invisible:false}
   ];
   platforms.slice(1).forEach((p,i)=>{const m=editorMeta(p,'base-'+(i+1)),v=waspQueenExportMeta[i];m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;});
   gems=[];enemies=[];decor=[];tinyWasps=[];

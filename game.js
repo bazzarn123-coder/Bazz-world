@@ -1074,6 +1074,45 @@ function buildLevel(index){
    }
   });
  }
+ // World 5.4 — Deepstone Vault: apply the supplied platform-editor layout.
+ if(index===19){
+  const deepstoneVaultPlatforms=[
+   {x:1198,y:244,width:158,height:18,leftHeight:244,rightHeight:244,invisible:false},
+   {x:2630,y:290,width:166,height:18,leftHeight:290,rightHeight:290,invisible:false},
+   {x:7115,y:310,width:195,height:18,leftHeight:311,rightHeight:310,invisible:false},
+   {x:7640,y:305,width:150,height:18,leftHeight:305,rightHeight:305,invisible:false},
+   {x:500,y:320,width:140,height:18,leftHeight:320,rightHeight:380,invisible:true},
+   {x:1735,y:380,width:45,height:18,leftHeight:380,rightHeight:380,invisible:true},
+   {x:1980,y:365,width:130,height:18,leftHeight:380,rightHeight:365,invisible:true},
+   {x:1075,y:335,width:105,height:18,leftHeight:354,rightHeight:335,invisible:true},
+   {x:2785,y:385,width:50,height:18,leftHeight:385,rightHeight:385,invisible:true},
+   {x:2800,y:220,width:100,height:18,leftHeight:220,rightHeight:225,invisible:true},
+   {x:3010,y:260,width:470,height:18,leftHeight:265,rightHeight:260,invisible:true},
+   {x:3585,y:225,width:95,height:18,leftHeight:225,rightHeight:225,invisible:true},
+   {x:4390,y:370,width:115,height:18,leftHeight:370,rightHeight:370,invisible:true},
+   {x:4700,y:375,width:45,height:18,leftHeight:375,rightHeight:375,invisible:true},
+   {x:5865,y:330,width:105,height:18,leftHeight:376,rightHeight:330,invisible:true},
+   {x:6080,y:235,width:105,height:18,leftHeight:315,rightHeight:235,invisible:true},
+   {x:6185,y:235,width:105,height:18,leftHeight:235,rightHeight:275,invisible:true},
+   {x:6975,y:295,width:95,height:18,leftHeight:295,rightHeight:380,invisible:true},
+   {x:6705,y:240,width:60,height:18,leftHeight:280,rightHeight:240,invisible:true},
+   {x:6770,y:240,width:100,height:18,leftHeight:240,rightHeight:305,invisible:true}
+  ];
+  platforms=[[0,GROUND,len,90]];
+  frostPlatforms=[];
+  gems=[];
+  deepstoneVaultPlatforms.forEach((v,i)=>{
+   const ref=[v.x,v.y,v.width,v.height];
+   platforms.push(ref);
+   const m=editorMeta(ref,'base-'+(i+1));
+   m.leftY=v.leftHeight;
+   m.rightY=v.rightHeight;
+   m.invisible=v.invisible;
+   if(!v.invisible){
+    gems.push({x:v.x+v.width/2,y:Math.min(v.leftHeight,v.rightHeight)-24,taken:false});
+   }
+  });
+ }
  // Spawn the World 5.4 finale boss only after all World 5 roster setup is complete. (deployment trigger)
  // Earlier placement was erased by the World 5 enemy-list reset above.
  if(index===19){

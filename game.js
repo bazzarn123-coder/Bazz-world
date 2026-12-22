@@ -879,7 +879,8 @@ function buildLevel(index){
     {x:6865,y:378,width:180,height:18,leftHeight:378,rightHeight:378,invisible:false},
     {x:7385,y:310,width:195,height:18,leftHeight:310,rightHeight:310,invisible:false},
     {x:7525,y:390,width:160,height:18,leftHeight:390,rightHeight:390,invisible:false},
-    {x:7005,y:310,width:190,height:18,leftHeight:310,rightHeight:310,invisible:false}
+    {x:7005,y:310,width:190,height:18,leftHeight:310,rightHeight:310,invisible:false},
+    {x:7190,y:240,width:190,height:18,leftHeight:240,rightHeight:240,invisible:false}
    ];
    frostpeakKeepExport.forEach((v,i)=>{
     const ref=[v.x,v.y,v.width,v.height];

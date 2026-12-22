@@ -2138,3 +2138,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: source replacement checks passed. JavaScript syntax and live browser/gameplay testing have not yet been completed; specifically verify all three steps are reachable, the warning/swoop/recovery cycle is readable, three separate stomps register, and the firepower route still works.
 - Deployment: not yet verified. Check the GitHub Actions Pages workflow and its Deploy site step before describing this change as live.
 - Reversibility: revert the World 3.4-specific boss spawn, AI, collision, instruction, and script cache-key changes; the other 31 levels remain unchanged.
+
+
+## 2026-12-22 — Correct World 3.4 boss arena exit, wildlife, and difficulty
+
+- Fixed the post-boss invisible barrier: the World 3.4 arena still holds Baz inside while the vulture is alive, but releases the right-side movement limit once the vulture is defeated so the exit trigger can be reached.
+- Removed the two ordinary coyote enemies from World 3.4 and explicitly cleared ambient vultures when constructing the boss arena. The finale now contains only the vulture boss.
+- Removed the generic end-of-level sprite suppression in `drawEnemy`. It hid ordinary animal artwork while leaving debug/collision hitboxes visible, which made animals appear to be invisible until they moved out of the suppressed region. Sprites now render normally; off-screen drawing remains clipped by the canvas.
+- Increased the vulture from three to five stomps (50 HP, 10 damage per stomp). The firepower route remains available and now requires 50 hits. Updated the encounter messages accordingly.
+- Updated the game cache key to `20261222-world34-vulture-fix2`.
+- Validation: source substitutions completed. Browser gameplay, sprite loading on device, and live deployment are not yet verified.
+- Game commit: 98857b1feef52e42025de078f1d958ee20ce9097. Index and project-history commits follow.

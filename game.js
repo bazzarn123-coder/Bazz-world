@@ -1769,7 +1769,7 @@ function drawGem(g){
 function drawWorld3Vultures(){
   if(level<8||level>11)return;
   world3Vultures.forEach(v=>{
-   if(v.x>=goal.x-450||v.x-camera< -90||v.x-camera>W+90)return;
+   if(!v.alive||v.x>=goal.x-450||v.x-camera< -90||v.x-camera>W+90)return;
    drawSheetSprite(vultureSprite,6,Math.floor(elapsed*9+v.phase),v.x-camera,v.y+Math.sin(elapsed*2.3+v.phase)*5,114,81,v.dir,0,null,.055);
   });
  }
@@ -2544,8 +2544,8 @@ function update(dt){
   else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
   if(e.type==='w5Crow')return;
-  const halfW=e.type==='world8Raven'?48:e.type==='world8RatBoss'?190:e.type==='world7CrabBoss'?160:e.type==='world7Fish'?(e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55):e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?51:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:29;
-   const top=e.type==='world8Raven'?e.y-38:e.type==='world8RatBoss'?GROUND-100:e.type==='world7CrabBoss'?e.y-185:e.type==='world7Fish'?e.y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3):e.type==='w5FinalBoar'?GROUND-224:e.type==='w6Wasp'?e.y-15:e.type==='w6Crow'?e.y-25:e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='world84PatrolRat'?GROUND-83:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.type==='w4RockFloor'?e.y-57:e.type==='w4RockPlatform'?e.y-105:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?e.y-29:e.y-112;
+  const halfW=e.type==='world8Raven'?48:e.type==='world8RatBoss'?190:e.type==='world7CrabBoss'?160:e.type==='world7Fish'?(e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55):e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'?37:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?42:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:29;
+   const top=e.type==='world8Raven'?e.y-38:e.type==='world8RatBoss'?GROUND-100:e.type==='world7CrabBoss'?e.y-185:e.type==='world7Fish'?e.y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3):e.type==='w5FinalBoar'?GROUND-224:e.type==='w6Wasp'?e.y-15:e.type==='w6Crow'?e.y-25:e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='world84PatrolRat'?GROUND-83:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'?e.y-112:e.type==='w4RockFloor'?e.y-108:e.type==='w4RockPlatform'?e.y-108:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?e.y-29:e.y-112;
    const bottom=e.type==='world8Raven'?e.y+38:e.type==='world8RatBoss'?GROUND+80:e.type==='world7CrabBoss'?e.y+8:e.type==='world7Fish'?e.y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3):e.type==='w5FinalBoar'?GROUND:e.type==='w6Wasp'?e.y+15:e.type==='w6Crow'?e.y+23:e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='world84PatrolRat'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='w4RockFloor'?e.y+57:e.type==='w4RockPlatform'?e.y:e.type==='w4Badger'?GROUND:e.type==='w5Boar'?GROUND:e.type==='w4Bat'?e.y+29:e.y+2;
   let hit;
   if(e.type==='world7CrabBoss'){

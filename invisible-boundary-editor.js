@@ -20,7 +20,7 @@
  document.querySelector('#boundary-save').addEventListener('click',()=>{try{localStorage.setItem(keyFor(levelIndex),JSON.stringify({version:1,items}));status.textContent='Boundary layout saved on this device · Level '+(levelIndex+1);}catch(e){status.textContent='Could not save the boundary layout.';}});
  document.querySelector('#boundary-export').addEventListener('click',()=>{exportArea.value=JSON.stringify({level:levelIndex+1,boundaries:items.map(b=>({id:b.id,x:Math.round(b.x),y:Math.round(b.y),width:Math.round(b.w),height:Math.round(b.h)}))},null,2);exportArea.classList.remove('hidden');status.textContent='Boundary data exported below.';});
  document.querySelector('#boundary-reset').addEventListener('click',()=>{localStorage.removeItem(keyFor(levelIndex));items=[];selected=-1;counter=0;exportArea.classList.add('hidden');status.textContent='Saved boundaries cleared for this level.';});
- document.querySelector('#boundary-done').addEventListener('click',close);
+ document.querySelector('#boundary-done').addEventListener('click',()=>{try{localStorage.setItem(keyFor(levelIndex),JSON.stringify({version:1,items}));close();}catch(e){status.textContent='Could not save the boundary layout. Please use SAVE LAYOUT and try again.';}});
  document.querySelector('#boundary-hide').addEventListener('click',()=>{toolbar.classList.add('hidden');showTools.classList.remove('hidden');});
  showTools.addEventListener('click',()=>{toolbar.classList.remove('hidden');showTools.classList.add('hidden');});
  window.BazInvisibleBoundaryEditor={open,close,draw,loadLevel,hidesPlayer,get active(){return active;}};

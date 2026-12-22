@@ -2179,3 +2179,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added one collectible above each exported platform and retained the first-coin blue-coin unlock convention.
 - Updated the game-script cache key to `20261222-thornroot-layout1`.
 - Validation: JavaScript syntax and the 12 platform definitions checked. Browser gameplay and visual alignment have not been independently tested.
+
+
+## 2026-12-22 — Level 12 Frostpeak Keep permanent platform layout
+
+- Replaced the three default World 3.4 boss-approach steps with the user's 10-platform editor export for Level 12 — Frostpeak Keep. Preserved all supplied X/Y positions, widths, heights, left/right surface heights, and visibility flags.
+- Kept the existing vulture boss encounter, arena, and boss-approach firepower pickup. Added a collectible above each visible exported platform.
+- Updated the game-script cache key to `20261222-frostpeak-layout1`.
+- Validation: JavaScript syntax and the 10 platform definitions checked. Browser gameplay and visual alignment have not been independently tested.

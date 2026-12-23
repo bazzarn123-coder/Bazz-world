@@ -2237,3 +2237,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `81a8a381698e08e2eb743c6378b6eeb045816968`. Index cache-key commit: `e61233d17a9dcfefbcd5e1720937e2340a44730c`.
 - GitHub Pages deployment status is pending; verify the latest Actions run before describing this update as live.
 - Reversible by restoring the previous Deepstone Vault platform block, the prior default editor storage key, and the prior script cache key. The boss and other Level 20 gameplay remain unchanged.
+
+## 2026-12-23 — World 6.1 top-platform exit lock
+
+- User requested that the World 6.1 exit remain locked until Baz reaches the top platform.
+- Added a World 6.1-only unlock state. It resets whenever Level 21 (World 6.1) is built and becomes permanently unlocked for that run only when Baz lands on the final/top cloud platform (the last platform in that stage's platform list).
+- The World 6.1 exit trigger now requires both the top-platform unlock and reaching the exit horizontally. Reaching the end along the ground runway no longer completes the level. The start instruction explains the requirement, and landing on the top platform displays an unlock message.
+- Other World 6 stages and all other levels retain their existing exit conditions.
+- Files changed: `game.js` and `index.html`; script cache key is `20261223-world61-top-platform-exit1`.
+- Validation: JavaScript syntax parsing passed with `new Function(game)`; source checks confirmed the unlock is reset on level construction, set only by landing on the final platform, and required by the World 6.1 exit condition. Browser gameplay has not been tested.
+- Deployment: pending GitHub Pages Actions verification.
+- Reversible by removing the World 6.1 unlock state and restoring the generic exit condition for level index 20. No other level's exit logic was intentionally changed.

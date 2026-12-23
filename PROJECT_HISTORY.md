@@ -2268,5 +2268,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed the World 6.1 double-jump pickup entirely. Added a World 6.1-only animated bird in the gap after the third platform (counting the starting platform). Its back acts as a temporary moving platform; it flies side-to-side across the gap, carries Baz while he stands on it, and allows a normal jump from its back to the next higher cloud.
 - Updated the World 6.1 start instruction. Preserved the raised starting platform, no-ground fall/restart rule, top-platform exit unlock, and all other levels.
 - Files changed: `game.js`, `index.html`; cache key: `20261223-world61-flying-bird-bridge1`.
-- Validation: pending JavaScript syntax and targeted source checks. Browser gameplay, bird landing, jump-off reachability, and deployment are not yet verified.
+- Validation: JavaScript syntax and targeted source checks passed, including removal of the pickup, bird initialization/drawing/collision, and rider carry. The jump input also clears the bird-rider state before Baz launches. Browser gameplay, bird landing, jump-off reachability, and deployment are not yet verified.
 - Reversibility: remove the World 6.1 bird state/update/draw/collision code and restore the previous third-platform pickup logic. Other levels are unchanged.

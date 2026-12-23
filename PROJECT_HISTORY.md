@@ -2311,3 +2311,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Files changed: `game.js`, `index.html`; cache key: `20261223-world61-crow-bounce-hitboxes1`.
 - Validation: JavaScript syntax passed with `new Function(game.js)`; targeted source checks confirmed fixed-height update, single camera transform, and descending top-hit bounce. Browser gameplay and Pages deployment still require verification.
 - Game commit: `d7b634eb36daf387cd9d5a75d98f3c2bea6db60c`; index commit: `6f74afb67e9b0b6364773a9438fdc4359f8b4de1`.
+
+
+## 2026-12-23 — Restore World 6.1 third-platform double jump
+
+- User requested reverting World 6.1 to the version before the flying-bird/crow stepping-platform changes.
+- Restored `game.js` to the verified pre-bird revision `a647a0754607a14ea1fc6b248b09db03485d57c3`. This restores the double-jump pickup to the third platform and removes the World 6.1 flying bird/stepping-crow systems.
+- Preserved the raised starting platform, no-ground fall/restart rule, and top-platform exit unlock. The pre-bird revision comparison showed no intervening gameplay changes outside the bird/crow additions; other levels are retained.
+- Updated the script cache key to `20261223-world61-double-jump-restore1`.
+- Validation: JavaScript syntax passed with `new Function(game)`; source checks confirm the third-platform double-jump pickup, no bird/crow systems, and preserved World 6.1 fall/restart and top-platform unlock logic. Browser gameplay has not been tested.
+- Game commit: `58a0832f79a0ae8451989a376655d1eb525aa937`; index commit: `ce8568a9abb67075412ea6602c6ac9f8fa6ce880`.
+- Deployment: awaiting GitHub Pages Actions verification.

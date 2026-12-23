@@ -2332,3 +2332,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Files changed: `game.js`, `index.html`, `PROJECT_HISTORY.md`. Script cache key: `20261223-world61-crow-bridges3`.
 - Validation: JavaScript syntax parsed with `new Function(game)`; source assertions passed for pickup removal, World 6.1 scoping, sprite animation, collision surface, exit unlock and fall/restart. No browser gameplay test was performed; actual placement and landing behaviour still require in-game verification.
 - Reversal: restore the prior third-platform double-jump pickup and remove the bridge state, generation, rendering, collision and debug-hitbox blocks; restore the previous script cache key.
+
+
+## 2026-12-23 — World 6.1 patrolling stompable crows
+
+- User requested removal of the World 6.1 double-jump pickup and replacement of the stationary crow stepping bridges with animated hazard crows that patrol horizontally in cloud gaps Baz cannot cross with one normal jump. Baz must land on a crow from above to eliminate it and bounce onward; side/underside contact remains harmful.
+- Updated only World 6.1 setup: removed any blue/double-jump pickup and cleared power-ups; the double-jump action and recharge are explicitly disabled in level index 20. The other World 6 levels retain their existing power-up and crow mechanics.
+- Replaced stationary crow bridge records with animated patrol records placed midway between adjacent platforms only when a direct jump is outside the conservative reach estimate and each half-gap remains jumpable. Each crow patrols within the gap at a fixed vertical height.
+- Updated World 6.1 collision so a descending top hit eliminates the crow and launches Baz with the normal jump impulse; side/underside overlap damages Baz. Crow sprites use the existing six-frame `crow.png` sheet with a procedural fallback. Updated the level instructions to explain the stomp-and-bounce route.
+- Files changed: `game.js`, `index.html`. Script cache key: `20261223-world61-patrol-crows1`.
+- Validation: JavaScript syntax parsed with `new Function(game.js)`; targeted source assertions passed for pickup removal, patrol bounds/update, top-hit elimination and bounce, side-contact damage, World 6.1-only double-jump disablement, and cache busting. No browser/device gameplay test or GitHub Pages deployment verification has been performed.
+- Game commit: 196b939e0cf647a1d9a9e71633d2a6946571aa9c; index commit: 1b7f5da1a21d1b2fe3a9d1b8d9ce598b03f0f289.
+- Outstanding: test each World 6.1 gap in the deployed browser, confirm patrol crows are visible and jumpable on mobile, tune patrol ranges/speeds if needed, and verify the latest Pages deployment run succeeds.

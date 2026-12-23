@@ -721,10 +721,22 @@ function buildLevel(index){
     }
    });
    const firstCloud=platforms.find(p=>p[0]>=firstX)||platforms[0];
-   // World 6.1 uses only the dedicated patrol crows in unreachable cloud gaps.
-   // The larger flying-hazard flock is retained for World 6.2 and later.
+   // World 6.1 has a full sky flock as well as stompable crows in
+   // genuinely unreachable platform gaps. Small birds stay in the background;
+   // larger birds cross the route in both directions as hazards.
    if(info.stage===0){
-    world6Crows=[];
+    const firstHazardX=firstX+3*360+150;
+    const largeCrows=Array.from({length:12},(_,n)=>{
+     const baseY=70-n*112;
+     const x=firstHazardX+n*365;
+     return {x,y:baseY,baseY,vx:n%2===0?105:-105,phase:n*1.17,alive:true,hazard:true,size:104+(n%3)*12};
+    });
+    const smallCrows=Array.from({length:18},(_,n)=>{
+     const baseY=25-n*78;
+     const x=firstX+180+n*285;
+     return {x,y:baseY,baseY,vx:n%2===0?-34:34,phase:n*1.53,alive:true,hazard:false,size:42+(n%3)*7};
+    });
+    world6Crows=[...largeCrows,...smallCrows];
     powerups=[];
    }else{
     const crowCount=10;

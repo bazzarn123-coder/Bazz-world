@@ -729,12 +729,12 @@ function buildLevel(index){
     const largeCrows=Array.from({length:12},(_,n)=>{
      const baseY=65-n*92;
      const x=firstHazardX+n*365;
-     return {x,y:baseY,baseY,vx:n%2===0?105:-105,phase:n*1.17,alive:true,hazard:true,size:104+(n%3)*12};
+     return {type:'w6Crow',x,y:baseY,baseY,vx:n%2===0?105:-105,phase:n*1.17,alive:true,hazard:true,size:104+(n%3)*12};
     });
     const smallCrows=Array.from({length:18},(_,n)=>{
      const baseY=35-n*55;
      const x=firstX+180+n*285;
-     return {x,y:baseY,baseY,vx:n%2===0?-34:34,phase:n*1.53,alive:true,hazard:false,size:42+(n%3)*7};
+     return {type:'w6Crow',x,y:baseY,baseY,vx:n%2===0?-34:34,phase:n*1.53,alive:true,hazard:false,size:42+(n%3)*7};
     });
     world6Crows=[...largeCrows,...smallCrows];
     // Blue coin double-jump pickup on the opening cloud platform.
@@ -745,13 +745,13 @@ function buildLevel(index){
     const largeCrows=Array.from({length:crowCount},(_,n)=>{
      const baseY=-620-n*920;
      const x=len*(n+1)/(crowCount+1);
-     return {x,y:baseY,baseY,vx:n%2===0?88:-88,phase:n*1.37+info.stage*.6,alive:true,hazard:true,size:114+(n%3)*12};
+     return {type:'w6Crow',x,y:baseY,baseY,vx:n%2===0?88:-88,phase:n*1.37+info.stage*.6,alive:true,hazard:true,size:114+(n%3)*12};
     });
     const smallCrowCount=8;
     const smallCrows=Array.from({length:smallCrowCount},(_,n)=>{
      const baseY=-760-n*1080;
      const x=len*(n+1)/(smallCrowCount+1)+((n%2)*140);
-     return {x,y:baseY,baseY,vx:n%2===0?15:-15,phase:n*1.91+info.stage*.9,alive:true,hazard:false,size:57+(n%3)*6};
+     return {type:'w6Crow',x,y:baseY,baseY,vx:n%2===0?15:-15,phase:n*1.91+info.stage*.9,alive:true,hazard:false,size:57+(n%3)*6};
     });
     world6Crows=[...largeCrows,...smallCrows];
    }
@@ -825,7 +825,7 @@ function buildLevel(index){
    if(gap/2>jumpReach(rise/2)*.88)continue;
    const surfaceY=(from[1]+to[1])/2,inset=Math.min(58,gap/2);
    world61CrowBridges.push({
-    x:(gapStart+gapEnd)/2,surfaceY,y:surfaceY+22,
+    type:'w6BridgeCrow',x:(gapStart+gapEnd)/2,surfaceY,y:surfaceY+22,
     minX:gapStart+inset,maxX:gapEnd-inset,
     vx:(n%2===0?1:-1)*(68+(n%3)*9),phase:n*.91,
     w:112,h:78,size:112,alive:true
@@ -3141,7 +3141,8 @@ window.__bazCameraX=()=>camera;
 window.__bazCameraY=()=>cameraY;
 window.__bazPlayerY=()=>player.y;
 window.__bazEditorWorldPoint=e=>editorWorldPoint(e);
-window.__bazSpriteTargets=()=>enemies;
+window.__bazSpriteTargets=()=>[...enemies,...world6Crows,...world61CrowBridges];
+window.__bazAddSpriteTarget=e=>{if(e?.type==='w6Crow')world6Crows.push(e);else if(e?.type==='w6BridgeCrow')world61CrowBridges.push(e);else enemies.push(e);};
 window.__bazSpriteRestartLevel=()=>startLevel(level);
 window.__bazPauseGame=()=>{running=false;won=false;dead=false;camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.35));message.textContent='FOREGROUND EDITOR: add an image, then drag it in front of Baz.';};
 window.__bazResumeGame=()=>{running=true;message.textContent='Foreground layout applied. Play the level to test the changes.';};

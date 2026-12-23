@@ -2344,3 +2344,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax parsed with `new Function(game.js)`; targeted source assertions passed for pickup removal, patrol bounds/update, top-hit elimination and bounce, side-contact damage, World 6.1-only double-jump disablement, and cache busting. No browser/device gameplay test or GitHub Pages deployment verification has been performed.
 - Game commit: 196b939e0cf647a1d9a9e71633d2a6946571aa9c; index commit: 1b7f5da1a21d1b2fe3a9d1b8d9ce598b03f0f289.
 - Outstanding: test each World 6.1 gap in the deployed browser, confirm patrol crows are visible and jumpable on mobile, tune patrol ranges/speeds if needed, and verify the latest Pages deployment run succeeds.
+
+
+## 2026-12-23 — World 6.1 crow underside collision follow-up
+
+- Follow-up source review found that the first patrol-crow side-contact check was nested inside the descending-landing branch. Added an explicit rising-player overlap check so hitting a living crow from below or the side is also harmful; descending top stomps still eliminate the crow and bounce Baz.
+- Scope: World 6.1 patrol crows only. No other levels changed.
+- JavaScript syntax passed with `new Function(game.js)`. No browser/device gameplay test or deployment verification has been performed.
+- Game commit: 034b9d0d757af1ac1f62d5f26ebf17ca0dd2a1b7; index cache key: `20261223-world61-patrol-crows2`, commit: 65c8009380e99ec1a66664db196efc67979cc1a6.

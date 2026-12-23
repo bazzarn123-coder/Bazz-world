@@ -44,6 +44,21 @@
  document.querySelector('#sprite-paste').addEventListener('click',()=>{if(!clipboard){status.textContent='Copy a sprite first.';return;}const copy={...JSON.parse(JSON.stringify(clipboard)),x:clipboard.x+70,y:clipboard.y+25,editorClone:true,alive:true};add(copy);selected=copy;status.textContent='Sprite pasted · drag it into position.';});
  document.querySelector('#sprite-delete').addEventListener('click',()=>{if(!selected){status.textContent='Select a sprite first.';return;}selected.alive=false;selected=null;status.textContent='Sprite deleted.';});
  document.querySelector('#sprite-save').addEventListener('click',save);
+ function exportLayout(){
+  save();
+  const list=all();
+  const items=list.map((e,index)=>({e,index})).filter(v=>v.e&&!v.e.editorClone).map(({e,index})=>({index,x:e.x,y:e.y,editorHitboxOffsetY:e.editorHitboxOffsetY||0,alive:e.alive,baseY:e.baseY,min:e.min,max:e.max}));
+  const copies=list.filter(e=>e&&e.editorClone).map(e=>JSON.parse(JSON.stringify(e)));
+  const data=JSON.stringify({format:'BAZWORLD sprite layout',version:1,level:levelIndex+1,items,copies},null,2);
+  const area=document.querySelector('#sprite-export-data');
+  area.value=data;area.classList.remove('hidden');area.focus();area.select();
+  try{navigator.clipboard?.writeText(data);}catch(e){}
+  try{const blob=new Blob([data],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='bazworld-sprite-layout-level-'+(levelIndex+1)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);status.textContent='Exported Level '+(levelIndex+1)+' sprite layout. Send the downloaded JSON file or copy the text below.';}catch(e){status.textContent='Export text is ready below. Press and hold it to copy.';}
+ }
+ const exportButton=document.createElement('button');exportButton.type='button';exportButton.textContent='EXPORT';exportButton.addEventListener('click',exportLayout);
+ document.querySelector('#sprite-save').insertAdjacentElement('afterend',exportButton);
+ const exportArea=document.createElement('textarea');exportArea.id='sprite-export-data';exportArea.className='hidden';exportArea.readOnly=true;exportArea.rows=5;exportArea.setAttribute('aria-label','Exported sprite layout data');toolbar.appendChild(exportArea);
+
  document.querySelector('#sprite-reset').addEventListener('click',()=>{localStorage.removeItem(keyFor(levelIndex));window.__bazSpriteRestartLevel?.();selected=null;clipboard=null;window.__bazPauseGame?.();status.textContent='Saved sprite changes cleared for this level.';});
  document.querySelector('#sprite-done').addEventListener('click',()=>{save();close();});
  document.querySelector('#sprite-hide').addEventListener('click',()=>{toolbar.classList.add('hidden');showTools.classList.remove('hidden');});

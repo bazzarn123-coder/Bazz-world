@@ -7,7 +7,26 @@
  const excluded=new Set(['world3Boss','bossWasp','frostBoss','w5FinalBoar','world7CrabBoss','world8RatBoss']);
  const all=()=>window.__bazSpriteTargets?.()||[];
  const editable=()=>all().filter(e=>e&&typeof e.type==='string'&&!excluded.has(e.type)&&Number.isFinite(e.x)&&Number.isFinite(e.y));
- function box(e){return{x:e.x-58,y:e.y-100,w:116,h:112};}
+ function box(e){
+  // Match the artwork bounds; enemy types use different sprite anchors.
+  const bounds={
+   wasp:[-48,-48,96,96],w6Wasp:[-30,-30,60,60],
+   w5Crow:[-64,-46,128,92],world8Raven:[-66,-58,132,116],
+   w4Bat:[-42,-38,84,76],snowOwl:[-88,-68,176,136],
+   hedgehog:[-48,-82,96,92],coyote:[-76,-152,152,158],
+   cactus:[-82,-194,164,198],penguin:[-42,-166,84,170],
+   w5Boar:[-70,-126,140,130],w4Badger:[-64,-78,128,116],
+   w4RockFloor:[-74,-118,148,122],w4RockPlatform:[-74,-118,148,122],
+   snowmanWalker:[-58,-120,116,126],snowmanThrower:[-58,-120,116,126],
+   world84PatrolRat:[-62,-92,124,98],w3Scorpion:[-54,-88,108,94],
+   w5FinalBoar:[-132,-236,264,240],world7CrabBoss:[-180,-220,360,230],
+   world8RatBoss:[-205,-235,410,255]
+  };
+  let b=bounds[e.type];
+  if(e.type==='world7Fish'){const s=e.size||58;b=[-(e.species==='shark'?s*3.5:s*1.6),-s*2.2,(e.species==='shark'?s*7:s*3.2),s*4.4];}
+  if(!b)b=[-68,-112,136,120];
+  return{x:e.x+b[0],y:e.y+b[1],w:b[2],h:b[3]};
+ }
  function open(){active=true;toolbar.classList.remove('hidden');showTools.classList.add('hidden');canvas.classList.add('editor-active');document.querySelector('.touch-controls').classList.add('hidden');status.textContent='Tap an enemy sprite to select it, then drag to move. Use COPY and PASTE to duplicate it.';}
  function close(){active=false;drag=null;toolbar.classList.add('hidden');showTools.classList.add('hidden');canvas.classList.remove('editor-active');document.querySelector('.touch-controls').classList.remove('hidden');window.__bazResumeGame?.();}
  function point(e){return window.__bazEditorWorldPoint(e);}

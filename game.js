@@ -3141,6 +3141,7 @@ window.__bazCameraX=()=>camera;
 window.__bazCameraY=()=>cameraY;
 window.__bazPlayerY=()=>player.y;
 window.__bazEditorWorldPoint=e=>editorWorldPoint(e);
+window.__bazSetEditorCamera=(x,y)=>{camera=Math.max(0,Math.min(levels[level].length-VIEW_W,x));const minY=level===21||level===23?-13200:level===22?-H*4:level===20?-1320:0;cameraY=Math.max(minY,Math.min(0,y));};
 window.__bazSpriteTargets=()=>[...enemies,...world6Crows,...world61CrowBridges];
 window.__bazAddSpriteTarget=e=>{if(e?.type==='w6Crow')world6Crows.push(e);else if(e?.type==='w6BridgeCrow')world61CrowBridges.push(e);else enemies.push(e);};
 window.__bazSpriteRestartLevel=()=>startLevel(level);

@@ -846,7 +846,7 @@ function buildLevel(index){
  }
  // Fixed World 6.1 sprite layout imported from the latest sprite editor export (Level 21).
  if(index===20){
-  const savedWorld61Sprites=[[5052.234499999956,65,1,0],[5603.049500000044,-27,1,0],[5780.724499999957,-119,1,0],[2660.729,-211,0,0],[6511.009999999957,-303,1,0],[13.479499999998556,-395,1,0],[191.68999999999986,-487,1,0],[744.1534999999988,-579,1,0],[920.0749999999989,-671,1,0],[1474.4389999999896,-763,1,0],[1650.2135000000105,-855,1,0],[4809.092,-947,0,0],[4426.873599999968,35,1,0],[4048.431799999987,-20,1,0],[4997.441199999968,-75,1,0],[4618.543800000031,-130,1,0],[5566.437999999968,-185,1,0],[5188.635400000032,-240,1,0],[6136.468399999969,-295,1,0],[5758.631800000032,-350,1,0],[6706.536199999969,-405,1,0],[6328.131800000032,-460,1,0],[226.44560000000297,-515,1,0],[6898.206400000032,-570,1,0],[796.5677999999982,-625,1,0],[417.84379999999635,-680,1,0],[1366.6390000000076,-735,1,0],[987.9082000000018,-790,1,0],[1936.356600000008,-845,1,0],[1557.9895999999924,-900,1,0],[372.6872931640628,271.3756694283394,0,-91.22808356034125],[1041.71062419819,291.5118664277105,0,1.3157894736842195],[1397.6120000000014,170.2916734679858,0,0],[2480.347,-148.28926956657438,1,-196.49124145507812],[2107.3843442228613,-27.218998028428246,0,0.8771996749074731],[3184.982498972039,-347.27425327253457,1,-214.03509441174958],[2846.2287241981944,-239.4813538323138,0,0.4386098761307835],[3184.154312099095,-317.6401520513328,0,1.315809551038285],[4624.032054749177,-786.9862814789667,1,-336.8421253405119],[3895.439756321952,-576.2777373925378,0,0],[4269.338624198191,-645.4378106359115,0,0.8771795975533223],[5342.008499999997,-955.4145954274243,1,-204.3859381424752],[4982.965748291019,-863.1967893703784,0,0.43860987613084035],[5374.792256321955,-947.7247199385869,0,-1.1368683772161603e-13]];
+  const savedWorld61Sprites=[[5502.106999999914,65,1,0],[5153.177000000086,-27,1,0],[6230.596999999914,-119,1,0],[2660.729,-211,0,0],[-89.33199999999997,-303,1,0],[6613.937000000036,-395,1,0],[641.5625000000019,-487,1,0],[294.28099999999597,-579,1,0],[1369.9475000000089,-671,1,0],[1024.5664999999785,-763,1,0],[2100.0860000000184,-855,1,0],[4809.092,-947,0,0],[4281.200599999934,35,1,0],[4194.104800000005,-20,1,0],[4851.768199999934,-75,1,0],[4764.216800000066,-130,1,0],[5420.764999999934,-185,1,0],[5334.308400000066,-240,1,0],[5990.7953999999345,-295,1,0],[5904.304800000066,-350,1,0],[6560.863199999934,-405,1,0],[6473.804800000066,-460,1,0],[80.77260000000315,-515,1,0],[-6.149799999999804,-570,1,0],[650.8947999999963,-625,1,0],[563.5167999999948,-680,1,0],[1220.9660000000172,-735,1,0],[1133.581199999996,-790,1,0],[1790.6836000000176,-845,1,0],[1703.6625999999828,-900,1,0],[372.6872931640628,271.3756694283394,0,-91.22808356034125],[1041.71062419819,291.5118664277105,0,1.3157894736842195],[1397.6120000000014,170.2916734679858,0,0],[2480.2128000000002,-151.79804818885026,0,-200.000020077354],[2107.3843442228613,-27.218998028428246,0,0.8771996749074731],[3194.6825000000026,-347.27425327253457,1,-214.03509441174958],[2846.2287241981944,-239.4813538323138,0,0.4386098761307835],[3184.154312099095,-317.6401520513328,0,1.315809551038285],[4245.999999999999,-786.1090818040592,0,-335.9649256656044],[3895.439756321952,-576.2777373925378,0,0],[4269.338624198191,-645.4378106359115,0,0.8771795975533223],[5585.012076829773,-875.5900474088182,1,-124.56139012386916],[4982.965748291019,-863.1967893703784,0,0.43860987613084035],[5592.336137386923,-899.0404893349169,0,48.6842306036699]];
    savedWorld61Sprites.slice(0,30).forEach((v,i)=>{
     const c=world6Crows[i];if(!c)return;
     c.x=v[0];c.y=v[1];c.baseY=v[1];c.alive=!!v[2];c.editorHitboxOffsetY=v[3];
@@ -855,63 +855,7 @@ function buildLevel(index){
     const c=world61CrowBridges[i];if(!c)return;
     c.x=v[0];c.y=v[1];c.surfaceY=v[1]-22;c.alive=!!v[2];c.editorHitboxOffsetY=v[3];
    });
-   world61CrowBridges.push(...[{"type":"w6BridgeCrow","x":1885.2827405324842,"surfaceY":-10.183903616678606,"y":11.816096383321394,"minX":1877.3595405324852,"maxX":1931.3595405324852,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":39.91229408665711,"editorClone":true},{"type":"w6BridgeCrow","x":1379.6546294613497,"surfaceY":121.81600362999737,"y":143.81600362999737,"minX":1363.4986294613489,"maxX":1401.4986294613489,"vx":-86,"phase":4.55,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":95.61403174149362,"editorClone":true},{"type":"w6BridgeCrow","x":5738.053548185653,"surfaceY":-1114.6953005280357,"y":-1092.6953005280357,"minX":5706.76074818565,"maxX":5752.76074818565,"vx":77,"phase":11.83,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-341.6666432430866,"editorClone":true},{"type":"w6BridgeCrow","x":2072.575231034128,"surfaceY":-51.850576975796685,"y":-29.850576975796685,"minX":2050.6928310341295,"maxX":2104.6928310341295,"vx":68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-1.754379272460966,"editorClone":true},{"type":"w6BridgeCrow","x":1699.8332457956421,"surfaceY":4.7283904699784784,"y":26.72839046997848,"minX":1694.2016457956431,"maxX":1748.2016457956431,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":54.8245881733142,"editorClone":true},{"type":"w6BridgeCrow","x":3563.2771405324834,"surfaceY":-495.34191982220034,"y":-473.34191982220034,"minX":4187.4737163342925,"maxX":4241.4737163342925,"vx":-68,"phase":8.19,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-154.38595821982926,"editorClone":true},{"type":"w6BridgeCrow","x":4265.96182577097,"surfaceY":-711.6178604263353,"y":-689.6178604263353,"minX":4151.26312577097,"maxX":4197.26312577097,"vx":-77,"phase":9.1,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-239.47370428788048,"editorClone":true}])
-  }
- goal={x:info.world===5&&(info.stage===1||info.stage===3)?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===3?420:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
- if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
- decor.push({x:len-300,y:GROUND,kind:3});
- camera=0;cameraY=0;score=0;bullets.length=0;
- scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);
- document.querySelector('#world-label').textContent=String(info.world+1).padStart(2,'0')+' — '+world.short;
- document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
- document.querySelector('#level-name').textContent=info.name;
- placeFirepowerPickups(index,len);
- // World 8.1 and 8.2: raise their power-ups by 20px.
- if(index===28||index===29)powerups.forEach(p=>p.y-=20);
- // World 8.2: raise all gold coins by 20px and power-ups another 10px.
- if(index===29){gems.forEach(g=>g.y-=20);powerups.forEach(p=>p.y-=10);}
- // World 8.4 has no double-jump pickup.
- if(index===31)powerups=powerups.filter(p=>p.type!=='doubleJump');
- // Final World 3 test-level guard: run after ALL generic level setup so no
- // later setup step can reintroduce enemies, raised platforms, pickups or props.
- if(info.world===2){
-  platforms=[[0,GROUND,len,90]];
-  enemies.length=0;
-  powerups.length=0;
-  gems.length=0;
-  decor.length=0;
-  frostPlatforms.length=0;
-  world3Platforms=[];
-  // Desert Plains has a visible coin trail in all four levels, including
-  // ground-level coins between the cactus routes and elevated stepping paths.
-  for(let coinX=420;coinX<len-260;coinX+=620){
-   gems.push({x:coinX,y:GROUND-48-(Math.floor(coinX/620)%2)*34,taken:false});
-  }
-  // Four animated vultures cross the desert at varied heights in alternating directions.
-  world3Vultures=Array.from({length:4},(_,i)=>({x:len*(i+1)/5,y:[178,238,202,270][i],vx:i%2===0?92:-108,dir:i%2===0?1:-1,phase:i*1.7,alive:true}));
-  // Five ground-patrolling scorpions in every World 3 stage.
-  for(let n=0;n<5;n++){
-   const slot=(n+1)/6,baseX=Math.round(len*slot);
-   const spread=Math.min(95,len/18),x=Math.max(150,Math.min(len-150,baseX+(Math.random()-.5)*spread));
-   const patrol=Math.min(105,Math.max(55,len/35));
-   enemies.push({type:'w3Scorpion',x,y:GROUND,v:(n%2===0?1:-1)*(34+Math.random()*20),min:Math.max(120,x-patrol),max:Math.min(len-120,x+patrol),alive:true});
-  }
-  // Five cactuses across World 3: two in the first stage and one in each later stage.
-  const cactusCount=info.stage===0?2:1;
-  for(let n=0;n<cactusCount;n++){
-   const x=Math.round(len*(n+1)/(cactusCount+1)),range=92;
-   enemies.push({type:'cactus',x,y:GROUND+12,min:Math.max(130,x-range),max:Math.min(len-180,x+range),v:(info.stage+n)%2===0?42:-42,pauseTimer:.25+n*.22,alive:true});
-   // A stepped route rises to high lookout platforms above the vultures.
-   // Every platform remains to one side of the cactus, never directly over it.
-   // Collision Y is the artwork's TOP edge, not its lower edge.
-   const placements=[-760,-570,-380,-190,125,320];
-   const lifts=[92,142,192,252,282,222];
-   placements.forEach((offset,j)=>{
-    const sprite=(info.stage+n+j)%2===0?desert4PlatformSprite:desert5PlatformSprite;
-    const width=sprite===desert4PlatformSprite?203:253;
-    const px=Math.max(90,Math.min(len-width-90,x+offset));
-    const surfaceY=GROUND-lifts[j]-(n%2)*5;
-    platforms.push([px,surfaceY,width,12]);
+   world61CrowBridges.push(...[{"type":"w6BridgeCrow","x":1918.6911405324852,"surfaceY":-10.183903616678606,"y":11.816096383321394,"minX":1877.3595405324852,"maxX":1931.3595405324852,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":39.91229408665711,"editorClone":true},{"type":"w6BridgeCrow","x":1399.9110294613479,"surfaceY":121.81600362999737,"y":143.81600362999737,"minX":1363.4986294613489,"maxX":1401.4986294613489,"vx":86,"phase":4.55,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":95.61403174149362,"editorClone":true},{"type":"w6BridgeCrow","x":5720.860723987456,"surfaceY":-1113.3795110543515,"y":-1091.3795110543515,"minX":5707.4625239874595,"maxX":5753.4625239874595,"vx":-77,"phase":11.83,"w":112,"h":78,"size":112,"alive":false,"editorHitboxOffsetY":-340.3508537694024,"editorClone":true},{"type":"w6BridgeCrow","x":2061.7331591951097,"surfaceY":-50.973357223535174,"y":-28.973357223535174,"minX":2050.3419591951074,"maxX":2104.3419591951074,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-0.8771595201994558,"editorClone":true},{"type":"w6BridgeCrow","x":1733.234845795643,"surfaceY":4.7283904699784784,"y":26.72839046997848,"minX":1694.2016457956431,"maxX":1748.2016457956431,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":54.8245881733142,"editorClone":true},{"type":"w6BridgeCrow","x":4221.896516334294,"surfaceY":-494.4647402246469,"y":-472.4647402246469,"minX":4187.473716334292,"maxX":4241.473716334292,"vx":-68,"phase":8.19,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-153.50877862227583,"editorClone":true},{"type":"w6BridgeCrow","x":4151.617525770966,"surfaceY":-709.8634610765203,"y":-687.8634610765203,"minX":4151.26312577097,"maxX":4197.26312577097,"vx":-77,"phase":9.1,"w":112,"h":78,"size":112,"alive":false,"editorHitboxOffsetY":-237.71930493806548,"editorClone":true},{"type":"w6BridgeCrow","x":2461.2068755294026,"surfaceY":-181.67512499440284,"y":-159.67512499440284,"minX":2379.8156755294003,"maxX":2433.8156755294003,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-131.57892729106712,"editorClone":true},{"type":"w6BridgeCrow","x":3562.08407921978,"surfaceY":-490.00841148057685,"y":-468.00841148057685,"minX":3410.6928792197778,"maxX":3464.6928792197778,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-439.9122137772411,"editorClone":true},{"type":"w6BridgeCrow","x":4279.803356049548,"surfaceY":-722.0259687251287,"y":-700.0259687251287,"minX":4058.4121560495455,"maxX":4112.412156049546,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-671.9297710217934,"editorClone":true},{"type":"w6BridgeCrow","x":4630.154211826685,"surfaceY":-791.7628108303918,"y":-769.7628108303918,"minX":4338.763011826683,"maxX":4392.763011826683,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-741.6666131270565,"editorClone":true},{"type":"w6BridgeCrow","x":4433.662994464433,"surfaceY":-663.6926621616005,"y":-641.6926621616005,"minX":4142.27179446443,"maxX":4196.271794464431,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":false,"editorHitboxOffsetY":-613.5964644582652,"editorClone":true},{"type":"w6BridgeCrow","x":4992.7857907740545,"surfaceY":-913.2540723628238,"y":-891.2540723628238,"minX":4631.394590774053,"maxX":4685.394590774053,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-863.1578746594885,"editorClone":true},{"type":"w6BridgeCrow","x":5354.364770266243,"surfaceY":-1011.0611032915863,"y":-989.0611032915863,"minX":4922.973570266241,"maxX":4976.973570266241,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-960.964905588251,"editorClone":true},{"type":"w6BridgeCrow","x":5712.785855021589,"surfaceY":-1121.58741908106,"y":-1099.58741908106,"minX":5211.394655021587,"maxX":5265.394655021587,"vx":-68,"phase":5.46,"w":112,"h":78,"size":112,"alive":true,"editorHitboxOffsetY":-1071.4912213777247,"editorClone":true}]);
     world3Platforms.push({x:px,y:surfaceY+50,w:width,h:50,sprite});
     // Place a collectible coin above every step and high lookout.
     gems.push({x:px+width/2,y:surfaceY-30,taken:false});

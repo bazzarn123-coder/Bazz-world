@@ -58,7 +58,7 @@
   if(!placed.length){status.textContent='No placed coins to undo.';return;}
   const coins=window.__bazCoinTargets?.();
   const last=placed.pop();
-  if(coins){const i=coins.findLastIndex?coins.findLastIndex(c=>c.editorCoin&&c.x===last.x&&c.y===last.y&&c.value===last.value&&c.redTen===last.redTen):coins.map(c=>c).lastIndexOf(last);if(i>=0)coins.splice(i,1);}
+  if(coins){let i=-1;for(let n=coins.length-1;n>=0;n--){const c=coins[n];if(c.editorCoin&&c.x===last.x&&c.y===last.y&&c.value===last.value&&c.redTen===last.redTen){i=n;break;}}if(i>=0)coins.splice(i,1);}
   save();status.textContent='Last placed coin removed.';
  });
  document.querySelector('#coin-clear').addEventListener('click',()=>{
@@ -70,6 +70,7 @@
  document.querySelector('#coin-hide').addEventListener('click',()=>{toolbar.classList.add('hidden');showTools.classList.remove('hidden');});
  showTools.addEventListener('click',()=>{toolbar.classList.remove('hidden');showTools.classList.add('hidden');});
  launcher.addEventListener('click',()=>{
+  window.__bazClosePlatformEditor?.();
   if(window.BazSpriteEditor?.active)window.BazSpriteEditor.close();
   if(window.BazForegroundEditor?.active)window.BazForegroundEditor.close();
   if(window.BazInvisibleBoundaryEditor?.active)window.BazInvisibleBoundaryEditor.close();

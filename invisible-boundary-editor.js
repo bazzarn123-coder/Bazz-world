@@ -17,11 +17,13 @@
     }
    }else if(i===16){
     items=[{id:'boundary-1',x:3141,y:332,w:218,h:99}];
+   }else if(i===18){
+    items=[{id:'boundary-1',x:3130,y:312,w:231,h:143}];
    }else if(i===30){
     items=[{id:'boundary-1',x:4107,y:148,w:170,h:293}];
    }
   }catch(e){
-   items=i===16?[{id:'boundary-1',x:3141,y:332,w:218,h:99}]:i===30?[{id:'boundary-1',x:4107,y:148,w:170,h:293}]:[];
+   items=i===16?[{id:'boundary-1',x:3141,y:332,w:218,h:99}]:i===18?[{id:'boundary-1',x:3130,y:312,w:231,h:143}]:i===30?[{id:'boundary-1',x:4107,y:148,w:170,h:293}]:[];
   }
   counter=items.length;
  }

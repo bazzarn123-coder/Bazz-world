@@ -594,6 +594,24 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #editor-launchers .hitbox-toggle[aria-pressed="false"]{background:linear-gradient(#4e83b2,#31577f);border-color:#a7d8ff;color:#fff;}
 @media(max-width:700px){#editor-launchers{top:clamp(76px,13vh,112px);left:6px;width:clamp(112px,29vw,142px);gap:4px;}#editor-launchers .editor-launch{min-height:27px;padding:5px 6px;font-size:8px;}}
 
+/* Separate coin placement editor, docked on the opposite side from the sprite tools. */
+#coin-editor-button{position:absolute;z-index:30;top:clamp(88px,15vh,142px);right:8px;width:150px;text-align:left;}
+#coin-toolbar{position:absolute;z-index:31;top:10px;right:10px;width:min(340px,calc(100% - 20px));box-sizing:border-box;display:flex;flex-direction:column;gap:7px;padding:8px;border:2px solid #ffe58c;border-radius:10px;background:#173b59ed;box-shadow:0 4px 0 #6b452e;color:#fff;font:10px 'DM Mono',monospace;}
+#coin-toolbar .editor-toolbar-row{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;}
+#coin-toolbar button,#coin-show-tools{border:2px solid #fff0a8;border-radius:7px;padding:8px 9px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 9px 'DM Mono',monospace;cursor:pointer;}
+#coin-toolbar button.editor-secondary{background:linear-gradient(#4e83b2,#31577f);color:#fff;border-color:#a7d8ff;}
+#coin-toolbar button.selected{outline:3px solid #72e6ff;outline-offset:1px;}
+#coin-status{flex:1 1 100%;text-align:center;color:#e8f6ff;line-height:1.4;}
+#coin-show-tools{position:absolute;z-index:32;top:10px;right:10px;}
+#game-shell.phone-fullscreen #coin-toolbar{top:8px;right:8px;width:min(340px,calc(100% - 16px));}
+#game-shell.phone-fullscreen #coin-show-tools{top:8px;right:8px;}
+@media(max-width:700px){
+ #coin-editor-button{top:clamp(76px,13vh,112px);right:6px;width:clamp(112px,29vw,142px);}
+ #coin-toolbar{top:5px;right:5px;width:min(300px,calc(100% - 10px));padding:5px;max-height:42%;overflow:auto;}
+ #coin-toolbar button{padding:6px 7px;font-size:8px;}
+ #coin-show-tools{top:5px;right:5px;}
+}
+
 /* Sprite editor toolbar */
 #sprite-toolbar{position:absolute;z-index:7;left:10px;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;padding:7px;border:2px solid #fff0a8;border-radius:10px;background:#173b59ed;box-shadow:0 4px 0 #6b452e;color:#fff;font:10px 'DM Mono',monospace;}
 #sprite-toolbar .editor-toolbar-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;}

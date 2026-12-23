@@ -2322,3 +2322,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax passed with `new Function(game)`; source checks confirm the third-platform double-jump pickup, no bird/crow systems, and preserved World 6.1 fall/restart and top-platform unlock logic. Browser gameplay has not been tested.
 - Game commit: `58a0832f79a0ae8451989a376655d1eb525aa937`; index commit: `ce8568a9abb67075412ea6602c6ac9f8fa6ce880`.
 - Deployment: awaiting GitHub Pages Actions verification.
+
+## 2026-12-23 — Replace World 6.1 double jump with crow stepping bridges
+
+- User requested removal of World 6.1's double-jump pickup and placement of the existing animated crow sprite in gaps between cloud platforms that cannot be reached with one normal jump. Baz must land on the crow's back and jump onward to the next cloud.
+- Removed the World 6.1 third-platform double-jump pickup. Added a World 6.1-only reachability calculation using the normal jump impulse, gravity, and horizontal movement speed. A crow bridge is created only when a direct jump is outside the conservative reach estimate and the two half-jumps are reachable. The bridge is placed at the horizontal and vertical midpoint between the adjacent cloud platforms.
+- Added a six-frame animated crow renderer using the existing crow sprite sheet, a fallback drawing, and a matching solid top-surface collision. Landing sets Baz to grounded on the crow so the standard jump control can launch him onward. The bridge is stationary to make its landing surface predictable.
+- Preserved the raised starting cloud, falling-off restart rule, top-platform exit unlock, and all non-6.1 level logic. Bridge generation, rendering, collision and debug hitboxes are restricted to World 6.1 (level index 20).
+- Files changed: `game.js`, `index.html`, `PROJECT_HISTORY.md`. Script cache key: `20261223-world61-crow-bridges3`.
+- Validation: JavaScript syntax parsed with `new Function(game)`; source assertions passed for pickup removal, World 6.1 scoping, sprite animation, collision surface, exit unlock and fall/restart. No browser gameplay test was performed; actual placement and landing behaviour still require in-game verification.
+- Reversal: restore the prior third-platform double-jump pickup and remove the bridge state, generation, rendering, collision and debug-hitbox blocks; restore the previous script cache key.

@@ -710,6 +710,17 @@ function buildLevel(index){
     }
     platforms.push([len-470,-1230,470,18]);
    }
+   if(info.stage===0){
+    // Fixed World 6.1 platform layout imported from the editor export (Level 21).
+    platforms=[
+     [0,420,245,18],[390,374,190,18],[750,307,198,18],[1110,229,206,18],
+     [1470,67,190,18],[2190,-85,206,18],[2550,-225,190,18],[2910,-299,198,18],
+     [3270,-383,206,18],[3630,-561,190,18],[3990,-636,198,18],[4350,-701,206,18],
+     [4710,-845,190,18],[5070,-926,198,18],[5430,-1013,206,18],[5790,-1168,190,18],
+     [6150,-1230,198,18],[6380,-1230,470,18]
+    ];
+    len=6850;levels[index].length=len;
+   }
    gems=[];
    // Put collectible coins along the whole ascent, on alternating ledges and
    // in the gaps between them, rather than concentrating them near the start.

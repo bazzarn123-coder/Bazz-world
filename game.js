@@ -3138,7 +3138,7 @@ function openPlatformEditor(){
  if(window.BazForegroundEditor?.active)window.BazForegroundEditor.close();if(window.BazInvisibleBoundaryEditor?.active)window.BazInvisibleBoundaryEditor.close();platformEditor=true;running=false;won=false;dead=false;editorSelected=-1;editorDrag=null;camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.35));canvas.classList.add('editor-active');editorToolbar.classList.remove('hidden');editorShowTools.classList.add('hidden');document.querySelector('.touch-controls').classList.add('hidden');message.textContent='EDITOR: drag a platform to move; drag either end handle to set its slope.';
 }
 function closePlatformEditor(){
- platformEditor=false;editorDrag=null;canvas.classList.remove('editor-active');editorToolbar.classList.add('hidden');editorShowTools.classList.add('hidden');document.querySelector('.touch-controls').classList.remove('hidden');running=true;message.textContent='Layout applied. Play the level to test the changes.';
+ platformEditor=false;editorDrag=null;canvas.classList.remove('editor-active');editorToolbar.classList.add('hidden');editorShowTools.classList.add('hidden');document.querySelector('.touch-controls').classList.remove('hidden');running=false;message.textContent='Platform editor closed. Open another editor or start the level when ready.';
 }
 function editorSave(){
  try{const layout={version:2,deleted:[...editorDeletedIds],records:editorPlatformList().map(p=>({id:p.id,x:Math.round(p.x),y:Math.round(p.y),w:Math.round(p.w),h:Math.round(p.h),leftY:Math.round(p.leftY),rightY:Math.round(p.rightY),invisible:p.invisible}))};localStorage.setItem(editorLayoutKey(level),JSON.stringify(layout));editorStatus.textContent='Saved on this device · Level '+(level+1);}
@@ -3161,6 +3161,7 @@ function editorExportLayout(){
  const data=JSON.stringify({level:level+1,name:levels[level].name,platforms:editorPlatformList().map(p=>({x:Math.round(p.x),y:Math.round(p.y),width:Math.round(p.w),height:Math.round(p.h),leftHeight:Math.round(p.leftY),rightHeight:Math.round(p.rightY),invisible:p.invisible}))},null,2);
  editorExport.value=data;editorExport.classList.remove('hidden');editorStatus.textContent='Layout exported below.';
 }
+window.__bazEditorPanScale=rect=>({scaleX:W/rect.width/ZOOM,scaleY:H/rect.height/ZOOM});
 window.__bazCameraX=()=>camera;
 window.__bazCameraY=()=>cameraY;
 window.__bazPlayerY=()=>player.y;

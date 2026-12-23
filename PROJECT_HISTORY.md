@@ -2270,3 +2270,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Files changed: `game.js`, `index.html`; cache key: `20261223-world61-flying-bird-bridge1`.
 - Validation: JavaScript syntax and targeted source checks passed, including removal of the pickup, bird initialization/drawing/collision, and rider carry. The jump input also clears the bird-rider state before Baz launches. Browser gameplay, bird landing, jump-off reachability, and deployment are not yet verified.
 - Reversibility: remove the World 6.1 bird state/update/draw/collision code and restore the previous third-platform pickup logic. Other levels are unchanged.
+
+## 2026-12-23 — World 6.1 flying crow bridges
+
+- User requested a crow sprite between cloud platforms whenever a normal jump cannot reach the next cloud. This replaces the earlier single custom-drawn bird bridge.
+- World 6.1 now checks each consecutive cloud-platform pair and creates a moving crow bridge when the vertical rise is at least 70 game pixels or the horizontal gap is at least 165 pixels. Each crow uses the existing six-frame crow sprite, flies side-to-side with a small vertical bob, supports Baz on its back, carries him while he rides, and allows a normal jump off the crow. No double-jump power-up is restored.
+- Preserved the no-ground fall/restart rule and top-platform exit lock. Other levels are unchanged.
+- Files changed: `game.js`, `index.html`; cache key: `20261223-world61-flying-crow-bridges1`.
+- Validation: JavaScript syntax passed with `new Function(game)`; static checks confirmed gap-based crow placement, sprite use, landing collision, rider carry, jump release, and removal of the previous single bird. Browser gameplay and actual route reachability have not been tested.
+- Deployment: pending GitHub Pages Actions verification.
+- Reversible by restoring the previous single-bird World 6.1 state/draw/collision logic and previous cache key. Other levels are unchanged.

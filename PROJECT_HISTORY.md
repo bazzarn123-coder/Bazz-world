@@ -2280,3 +2280,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax passed with `new Function(game)`; static checks confirmed gap-based crow placement, sprite use, landing collision, rider carry, jump release, and removal of the previous single bird. Browser gameplay and actual route reachability have not been tested.
 - Deployment: pending GitHub Pages Actions verification.
 - Reversible by restoring the previous single-bird World 6.1 state/draw/collision logic and previous cache key. Other levels are unchanged.
+
+
+## 2026-12-23 — World 6.1 crow bridge height correction
+
+- User clarified that each crow must sit halfway vertically between the two platforms it bridges, so it can replace the otherwise-unreachable double-jump segment. The previous placement formula biased the crow toward the launch platform and could leave it too low relative to the intended midpoint.
+- Changed only the World 6.1 crow bridge vertical placement: the crow's collision/back reference is now the average of the launch and landing platform top coordinates, with the existing 14px collision offset accounted for. Horizontal midpoint, flying movement, sprite, rider carry, landing, jump-off, and all other level behaviour remain unchanged.
+- Files changed: game.js, index.html; cache key: 20261223-world61-crow-midpoints1.
+- Validation: new Function(game) syntax check passed; source check confirmed the midpoint formula. Browser gameplay and actual jump reachability have not been tested.
+- Deployment: awaiting GitHub Pages Actions verification.

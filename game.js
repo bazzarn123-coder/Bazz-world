@@ -727,16 +727,18 @@ function buildLevel(index){
    if(info.stage===0){
     const firstHazardX=firstX+3*360+150;
     const largeCrows=Array.from({length:12},(_,n)=>{
-     const baseY=70-n*112;
+     const baseY=65-n*92;
      const x=firstHazardX+n*365;
      return {x,y:baseY,baseY,vx:n%2===0?105:-105,phase:n*1.17,alive:true,hazard:true,size:104+(n%3)*12};
     });
     const smallCrows=Array.from({length:18},(_,n)=>{
-     const baseY=25-n*78;
+     const baseY=35-n*55;
      const x=firstX+180+n*285;
      return {x,y:baseY,baseY,vx:n%2===0?-34:34,phase:n*1.53,alive:true,hazard:false,size:42+(n%3)*7};
     });
     world6Crows=[...largeCrows,...smallCrows];
+    // Blue coin double-jump pickup on the opening cloud platform.
+    gems.push({x:160,y:370,taken:false,blue:true});
     powerups=[];
    }else{
     const crowCount=10;
@@ -830,7 +832,6 @@ function buildLevel(index){
    });
   }
   powerups=[];
-  gems=gems.filter(g=>!g.blue&&g.type!=='doubleJump');
  }
  goal={x:info.world===5&&(info.stage===1||info.stage===3)?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===3?420:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}

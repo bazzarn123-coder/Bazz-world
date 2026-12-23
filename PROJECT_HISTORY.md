@@ -2248,3 +2248,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax parsing passed with `new Function(game)`; source checks confirmed the unlock is reset on level construction, set only by landing on the final platform, and required by the World 6.1 exit condition. Browser gameplay has not been tested.
 - Deployment: pending GitHub Pages Actions verification.
 - Reversible by removing the World 6.1 unlock state and restoring the generic exit condition for level index 20. No other level's exit logic was intentionally changed.
+
+## 2026-12-23 — World 6.1 no-ground platform route and third-platform double jump
+
+- User requested that World 6.1 (level index 20) have no walkable ground; falling off any platform ends the attempt and requires restarting from the beginning. Baz should start on a dedicated starting platform, and the double-jump pickup should be on the third platform.
+- Replaced the World 6.1 continuous ground collider with a raised starting cloud platform at X=0, Y=420, width 245. Baz now spawns at X=70 on that platform with grounded physics enabled. The generated cloud route follows it.
+- Removed World 6.1 from the shared ground-floor collision condition. Added a World 6.1 fall-out condition that opens the game-over screen when Baz falls below the camera view; the existing retry/restart action rebuilds the level from its start. The separate World 6.2 fall recovery remains unchanged.
+- Moved the double-jump pickup from the old ground position to the centre of platform index 2 (the third platform including the starting platform). Removed the automatic ground-level pickup respawn, since World 6.1 no longer has ground.
+- Preserved the top-platform exit unlock added in the previous task. Other stages and levels are unchanged.
+- Files changed: `game.js`, `index.html`; cache key: `20261223-world61-platform-fall-reset1`.
+- Validation: JavaScript syntax passed with `new Function(game)`; targeted source checks confirmed the raised starter, third-platform pickup, removed ground collision/respawn, and World 6.1-only fall game-over path. Browser gameplay and platform reachability have not been tested.
+- Deployment: pending GitHub Pages Actions verification.
+- Reversibility: restore the previous World 6.1 ground collider, ground-level pickup and fall behaviour, plus the prior cache key. World 6.2–6.4 and all other levels retain their prior rules.

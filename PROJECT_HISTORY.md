@@ -2204,3 +2204,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the World 3.4 enemy restoration, vulture boss encounter, boss arena cleanup, and boss-approach firepower pickup unchanged.
 - Updated the game-script cache key to `20261222-frostpeak-layout2`.
 - Validation: JavaScript syntax passed and all 11 Frostpeak platform definitions were verified. Browser gameplay and visual alignment have not been independently tested.
+
+
+## 2026-12-23 — Level 19 invisible boundary
+
+- Added the supplied Level 19 boundary as a permanent default in the invisible-boundary editor: boundary-1 at X=3130, Y=312, width=231, height=143.
+- Existing saved per-device boundary layouts continue to take precedence; the new default loads when Level 19 has no saved boundary layout.
+- Updated the invisible-boundary editor cache key to `20261223-level19-boundary1`.
+- Validation: editor JavaScript syntax passed and the Level 19 default boundary coordinates were verified. Browser gameplay and visual placement have not been independently tested.

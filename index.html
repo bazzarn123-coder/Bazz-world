@@ -25,6 +25,7 @@
     <section id="stage" aria-label="BAZWORLD game">
       <canvas id="game" width="960" height="540" aria-label="2D platform game"></canvas>
       <div id="editor-launchers" aria-label="Editor controls"><button id="edit-level-button" class="editor-launch" type="button">PLATFORM EDITOR</button><button id="foreground-editor-button" class="editor-launch" type="button">FOREGROUND IMAGE</button><button id="boundary-editor-button" class="editor-launch" type="button">INVISIBLE BOUNDARY</button><button id="sprite-editor-button" class="editor-launch" type="button">SPRITE EDITOR</button><button id="hitbox-toggle" class="editor-launch hitbox-toggle" type="button" aria-pressed="true">HITBOXES ON</button></div>
+      <button id="coin-editor-button" class="editor-launch" type="button">COIN EDITOR</button>
       <div id="loading">GETTING THE WORLD READY…</div>
       <div id="message" class="message">A long adventure across eight worlds awaits.</div>
       <div id="editor-toolbar" class="hidden" aria-label="Level editor controls">
@@ -39,6 +40,12 @@
         <textarea id="boundary-export-data" class="hidden" readonly rows="5" aria-label="Exported invisible boundary data"></textarea>
       </div>
       <button id="boundary-show-tools" class="hidden" type="button">SHOW BOUNDARY TOOLS</button>\n      <div id="sprite-toolbar" class="hidden" aria-label="Sprite editor controls"><div class="editor-toolbar-row"><span id="sprite-status">Tap an enemy sprite to select it, then drag to move.</span></div><div class="editor-toolbar-row"><button id="sprite-copy" type="button">COPY</button><button id="sprite-paste" type="button">PASTE</button><button id="sprite-delete" type="button">DELETE</button><button id="sprite-save" type="button">SAVE LAYOUT</button><button id="sprite-reset" type="button" class="editor-secondary">RESET</button><button id="sprite-done" type="button">DONE</button><button id="sprite-hide" type="button" class="editor-secondary">HIDE TOOLS</button></div></div>\n      <button id="sprite-show-tools" class="hidden" type="button">SHOW SPRITE TOOLS</button>
+      <div id="coin-toolbar" class="hidden" aria-label="Coin placement editor controls">
+        <div class="editor-toolbar-row"><span id="coin-status">Choose a coin, then tap the level to place it.</span></div>
+        <div class="editor-toolbar-row"><button type="button" data-coin-type="gold">GOLD · 1</button><button type="button" data-coin-type="ten">LARGE · 10</button><button type="button" data-coin-type="twenty">LARGE · 20</button></div>
+        <div class="editor-toolbar-row"><button id="coin-undo" type="button">UNDO LAST</button><button id="coin-clear" type="button" class="editor-secondary">CLEAR PLACED</button><button id="coin-done" type="button">DONE</button><button id="coin-hide" type="button" class="editor-secondary">HIDE TOOLS</button></div>
+      </div>
+      <button id="coin-show-tools" class="hidden" type="button">SHOW COIN TOOLS</button>
       <div id="foreground-toolbar" class="hidden" aria-label="Foreground image editor controls">
         <div class="editor-toolbar-row"><span id="foreground-status">Add a foreground image, then drag it or its corner handles.</span></div>
         <div class="editor-toolbar-row"><button id="foreground-add-image" type="button">+ ADD IMAGE</button><button id="foreground-delete" type="button">DELETE SELECTED</button><button id="foreground-save" type="button">SAVE LAYOUT</button><button id="foreground-export" type="button">EXPORT DATA</button><button id="foreground-reset" type="button" class="editor-secondary">RESET</button><button id="foreground-done" type="button">DONE</button><button id="foreground-hide" type="button" class="editor-secondary">HIDE TOOLS</button></div>
@@ -80,6 +87,7 @@
   </div>
   <script src="./foreground-editor.js?v=20261222-foreground-editor1"></script>
   <script src="./invisible-boundary-editor.js?v=20261223-level19-boundary1"></script>\n  <script src="./sprite-editor.js?v=20261223-sprite-pan1"></script>
+  <script src="./coin-editor.js?v=20261223-coin-editor1"></script>
   <script src="./game.js?v=20261223-sprite-editor2"></script>
 </body>
 </html>

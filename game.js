@@ -2255,8 +2255,8 @@ function drawWorld61CrowBridges(){
  if(level!==20||!world61CrowBridges.length)return;
  world61CrowBridges.forEach(c=>{
   if(!c.alive)return;
-  const x=c.x-camera,y=c.surfaceY+22;
-  if(x< -100||x>W+100||y< -100||y>H+100)return;
+  const x=c.x-camera,y=c.surfaceY+22,screenY=y-cameraY;
+  if(x< -100||x>W+100||screenY< -100||screenY>H+100)return;
   const frame=Math.floor(elapsed*9+c.phase)%6,direction=c.vx>=0?1:-1;
   if(!drawSheetSprite(world5CrowSprite,6,frame,x,y,112,78,direction)){
    ctx.save();ctx.translate(x,y);ctx.scale(direction,1);ctx.fillStyle='#252832';ctx.beginPath();

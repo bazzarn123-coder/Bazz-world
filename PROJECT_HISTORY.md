@@ -2300,3 +2300,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Game commit: `286f2465ff28d0c3464ce649681ae38d0328238d`. Index commit: `6e065a08433d4b6872b973e8fa64b3f5e59190a1`.
 - Deployment: awaiting GitHub Pages Actions verification.
 - Reversible by restoring the World 6.1 formula offset from 114px to 14px and restoring the previous script cache key. Other crow systems and levels remain unchanged.
+
+
+## 2026-12-23 — World 6.1 crow bounce and fixed-height correction
+
+- User clarified the issue is the World 6 birds: the stepping crows in World 6.1 must stay at a fixed world height and provide a reliable surface Baz can bounce from.
+- Removed the crows' vertical bob and the redundant second `cameraY` subtraction in their draw position (the scene already applies the vertical camera transform). Their horizontal flight remains.
+- Replaced the old stand-and-ride contact with a descending top-surface collision: when Baz crosses the crow's back within its horizontal hitbox, he is positioned on the surface and launched upward with the normal jump impulse. Side/underside contact does not trigger a bounce.
+- Scope: World 6.1 stepping crows only. World 6.2–6.4 and all other levels are unchanged.
+- Files changed: `game.js`, `index.html`; cache key: `20261223-world61-crow-bounce-hitboxes1`.
+- Validation: JavaScript syntax passed with `new Function(game.js)`; targeted source checks confirmed fixed-height update, single camera transform, and descending top-hit bounce. Browser gameplay and Pages deployment still require verification.
+- Game commit: `d7b634eb36daf387cd9d5a75d98f3c2bea6db60c`; index commit: `6f74afb67e9b0b6364773a9438fdc4359f8b4de1`.

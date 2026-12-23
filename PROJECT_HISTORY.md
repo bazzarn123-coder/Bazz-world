@@ -2289,3 +2289,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Files changed: game.js, index.html; cache key: 20261223-world61-crow-midpoints1.
 - Validation: new Function(game) syntax check passed; source check confirmed the midpoint formula. Browser gameplay and actual jump reachability have not been tested.
 - Deployment: awaiting GitHub Pages Actions verification.
+
+
+## 2026-12-23 — Raise all World 6.1 crow bridges by 100px
+
+- User explicitly requested that all World 6.1 stepping-crow bridges be raised by 100 game pixels.
+- Changed the shared World 6.1 crow bridge base-height formula from the platform midpoint offset of 14px to 114px above the midpoint. This raises every generated stepping crow by exactly 100 game pixels; the crow sprite's draw offset and its collision/back offset remain unchanged, so the artwork and ride surface move together. No other crow systems or levels are changed.
+- Updated the game-script cache key to `20261223-world61-crows-up100px1`.
+- Validation: JavaScript syntax passed with `new Function(game)`; source check confirmed the single shared formula was changed. Browser gameplay, crow landing/reachability, and deployment have not yet been verified.
+- Game commit: `286f2465ff28d0c3464ce649681ae38d0328238d`. Index commit: `6e065a08433d4b6872b973e8fa64b3f5e59190a1`.
+- Deployment: awaiting GitHub Pages Actions verification.
+- Reversible by restoring the World 6.1 formula offset from 114px to 14px and restoring the previous script cache key. Other crow systems and levels remain unchanged.

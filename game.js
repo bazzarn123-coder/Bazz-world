@@ -3140,7 +3140,9 @@ function editorExportLayout(){
 window.__bazCameraX=()=>camera;
 window.__bazCameraY=()=>cameraY;
 window.__bazPlayerY=()=>player.y;
-window.__bazEditorWorldPoint=e=>editorWorldPoint(e);\nwindow.__bazSpriteTargets=()=>enemies;\nwindow.__bazSpriteRestartLevel=()=>startLevel(level);
+window.__bazEditorWorldPoint=e=>editorWorldPoint(e);
+window.__bazSpriteTargets=()=>enemies;
+window.__bazSpriteRestartLevel=()=>startLevel(level);
 window.__bazPauseGame=()=>{running=false;won=false;dead=false;camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.35));message.textContent='FOREGROUND EDITOR: add an image, then drag it in front of Baz.';};
 window.__bazResumeGame=()=>{running=true;message.textContent='Foreground layout applied. Play the level to test the changes.';};
 document.querySelector('#hitbox-toggle').addEventListener('click',()=>{debugHitboxesEnabled=!debugHitboxesEnabled;const b=document.querySelector('#hitbox-toggle');b.textContent=debugHitboxesEnabled?'HITBOXES ON':'HITBOXES OFF';b.setAttribute('aria-pressed',String(debugHitboxesEnabled));});

@@ -4,22 +4,6 @@ const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=false;
 const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');
 const startScreen=document.querySelector('#start-screen'),winScreen=document.querySelector('#win-screen'),gameOver=document.querySelector('#game-over'),mapScreen=document.querySelector('#map-screen');
-document.addEventListener('click',e=>{
- const button=e.target.closest('#start-button,#map-button');
- if(!button)return;
- e.preventDefault();
- enterFullscreen();
- try{
-  if(button.id==='start-button')startLevel(0);
-  else showMap();
- }catch(error){
-  console.error('BAZWORLD control failed:',error);
-  const note=document.querySelector('#message');
-  note.textContent='Game error: '+(error&&error.message?error.message:'unknown error');
-  note.style.pointerEvents='auto';
- }
-},true);
-
 // Slightly tighter framing keeps BAZ and nearby hazards readable on phones.
 const W=960,H=540,GROUND=468,FROST_GROUND=468,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/ZOOM,VIEW_H=H/ZOOM;
  const floorY=()=>level>=4&&level<=7?FROST_GROUND:GROUND;
@@ -3217,6 +3201,29 @@ function refreshAudioToggleLabels(){musicToggle.textContent='MUSIC '+(musicEnabl
 musicToggle.addEventListener('click',()=>{musicEnabled=!musicEnabled;refreshAudioToggleLabels();syncBackgroundMusic();});
 soundToggle.addEventListener('click',()=>{soundEffectsEnabled=!soundEffectsEnabled;refreshAudioToggleLabels();});
 refreshAudioToggleLabels();
+const startButton=document.querySelector('#start-button');
+let lastTouchStart=0;
+function activateStart(e){
+ if(e)e.preventDefault();
+ enterFullscreen();
+ try{startLevel(0)}
+ catch(error){
+  console.error('BAZWORLD could not start:',error);
+  const note=document.querySelector('#message');
+  note.textContent='The level could not start: '+(error&&error.message?error.message:'unknown error');
+  note.style.pointerEvents='auto';
+ }
+}
+startButton.addEventListener('click',e=>{
+ if(performance.now()-lastTouchStart<700)return;
+ activateStart(e);
+});
+startButton.addEventListener('pointerup',e=>{
+ if(e.pointerType==='touch'){
+  lastTouchStart=performance.now();
+  activateStart(e);
+ }
+});
 
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);
 const speakTouchButton=document.querySelector('#speak-touch-button');
@@ -3228,6 +3235,23 @@ speakTouchButton.addEventListener('click',e=>{e.preventDefault();if(level!==0||l
  else if(lisaScene.count===5){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Good luck Baz.';}
  else{lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.mode='walking';lisaScene.timer=0;message.textContent='LISA · 6/6';return;}
  lisaScene.talkFrames=[1,2,3];lisaScene.mode='speaking';lisaScene.timer=0;message.textContent=(lisaScene.dialogueSpeaker==='lisa'?'LISA':'BAZ')+' · '+lisaScene.count+'/6';});
+const mapButton=document.querySelector('#map-button');
+let lastTouchMap=0;
+function activateMap(e){
+ if(e)e.preventDefault();
+ enterFullscreen();
+ showMap();
+}
+mapButton.addEventListener('click',e=>{
+ if(performance.now()-lastTouchMap<700)return;
+ activateMap(e);
+});
+mapButton.addEventListener('pointerup',e=>{
+ if(e.pointerType==='touch'){
+  lastTouchMap=performance.now();
+  activateMap(e);
+ }
+});
 document.querySelector('#map-close').addEventListener('click',()=>{mapScreen.classList.add('hidden');if(!running)startLevel(level)});
 function requestJump(){if(platformEditor)return;if(level>=24&&level<=27){return;}if(level>=8&&running&&!dead&&!won){jumpBuffer=.2;if(player.onGround){player.vy=-610;player.onGround=false;jumpBuffer=0;}}}
 function tryWorld5Warp(){const warpDx=Math.abs(player.x+player.w/2-world5WarpX()),warpDy=Math.abs(player.y+player.h/2-(GROUND-102));if(level===16&&running&&!dead&&!won&&warpDx<10&&warpDy<100){keys.ArrowUp=keys.Space=keys.KeyW=false;jumpBuffer=0;message.textContent='WARPING TO WORLD 8.1…';startLevel(28);return true;}return false;}

@@ -593,3 +593,13 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #editor-launchers .hitbox-toggle{background:linear-gradient(#b8f3ff,#65b7d5);border-color:#d8fbff;color:#123b52;}
 #editor-launchers .hitbox-toggle[aria-pressed="false"]{background:linear-gradient(#4e83b2,#31577f);border-color:#a7d8ff;color:#fff;}
 @media(max-width:700px){#editor-launchers{top:clamp(76px,13vh,112px);left:6px;width:clamp(112px,29vw,142px);gap:4px;}#editor-launchers .editor-launch{min-height:27px;padding:5px 6px;font-size:8px;}}
+
+/* Sprite editor toolbar */
+#sprite-toolbar{position:absolute;z-index:7;left:10px;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;padding:7px;border:2px solid #fff0a8;border-radius:10px;background:#173b59ed;box-shadow:0 4px 0 #6b452e;color:#fff;font:10px 'DM Mono',monospace;}
+#sprite-toolbar .editor-toolbar-row{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;}
+#sprite-toolbar button,#sprite-show-tools{border:2px solid #fff0a8;border-radius:7px;padding:8px 10px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 10px 'DM Mono',monospace;cursor:pointer;}
+#sprite-toolbar button.editor-secondary{background:linear-gradient(#4e83b2,#31577f);color:#fff;border-color:#a7d8ff;}
+#sprite-status{flex:1 1 220px;text-align:center;color:#e8f6ff;}
+#sprite-show-tools{position:absolute;z-index:7;top:10px;left:10px;}
+@media(max-width:700px){#sprite-toolbar{left:5px;right:5px;top:5px;padding:5px;max-height:38%;overflow:auto;}#sprite-toolbar button{padding:6px 7px;font-size:8px;}#sprite-status{flex-basis:100%;}}
+#game-shell.phone-fullscreen #sprite-toolbar{top:8px;left:8px;right:auto;width:min(540px,calc(100% - 16px));}

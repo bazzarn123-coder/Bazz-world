@@ -2388,7 +2388,7 @@ function drawDebugHitboxes(){
     continue;
    }
    if(e.type==='world8RatBoss'){
-    if(e.fightStarted&&!e.stompLock){rect(x-165,GROUND-100,330,1,'#ffb52e');rect(x-120,GROUND-95,42,58);rect(x+78,GROUND-95,42,58);}
+    if(e.fightStarted&&!e.stompLock){rect(x-165,(GROUND+(e.editorHitboxOffsetY||0))-100,330,1,'#ffb52e');rect(x-120,(GROUND+(e.editorHitboxOffsetY||0))-95,42,58);rect(x+78,(GROUND+(e.editorHitboxOffsetY||0))-95,42,58);}
     continue;
    }
    if(e.type==='world3Boss'){ellipse(x,y-8,48,40);continue;}
@@ -2400,8 +2400,8 @@ function drawDebugHitboxes(){
     rect(x-half,top,half*2,bottom-top);continue;
    }
    const halfW=e.type==='w3Scorpion'?32:e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?32:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:e.type==='world84PatrolRat'?53:e.type==='w5Crow'?56:29;
-   const top=e.type==='w3Scorpion'?y-41:e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-57:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?GROUND-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?GROUND-56:e.type==='world84PatrolRat'?GROUND-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
-   const bottom=e.type==='w3Scorpion'?y:e.type==='cactus'||e.type==='coyote'?y:e.type==='w4RockFloor'?y+57:e.type==='w4RockPlatform'?y:e.type==='w4Badger'||e.type==='w5Boar'||e.type==='hedgehog'||e.type==='world84PatrolRat'?GROUND:e.type==='w4Bat'?y+29:e.type==='w5FinalBoar'?GROUND:e.type==='snowOwl'?y+44:e.type==='penguin'?y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y+2:e.type==='w5Crow'?y+39:e.type==='w6Crow'?y+23:e.type==='w6Wasp'?y+15:e.type==='wasp'?y+31:y+2;
+   const top=e.type==='w3Scorpion'?y-41:e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-57:e.type==='w4Badger'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w5Boar'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0))-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?(GROUND+(e.editorHitboxOffsetY||0))-56:e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0))-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
+   const bottom=e.type==='w3Scorpion'?y:e.type==='cactus'||e.type==='coyote'?y:e.type==='w4RockFloor'?y+57:e.type==='w4RockPlatform'?y:e.type==='w4Badger'||e.type==='w5Boar'||e.type==='hedgehog'||e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w4Bat'?y+29:e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='snowOwl'?y+44:e.type==='penguin'?y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y+2:e.type==='w5Crow'?y+39:e.type==='w6Crow'?y+23:e.type==='w6Wasp'?y+15:e.type==='wasp'?y+31:y+2;
    rect(x-halfW,top,halfW*2,bottom-top);
   }
   if(level>=8&&level<=11)for(const v of world3Vultures)if(v.alive)ellipse(v.x,v.y+Math.sin(elapsed*2.3+v.phase)*5,57,40.5);
@@ -2804,25 +2804,25 @@ function update(dt){
   else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
   if(e.type==='w5Crow')return;
   const halfW=e.type==='world8Raven'?48:e.type==='world8RatBoss'?190:e.type==='world7CrabBoss'?160:e.type==='world7Fish'?(e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55):e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?32:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:29;
-   const top=e.type==='world8Raven'?e.y-38:e.type==='world8RatBoss'?GROUND-100:e.type==='world7CrabBoss'?e.y-185:e.type==='world7Fish'?e.y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3):e.type==='w5FinalBoar'?GROUND-224:e.type==='w6Wasp'?e.y-15:e.type==='w6Crow'?e.y-25:e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?GROUND-4-52:e.type==='world84PatrolRat'?GROUND-83:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?e.y-94:e.type==='w4RockFloor'?e.y-57:e.type==='w4RockPlatform'?e.y-57:e.type==='w4Badger'?GROUND-48:e.type==='w5Boar'?GROUND-48:e.type==='w4Bat'?e.y-29:e.y-112;
-   const bottom=e.type==='world8Raven'?e.y+38:e.type==='world8RatBoss'?GROUND+80:e.type==='world7CrabBoss'?e.y+8:e.type==='world7Fish'?e.y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3):e.type==='w5FinalBoar'?GROUND:e.type==='w6Wasp'?e.y+15:e.type==='w6Crow'?e.y+23:e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?GROUND:e.type==='world84PatrolRat'?GROUND:e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?e.y+2:e.type==='w4RockFloor'?e.y+57:e.type==='w4RockPlatform'?e.y:e.type==='w4Badger'?GROUND:e.type==='w5Boar'?GROUND:e.type==='w4Bat'?e.y+29:e.y+2;
+   const top=e.type==='world8Raven'?e.y-38:e.type==='world8RatBoss'?(GROUND+(e.editorHitboxOffsetY||0))-100:e.type==='world7CrabBoss'?e.y-185:e.type==='world7Fish'?e.y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3):e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0))-224:e.type==='w6Wasp'?e.y-15:e.type==='w6Crow'?e.y-25:e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?(GROUND+(e.editorHitboxOffsetY||0))-4-52:e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0))-83:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?e.y-94:e.type==='w4RockFloor'?e.y-57:e.type==='w4RockPlatform'?e.y-57:e.type==='w4Badger'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w5Boar'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w4Bat'?e.y-29:e.y-112;
+   const bottom=e.type==='world8Raven'?e.y+38:e.type==='world8RatBoss'?(GROUND+(e.editorHitboxOffsetY||0))+80:e.type==='world7CrabBoss'?e.y+8:e.type==='world7Fish'?e.y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3):e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w6Wasp'?e.y+15:e.type==='w6Crow'?e.y+23:e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?e.y+2:e.type==='w4RockFloor'?e.y+57:e.type==='w4RockPlatform'?e.y:e.type==='w4Badger'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w5Boar'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w4Bat'?e.y+29:e.y+2;
   let hit;
   if(e.type==='world7CrabBoss'){
    const attackFrame=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex||0],reach=attackFrame.hitbox==='heavy'?95:65,boxW=attackFrame.hitbox==='heavy'?90:70,boxH=80,boxX=e.facing===1?e.x+reach-boxW:e.x-reach,boxY=e.y-boxH;
    hit=attackFrame.hitbox!=='none'&&player.x<boxX+boxW&&player.x+player.w>boxX&&player.y<boxY+boxH&&player.y+player.h>boxY;
   }else if(e.type==='world84PatrolRat'){
    // Rats can be defeated by landing on top; side contact remains harmful.
-   const ratTop=GROUND-83,oldBottom=oldY+player.h,newBottom=player.y+player.h;
+   const ratTop=(GROUND+(e.editorHitboxOffsetY||0))-83,oldBottom=oldY+player.h,newBottom=player.y+player.h;
    const overlapsRat=player.x<e.x+53&&player.x+player.w>e.x-53;
    const landedOnRat=overlapsRat&&player.vy>80&&oldBottom<=ratTop+9&&newBottom>=ratTop;
-   hit=overlapsRat&&player.y<GROUND&&player.y+player.h>ratTop;
+   hit=overlapsRat&&player.y<(GROUND+(e.editorHitboxOffsetY||0))&&player.y+player.h>ratTop;
    if(landedOnRat){player.y=ratTop-player.h;hit=true;}
   }else if(e.type==='w4Bat'&&level===31){
    // World 8.4 bats are hazards too; use their visible flying body for contact.
    hit=player.x<e.x+29&&player.x+player.w>e.x-29&&player.y<e.y+29&&player.y+player.h>e.y-29;
   }else if(e.type==='world8RatBoss'){
    if(e.defeated){hit=false;}else{
-   const stompSurface=GROUND-100,oldBottom=oldY+player.h,newBottom=player.y+player.h;
+   const stompSurface=(GROUND+(e.editorHitboxOffsetY||0))-100,oldBottom=oldY+player.h,newBottom=player.y+player.h;
    const overlapsBack=player.x+player.w>e.x-165&&player.x<e.x+165;
    const landedOnBack=e.alive&&e.fightStarted&&!e.stompLock&&overlapsBack&&player.vy>80&&oldBottom<=stompSurface+10&&newBottom>=stompSurface;
    if(landedOnBack){
@@ -2837,7 +2837,7 @@ function update(dt){
    }else{
     if(!overlapsBack)e.stompLock=false;
     // Only the compact head and rear zones are damaging; the back/top stays safe for stomps.
-    const hitboxWidth=42,hitboxHeight=58,hitboxTop=GROUND-95;
+    const hitboxWidth=42,hitboxHeight=58,hitboxTop=(GROUND+(e.editorHitboxOffsetY||0))-95;
     const overlapsSideRim=
      ((player.x+player.w>e.x-120&&player.x<e.x-120+hitboxWidth)||
       (player.x+player.w>e.x+78&&player.x<e.x+78+hitboxWidth))&&
@@ -2846,7 +2846,7 @@ function update(dt){
    }
    }
   }else if(e.type==='w5FinalBoar'){
-   const stompSurface=GROUND-45,oldBottom=oldY+player.h,newBottom=player.y+player.h;
+   const stompSurface=(GROUND+(e.editorHitboxOffsetY||0))-45,oldBottom=oldY+player.h,newBottom=player.y+player.h;
    const overlapsBoss=player.x+player.w>e.x-halfW&&player.x<e.x+halfW;
    const landedOnBoss=overlapsBoss&&player.vy>80&&oldBottom<=stompSurface+8&&newBottom>=stompSurface;
    if(landedOnBoss){world5BoarBounceAway=player.x+player.w/2<e.x?-1:1;world5BoarBounceTimer=.28;player.vx=(dir||world5BoarBounceAway)*430;player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;doubleJumpAvailable=false;e.stompHits++;if(e.stompHits>=4){e.alive=false;playGameSound('defeat');message.textContent='WILD BOAR DEFEATED — THE FLAG GATE IS OPEN!';}else message.textContent='WILD BOAR HIT! '+e.stompHits+'/4 — steer to bounce away.';hit=false;}
@@ -2912,8 +2912,8 @@ function update(dt){
     hit=dx*dx+dy*dy<1;
    }
   }else if(e.type==='w3Scorpion'){
-   const half=32,top=GROUND-41;
-   hit=player.x<e.x+half&&player.x+player.w>e.x-half&&player.y+player.h>top&&player.y<GROUND;
+   const half=32,top=(GROUND+(e.editorHitboxOffsetY||0))-41;
+   hit=player.x<e.x+half&&player.x+player.w>e.x-half&&player.y+player.h>top&&player.y<(GROUND+(e.editorHitboxOffsetY||0));
   }else if(e.type==='bossWasp'){
    // Tight body-only collision; the wings and decorative sprite do not hurt BAZ.
    const canDamage=e.attackState==='patrol'||e.attackState==='dive';

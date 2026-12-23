@@ -2452,8 +2452,8 @@ function update(dt){
     const top=c.surfaceY,overlapX=player.x+player.w>c.x-c.w/2&&player.x<c.x+c.w/2;
     const oldBottom=oldY+player.h,newBottom=player.y+player.h;
     if(overlapX&&oldBottom<=top+8&&newBottom>=top&&player.y<top){
-     player.y=top-player.h;player.vy=0;player.onGround=true;
-     message.textContent='LANDED ON A CROW — JUMP TO THE NEXT CLOUD!';
+     player.y=top-player.h;player.vy=-500;player.onGround=false;
+     message.textContent='BOUNCED OFF A CROW — STEER TO THE NEXT CLOUD!';
      break;
     }
    }

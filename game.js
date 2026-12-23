@@ -807,7 +807,7 @@ function buildLevel(index){
    if(gap/2>jumpReach(rise/2)*.88)continue;
    const surfaceY=(from[1]+to[1])/2;
    const x=from[0]+from[2]+gap/2;
-   world61CrowBridges.push({x,surfaceY,y:surfaceY+22,w:94,phase:n*.91});
+   world61CrowBridges.push({x,surfaceY,y:surfaceY+22,w:94,left:from[0]+from[2]+52,right:to[0]-52,vx:(n%2===0?1:-1)*(70+n%3*12),phase:n*.91});
   }
  }
  goal={x:info.world===5&&(info.stage===1||info.stage===3)?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===3?420:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
@@ -2391,6 +2391,7 @@ function update(dt){
  syncBackgroundMusic();
  if(won){elapsed+=dt;if(level===23){if(world64Splash){world64Splash.age+=dt;if(world64Splash.age>=.72)startLevel(24);}return;}player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;updateWorld7DecorFish(dt);updateLisaInteraction(dt);if(level===30&&bazInsideInvisibleBoundary()){startLevel(31);return;}if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level===21){for(const state of world6PlatformStates){const p=platforms[state.index];if(state.moving&&state.hiddenUntil<=elapsed){const oldX=p[0];p[0]=state.originX+Math.sin(elapsed*state.speed+state.phase)*state.amplitude;if(world6StandingPlatformIndex===state.index&&player.onGround)player.x+=p[0]-oldX;}if(state.vanishAt!==null&&state.vanishAt<=elapsed){state.hiddenUntil=elapsed+3;state.vanishAt=null;if(world6StandingPlatformIndex===state.index){world6StandingPlatformIndex=null;player.onGround=false;}}else if(state.hiddenUntil>0&&state.hiddenUntil<=elapsed){state.hiddenUntil=0;}}}
  if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;});}
+  if(level===20){for(const c of world61CrowBridges){c.x+=c.vx*dt;if(c.x>=c.right){c.x=c.right;c.vx=-Math.abs(c.vx);}else if(c.x<=c.left){c.x=c.left;c.vx=Math.abs(c.vx);}}}
   if(level===22&&world6TripBalloon){
    const b=world6TripBalloon,upHeld=!!(keys.KeyF||keys.KeyX||fireButtonHeld),steer=(keys.ArrowRight||keys.KeyD?1:0)-(keys.ArrowLeft||keys.KeyA?1:0);
    if(b.mode==='idle'&&Math.abs((player.x+player.w/2)-b.x)<105&&Math.abs((player.y+player.h)-b.platformY)<62){b.mode='approach';b.animationTime=0;b.boarded=true;}

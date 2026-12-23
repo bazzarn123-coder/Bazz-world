@@ -1,0 +1,30 @@
+/* Existing enemy-sprite editor: move, copy, paste and delete sprites per level. */
+(function(){
+ const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
+ const toolbar=document.querySelector('#sprite-toolbar'),status=document.querySelector('#sprite-status'),showTools=document.querySelector('#sprite-show-tools');
+ let active=false,levelIndex=0,selected=null,drag=null,clipboard=null;
+ const keyFor=i=>'bazworld-sprite-layout-v1-'+i;
+ const excluded=new Set(['world3Boss','bossWasp','frostBoss','w5FinalBoar','world7CrabBoss','world8RatBoss']);
+ const all=()=>window.__bazSpriteTargets?.()||[];
+ const editable=()=>all().filter(e=>e&&typeof e.type==='string'&&!excluded.has(e.type)&&Number.isFinite(e.x)&&Number.isFinite(e.y));
+ function box(e){return{x:e.x-58,y:e.y-100,w:116,h:112};}
+ function open(){active=true;toolbar.classList.remove('hidden');showTools.classList.add('hidden');canvas.classList.add('editor-active');document.querySelector('.touch-controls').classList.add('hidden');status.textContent='Tap an enemy sprite to select it, then drag to move. Use COPY and PASTE to duplicate it.';}
+ function close(){active=false;drag=null;toolbar.classList.add('hidden');showTools.classList.add('hidden');canvas.classList.remove('editor-active');document.querySelector('.touch-controls').classList.remove('hidden');window.__bazResumeGame?.();}
+ function point(e){return window.__bazEditorWorldPoint(e);}
+ function draw(camera){if(!active||!selected)return;const b=box(selected);ctx.save();ctx.strokeStyle='#fff06a';ctx.lineWidth=3;ctx.setLineDash([7,4]);ctx.strokeRect(b.x-camera,b.y,b.w,b.h);ctx.setLineDash([]);ctx.fillStyle='#fff06a';ctx.fillRect(b.x-camera+b.w-6,b.y+b.h-6,12,12);ctx.restore();}
+ function loadLevel(i){levelIndex=i;selected=null;drag=null;clipboard=null;try{const saved=JSON.parse(localStorage.getItem(keyFor(i))||'null');if(!saved||saved.version!==1)return;const list=all();(saved.items||[]).forEach(v=>{if(!v||!Number.isInteger(v.index)||!list[v.index])return;const e=list[v.index];if(Number.isFinite(v.x))e.x=v.x;if(Number.isFinite(v.y))e.y=v.y;if(typeof v.alive==='boolean')e.alive=v.alive;if(Number.isFinite(v.baseY))e.baseY=v.baseY;if(Number.isFinite(v.min))e.min=v.min;if(Number.isFinite(v.max))e.max=v.max;});(saved.copies||[]).forEach(v=>{if(v&&typeof v.type==='string'&&Number.isFinite(v.x)&&Number.isFinite(v.y))list.push({...v,editorClone:true});});}catch(e){}}
+ function save(){const list=all();const items=list.filter(e=>e&&!e.editorClone).map((e,index)=>({index,x:e.x,y:e.y,alive:e.alive,baseY:e.baseY,min:e.min,max:e.max}));const copies=list.filter(e=>e&&e.editorClone).map(e=>JSON.parse(JSON.stringify(e)));try{localStorage.setItem(keyFor(levelIndex),JSON.stringify({version:1,items,copies}));status.textContent='Sprite layout saved on this device · Level '+(levelIndex+1);}catch(e){status.textContent='Could not save this sprite layout.';}}
+ function moveTo(e,x,y){const dx=x-e.x,dy=y-e.y;e.x=x;e.y=y;if(Number.isFinite(e.baseY))e.baseY+=dy;if(Number.isFinite(e.min))e.min+=dx;if(Number.isFinite(e.max))e.max+=dx;}
+ canvas.addEventListener('pointerdown',e=>{if(!active)return;e.preventDefault();const q=point(e),list=editable();let hit=null;for(let i=list.length-1;i>=0;i--){const b=box(list[i]);if(q.x>=b.x&&q.x<=b.x+b.w&&q.y>=b.y&&q.y<=b.y+b.h){hit=list[i];break;}}if(!hit){selected=null;status.textContent='Tap an enemy sprite to select it.';return;}selected=hit;drag={pointerId:e.pointerId,x:q.x,y:q.y,startX:hit.x,startY:hit.y};canvas.setPointerCapture(e.pointerId);status.textContent='Selected '+hit.type+' · drag to move.';});
+ canvas.addEventListener('pointermove',e=>{if(!active||!drag||drag.pointerId!==e.pointerId)return;const q=point(e);moveTo(selected,drag.startX+q.x-drag.x,drag.startY+q.y-drag.y);});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(t=>canvas.addEventListener(t,e=>{if(drag&&drag.pointerId===e.pointerId)drag=null;}));
+ document.querySelector('#sprite-copy').addEventListener('click',()=>{if(!selected){status.textContent='Select a sprite first.';return;}clipboard=JSON.parse(JSON.stringify(selected));status.textContent='Sprite copied. Tap PASTE to place a duplicate.';});
+ document.querySelector('#sprite-paste').addEventListener('click',()=>{if(!clipboard){status.textContent='Copy a sprite first.';return;}const copy={...JSON.parse(JSON.stringify(clipboard)),x:clipboard.x+70,y:clipboard.y+25,editorClone:true,alive:true};all().push(copy);selected=copy;status.textContent='Sprite pasted · drag it into position.';});
+ document.querySelector('#sprite-delete').addEventListener('click',()=>{if(!selected){status.textContent='Select a sprite first.';return;}selected.alive=false;selected=null;status.textContent='Sprite deleted.';});
+ document.querySelector('#sprite-save').addEventListener('click',save);
+ document.querySelector('#sprite-reset').addEventListener('click',()=>{localStorage.removeItem(keyFor(levelIndex));window.__bazSpriteRestartLevel?.();selected=null;clipboard=null;window.__bazPauseGame?.();status.textContent='Saved sprite changes cleared for this level.';});
+ document.querySelector('#sprite-done').addEventListener('click',()=>{save();close();});
+ document.querySelector('#sprite-hide').addEventListener('click',()=>{toolbar.classList.add('hidden');showTools.classList.remove('hidden');});
+ showTools.addEventListener('click',()=>{toolbar.classList.remove('hidden');showTools.classList.add('hidden');});
+ window.BazSpriteEditor={open,close,draw,loadLevel,get active(){return active;}};
+})();

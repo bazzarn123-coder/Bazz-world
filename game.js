@@ -1216,7 +1216,6 @@ function buildLevel(index){
  if(index===19){
   const deepstoneVaultPlatforms=[
    {x:1198,y:244,width:158,height:18,leftHeight:244,rightHeight:244,invisible:false},
-   {x:2630,y:290,width:166,height:18,leftHeight:290,rightHeight:290,invisible:false},
    {x:7115,y:310,width:195,height:18,leftHeight:311,rightHeight:310,invisible:false},
    {x:7640,y:305,width:150,height:18,leftHeight:305,rightHeight:305,invisible:false},
    {x:500,y:320,width:140,height:18,leftHeight:320,rightHeight:380,invisible:true},
@@ -1234,7 +1233,10 @@ function buildLevel(index){
    {x:6185,y:235,width:105,height:18,leftHeight:235,rightHeight:275,invisible:true},
    {x:6975,y:295,width:95,height:18,leftHeight:295,rightHeight:380,invisible:true},
    {x:6705,y:240,width:60,height:18,leftHeight:280,rightHeight:240,invisible:true},
-   {x:6770,y:240,width:100,height:18,leftHeight:240,rightHeight:305,invisible:true}
+   {x:6770,y:240,width:100,height:18,leftHeight:240,rightHeight:305,invisible:true},
+   {x:3630,y:385,width:65,height:18,leftHeight:385,rightHeight:385,invisible:true},
+   {x:2940,y:285,width:50,height:18,leftHeight:290,rightHeight:285,invisible:true},
+   {x:3490,y:290,width:50,height:18,leftHeight:290,rightHeight:296,invisible:true}
   ];
   platforms=[[0,GROUND,len,90]];
   frostPlatforms=[];
@@ -2917,7 +2919,7 @@ function update(dt){
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
 const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
-function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===18?'bazworld-platform-layout-world53-crystalriver-export2':index===30?'bazworld-platform-layout-world83-nightfallbridge-export2':index===31?'bazworld-platform-layout-world84-lastbeacon-export1':EDITOR_LAYOUT_PREFIX+index;}
+function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===18?'bazworld-platform-layout-world53-crystalriver-export2':index===19?'bazworld-platform-layout-world54-deepstonevault-export1':index===30?'bazworld-platform-layout-world83-nightfallbridge-export2':index===31?'bazworld-platform-layout-world84-lastbeacon-export1':EDITOR_LAYOUT_PREFIX+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');

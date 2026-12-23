@@ -800,7 +800,7 @@ function buildLevel(index){
  document.querySelector('#world-label').textContent=String(info.world+1).padStart(2,'0')+' — '+world.short;
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
- if(index===20){world61StepCrows=[];for(let n=0;n<platforms.length-1;n++){const launch=platforms[n],landing=platforms[n+1],rise=launch[1]-landing[1],gap=landing[0]-(launch[0]+launch[2]);if(rise>=70||gap>=165){const baseX=launch[0]+launch[2]+gap/2,baseY=(launch[1]+landing[1])/2-14;world61StepCrows.push({x:baseX,y:baseY,baseX,baseY,range:Math.max(10,Math.min(34,Math.abs(gap)*.14)),prevX:baseX,phase:n*.91,rider:false});}}}
+ if(index===20){world61StepCrows=[];for(let n=0;n<platforms.length-1;n++){const launch=platforms[n],landing=platforms[n+1],rise=launch[1]-landing[1],gap=landing[0]-(launch[0]+launch[2]);if(rise>=70||gap>=165){const baseX=launch[0]+launch[2]+gap/2,baseY=(launch[1]+landing[1])/2-114;world61StepCrows.push({x:baseX,y:baseY,baseX,baseY,range:Math.max(10,Math.min(34,Math.abs(gap)*.14)),prevX:baseX,phase:n*.91,rider:false});}}}
  placeFirepowerPickups(index,len);
  // World 8.1 and 8.2: raise their power-ups by 20px.
  if(index===28||index===29)powerups.forEach(p=>p.y-=20);

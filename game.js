@@ -2483,6 +2483,15 @@ function update(dt){
   // If BAZ returns to the ground without double jump, ensure one pickup is available.
   
  }
+ // A rising Baz can also strike the underside or side of a patrol crow.
+ if(level===20&&player.vy<0){
+  for(const c of world61CrowBridges){
+   if(!c.alive)continue;
+   const overlapX=player.x+player.w>c.x-49&&player.x<c.x+49;
+   const overlapY=player.y+player.h>c.surfaceY+8&&player.y<c.surfaceY+55;
+   if(overlapX&&overlapY){hurtByCrow();break;}
+  }
+ }
  if(level>=20&&level<=23){for(const c of world6Crows){if(!c.alive||!c.hazard)continue;const crowY=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;const halfW=c.size*.48,halfH=c.size*.39,top=crowY-halfH,bottom=crowY+halfH;const overlapX=player.x+player.w>c.x-halfW&&player.x<c.x+halfW;const oldBottom=oldY+player.h,newBottom=player.y+player.h;const descending=player.vy>=0;const stomp=overlapX&&descending&&oldBottom<=top+42&&newBottom>=top&&player.y<crowY;if(stomp){c.alive=false;player.y=top-player.h;player.vy=-500;player.onGround=false;message.textContent='CROW STOMPED!';break;}const overlapY=player.y+player.h>top&&player.y<bottom;if(overlapX&&overlapY){hurtByCrow();break;}}}
  player.anim+=dt*(Math.abs(player.vx)>.1?12:3);
  // Lock World 2-4 to its final 842-world-pixel viewport as soon as the

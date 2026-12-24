@@ -2452,3 +2452,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Restricted setup, update, and rendering to level indices 28, 29, and 30. Squirrels are decorative only and are not enemies or collision hazards.
 - Files changed: `game.js`, `index.html` (game-script cache key), and this history entry. No other game systems or levels were changed.
 - Validation: JavaScript syntax compilation passed; targeted source checks confirmed two squirrels per target level, all three target levels included, continuous ground movement, tree patrol pauses, and draw/update integration. Browser/mobile visual positioning and animation still require user playtesting.
+
+
+## 2026-12-24 — Put all World 8.1–8.3 squirrels on the floor
+- User requested removal of the tree-height placement, with all squirrels on the floor and every squirrel raised 5px.
+- Kept exactly two squirrels per target level: one patrolling on the floor and one continuously walking from right to left. Both now use the same floor baseline (`GROUND-30`), which moves the former ground squirrel up 5px and relocates the former tree squirrel to the floor.
+- Restricted changes to the existing World 8.1–8.3 squirrel setup, movement/rendering, game-script cache key, and this history entry. No other levels or systems changed.
+- Validation: JavaScript syntax compilation passed; source checks confirmed both squirrel types use the shared floor baseline, the patrol remains a patrol, and the walker continues right-to-left. Visual positioning still requires in-game playtesting.

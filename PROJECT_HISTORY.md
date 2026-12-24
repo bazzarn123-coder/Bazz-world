@@ -2649,3 +2649,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - The map is a large scrollable landscape on smaller screens. No bonus levels or changes to gameplay, level layouts, or completion rules were added.
 - Syntax validation passed for the full game.js source and the new map renderer. Deployment and device visual testing pending.
 - Files changed: game.js, style.css, index.html, README.md, and this history entry.
+
+## 2026-12-24 — Retire the level editors and add an overworld coordinate editor
+
+- User confirmed that browser-only adjustments made through the old level editors may be discarded; the game source and committed level content are to remain.
+- Removed the four separate editor script includes (foreground, invisible-boundary, sprite, and coin editors). Hid the old platform/editor launchers and toolbars so the old editing controls are no longer presented during play. Existing game-level source, built-in level layouts, world themes, progression, enemies, coins, and gameplay rules are not intentionally changed.
+- Added a dedicated overworld map editor. It provides draggable coordinate pins for all 32 level markers and eight world positions, numeric X/Y editing, save-to-browser, and JSON export. Map coordinates use the source map's 1193 × 526 coordinate space.
+- The map editor is separate from level gameplay and does not change the map's completion/unlock logic.
+- Implementation and deployment verification: pending.

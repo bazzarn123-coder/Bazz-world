@@ -2425,3 +2425,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a persistent dialogue-hidden flag for World 8.1. The sixth Speak press sets it before Lisa enters her walk-off, and drawing checks the flag so the bubble cannot reappear while she leaves.
 - The flag resets only when a level is rebuilt. World 1.1 dialogue behavior is unchanged.
 - Updated the game script cache key to `20261224-world81-lisa-bubble4`.
+
+
+## 2026-12-24 — World 8.1 sixth-press bubble dismissal order
+
+- Keep Lisa's fifth and final speech bubble visible for its full speech duration. When that line finishes, Lisa stays idle and the bubble remains visible.
+- On the sixth Speak press, clear and permanently hide that bubble first, then switch Lisa to walking in the same input handler. Her walk-off therefore begins only after the bubble has been dismissed.
+- The persistent hidden flag prevents the bubble returning during the walk-off; it resets on level rebuild. Updated cache key to `20261224-world81-lisa-bubble6`.

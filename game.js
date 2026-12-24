@@ -1505,8 +1505,8 @@ function buildLevel(index){
  }
  // World 8.1–8.3: one tree-patrolling squirrel and one continuous right-to-left ground runner.
  if(index===28||index===29||index===30){
-  world8Squirrels.push({alive:true,layer:'tree',x:850,minX:730,maxX:990,y:286,direction:1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0});
-  world8Squirrels.push({alive:true,layer:'ground',x:1100,y:GROUND-25,direction:-1,speed:90,phase:0,animTime:0,frame:1});
+  world8Squirrels.push({alive:true,motion:'patrol',x:850,minX:730,maxX:990,y:GROUND-30,direction:1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0});
+  world8Squirrels.push({alive:true,motion:'walk',x:1100,y:GROUND-30,direction:-1,speed:90,phase:0,animTime:0,frame:1});
  }
  // World 8.4 – The Last Beacon: exact platform export (level 32).
  // The two floor sections preserve the 270px gap at x=2578–2848.
@@ -2076,7 +2076,7 @@ function updateWorld8Squirrels(dt){
  const len=levels[level].length;
  for(const s of world8Squirrels){
   if(s.alive===false)continue;
-  if(s.layer==='ground'){
+  if(s.motion==='walk'){
    s.x-=s.speed*dt;
    if(s.x<camera-115)s.x=len+120;
    s.animTime+=dt;s.frame=1+(Math.floor(s.animTime*10)%5);
@@ -2095,7 +2095,7 @@ function drawWorld8Squirrels(){
  for(const s of world8Squirrels){
   if(s.alive===false)continue;
   const x=s.x-camera;if(x< -100||x>W+100)continue;
-  const hop=s.layer==='ground'?Math.abs(Math.sin(elapsed*7+s.phase))*13:0;
+  const hop=s.motion==='walk'?Math.abs(Math.sin(elapsed*7+s.phase))*13:0;
   const size=s.layer==='ground'?92:84,y=s.y-hop;
   drawSheetSprite(squirrelSprite,6,s.frame,x,y,size,size,s.direction>0?1:-1,0,null,.025);
  }

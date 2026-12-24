@@ -2623,3 +2623,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: pending JavaScript syntax check, source checks, and GitHub Pages Actions verification. No browser/mobile visual playtest has been performed. Check map layout and Baz sprite animation on a phone in landscape after deployment.
 - Scope: map presentation only; no level layouts, gameplay, unlock rules, saved progress, controls, enemies, platforms, or collectibles were intentionally changed.
 - Reversibility: revert the map-rendering function, appended map CSS, cache-key/copy changes, and this history entry. Existing completion records and per-world progression remain compatible.
+
+
+## 2026-12-24 — Show the winding map between levels
+
+- Follow-up clarification to the 2.5D map implementation: after each completed level, show that world's map and have Baz walk along the route from the completed block to the next level block. The map for the next world appears after the fourth level is completed.
+- Updated the existing finish run-off transition so levels 1–3 of each world open the same world's map before the next level starts; completing level 4 opens the next world's map. The existing World 6.4 special transition is retained.
+- Baz now animates along the path from the previous completed block to the next unfinished block. On a new world map, he walks in from the map entrance to the first block. The ENTER WORLD button starts the next unfinished level; completed blocks remain available for replay and unfinished blocks remain locked.
+- No level content, gameplay physics, saved completion data, or coin/life rules were changed.
+- Validation: full game.js syntax compilation and targeted source checks passed. Browser/mobile visual playtest and GitHub Pages deployment verification are pending.
+- Files changed: game.js and index.html (game script cache key), plus this history entry.

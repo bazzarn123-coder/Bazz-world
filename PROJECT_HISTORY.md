@@ -2473,3 +2473,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Squirrels remain immune to fire shots and stomps: they are not added to the enemy damage/defeat logic.
 - Restricted the contact check to level indices 28, 29, and 30. Squirrels remain present and keep their existing movement/animation behavior after contact.
 - Updated the game script cache key. No other levels or enemy behavior intentionally changed.
+
+
+## 2026-12-24 — World 8.1 Lisa sixth-press walk-off
+
+- Restored Lisa's fifth dialogue line, “Good luck Baz.” The sixth Speak press now clears and hides all dialogue bubbles before starting her walk-off.
+- Restricted to the World 8.1 opening interaction. World 1.1 dialogue and all other gameplay remain unchanged.
+- Updated the game script cache key.

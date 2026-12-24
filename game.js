@@ -1503,10 +1503,12 @@ function buildLevel(index){
    enemies.push({type:'world8Raven',number:n+1,x:n===0?VIEW_W+600:-10000,y:baseY,baseY,v:-165,state:n===0?'fly':'queued',spawnTimer:0,attackCooldown:0,attackTimer:0,hasDived:false,phase:Math.random()*Math.PI*2,alive:true});
   }
  }
- // World 8.1–8.3: one tree-patrolling squirrel and one continuous right-to-left ground runner.
+ // World 8.1–8.3: one patroller and one continuous runner per level.
  if(index===28||index===29||index===30){
-  world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'patrol',x:850,minX:730,maxX:990,y:GROUND-30,direction:1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0});
-  world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'walk',x:1100,y:GROUND-30,direction:-1,speed:90,phase:0,animTime:0,frame:1});
+  const patrolXs=index===28?[850,1900,2950,4000,5050,6100]:[850];
+  const runnerXs=index===28?[1100,2150,3200,4250,5300,6350]:[1100];
+  for(const x of patrolXs)world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'patrol',x,minX:x-100,maxX:x+100,y:index===28?GROUND-35:GROUND-30,direction:1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0});
+  for(const x of runnerXs)world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'walk',x,y:GROUND-30,direction:-1,speed:90,phase:0,animTime:0,frame:1});
  }
  // World 8.4 – The Last Beacon: exact platform export (level 32).
  // The two floor sections preserve the 270px gap at x=2578–2848.

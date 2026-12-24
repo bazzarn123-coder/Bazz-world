@@ -2432,3 +2432,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Keep Lisa's fifth and final speech bubble visible for its full speech duration. When that line finishes, Lisa stays idle and the bubble remains visible.
 - On the sixth Speak press, clear and permanently hide that bubble first, then switch Lisa to walking in the same input handler. Her walk-off therefore begins only after the bubble has been dismissed.
 - The persistent hidden flag prevents the bubble returning during the walk-off; it resets on level rebuild. Updated cache key to `20261224-world81-lisa-bubble6`.
+
+ 
+## 2026-12-24 — World 8.1 and 8.2 squirrel wildlife
+
+- User requested ten squirrels in each of World 8.1 and 8.2, using the uploaded six-frame horizontal `squirrel.png` sheet.
+- Added five tree squirrels per level that patrol within fixed horizontal ranges and periodically pause on the first sitting frame for 1.25 seconds. Added five ground squirrels per level that continuously hop/run from right to left without pausing, looping ahead when they pass the camera.
+- Squirrels are a separate decorative layer, not enemies: they have no collision or damage logic and cannot hurt Baz. The implementation is restricted to level indices 28 and 29.
+- Files changed: `game.js`, `index.html` (game-script cache key), and this history entry. Sprite asset already exists as `squirrel.png`.
+- Validation: pending JavaScript syntax/static checks and GitHub Pages deployment verification. Browser/mobile visual positioning and animation still require user playtesting.
+- Reversibility: remove the World 8 squirrel state, setup, update, and draw functions, restore the prior game-script cache key; other levels and gameplay systems remain unchanged.

@@ -2591,3 +2591,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Hearts earned from every 50 cumulative gold-coin points remain capped at three hearts; the five-life count is shown beside the heart display.
 - World 6.1 falling from the cloud route now consumes a life and restarts that level. World 6.2's existing fall-to-start-platform behavior remains unchanged.
 - Updated the game script cache key. No platforms, enemies, or level routes were changed by this update.
+
+- Final follow-up: the five-life HUD now updates immediately when a life is consumed, including the final game-over state. Final game source commit: `c82ea5ab16897596f5e6d04edf47d149ed0856c4`; cache key: `not found`.

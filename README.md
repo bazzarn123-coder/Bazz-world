@@ -22,7 +22,7 @@ Then open http://localhost:8000.
 - Levels are substantially longer than the original prototype, with extended routes, platform sequences, gaps, raised paths, enemies, gems, and a finish flag.
 - Each world has its own palette and environment.
 - Completing a level unlocks the next one.
-- The world map shows all 32 stages and which are unlocked.
+- Each world has its own themed overworld map with four raised level blocks connected by a winding path; completed levels can be replayed.
 - Progress is saved locally in the browser.
 - Each level ends at its own flag; the eight-world journey concludes at the final beacon.
 

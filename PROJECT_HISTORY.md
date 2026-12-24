@@ -2511,3 +2511,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Reduced each World 8.1–8.3 squirrel contact rectangle from 84 × 68 pixels (±42 horizontal, ±34 vertical) to 52 × 36 pixels (±26 horizontal, ±18 vertical).
 - Changed only the squirrel contact bounds in `game.js`; squirrel sprite dimensions, positions, movement, animation, and all other gameplay remain unchanged. Updated the game-script cache key in `index.html`.
 - Validation: JavaScript syntax and targeted hitbox/cache-key assertions to be checked before deployment verification. No live gameplay test has been performed.
+
+## 2026-12-24 — Keep Lisa conversation bubbles anchored to Lisa
+
+- User clarified that an unfinished Lisa conversation's speech bubble must remain with Lisa even when Baz runs away through the level.
+- Corrected the bubble's horizontal and vertical anchor to use Lisa's world position for both Lisa and Baz dialogue lines. The bubble no longer uses Baz's position while Baz is speaking.
+- Applies to the existing Lisa conversations in World 1.1 and World 8.1; dialogue text, timing, interaction, and Lisa's movement are otherwise unchanged.
+- Updated the game-script cache key.
+- Validation and GitHub Pages deployment verification pending.

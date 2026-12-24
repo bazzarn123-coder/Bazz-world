@@ -2519,3 +2519,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Applies to the existing Lisa conversations in World 1.1 and World 8.1; dialogue text, timing, interaction, and Lisa's movement are otherwise unchanged.
 - Updated the game-script cache key.
 - Validation and GitHub Pages deployment verification pending.
+
+## 2026-12-24 — Expand World 8.2 squirrel patrols
+- Expanded World 8.2 to exactly 15 squirrels: six floor patrollers, six continuous right-to-left floor runners, and three additional patrollers on elevated invisible platforms.
+- Added three solid invisible platforms at the same reachable height, spaced along World 8.2. Each elevated squirrel patrols only across its supporting platform.
+- Kept the World 8.1 delayed runner start condition and all World 8.1 and 8.3 squirrel setups unchanged. Existing squirrel collision behavior and sprite-editor integration are retained.
+- Files changed: `game.js`, `index.html` (game-script cache key), and this history entry.
+- Validation: pending source/syntax checks and GitHub Pages deployment verification; visual playtesting remains outstanding.

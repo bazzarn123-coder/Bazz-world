@@ -3438,6 +3438,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   const row=[mapDirectionRows.east,mapDirectionRows.southeast,mapDirectionRows.south,mapDirectionRows.southwest,mapDirectionRows.west,mapDirectionRows.northwest,mapDirectionRows.north,mapDirectionRows.northeast][octant];
   walker.style.backgroundPositionY=(row*100/7)+'%';
  };
+ walker.style.backgroundPositionX='0%';walker.style.backgroundPositionY=(100/7)+'%';
  walker.style.left=(markerPoints[startIndex][0]/1193*100)+'%';walker.style.top=(markerPoints[startIndex][1]/526*100)+'%';scene.appendChild(walker);
  if(hasPrevious&&targetLevel>startIndex){
   walker.classList.add('is-walking');

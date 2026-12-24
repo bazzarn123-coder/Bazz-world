@@ -2505,3 +2505,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed only the first runner from World 8.1's runner position list. The remaining five World 8.1 runners, all patrolling squirrels, and World 8.2–8.3 squirrels are unchanged.
 - Preserved the delayed start condition for the remaining World 8.1 runners.
 - Updated the game-script cache key.
+
+## 2026-12-24 — Reduce World 8 squirrel collision hitboxes
+- User reported being hurt while jumping over squirrels because their collision hitboxes were too large.
+- Reduced each World 8.1–8.3 squirrel contact rectangle from 84 × 68 pixels (±42 horizontal, ±34 vertical) to 52 × 36 pixels (±26 horizontal, ±18 vertical).
+- Changed only the squirrel contact bounds in `game.js`; squirrel sprite dimensions, positions, movement, animation, and all other gameplay remain unchanged. Updated the game-script cache key in `index.html`.
+- Validation: JavaScript syntax and targeted hitbox/cache-key assertions to be checked before deployment verification. No live gameplay test has been performed.

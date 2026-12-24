@@ -3440,6 +3440,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  };
  walker.style.left=(markerPoints[startIndex][0]/1193*100)+'%';walker.style.top=(markerPoints[startIndex][1]/526*100)+'%';scene.appendChild(walker);
  if(hasPrevious&&targetLevel>startIndex){
+  walker.classList.add('is-walking');
   (async()=>{
    const totalDuration=Math.min(12000,Math.max(1800,(targetLevel-startIndex)*650));
    for(let i=startIndex+1;i<=targetLevel;i++){
@@ -3449,6 +3450,8 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
     try{await step.finished;}catch(e){}
     walker.style.left=nextLeft;walker.style.top=nextTop;step.cancel();
    }
+   walker.classList.remove('is-walking');
+   walker.style.backgroundPositionX='0%';
   })();
  }
  grid.appendChild(scene);

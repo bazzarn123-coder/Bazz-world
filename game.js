@@ -914,6 +914,8 @@ function buildLevel(index){
  document.querySelector('#level-label').textContent=String(info.world+1)+'-'+String(info.stage+1);
  document.querySelector('#level-name').textContent=info.name;
  placeFirepowerPickups(index,len);
+ // World 7.4: guarantee one firepower pickup shortly before the crab boss scene.
+ if(index===27){powerups=[{x:len-365-850,y:H/2,taken:false}];}
  // World 8.1 and 8.2: raise their power-ups by 20px.
  if(index===28||index===29)powerups.forEach(p=>p.y-=20);
  // World 8.2: raise all gold coins by 20px and power-ups another 10px.

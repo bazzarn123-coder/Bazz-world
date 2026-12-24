@@ -80,7 +80,7 @@ const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
 const lisaSprite=new Image();lisaSprite.src='lisa.png?v=20261222-lisa1';
 const lisaScene={x:690,y:GROUND,mode:'idle',count:0,timer:0,talkFrames:[1,2],dialogueText:'',dialogueSpeaker:'',dialogueHidden:false};
 const waspSprite=new Image();waspSprite.src='wasp.png';
-let tinyWasps=[],world6Crows=[],world61CrowBridges=[],world6PlatformStates=[],world6StandingPlatformIndex=null,world8Squirrels=[];
+let tinyWasps=[],world6Crows=[],world61CrowBridges=[],world6PlatformStates=[],world6StandingPlatformIndex=null,world8Squirrels=[],world81RunnersStarted=false;
 const squirrelSprite=new Image();squirrelSprite.src='squirrel.png?v=20261224-world81-83-squirrels1';
 let world61TopPlatformReached=false,world64Splash=null,world64AudioContext=null;
 const world64SeaSprite=new Image();world64SeaSprite.src='sea.jpg?v=20261218-world64-water1';let world5CrowSpawnTimer=0,world5FinaleSceneLocked=false;
@@ -205,7 +205,7 @@ function buildLevel(index){
  else{lisaScene.mode='gone';lisaScene.count=0;lisaScene.timer=0;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';}
  if(index===28){player.x=70;player.y=GROUND-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;camera=0;cameraY=0;}
  if(index===20)world61TopPlatformReached=false;if(index===23)world64Splash=null;const info=levels[index];world=worlds[info.world];let len=info.length;world6TripBalloon=null;
- platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world6Crows=[];world61CrowBridges=[];world8Squirrels=[];world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
+ platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world6Crows=[];world61CrowBridges=[];world8Squirrels=[];world81RunnersStarted=false;world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
  if(index===0){
   // World 1-1 platform layout from the user's latest editor export.
   // The ground floor remains fixed; the 15 raised platforms follow the export order.
@@ -2075,10 +2075,12 @@ function updateLisaInteraction(dt){
 }
 function updateWorld8Squirrels(dt){
  if(level!==28&&level!==29&&level!==30)return;
+ if(level===28&&camera>0)world81RunnersStarted=true;
  const len=levels[level].length;
  for(const s of world8Squirrels){
   if(s.alive===false)continue;
   if(s.motion==='walk'){
+   if(level===28&&!world81RunnersStarted)continue;
    s.x-=s.speed*dt;
    if(s.x<camera-115)s.x=len+120;
    s.animTime+=dt;s.frame=1+(Math.floor(s.animTime*10)%5);
@@ -2096,6 +2098,7 @@ function drawWorld8Squirrels(){
  if(level!==28&&level!==29&&level!==30)return;
  for(const s of world8Squirrels){
   if(s.alive===false)continue;
+  if(level===28&&s.motion==='walk'&&!world81RunnersStarted)continue;
   const x=s.x-camera;if(x< -100||x>W+100)continue;
   const hop=s.motion==='walk'?Math.abs(Math.sin(elapsed*7+s.phase))*13:0;
   const size=s.layer==='ground'?92:84,y=s.y-hop;

@@ -3354,32 +3354,32 @@ canvas.addEventListener('pointermove',e=>{
 });
 ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,e=>{if(editorDrag&&editorDrag.pointerId===e.pointerId)editorDrag=null;}));
 function ensureLevelCoinRewards(index){
- // Replace scattered ordinary coins with ten clear groups of five (50 total).
+ // Replace scattered ordinary coins with 50 coins in varied groups of 3, 4, and 5.
  gems=gems.filter(g=>g.green||g.blue||g.redTen||g.value===10||g.value===20);
- const len=levels[index].length;
- const addGroup=(x,y)=>{for(let n=0;n<5;n++)gems.push({x:x+(n-2)*18,y,taken:false,value:1});};
+ const len=levels[index].length,groupSizes=[5,4,3,5,4,4,5,3,4,5,4,4];
+ const addGroup=(x,y,size)=>{for(let n=0;n<size;n++)gems.push({x:x+(n-(size-1)/2)*18,y,taken:false,value:1});};
  if(index===21){
   // World 6.2: groups follow ten separate platforms through the vertical climb.
   const route=world6PlatformStates.map(s=>platforms[s.index]).filter(Boolean);
-  for(let n=0;n<10;n++){
-   const p=route[Math.round(n*(route.length-1)/9)];
-   if(p)addGroup(p[0]+p[2]/2,p[1]-38);
+  for(let n=0;n<groupSizes.length;n++){
+   const p=route[Math.round(n*(route.length-1)/(groupSizes.length-1))];
+   if(p)addGroup(p[0]+p[2]/2,p[1]-38,groupSizes[n]);
   }
  }else if(index===22){
   // World 6.3: ten grouped clusters at staggered heights through the balloon route.
-  for(let n=0;n<10;n++)addGroup(560+(len-1120)*(n+.5)/10,330-((n*137)%650));
+  for(let n=0;n<groupSizes.length;n++)addGroup(560+(len-1120)*(n+.5)/groupSizes.length,330-((n*137)%650),groupSizes[n]);
  }else if(index===23){
   // World 6.4: grouped coins descend in a staggered path down the shaft.
-  for(let n=0;n<10;n++)addGroup(170+(n%2)*360,-12000+(n+.5)*1230);
+  for(let n=0;n<groupSizes.length;n++)addGroup(170+(n%2)*360,-12000+(n+.5)*1230,groupSizes[n]);
  }else if(index>=24&&index<=27){
-  for(let n=0;n<10;n++)addGroup(140+(len-280)*(n+.5)/10,75+((n*137+index*43)%350));
+  for(let n=0;n<groupSizes.length;n++)addGroup(140+(len-280)*(n+.5)/groupSizes.length,75+((n*137+index*43)%350),groupSizes[n]);
  }else{
-  for(let n=0;n<10;n++){
-   const x=140+(len-280)*(n+.5)/10;
+  for(let n=0;n<groupSizes.length;n++){
+   const x=140+(len-280)*(n+.5)/groupSizes.length;
    const p=platforms.filter(p=>p[0]>0&&x>=p[0]-90&&x<=p[0]+p[2]+90)
     .sort((a,b)=>Math.abs((a[0]+a[2]/2)-x)-Math.abs((b[0]+b[2]/2)-x))[0];
    const y=p?p[1]-38:GROUND-38;
-   addGroup(x,y);
+   addGroup(x,y,groupSizes[n]);
   }
  }
  // Two optional red 10-point coins. World 6.1 and 6.2 use safe platforms.

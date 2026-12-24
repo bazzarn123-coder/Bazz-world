@@ -2602,3 +2602,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the existing eight world groups, all 32 level buttons, their current level selection, and the existing level-start click handlers. No level data, unlock logic, gameplay, enemies, platforms, or collectibles were changed.
 - Updated the map heading/instructions and bumped the stylesheet cache key in index.html.
 - Validation: source replacements and map CSS selectors were checked. No browser/mobile visual playtest has been performed; GitHub Pages deployment must be checked before reporting the new map as live.
+
+
+## 2026-12-24 — Save completed levels on the overworld map
+
+- Disabled temporary all-level test access. The map now enables only stages that have actually been completed; locked stages cannot be selected from the map.
+- The first stage remains playable from the existing Start button on a fresh game. Completing a stage records its level index in browser local storage, and a world is marked complete on the map once all four of its stages have been completed.
+- On a later visit, the game opens directly on the map when saved completion data exists. Selecting a completed stage replays it; normal in-game progression to the next stage remains unchanged.
+- Updated the map instructions and game-script cache key. No level layouts, enemies, collectibles, or gameplay mechanics were changed.
+- Validation: JavaScript syntax compilation passed. Browser/mobile persistence and map interaction still require playtesting.

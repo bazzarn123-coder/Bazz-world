@@ -22,7 +22,7 @@ Then open http://localhost:8000.
 - Levels are substantially longer than the original prototype, with extended routes, platform sequences, gaps, raised paths, enemies, gems, and a finish flag.
 - Each world has its own palette and environment.
 - Completing a level unlocks the next one.
-- Each world has its own themed overworld map with four raised level blocks connected by a winding path; completed levels can be replayed.
+- One large overworld map connects eight themed towns; each town contains four raised level blocks. Completed levels can be replayed and Baz walks the route between levels and towns.
 - Progress is saved locally in the browser.
 - Each level ends at its own flag; the eight-world journey concludes at the final beacon.
 

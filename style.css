@@ -832,3 +832,26 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .map-baz-walker{z-index:5;width:clamp(32px,3.6vw,52px);height:clamp(36px,4.1vw,58px);}
 @keyframes map-current-pulse{50%{box-shadow:0 0 0 6px #fff7,0 0 22px #ff9d24;}}
 @media(max-width:700px){.map-grand-scene{width:1100px;min-width:1100px;}.map-level-marker{min-width:35px;min-height:30px;}.map-baz-walker{width:42px;height:48px;}}
+
+/* Legacy level editors are retired; retain their hidden markup only for safe
+   compatibility with the existing game initialisation code. */
+#editor-launchers,#coin-editor-button,#editor-toolbar,#editor-show-tools,
+#boundary-toolbar,#boundary-show-tools,#sprite-toolbar,#sprite-show-tools,
+#coin-toolbar,#coin-show-tools,#foreground-toolbar,#foreground-show-tools{
+ display:none!important;
+}
+
+/* Overworld coordinate editor */
+.map-editor-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:8px auto;padding:8px;background:#172b43;border:2px solid #e8cb83;border-radius:10px;color:#fff;max-width:1000px}
+.map-editor-controls button{border:1px solid #e7d39a;border-radius:7px;padding:8px 12px;background:#315c72;color:#fff;font-weight:800}
+.map-editor-controls button.active{background:#c47b2b;color:#fff}
+.map-editor-controls label{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:800}
+.map-editor-controls input{width:76px;padding:7px;border:1px solid #9bb6c7;border-radius:5px;font-weight:700}
+.map-editor-status{font-size:12px;flex-basis:100%;color:#f9e9b8}
+.map-grand-scene.map-editing{touch-action:none;cursor:crosshair}
+.map-grand-scene.map-editing .map-level-marker{border:2px dashed #fff;background:#ffcf4566;box-shadow:0 0 0 2px #1c3148}
+.map-grand-scene.map-editing .map-level-marker.completed,
+.map-grand-scene.map-editing .map-level-marker.current{border-color:#ffe36a}
+.map-world-marker{position:absolute;z-index:7;transform:translate(-50%,-50%);padding:4px 7px;border:2px solid #fff4bd;border-radius:14px;background:#173e57;color:#fff;font:900 11px sans-serif;white-space:nowrap;box-shadow:0 2px 6px #0008;touch-action:none}
+.map-grand-scene.map-editing .map-world-marker{outline:2px dashed #ffdf65;outline-offset:2px}
+.map-editor-selected{outline:3px solid #ffef75!important;outline-offset:3px!important}

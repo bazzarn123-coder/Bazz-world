@@ -2450,7 +2450,7 @@ function updateWorld7DecorFish(dt){
 }
 function updateLifeDisplay(){livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim()+'  |  '+gameLives+' LIVES';}
 function loseLife(reason){
- gameLives=Math.max(0,gameLives-1);
+ gameLives=Math.max(0,gameLives-1);updateLifeDisplay();
  if(gameLives>0){
   lives=3;startLevel(level);message.textContent=(reason||'All three hearts lost.')+' Life lost. '+gameLives+' lives remaining.';
   updateLifeDisplay();return;

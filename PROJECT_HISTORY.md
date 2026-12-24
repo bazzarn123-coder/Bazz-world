@@ -2444,3 +2444,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: game `5a1ac32a519d4f4af6ac3e859a30b8d871f3c1a2`; index `adcf6cbc7ee65e4a85722033875da3dfd94ebe3d`; history `7a770a550a42c10890fe4764e8c39ea3910dc105`.
 - Deployment: GitHub Pages Actions run `51492830872` completed successfully for commit `7a770a550a42c10890fe4764e8c39ea3910dc105` on 2026-12-24. Live browser/mobile playtest remains outstanding.
 - Reversibility: remove the World 8 squirrel state, setup, update, and draw functions, restore the prior game-script cache key; other levels and gameplay systems remain unchanged.
+
+## World 8.2 squirrel layout — 24 December 2026
+
+- Applied the user's Level 29 sprite-editor export to World 8.2's ten squirrel objects, preserving the supplied coordinates, hitbox offsets, alive flags, and patrol bounds exactly.
+- Only squirrel item 4 remains alive; items 0–3 and 5–9 are marked not alive. No other level or squirrel behavior was changed.
+- Validation/deployment: pending GitHub Pages workflow for this commit. No mobile visual playtest has been performed.

@@ -1457,6 +1457,22 @@ function buildLevel(index){
    type:'world8Squirrel',alive:true,layer:'ground',x,y:GROUND-25,direction:-1,speed:88+n*4,
    phase:n*1.31,animTime:n*.29,frame:1
   }));
+  // World 8.2 positions and visibility from the user's Level 29 sprite export.
+  if(index===29){
+   const layout=[
+    {x:2033.849150848062,y:301.78947368421063,editorHitboxOffsetY:15.789473684210634,alive:false,minX:2001.8597508480673,maxX:2185.859750848067},
+    {x:2073.329258922698,y:214.3508838854338,editorHitboxOffsetY:-9.649116114566198,alive:false,minX:1907.2806589226975,maxX:2117.2806589226975},
+    {x:2955.0497758018073,y:204.56141020122328,editorHitboxOffsetY:-0.438589798776718,alive:false,minX:2935.7017758018096,maxX:3165.7017758018096},
+    {x:4466.374900000006,y:260,editorHitboxOffsetY:0,alive:false,minX:4280,maxX:4480},
+    {x:5957.505439504534,y:421.07016874614527,editorHitboxOffsetY:203.07016874614527,alive:true,minX:5903.754439504524,maxX:6119.754439504524},
+    {x:3914.4327999998886,y:431.5965046129728,editorHitboxOffsetY:-11.403495387027192,alive:false},
+    {x:5711.166912643677,y:424.1403776469983,editorHitboxOffsetY:-18.859622353001726,alive:false},
+    {x:4421.020800000264,y:428.9649256656044,editorHitboxOffsetY:-14.035074334395574,alive:false},
+    {x:5724.978585783294,y:414.491241455078,editorHitboxOffsetY:-28.50875854492199,alive:false},
+    {x:5035.24464894135,y:434.666693436472,editorHitboxOffsetY:-8.333306563528026,alive:false}
+   ];
+   layout.forEach((v,i)=>{const s=world8Squirrels[i];if(!s)return;Object.assign(s,v);});
+  }
  }
  // World 8.3: ten small patrol rats enter in five staged pairs, using the same sprite, patrol movement and contact damage as World 8.4.
  if(index===30){

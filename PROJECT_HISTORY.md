@@ -2444,3 +2444,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: game `5a1ac32a519d4f4af6ac3e859a30b8d871f3c1a2`; index `adcf6cbc7ee65e4a85722033875da3dfd94ebe3d`; history `7a770a550a42c10890fe4764e8c39ea3910dc105`.
 - Deployment: GitHub Pages Actions run `51492830872` completed successfully for commit `7a770a550a42c10890fe4764e8c39ea3910dc105` on 2026-12-24. Live browser/mobile playtest remains outstanding.
 - Reversibility: remove the World 8 squirrel state, setup, update, and draw functions, restore the prior game-script cache key; other levels and gameplay systems remain unchanged.
+
+
+## 2026-12-24 — One tree squirrel and one ground squirrel in World 8.1–8.3
+- User requested one patrolling squirrel and one walking from right to left at the beginning of each of World 8.1, 8.2, and 8.3.
+- Added exactly two decorative squirrels per level using the existing six-frame horizontal `squirrel.png` sprite sheet: one tree squirrel patrolling a short fixed range and pausing on its sitting frame, and one ground squirrel continuously moving from right to left and looping back ahead of the camera.
+- Restricted setup, update, and rendering to level indices 28, 29, and 30. Squirrels are decorative only and are not enemies or collision hazards.
+- Files changed: `game.js`, `index.html` (game-script cache key), and this history entry. No other game systems or levels were changed.
+- Validation: JavaScript syntax compilation passed; targeted source checks confirmed two squirrels per target level, all three target levels included, continuous ground movement, tree patrol pauses, and draw/update integration. Browser/mobile visual positioning and animation still require user playtesting.

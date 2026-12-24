@@ -820,3 +820,15 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .map-town .map-level-block.completed:hover{filter:brightness(1.08);transform:translate(-50%,-56%) perspective(300px) rotateX(12deg) rotateZ(-3deg);}
 .map-baz-walker{position:absolute;z-index:5;left:5%;top:5%;width:clamp(28px,3.4vw,52px);height:clamp(32px,3.9vw,58px);transform:translate(-50%,-82%);background-image:url('./Bazz3.png?v=20261218-baz-sprite-proportions-temporary1');background-repeat:no-repeat;background-size:800% 100%;background-position:0 0;filter:drop-shadow(0 4px 2px #142a35aa);animation:map-baz-walk-frames .78s steps(8) infinite;pointer-events:none;}
 @media(max-width:700px){.map-panel{width:98vw;padding:6px 4px}.map-panel>p{font-size:9px}#level-grid.overworld-map{max-height:calc(100vh - 145px)}.map-grand-scene{width:1100px;min-width:1100px}.map-town h3{font-size:10px}.map-town .map-level-block{min-height:19%;}.map-town .map-level-block strong{font-size:9px}.map-town .map-level-block span{font-size:6px}.map-town .map-level-block small{font-size:5px}.map-baz-walker{width:38px;height:44px;}}
+
+/* Uploaded illustrated overworld: interactive hit areas align with its printed level markers. */
+.map-grand-scene{width:min(1500px,96vw);min-width:1100px;aspect-ratio:1193/526;background:#6eb6d9 url('./world%20map.jpg') center/100% 100% no-repeat;border:5px solid #f7e5a7;border-radius:18px;box-shadow:0 8px 0 #61472f,0 13px 0 #2e3144,0 18px 28px #0008;}
+.map-grand-scene::before,.map-grand-scene::after{display:none;}
+.map-grand-route{display:none;}
+.map-level-marker{position:absolute;z-index:4;width:4.1%;height:8.2%;min-width:32px;min-height:26px;transform:translate(-50%,-50%);border:2px solid transparent;border-radius:50%;background:transparent;box-shadow:none;padding:0;cursor:not-allowed;}
+.map-level-marker.completed{border-color:#35a85c;background:#35d47735;box-shadow:0 0 0 3px #ffffffa6,0 0 12px #168c4a88;cursor:pointer;}
+.map-level-marker.current{border-color:#f2a52f;background:#ffd24c55;box-shadow:0 0 0 3px #fff8,0 0 16px #ff9d24;animation:map-current-pulse 1.4s ease-in-out infinite;cursor:default;}
+.map-level-marker.completed:hover{background:#35d47770;}
+.map-baz-walker{z-index:5;width:clamp(32px,3.6vw,52px);height:clamp(36px,4.1vw,58px);}
+@keyframes map-current-pulse{50%{box-shadow:0 0 0 6px #fff7,0 0 22px #ff9d24;}}
+@media(max-width:700px){.map-grand-scene{width:1100px;min-width:1100px;}.map-level-marker{min-width:35px;min-height:30px;}.map-baz-walker{width:42px;height:48px;}}

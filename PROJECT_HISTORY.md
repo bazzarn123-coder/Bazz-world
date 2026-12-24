@@ -2572,3 +2572,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - The reward setup runs after each level's existing layout is built and saved platform layout is applied, so level restarts do not duplicate the default coins. Existing green/blue/20-point coins and other level content are retained.
 - Files changed: game.js and index.html (game-script cache key). Final game commit: 5e7bd4032b9c4f5322f3a79e07caf666defc41e4; final index commit: 740dbd2f02aefdb361c24c9bc7c965064bd9fed1. A follow-up guard ensures levels that already contain two large 10-point coins do not receive extras.
 - Validation: JavaScript syntax passed. Per-level runtime counts and visual placement still require browser/mobile playtesting. GitHub Pages deployment must be verified before describing the change as live.
+
+
+## 2026-12-24 — Restore a heart for every 50 cumulative gold coins
+
+- Added a gold-coin counter that accumulates across level changes during the game session. Each 50 gold-coin points restores one lost heart automatically; Baz remains capped at three hearts.
+- Large 10-point and 20-point gold coins contribute their displayed point value. Green and blue special coins do not count toward this gold-coin reward.
+- Removed the old World 7-only score-triggered heart-pickup spawn from the coin collection path so it cannot double-award hearts alongside the new automatic rule. Existing heart UI and damage behavior are retained.
+- Files changed: game.js and index.html (game-script cache key). Game commit: 1493dbcd3e3c879315b0a72038c872477d9e93a1; index commit: 5e5ab20eb6ef6f12a1b17bd366ff44775b54b1ac.
+- Validation: source-level checks confirm both coin-collection paths call the shared reward function and the three-heart cap is enforced. Browser/mobile gameplay testing and GitHub Pages deployment verification are still required.

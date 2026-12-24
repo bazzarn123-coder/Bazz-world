@@ -3443,7 +3443,6 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  };
  const walkToLevel=async destination=>{
   const token=++walkToken;
-  if(activeWalkerAnimation){activeWalkerAnimation.cancel();activeWalkerAnimation=null;}
   walker.classList.add('is-walking');
   const direction=destination>=walkerPositionIndex?1:-1;
   while(walkerPositionIndex!==destination){

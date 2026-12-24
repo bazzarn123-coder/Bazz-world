@@ -864,3 +864,12 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 /* Baz faces the camera while idle; walking frames animate only during map travel. */
 .map-baz-walker{animation:none;background-position:0 14.285714%;}
 .map-baz-walker.is-walking{animation:map-baz-walk-frames .52s steps(4) infinite;}
+
+
+/* Keep the complete illustrated overworld inside the available screen. */
+.map-panel{width:min(1500px,calc(100vw - 20px));max-width:100%;max-height:calc(100dvh - 8px);overflow-y:auto;padding:clamp(5px,1vw,12px);}
+#level-grid.overworld-map{width:100%;max-height:none;overflow:visible;}
+.map-grand-scene{width:min(100%,calc((100dvh - 185px)*1193/526));max-width:100%;min-width:0;aspect-ratio:1193/526;margin:0 auto;}
+.map-baz-walker{width:clamp(38px,6.5%,76px);height:clamp(30px,8%,48px);}
+@media(max-width:700px){.map-panel{width:calc(100vw - 12px);max-width:calc(100vw - 12px);max-height:calc(100dvh - 8px);padding:5px 4px;}#level-grid.overworld-map{max-height:none;}.map-grand-scene{width:min(100%,calc((100dvh - 165px)*1193/526));min-width:0;}.map-baz-walker{width:clamp(34px,7%,62px);height:clamp(28px,8%,40px);}}
+@media(orientation:landscape) and (max-height:600px){.map-panel{max-height:calc(100dvh - 6px);padding:4px 8px;}.map-panel>h2{font-size:20px;margin:1px 0 3px;}.map-panel>p{font-size:9px;margin:0 auto 4px;}#level-grid.overworld-map{max-height:none;}.map-grand-scene{width:min(100%,calc((100dvh - 105px)*1193/526));}.map-panel>#map-close{margin:5px auto 0;padding:6px 12px;}}

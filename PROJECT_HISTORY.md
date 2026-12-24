@@ -2401,3 +2401,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Raised Lisa by 10 px and tied her sprite and speech-bubble anchor to her adjusted Y position. World 1.1 Lisa positioning and dialogue remain unchanged.
 - Scope: World 8.1 opening positioning only. No dialogue, scenery, level geometry, or other gameplay changed.
 - Validation and deployment: source syntax check and GitHub Pages workflow verification pending.
+
+
+## 2026-12-24 — World 8.1 Lisa opening interaction correction
+
+- Moved Lisa to the opening area at x=460 (Baz starts at x=260) rather than placing her farther into the level; retained the 10-pixel raised position.
+- Matched the Speak button visibility and click eligibility distance at 200 world pixels so Baz can interact as soon as the button appears.
+- Kept the five existing World 8.1 dialogue lines. Lisa now remains idle after line five; the sixth Speak press clears the bubble and starts her walk-off.
+- World 1.1 dialogue and positioning remain unchanged. Updated the game script cache key.
+- Game commit: 7323c61937031bf59cfc1740f37f88319131c688; index commit: 787fe564c4d2079f47b0f843470ab42ff16acca7.
+- Source changes committed; deployment status must be verified from the GitHub Actions workflow before reporting the change live.

@@ -2641,3 +2641,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - GitHub Pages workflow run 51636201859 (run #1824), for history commit 1879fc0658929abebbc59d2efef17410f4a908c4, completed successfully. The Deploy site step succeeded.
 - Live phone/browser visual testing has not been performed. The user should inspect the map in landscape and check that Baz's sprite animation follows the path correctly.
 - No bonus levels were added; these remain optional future content, not represented by non-functional blocks.
+## 2026-12-24 — One grand overworld with eight towns
+
+- User requested all eight worlds on one large, spread-out map rather than separate per-world maps or a vertical list. Each world should look like its own town/region, with travel between them along winding, diagonal routes.
+- Replaced the single-world map renderer with one continuous landscape containing eight themed town areas arranged in a broad winding route. Each town contains its four raised level blocks, with the existing completion/lock/replay states preserved.
+- Drew a connected route through all 32 level blocks and added Baz's existing walking sprite to animate from the last completed block to the next unfinished block, including travel between towns.
+- The map is a large scrollable landscape on smaller screens. No bonus levels or changes to gameplay, level layouts, or completion rules were added.
+- Syntax validation passed for the full game.js source and the new map renderer. Deployment and device visual testing pending.
+- Files changed: game.js, style.css, index.html, README.md, and this history entry.

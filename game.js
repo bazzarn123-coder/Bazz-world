@@ -3427,7 +3427,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   marker.style.left=(x/1193*100)+'%';marker.style.top=(y/526*100)+'%';marker.disabled=!done;
   marker.setAttribute('aria-label','World '+(Math.floor(index/4)+1)+', level '+(index%4+1)+': '+levels[index].name+' — '+(done?'completed, select to replay':isTarget?'next level':'locked'));
   marker.title=done?'Completed — replay '+levels[index].name:isTarget?'Next level — press ENTER WORLD to begin':'Locked — complete the previous level first';
-  if(done)marker.addEventListener('click',()=>startLevel(index));scene.appendChild(marker);
+  if(done)marker.addEventListener('click',()=>{if(!window.__bazMapEditing)startLevel(index);});scene.appendChild(marker);
  });
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz walking across the world map');
  const hasPrevious=completedLevels.has(mapLocation),startIndex=hasPrevious?mapLocation:targetLevel;

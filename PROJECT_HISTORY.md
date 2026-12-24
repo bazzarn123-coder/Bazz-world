@@ -2611,3 +2611,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - On a later visit, the game opens directly on the map when saved completion data exists. Selecting a completed stage replays it; normal in-game progression to the next stage remains unchanged.
 - Updated the map instructions and game-script cache key. No level layouts, enemies, collectibles, or gameplay mechanics were changed.
 - Validation: JavaScript syntax compilation passed. Browser/mobile persistence and map interaction still require playtesting.
+
+
+## 2026-12-24 — 2.5D winding world maps with Baz walking between level blocks
+
+- User clarified the map design: use a Super Mario Bros. 3-style overworld concept with winding pathways leading to raised blocks, each block representing one level; the map should feel more three-dimensional and show Baz walking along the route. Bonus levels were optional, not required.
+- Replaced the four flat level buttons with four raised, shaded level blocks positioned along a winding path on a themed world scene. Each block displays its world-stage number, level name, and completion/lock state. Completed blocks remain selectable for replay; unfinished blocks remain locked and the existing ENTER WORLD action starts the next unfinished level.
+- Added Baz's existing eight-frame Bazz3.png sprite to the map and animate him along the path from the last completed block toward the next level block when the map is opened. The existing per-world, four-level progression and completion-saving logic is retained.
+- Added distinct scene colours for the eight worlds and updated the map instructions and README description. No bonus levels were added because no separate bonus-stage content or level definitions exist yet.
+- Files changed: game.js, style.css, index.html, README.md, and this history entry.
+- Validation: pending JavaScript syntax check, source checks, and GitHub Pages Actions verification. No browser/mobile visual playtest has been performed. Check map layout and Baz sprite animation on a phone in landscape after deployment.
+- Scope: map presentation only; no level layouts, gameplay, unlock rules, saved progress, controls, enemies, platforms, or collectibles were intentionally changed.
+- Reversibility: revert the map-rendering function, appended map CSS, cache-key/copy changes, and this history entry. Existing completion records and per-world progression remain compatible.

@@ -737,3 +737,46 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
  .level-buttons button{font-size:8px;padding:5px 1px}
  .map-panel>#map-close{margin:8px auto 0;padding:8px 14px}
 }
+
+
+/* 2.5D world map: raised level blocks connected by a winding route. */
+.map-panel{width:min(1120px,98%);max-height:97%;padding:clamp(10px,1.8vw,20px);text-align:center;}
+.map-panel>h2{margin:2px 0 5px;}
+.map-panel>p{margin:0 auto 10px;max-width:760px;}
+#level-grid.overworld-map{display:block;position:relative;max-height:none;max-width:none;width:100%;padding:0;overflow:visible;border:0;border-radius:0;background:none;box-shadow:none;isolation:auto;}
+#level-grid.overworld-map::before{display:none;}
+.map-world-layout{width:100%;padding:0;}
+.map-world-layout>h3{margin:0 0 8px;color:#fff2b7;font:900 clamp(11px,1.4vw,16px) 'DM Mono',monospace;letter-spacing:.08em;text-shadow:0 2px 0 #18334d,0 4px 0 #18334d;}
+.map-route-scene{position:relative;width:100%;height:min(56vh,470px);min-height:290px;overflow:hidden;border:4px solid #f9e4a2;border-radius:22px;background:linear-gradient(180deg,#78c9ed 0%,#a9e0dd 48%,#6dbd7c 49%,#39865e 100%);box-shadow:inset 0 0 0 3px #ffffff55,inset 0 -22px 35px #174b4a88,0 8px 0 #61472f,0 13px 0 #2e3144,0 18px 28px #0008;}
+.map-route-scene::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 14% 16%,#fff9 0 3%,transparent 3.5%),radial-gradient(ellipse at 20% 14%,#fff8 0 2%,transparent 2.5%),radial-gradient(ellipse at 78% 17%,#fff8 0 3%,transparent 3.5%),radial-gradient(ellipse at 84% 15%,#fff8 0 2%,transparent 2.5%),radial-gradient(ellipse at 48% 84%,#d6f0a0 0 7%,transparent 7.5%),radial-gradient(ellipse at 8% 90%,#b5e58a 0 9%,transparent 9.5%);opacity:.9;}
+.map-route-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff25,transparent 34%,#0c493322 75%,#0b354033);}
+.map-route-scene.world-map-0{background:linear-gradient(180deg,#80cdec 0%,#b9e9d5 46%,#79c66f 47%,#367c4f 100%);}
+.map-route-scene.world-map-1{background:linear-gradient(180deg,#a9dff3 0%,#e5f8ff 46%,#c5e3e8 47%,#6b9caf 100%);}
+.map-route-scene.world-map-2{background:linear-gradient(180deg,#f4cf8c 0%,#ffe9b7 46%,#d5a65d 47%,#95603d 100%);}
+.map-route-scene.world-map-3{background:linear-gradient(180deg,#8db7a0 0%,#c3d9a6 46%,#638b59 47%,#315444 100%);}
+.map-route-scene.world-map-4{background:linear-gradient(180deg,#a5a0d7 0%,#d8d0f0 46%,#8878b5 47%,#514a82 100%);}
+.map-route-scene.world-map-5{background:linear-gradient(180deg,#8bd9df 0%,#c7f1e7 46%,#53b9b1 47%,#1c6678 100%);}
+.map-route-scene.world-map-6{background:linear-gradient(180deg,#78c7d8 0%,#b6e9dc 46%,#2e8b8d 47%,#164c64 100%);}
+.map-route-scene.world-map-7{background:linear-gradient(180deg,#737f9e 0%,#b0b4c5 46%,#666d83 47%,#30384f 100%);}
+.map-route-svg{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;}
+.map-route-shadow{fill:none;stroke:#493c32;stroke-width:42;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transform:translateY(7px);}
+.map-route-road{fill:none;stroke:#b77b43;stroke-width:34;stroke-linecap:round;stroke-linejoin:round;}
+.map-route-centre{fill:none;stroke:#f5d38a;stroke-width:21;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2 2;opacity:.95;}
+.map-level-block{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:clamp(92px,14%,150px);min-height:72px;padding:7px 5px 9px;border:3px solid #fff0b4;border-radius:9px;background:linear-gradient(145deg,#b9c6ca,#728894);color:#edf4f4;box-shadow:0 8px 0 #465963,0 12px 0 #2d3d45,0 15px 18px #061d2c99,inset 0 3px #ffffff77;transform:translate(-50%,-50%) perspective(420px) rotateX(13deg) rotateZ(-3deg);text-shadow:0 1px 1px #263a46;cursor:not-allowed;}
+.map-level-block::before{content:"";position:absolute;z-index:-1;left:5px;right:-6px;bottom:-12px;height:13px;background:linear-gradient(#687d86,#344b55);transform:skewX(-35deg);border-radius:0 0 5px 5px;}
+.map-level-block::after{content:"";position:absolute;z-index:-1;top:5px;right:-12px;width:12px;height:calc(100% - 2px);background:linear-gradient(90deg,#526a74,#2e424d);transform:skewY(-45deg);border-radius:0 4px 4px 0;}
+.map-level-block strong{font:900 clamp(12px,1.45vw,17px) 'DM Mono',monospace;color:#fff7d5;}
+.map-level-block span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 clamp(8px,.9vw,11px) 'DM Mono',monospace;}
+.map-level-block small{font:900 7px 'DM Mono',monospace;letter-spacing:.08em;color:#e5e9e8;}
+.map-level-block.completed{background:linear-gradient(145deg,#c8f29c,#63b86d 68%,#38834e);color:#163e2c;box-shadow:0 8px 0 #326b43,0 12px 0 #204a39,0 15px 18px #061d2c99,inset 0 3px #ffffffaa;cursor:pointer;}
+.map-level-block.completed strong{color:#fffde0;}
+.map-level-block.completed small{color:#e8ffe0;}
+.map-level-block.current{background:linear-gradient(145deg,#fff4a5,#ffc44f 68%,#e58a37);color:#633d20;box-shadow:0 8px 0 #a85d2c,0 12px 0 #71422d,0 15px 18px #061d2c99,inset 0 3px #fff;}
+.map-level-block.current strong{color:#7a4524;}
+.map-level-block.current small{color:#804b2d;}
+.map-level-block.completed:hover{filter:brightness(1.08);transform:translate(-50%,-54%) perspective(420px) rotateX(13deg) rotateZ(-3deg);}
+.map-baz-walker{position:absolute;z-index:5;left:13%;top:72%;width:52px;height:58px;transform:translate(-50%,-82%);background-image:url('./Bazz3.png?v=20261218-baz-sprite-proportions-temporary1');background-repeat:no-repeat;background-size:800% 100%;background-position:0 0;filter:drop-shadow(0 4px 2px #142a35aa);animation:map-baz-walk-frames .78s steps(8) infinite;pointer-events:none;}
+@keyframes map-baz-walk-frames{to{background-position:100% 0;}}
+.map-panel>#map-close{margin:16px auto 3px;}
+@media(max-width:700px){.map-panel{width:98%;padding:8px 6px}.map-route-scene{height:min(54vh,390px);min-height:260px;border-width:3px}.map-level-block{width:clamp(82px,15%,120px);min-height:62px;padding:5px 3px 7px}.map-level-block span{font-size:7px}.map-baz-walker{width:42px;height:48px;}}
+@media(orientation:landscape) and (max-height:600px){.map-panel{padding:6px 10px}.map-panel>h2{font-size:22px;margin:1px 0}.map-panel>p{font-size:9px;margin-bottom:5px}.map-world-layout>h3{margin-bottom:3px}.map-route-scene{height:min(52vh,330px);min-height:220px}.map-level-block{min-height:54px;width:clamp(82px,13%,120px);}.map-baz-walker{width:38px;height:44px}.map-panel>#map-close{margin:9px auto 0;padding:7px 12px;}}

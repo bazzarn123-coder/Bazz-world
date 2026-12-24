@@ -2075,7 +2075,7 @@ function updateLisaInteraction(dt){
 }
 function updateWorld8Squirrels(dt){
  if(level!==28&&level!==29&&level!==30)return;
- if(level===28&&camera>0)world81RunnersStarted=true;
+ if(level===28&&player.x>=VIEW_W)world81RunnersStarted=true;
  const len=levels[level].length;
  for(const s of world8Squirrels){
   if(s.alive===false)continue;

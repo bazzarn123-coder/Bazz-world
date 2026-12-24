@@ -705,7 +705,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   box-shadow:0 3px 0 #9a6035,0 4px 0 #694a37;
 }
 .level-buttons button:disabled{background:linear-gradient(#8494a0,#53697a);color:#d0d8dd;border-color:#a8b9c2;box-shadow:0 3px 0 #344d5c;cursor:not-allowed}
-.level-buttons button.current{outline:3px solid #fff;outline-offset:2px;background:linear-gradient(#fffbd0,#ffcf57);color:#743e28;animation:map-node-pulse 1.8s ease-in-out infinite}
+.level-buttons button.current{position:relative;outline:3px solid #fff;outline-offset:2px;background:linear-gradient(#fffbd0,#ffcf57);color:#743e28;animation:map-node-pulse 1.8s ease-in-out infinite}
+.level-buttons button.baz-location::after{content:'BAZ';position:absolute;left:50%;bottom:calc(100% + 5px);transform:translateX(-50%);padding:2px 5px;border:1px solid #fff4bd;border-radius:5px;background:#c94e39;color:#fff;font:900 8px 'DM Mono',monospace;letter-spacing:.04em;box-shadow:0 2px 0 #71382f;white-space:nowrap;pointer-events:none}
 @keyframes map-node-pulse{50%{filter:brightness(1.18);transform:translateY(-2px)}}
 .map-panel>#map-close{display:block;margin:14px auto 3px}
 @media(max-width:700px){

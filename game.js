@@ -199,7 +199,7 @@ function addMeadowUpperPlatforms(index){
 }
 function buildLevel(index){
  level=index;
- if(index===0||index===28){lisaScene.x=index===28?1450:690;lisaScene.y=index===28?GROUND-10:GROUND;lisaScene.mode='idle';lisaScene.count=0;lisaScene.timer=0;lisaScene.talkFrames=[1,2];lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';}
+ if(index===0||index===28){lisaScene.x=index===28?460:690;lisaScene.y=index===28?GROUND-10:GROUND;lisaScene.mode='idle';lisaScene.count=0;lisaScene.timer=0;lisaScene.talkFrames=[1,2];lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';}
  else{lisaScene.mode='gone';lisaScene.count=0;lisaScene.timer=0;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';}
  if(index===28){player.x=70;player.y=GROUND-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;camera=0;cameraY=0;}
  if(index===20)world61TopPlatformReached=false;if(index===23)world64Splash=null;const info=levels[index];world=worlds[info.world];let len=info.length;world6TripBalloon=null;
@@ -2053,12 +2053,12 @@ function updateLisaInteraction(dt){
  if(lisaScene.mode==='speaking'){
   lisaScene.timer+=dt;
   const speechDuration=lisaScene.dialogueSpeaker==='lisa'?1.08:.54;
-  if(lisaScene.timer>=speechDuration){lisaScene.timer=0;lisaScene.mode=lisaScene.count>=(level===28?5:6)?'walking':'idle';}
+  if(lisaScene.timer>=speechDuration){lisaScene.timer=0;lisaScene.mode=lisaScene.count>=(level===28?6:6)?'walking':'idle';}
  }else if(lisaScene.mode==='walking'){
   lisaScene.timer+=dt;lisaScene.x-=145*dt;
   if(lisaScene.x< -100)lisaScene.mode='gone';
  }
- const close=Math.abs(player.x+player.w/2-lisaScene.x)<=75;
+ const close=Math.abs(player.x+player.w/2-lisaScene.x)<=200;
  button.hidden=!(close&&lisaScene.mode==='idle');
 }
 function drawEnemy(e){
@@ -3335,7 +3335,7 @@ startButton.addEventListener('pointerup',e=>{
 
 document.querySelector('#retry-button').addEventListener('click',resetCurrent);
 const speakTouchButton=document.querySelector('#speak-touch-button');
-speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&level!==28)||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>75)return;lisaScene.count++;
+speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&level!==28)||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>200)return;lisaScene.count++;
  if(level===28){
   if(lisaScene.count===1){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='The large rodent has been seen in the windmill.';}
   else if(lisaScene.count===2){lisaScene.dialogueSpeaker='baz';lisaScene.dialogueText="I'm on my way there now.";}

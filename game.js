@@ -3389,7 +3389,8 @@ speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&
   else if(lisaScene.count===2){lisaScene.dialogueSpeaker='baz';lisaScene.dialogueText="I'm on my way there now.";}
   else if(lisaScene.count===3){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Be careful. I think he has got larger.';}
   else if(lisaScene.count===4){lisaScene.dialogueSpeaker='baz';lisaScene.dialogueText="I'll be careful.";}
-  else{lisaScene.dialogueHidden=true;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.mode='departing';lisaScene.timer=0;message.textContent='LISA · 5/5';return;}
+  else if(lisaScene.count===5){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Good luck Baz.';}
+  else{lisaScene.dialogueHidden=true;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.mode='departing';lisaScene.timer=0;message.textContent='LISA · 6/6';return;}
  }else if(lisaScene.count===1){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Hi Baz, have you heard about what’s happening in the town?';}
  else if(lisaScene.count===2){lisaScene.dialogueSpeaker='baz';lisaScene.dialogueText='Hi Lisa, no, what’s going on?';}
  else if(lisaScene.count===3){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='A large rodent has taken over the town. And all the animals are hiding away. The hedgehogs don’t know where to go. So don’t shoot them and don’t jump on them. They’re scared.';}

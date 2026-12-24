@@ -1506,7 +1506,7 @@ function buildLevel(index){
  // World 8.1–8.3: one patroller and one continuous runner per level.
  if(index===28||index===29||index===30){
   const patrolXs=index===28?[850,1900,2950,4000,5050,6100]:[850];
-  const runnerXs=index===28?[1100,2150,3200,4250,5300,6350]:[1100];
+  const runnerXs=index===28?[2150,3200,4250,5300,6350]:[1100];
   for(const x of patrolXs)world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'patrol',x,minX:x-100,maxX:x+100,y:index===28?GROUND-35:GROUND-30,direction:1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0});
   for(const x of runnerXs)world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'walk',x,y:GROUND-30,direction:-1,speed:90,phase:0,animTime:0,frame:1});
  }

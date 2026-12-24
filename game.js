@@ -1530,64 +1530,43 @@ function buildLevel(index){
   }
  }
  // World 8.4 – The Last Beacon: exact platform export (level 32).
- // The two floor sections preserve the 270px gap at x=2578–2848.
+ // Keep the existing floor sections and opening gap; replace only the 24 raised platforms.
  if(index===31){
   const gapStart=2578,gapWidth=270;
+  const world84ExportPlatforms=[
+   {x:560,y:245,w:413,left:245,right:245,invisible:false},
+   {x:1240,y:350,w:220,left:350,right:350,invisible:false},
+   {x:1810,y:355,w:240,left:355,right:355,invisible:false},
+   {x:1600,y:400,w:110,left:400,right:400,invisible:false},
+   {x:3480,y:365,w:205,left:365,right:365,invisible:false},
+   {x:490,y:305,w:60,left:305,right:305,invisible:false},
+   {x:475,y:375,w:60,left:375,right:375,invisible:false},
+   {x:1550,y:165,w:230,left:165,right:165,invisible:false},
+   {x:4095,y:370,w:220,left:370,right:370,invisible:false},
+   {x:4500,y:305,w:180,left:305,right:305,invisible:false},
+   {x:5900,y:315,w:180,left:315,right:315,invisible:false},
+   {x:1465,y:285,w:60,left:285,right:285,invisible:false},
+   {x:1780,y:275,w:60,left:275,right:275,invisible:false},
+   {x:3870,y:190,w:90,left:190,right:190,invisible:false},
+   {x:1970,y:190,w:125,left:190,right:190,invisible:false},
+   {x:3750,y:295,w:140,left:295,right:295,invisible:false},
+   {x:2345,y:230,w:230,left:400,right:230,invisible:true},
+   {x:2195,y:245,w:455,left:255,right:245,invisible:true},
+   {x:2250,y:310,w:40,left:310,right:310,invisible:true},
+   {x:2255,y:370,w:36,left:370,right:370,invisible:true},
+   {x:2755,y:230,w:155,left:230,right:230,invisible:true},
+   {x:2650,y:230,w:105,left:245,right:230,invisible:true},
+   {x:3170,y:380,w:200,left:380,right:380,invisible:true},
+   {x:3165,y:300,w:190,left:300,right:300,invisible:false}
+  ];
   platforms=[
-   [0,468,2578,90],
-   [2848,468,1475,90],
-   [560,245,413,18],
-   [1240,350,220,18],
-   [1810,355,240,18],
-   [1600,400,110,18],
-   [3480,365,205,18],
-   [490,305,60,18],
-   [475,375,60,18],
-   [1550,165,230,18],
-   [4095,370,220,18],
-   [4500,305,180,18],
-   [5900,315,180,18],
-   [1465,285,60,18],
-   [1780,275,60,18],
-   [3870,190,90,18],
-   [1970,190,125,18],
-   [3750,295,140,18],
-   [2345,230,230,18],
-   [2195,245,455,18],
-   [2250,310,40,18],
-   [2255,370,36,18],
-   [2755,230,155,18],
-   [2650,230,105,18],
-   [3170,360,200,18]
+   [0,GROUND,2578,90],
+   [2848,GROUND,len-2848,90],
+   ...world84ExportPlatforms.map(p=>[p.x,p.y,p.w,18])
   ];
-  const world84ExportMeta=[
-   {leftY:245,rightY:245,invisible:false},
-   {leftY:350,rightY:350,invisible:false},
-   {leftY:355,rightY:355,invisible:false},
-   {leftY:400,rightY:400,invisible:false},
-   {leftY:365,rightY:365,invisible:false},
-   {leftY:305,rightY:305,invisible:false},
-   {leftY:375,rightY:375,invisible:false},
-   {leftY:165,rightY:165,invisible:false},
-   {leftY:370,rightY:370,invisible:false},
-   {leftY:305,rightY:305,invisible:false},
-   {leftY:315,rightY:315,invisible:false},
-   {leftY:285,rightY:285,invisible:false},
-   {leftY:275,rightY:275,invisible:false},
-   {leftY:190,rightY:190,invisible:false},
-   {leftY:190,rightY:190,invisible:false},
-   {leftY:295,rightY:295,invisible:false},
-   {leftY:400,rightY:230,invisible:true},
-   {leftY:255,rightY:245,invisible:true},
-   {leftY:310,rightY:310,invisible:true},
-   {leftY:370,rightY:370,invisible:true},
-   {leftY:230,rightY:230,invisible:true},
-   {leftY:245,rightY:230,invisible:true},
-   {leftY:360,rightY:360,invisible:true}
-  ];
-  platforms.slice(2).forEach((p,i)=>{
-   const m=editorMeta(p,'base-'+(i+2)),v=world84ExportMeta[i];
-   m.leftY=v.leftY;m.rightY=v.rightY;m.invisible=v.invisible;
+  world84ExportPlatforms.forEach((p,i)=>{
+   const ref=platforms[i+2],m=editorMeta(ref,'base-'+(i+2));
+   m.leftY=p.left;m.rightY=p.right;m.invisible=p.invisible;
   });
   // Retain the existing firepower pickup's platform anchor.
   const ledges=[[560,245,413,18],[1240,350,220,18],[1810,355,240,18],[1600,400,110,18],[3480,365,205,18]];
@@ -3152,7 +3131,7 @@ function update(dt){
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
 const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
-function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===18?'bazworld-platform-layout-world53-crystalriver-export2':index===19?'bazworld-platform-layout-world54-deepstonevault-export1':index===30?'bazworld-platform-layout-world83-nightfallbridge-export3':index===31?'bazworld-platform-layout-world84-lastbeacon-export1':EDITOR_LAYOUT_PREFIX+index;}
+function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===18?'bazworld-platform-layout-world53-crystalriver-export2':index===19?'bazworld-platform-layout-world54-deepstonevault-export1':index===30?'bazworld-platform-layout-world83-nightfallbridge-export3':index===31?'bazworld-platform-layout-world84-lastbeacon-export2':EDITOR_LAYOUT_PREFIX+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');

@@ -2535,3 +2535,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated game.js and the index.html game-script cache key. Game commit: dde893da7a4b8061890581b783875528dfbd28b6; index commit: 73c2961668970ba61eed1bcc1bd13871be3af071.
 - Validation: JavaScript syntax compilation and targeted checks passed for exactly three added squirrels, existing platform positions, no platform creation, cache key, and preservation of the original World 8.3 floor squirrels. No browser/device playtest has been performed.
 - GitHub Pages deployment verification is pending; do not describe the change as live until the Actions deployment succeeds.
+
+
+## 2026-12-24 — Set World 8.3 default Nightfall Bridge platform coordinates
+- User supplied the complete platform export and clarified it applies to World 8.3 only (level index 30), not World 8.4.
+- Replaced the World 8.3 default invisible platform list with all 25 supplied entries, preserving each X/Y, width, 18px height, and left/right surface heights. The continuous ground platform remains unchanged.
+- Bumped the World 8.3 platform editor storage key from export2 to export3 so an older locally saved layout cannot override the new defaults. Updated the game script cache key.
+- No other level's platform layout, squirrels, enemies, or gameplay was intentionally changed.
+- Validation and deployment: pending syntax/source checks and GitHub Pages Actions verification. No browser/device playtest performed.

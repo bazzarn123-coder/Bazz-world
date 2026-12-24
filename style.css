@@ -634,6 +634,16 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .map-panel>.eyebrow{color:#b8f7d4;text-shadow:0 2px #17405a}
 .map-panel>h2{color:#ffe681;text-shadow:3px 3px 0 #9c553b;letter-spacing:.04em}
 .map-panel>p{color:#e2f6ff;font-size:clamp(10px,1.5vw,14px);margin-bottom:12px}
+#level-grid.overworld-map{display:flex;align-items:stretch;justify-content:center}
+#level-grid.overworld-map>.world-group{width:min(100%,760px)}
+.world-group.world-map-0{background:linear-gradient(145deg,#8acb82,#4c9a69 65%,#34765b)}
+.world-group.world-map-1{background:linear-gradient(145deg,#e7f8ff,#83c9df 62%,#4b91b2)}
+.world-group.world-map-2{background:linear-gradient(145deg,#f7d68a,#c99150 65%,#93603f)}
+.world-group.world-map-3{background:linear-gradient(145deg,#8bbd78,#426c58 65%,#2d4b49)}
+.world-group.world-map-4{background:linear-gradient(145deg,#b5a2e8,#6d70b4 65%,#414d83)}
+.world-group.world-map-5{background:linear-gradient(145deg,#75d9d4,#25899b 65%,#17566e)}
+.world-group.world-map-6{background:linear-gradient(145deg,#75d9d4,#25899b 65%,#17566e)}
+.world-group.world-map-7{background:linear-gradient(145deg,#8b93b9,#4e587c 65%,#30364f)}
 #level-grid{
   position:relative;
   isolation:isolate;

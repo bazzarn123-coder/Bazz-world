@@ -780,3 +780,43 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .map-panel>#map-close{margin:16px auto 3px;}
 @media(max-width:700px){.map-panel{width:98%;padding:8px 6px}.map-route-scene{height:min(54vh,390px);min-height:260px;border-width:3px}.map-level-block{width:clamp(82px,15%,120px);min-height:62px;padding:5px 3px 7px}.map-level-block span{font-size:7px}.map-baz-walker{width:42px;height:48px;}}
 @media(orientation:landscape) and (max-height:600px){.map-panel{padding:6px 10px}.map-panel>h2{font-size:22px;margin:1px 0}.map-panel>p{font-size:9px;margin-bottom:5px}.map-world-layout>h3{margin-bottom:3px}.map-route-scene{height:min(52vh,330px);min-height:220px}.map-level-block{min-height:54px;width:clamp(82px,13%,120px);}.map-baz-walker{width:38px;height:44px}.map-panel>#map-close{margin:9px auto 0;padding:7px 12px;}}
+
+
+/* One continuous grand overworld: eight towns, thirty-two raised level blocks. */
+.map-panel{width:min(1600px,98vw);max-width:98vw;max-height:98vh;padding:clamp(8px,1.3vw,18px);text-align:center;}
+.map-panel>h2{margin:2px 0 4px;}
+.map-panel>p{max-width:900px;margin:0 auto 8px;font-size:clamp(10px,1vw,14px);}
+#level-grid.overworld-map{display:block;position:relative;width:100%;max-width:none;max-height:calc(100vh - 170px);padding:0;overflow:auto;border:0;border-radius:0;background:none;box-shadow:none;isolation:auto;}
+#level-grid.overworld-map::before{display:none;}
+.map-grand-scene{position:relative;width:min(1500px,96vw);min-width:1000px;aspect-ratio:1500/950;margin:0 auto;overflow:hidden;border:5px solid #f7e5a7;border-radius:26px;background:linear-gradient(180deg,#80cbe9 0%,#b9e8d4 42%,#91c97d 43%,#57985f 100%);box-shadow:inset 0 0 0 4px #ffffff55,inset 0 -45px 55px #174b4a55,0 8px 0 #61472f,0 13px 0 #2e3144,0 18px 28px #0008;}
+.map-grand-scene::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 13% 12%,#fff9 0 2.2%,transparent 2.8%),radial-gradient(ellipse at 17% 10%,#fff8 0 1.6%,transparent 2.2%),radial-gradient(ellipse at 65% 12%,#fff9 0 2.4%,transparent 3%),radial-gradient(ellipse at 70% 10%,#fff8 0 1.5%,transparent 2%),radial-gradient(ellipse at 45% 52%,#d5ef9d 0 5%,transparent 5.8%),radial-gradient(ellipse at 88% 84%,#b4df8c 0 7%,transparent 7.8%);}
+.map-grand-scene::after{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:20px;background:linear-gradient(135deg,#ffffff20,transparent 32%,#124c3520 76%,#071e3328);}
+.map-grand-route{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible;pointer-events:none;}
+.map-grand-road-shadow{fill:none;stroke:#453b32;stroke-width:42;stroke-linecap:round;stroke-linejoin:round;opacity:.58;transform:translateY(7px);}
+.map-grand-road{fill:none;stroke:#a96f3d;stroke-width:32;stroke-linecap:round;stroke-linejoin:round;}
+.map-grand-road-centre{fill:none;stroke:#f5d58c;stroke-width:19;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3 2;opacity:.98;}
+.map-town{position:absolute;z-index:2;width:20%;height:25%;overflow:visible;border:3px solid #fff0bd;border-radius:25px;background:linear-gradient(145deg,#ffffffb8,#ffffff30 45%,#1b583b44),linear-gradient(180deg,#c9edb5,#75b76b 68%,#4d9054);box-shadow:0 9px 0 #315a43,0 13px 0 #263f38,0 17px 22px #092c3277,inset 0 3px #fff9;}
+.map-town::before{content:"";position:absolute;left:4%;right:4%;bottom:4%;height:24%;border-radius:50% 50% 12px 12px;background:repeating-linear-gradient(90deg,transparent 0 12%,#477e4d 12% 14%,transparent 14% 25%),linear-gradient(180deg,#78a95a,#376e49);opacity:.8;}
+.map-town h3{position:absolute;z-index:3;left:3%;right:3%;top:3%;margin:0;text-align:center;color:#fff8d8;font:900 clamp(8px,.95vw,14px) 'DM Mono',monospace;letter-spacing:.04em;text-shadow:0 2px 0 #294e42,0 4px 0 #294e42;}
+.map-town-landmark{position:absolute;z-index:1;left:50%;top:45%;transform:translate(-50%,-50%);font-size:clamp(26px,4.1vw,62px);line-height:1;filter:drop-shadow(0 5px 2px #153e3c66);opacity:.78;pointer-events:none;}
+.map-town.world-map-0{background:linear-gradient(145deg,#d4f1a5,#6fbd68 72%,#39824f);}
+.map-town.world-map-1{background:linear-gradient(145deg,#effaff,#b3e6f2 70%,#659eb4);}
+.map-town.world-map-2{background:linear-gradient(145deg,#ffe9ae,#d5a45b 70%,#99613b);}
+.map-town.world-map-3{background:linear-gradient(145deg,#c5dca0,#64965e 70%,#315a45);}
+.map-town.world-map-4{background:linear-gradient(145deg,#c2c4f2,#777cb8 70%,#464b80);}
+.map-town.world-map-5{background:linear-gradient(145deg,#d5efff,#9fcbe9 70%,#6d9bbd);}
+.map-town.world-map-6{background:linear-gradient(145deg,#b0f0e8,#4caeb1 70%,#1d647c);}
+.map-town.world-map-7{background:linear-gradient(145deg,#b3b9d3,#626d91 70%,#303a5c);}
+.map-town .map-level-block{position:absolute;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:34%;min-height:18%;padding:3px 2px 4px;border:2px solid #fff0b4;border-radius:7px;background:linear-gradient(145deg,#c8d3d4,#758a91);color:#f4f7ed;box-shadow:0 4px 0 #465963,0 7px 0 #2d3d45,0 9px 12px #061d2c77,inset 0 2px #ffffff88;transform:translate(-50%,-50%) perspective(300px) rotateX(12deg) rotateZ(-3deg);text-shadow:0 1px 1px #263a46;cursor:not-allowed;}
+.map-town .map-level-block strong{font:900 clamp(8px,.9vw,13px) 'DM Mono',monospace;color:#fff7d5;}
+.map-town .map-level-block span{display:block;width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:700 clamp(6px,.65vw,9px) 'DM Mono',monospace;}
+.map-town .map-level-block small{font:900 clamp(5px,.52vw,7px) 'DM Mono',monospace;letter-spacing:.04em;color:#e5e9e8;}
+.map-town .map-level-block.completed{background:linear-gradient(145deg,#d4f8a9,#63b86d 68%,#38834e);color:#163e2c;box-shadow:0 4px 0 #326b43,0 7px 0 #204a39,0 9px 12px #061d2c77,inset 0 2px #ffffffaa;cursor:pointer;}
+.map-town .map-level-block.completed strong{color:#fffde0;}
+.map-town .map-level-block.completed small{color:#e8ffe0;}
+.map-town .map-level-block.current{background:linear-gradient(145deg,#fff4a5,#ffc44f 68%,#e58a37);color:#633d20;box-shadow:0 4px 0 #a85d2c,0 7px 0 #71422d,0 9px 12px #061d2c77,inset 0 2px #fff;}
+.map-town .map-level-block.current strong{color:#7a4524;}
+.map-town .map-level-block.current small{color:#804b2d;}
+.map-town .map-level-block.completed:hover{filter:brightness(1.08);transform:translate(-50%,-56%) perspective(300px) rotateX(12deg) rotateZ(-3deg);}
+.map-baz-walker{position:absolute;z-index:5;left:5%;top:5%;width:clamp(28px,3.4vw,52px);height:clamp(32px,3.9vw,58px);transform:translate(-50%,-82%);background-image:url('./Bazz3.png?v=20261218-baz-sprite-proportions-temporary1');background-repeat:no-repeat;background-size:800% 100%;background-position:0 0;filter:drop-shadow(0 4px 2px #142a35aa);animation:map-baz-walk-frames .78s steps(8) infinite;pointer-events:none;}
+@media(max-width:700px){.map-panel{width:98vw;padding:6px 4px}.map-panel>p{font-size:9px}#level-grid.overworld-map{max-height:calc(100vh - 145px)}.map-grand-scene{width:1100px;min-width:1100px}.map-town h3{font-size:10px}.map-town .map-level-block{min-height:19%;}.map-town .map-level-block strong{font-size:9px}.map-town .map-level-block span{font-size:6px}.map-town .map-level-block small{font-size:5px}.map-baz-walker{width:38px;height:44px;}}

@@ -2493,3 +2493,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - They become visible and begin their existing continuous right-to-left movement once Baz advances far enough for the camera to start scrolling. The patrolling squirrels are unchanged.
 - World 8.2 and 8.3 squirrel behavior is unchanged. Updated the game-script cache key.
 - Validation: pending JavaScript syntax checks and GitHub Pages deployment verification.
+
+
+## 2026-12-24 — Keep World 8.1 running squirrels off the opening scene
+- Tightened the runner start condition: runners remain hidden and stationary until Baz has moved beyond the initial camera-width opening area (`player.x >= VIEW_W`). A small camera scroll no longer starts them during the Lisa scene.
+- Patrolling squirrels and World 8.2–8.3 behavior remain unchanged.
+- Updated the game-script cache key. Validation and deployment status to be checked.

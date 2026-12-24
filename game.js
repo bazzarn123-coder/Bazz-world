@@ -2054,6 +2054,9 @@ function updateLisaInteraction(dt){
   lisaScene.timer+=dt;
   const speechDuration=lisaScene.dialogueSpeaker==='lisa'?1.08:.54;
   if(lisaScene.timer>=speechDuration){lisaScene.timer=0;lisaScene.mode='idle';}
+ }else if(lisaScene.mode==='departing'){
+  lisaScene.timer+=dt;
+  if(lisaScene.timer>=.12){lisaScene.timer=0;lisaScene.mode='walking';}
  }else if(lisaScene.mode==='walking'){
   lisaScene.timer+=dt;lisaScene.x-=145*dt;
   if(lisaScene.x< -100)lisaScene.mode='gone';
@@ -3347,7 +3350,7 @@ speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&
  else if(lisaScene.count===3){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='A large rodent has taken over the town. And all the animals are hiding away. The hedgehogs don’t know where to go. So don’t shoot them and don’t jump on them. They’re scared.';}
  else if(lisaScene.count===4){lisaScene.dialogueSpeaker='baz';lisaScene.dialogueText='I’ll see if I can find the rat.';}
  else if(lisaScene.count===5){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Good luck Baz.';}
- else{lisaScene.dialogueHidden=true;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.mode='walking';lisaScene.timer=0;message.textContent='LISA · 6/6';return;}
+ else{lisaScene.dialogueHidden=true;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.mode='departing';lisaScene.timer=0;message.textContent='LISA · 6/6';return;}
  lisaScene.talkFrames=[1,2,3];lisaScene.mode='speaking';lisaScene.timer=0;message.textContent=(lisaScene.dialogueSpeaker==='lisa'?'LISA':'BAZ')+' · '+lisaScene.count+'/6';});
 const mapButton=document.querySelector('#map-button');
 let lastTouchMap=0;

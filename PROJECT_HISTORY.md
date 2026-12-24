@@ -2499,3 +2499,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Tightened the runner start condition: runners remain hidden and stationary until Baz has moved beyond the initial camera-width opening area (`player.x >= VIEW_W`). A small camera scroll no longer starts them during the Lisa scene.
 - Patrolling squirrels and World 8.2–8.3 behavior remain unchanged.
 - Updated the game-script cache key. Validation and deployment status to be checked.
+
+
+## 2026-12-24 — Remove the first World 8.1 running squirrel
+- Removed only the first runner from World 8.1's runner position list. The remaining five World 8.1 runners, all patrolling squirrels, and World 8.2–8.3 squirrels are unchanged.
+- Preserved the delayed start condition for the remaining World 8.1 runners.
+- Updated the game-script cache key.

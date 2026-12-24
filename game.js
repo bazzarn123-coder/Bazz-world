@@ -3459,7 +3459,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  window.dispatchEvent(new CustomEvent("bazworld-map-rendered",{detail:{scene,markerPoints}}));
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';
  const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Travel between eight themed regions. Each region has four level markers. Follow the map with Baz to explore the whole world.';
- document.querySelector('#map-close').textContent=advanceOnClose?'ENTER WORLD':'RETURN TO LEVEL';
+ document.querySelector('#map-close').textContent=advanceOnClose?'START GAME':'RETURN TO LEVEL';
 }function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
 const shell=document.querySelector('#game-shell');

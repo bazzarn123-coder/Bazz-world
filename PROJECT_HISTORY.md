@@ -2585,7 +2585,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## 2026-12-24 — Grouped coins and five-life system
 
-- Every level now has exactly 50 ordinary gold coins arranged as ten groups of five, spaced along the route. Existing special green/blue coins and high-value bonus coins are preserved.
+- Every level now has exactly 50 ordinary gold coins arranged in twelve spaced groups using sizes of three, four, and five. Existing special green/blue coins and high-value bonus coins are preserved.
 - Every level retains at least two optional red 10-point bonus coins. World 6.1 places its two red coins above separate platforms around the middle of the climb. World 6.2 places its two red coins above separate fixed platforms midway up the vertical climb.
 - Baz starts a new game with five lives. Each life contains three hearts. Losing all three hearts consumes one life and restarts the current level with three hearts. Losing the fifth life shows a whole-game restart option that returns to the opening level and resets the five-life and cumulative coin-heart counters.
 - Hearts earned from every 50 cumulative gold-coin points remain capped at three hearts; the five-life count is shown beside the heart display.
@@ -2593,3 +2593,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game script cache key. No platforms, enemies, or level routes were changed by this update.
 
 - Final follow-up: the five-life HUD now updates immediately when a life is consumed, including the final game-over state. Final game source commit: `c82ea5ab16897596f5e6d04edf47d149ed0856c4`; cache key: `not found`.
+
+- Coin-cluster refinement: the 50 ordinary coins are split into four groups of five, six groups of four, and two groups of three. Final group-placement source commit: `9b95d542283f490cc7d2d9b57aa7c46feb7100c3`.

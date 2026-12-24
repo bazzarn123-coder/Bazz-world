@@ -1519,6 +1519,16 @@ function buildLevel(index){
    ];
    elevatedPatrols.forEach((p,n)=>world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'patrol',x:p.x,minX:p.minX,maxX:p.maxX,y:p.y-30,direction:n%2===0?1:-1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0}));
   }
+  if(index===30){
+   // Three additional squirrels patrol existing flat/near-flat invisible Nightfall Bridge platforms.
+   // Their patrol limits stay inside the exported platform edges; no platforms are created.
+   const elevatedPatrols=[
+    {x:545,y:345,minX:455,maxX:635},
+    {x:1787.5,y:280,minX:1690,maxX:1885},
+    {x:3125,y:315,minX:2985,maxX:3265}
+   ];
+   elevatedPatrols.forEach((p,n)=>world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'patrol',x:p.x,minX:p.minX,maxX:p.maxX,y:p.y,direction:n%2===0?1:-1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0}));
+  }
  }
  // World 8.4 – The Last Beacon: exact platform export (level 32).
  // The two floor sections preserve the 270px gap at x=2578–2848.

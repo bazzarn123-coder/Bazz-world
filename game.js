@@ -1510,15 +1510,14 @@ function buildLevel(index){
   for(const x of patrolXs)world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'patrol',x,minX:x-100,maxX:x+100,y:index===28?GROUND-35:GROUND-30,direction:1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0});
   for(const x of runnerXs)world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'walk',x,y:GROUND-30,direction:-1,speed:90,phase:0,animTime:0,frame:1});
   if(index===29){
-   // Three solid-but-invisible ledges support the additional elevated patrollers.
-   const ledgeXs=[1500,3500,5500],ledgeY=GROUND-120;
-   ledgeXs.forEach((x,n)=>{
-    const ledge=[x,ledgeY,220,18];platforms.push(ledge);
-    const meta=editorMeta(ledge,'world82-squirrel-ledge-'+n);
-    meta.leftY=ledgeY;meta.rightY=ledgeY;meta.invisible=true;
-    const patrolX=x+110;
-    world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'patrol',x:patrolX,minX:x+25,maxX:x+195,y:ledgeY-30,direction:n%2===0?1:-1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0});
-   });
+   // Three additional squirrels patrol existing invisible World 8.2 platforms.
+   // Platform positions/heights below match the permanent exported platform layout above.
+   const elevatedPatrols=[
+    {x:2052,y:132.5,minX:1995,maxX:2110},
+    {x:3357.5,y:270,minX:3260,maxX:3455},
+    {x:5510,y:355,minX:5375,maxX:5645}
+   ];
+   elevatedPatrols.forEach((p,n)=>world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'patrol',x:p.x,minX:p.minX,maxX:p.maxX,y:p.y-30,direction:n%2===0?1:-1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0}));
   }
  }
  // World 8.4 – The Last Beacon: exact platform export (level 32).

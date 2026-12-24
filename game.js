@@ -3431,11 +3431,25 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  });
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz walking across the world map');
  const hasPrevious=completedLevels.has(mapLocation),startIndex=hasPrevious?mapLocation:targetLevel;
+ const mapDirectionRows={north:0,south:1,west:2,east:3,northwest:4,northeast:5,southwest:6,southeast:7};
+ const setWalkerDirection=(from,to)=>{
+  const dx=to[0]-from[0],dy=to[1]-from[1];
+  const octant=(Math.round(Math.atan2(dy,dx)/(Math.PI/4))+8)%8;
+  const row=[mapDirectionRows.east,mapDirectionRows.southeast,mapDirectionRows.south,mapDirectionRows.southwest,mapDirectionRows.west,mapDirectionRows.northwest,mapDirectionRows.north,mapDirectionRows.northeast][octant];
+  walker.style.backgroundPositionY=(row*100/7)+'%';
+ };
  walker.style.left=(markerPoints[startIndex][0]/1193*100)+'%';walker.style.top=(markerPoints[startIndex][1]/526*100)+'%';scene.appendChild(walker);
  if(hasPrevious&&targetLevel>startIndex){
-  const frames=[];for(let i=startIndex+1;i<=targetLevel;i++)frames.push({left:(markerPoints[i][0]/1193*100)+'%',top:(markerPoints[i][1]/526*100)+'%'});
-  const animation=walker.animate(frames,{duration:Math.min(12000,Math.max(1800,(targetLevel-startIndex)*650)),easing:'ease-in-out',fill:'forwards'});
-  animation.onfinish=()=>{walker.style.left=(markerPoints[targetLevel][0]/1193*100)+'%';walker.style.top=(markerPoints[targetLevel][1]/526*100)+'%';animation.cancel();};
+  (async()=>{
+   const totalDuration=Math.min(12000,Math.max(1800,(targetLevel-startIndex)*650));
+   for(let i=startIndex+1;i<=targetLevel;i++){
+    const from=markerPoints[i-1],to=markerPoints[i];setWalkerDirection(from,to);
+    const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
+    const step=walker.animate([{left:walker.style.left,top:walker.style.top},{left:nextLeft,top:nextTop}],{duration:totalDuration/(targetLevel-startIndex),easing:'ease-in-out',fill:'forwards'});
+    try{await step.finished;}catch(e){}
+    walker.style.left=nextLeft;walker.style.top=nextTop;step.cancel();
+   }
+  })();
  }
  grid.appendChild(scene);
  window.dispatchEvent(new CustomEvent("bazworld-map-rendered",{detail:{scene,markerPoints}}));

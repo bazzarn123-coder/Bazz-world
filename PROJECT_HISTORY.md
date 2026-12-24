@@ -2526,3 +2526,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the World 8.1 delayed runner start condition and all World 8.1 and 8.3 squirrel setups unchanged. Existing squirrel collision behavior and sprite-editor integration are retained.
 - Files changed: `game.js`, `index.html` (game-script cache key), and this history entry.
 - Validation: source checks and GitHub Pages deployment verification pending; visual playtesting remains outstanding.
+
+
+## 2026-12-24 — Add three squirrels to existing World 8.3 invisible platforms
+
+- Added exactly three additional World 8.3 squirrels, each patrolling an existing invisible platform in Nightfall Bridge. They are placed on the existing platforms centred near x=545, x=1787.5, and x=3125; patrol limits remain within each platform's edges.
+- No platforms were created or moved. The existing World 8.3 floor patroller, right-to-left runner, hedgehogs, ravens, collision behaviour, and sprite-editor integration are retained. World 8.1 and 8.2 are unchanged.
+- Updated game.js and the index.html game-script cache key. Game commit: dde893da7a4b8061890581b783875528dfbd28b6; index commit: 73c2961668970ba61eed1bcc1bd13871be3af071.
+- Validation: JavaScript syntax compilation and targeted checks passed for exactly three added squirrels, existing platform positions, no platform creation, cache key, and preservation of the original World 8.3 floor squirrels. No browser/device playtest has been performed.
+- GitHub Pages deployment verification is pending; do not describe the change as live until the Actions deployment succeeds.

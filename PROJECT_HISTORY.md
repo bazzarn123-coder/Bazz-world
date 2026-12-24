@@ -2360,3 +2360,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - The change is isolated to `foreground-editor.js` plus its script cache key in `index.html`. No sprite editor, platform editor, gameplay, or other editor code was changed.
 - Validation: JavaScript syntax parsing passed with `new Function`; source checks confirmed the old file input is removed at runtime, the repository picker uses the BAZWORLD Git tree, and the import action uses the selected repository path. Browser/mobile interaction and deployment are pending.
 - Deployment: not yet verified; check the latest GitHub Pages Actions run before asking the user to test.
+
+
+## 2026-12-24 — Exact seaweed layout added to World 7.1 (level 25)
+
+- User supplied a five-image foreground export for level 25 and instructed that those images be added to that level. Added the five entries exactly as supplied: IDs/names, world X/Y coordinates, widths/heights, and each image source URL/query string are preserved.
+- Level 25 is zero-based index 24. Its built-in foreground layout now contains only the five supplied seaweed placements. The old three-image default for level 25 is replaced; the three-image defaults for levels 26–28 (World 7.2–7.4) are unchanged.
+- Changed only `foreground-editor.js` for the level-25 layout and its local-storage key, plus the matching foreground-editor cache key in `index.html`. A new level-25-specific storage key prevents an older device-saved layout from duplicating or overriding the supplied five-image default. The general foreground rendering order is unchanged, so these images continue to render in front of Baz.
+- Validation: `new Function(foregroundEditorJs)` syntax check passed; source assertions confirmed all five supplied coordinate/size combinations. Browser/mobile visual verification has not been performed.
+- Commits: foreground editor `cd9a2d1a30ca6cf5dd5d6c0b2901545e4be7c70c`; index/cache key `456b15c33b674f49943cf78c359abed12f62b124`.
+- Deployment: pending GitHub Actions verification.
+- Scope: no other level layouts, game logic, sprite/platform editors, or boss-scene code were changed.

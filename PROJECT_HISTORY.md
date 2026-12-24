@@ -2595,3 +2595,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Final follow-up: the five-life HUD now updates immediately when a life is consumed, including the final game-over state. Final game source commit: `c82ea5ab16897596f5e6d04edf47d149ed0856c4`; cache key: `not found`.
 
 - Coin-cluster refinement: the 50 ordinary coins are split into four groups of five, six groups of four, and two groups of three. Final group-placement source commit: `9b95d542283f490cc7d2d9b57aa7c46feb7100c3`.
+ 
+## 2026-12-24 — Replace the world selection list with an original overworld map
+
+- Reworked the existing world-map screen into an original eight-island overworld presentation, using a blue sea, winding dotted route, themed island colours, and distinct stage markers. The visual direction uses broad retro-console overworld conventions without copying the Super Mario World map, artwork, icons, names, or route layout.
+- Kept the existing eight world groups, all 32 level buttons, their current level selection, and the existing level-start click handlers. No level data, unlock logic, gameplay, enemies, platforms, or collectibles were changed.
+- Updated the map heading/instructions and bumped the stylesheet cache key in index.html.
+- Validation: source replacements and map CSS selectors were checked. No browser/mobile visual playtest has been performed; GitHub Pages deployment must be checked before reporting the new map as live.

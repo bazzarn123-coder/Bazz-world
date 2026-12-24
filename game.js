@@ -1450,12 +1450,11 @@ function buildLevel(index){
    }
   }
  }
- // World 8.3 – Nightfall Bridge: 24 invisible collision platforms from
- // the supplied level-31 editor export. Each top is interpolated between
- // leftHeight and rightHeight so the exported slopes remain walkable.
+ // World 8.3 – Nightfall Bridge: exact default invisible platform layout
+ // supplied by the user for level 31. Each top follows its left/right heights.
  if(index===30){
   const nightfallBridgePlatforms=[
-   {x:3860,y:350,w:345,left:486,right:350},
+   {x:3830,y:440,w:310,left:466,right:440},
    {x:940,y:270,w:395,left:330,right:270},
    {x:925,y:160,w:120,left:210,right:160},
    {x:875,y:175,w:55,left:175,right:210},
@@ -1478,9 +1477,9 @@ function buildLevel(index){
    {x:210,y:380,w:195,left:380,right:385},
    {x:1315,y:320,w:97,left:320,right:340},
    {x:1590,y:355,w:120,left:405,right:355},
-   {x:870,y:385,w:80,left:390,right:385}
-  ];
-  platforms=[[0,GROUND,len,90],...nightfallBridgePlatforms.map(p=>[p.x,p.y,p.w,18])];
+   {x:870,y:385,w:80,left:390,right:385},
+   {x:3985,y:375,w:135,left:455,right:375}
+  ];platforms=[[0,GROUND,len,90],...nightfallBridgePlatforms.map(p=>[p.x,p.y,p.w,18])];
   nightfallBridgePlatforms.forEach((p,i)=>{
    const ref=platforms[i+1],m=editorMeta(ref,'base-'+(i+1));
    m.leftY=p.left;m.rightY=p.right;m.invisible=true;
@@ -3153,7 +3152,7 @@ function update(dt){
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
 const EDITOR_LAYOUT_PREFIX='bazworld-platform-layout-v1-';
-function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===18?'bazworld-platform-layout-world53-crystalriver-export2':index===19?'bazworld-platform-layout-world54-deepstonevault-export1':index===30?'bazworld-platform-layout-world83-nightfallbridge-export2':index===31?'bazworld-platform-layout-world84-lastbeacon-export1':EDITOR_LAYOUT_PREFIX+index;}
+function editorLayoutKey(index){return index===0?'bazworld-platform-layout-world11-export2':index===1?'bazworld-platform-layout-daisyrun-export2':index===2?'bazworld-platform-layout-world13-oldmill-export1':index===3?'bazworld-platform-layout-world14-waspqueen-export1':index===18?'bazworld-platform-layout-world53-crystalriver-export2':index===19?'bazworld-platform-layout-world54-deepstonevault-export1':index===30?'bazworld-platform-layout-world83-nightfallbridge-export3':index===31?'bazworld-platform-layout-world84-lastbeacon-export1':EDITOR_LAYOUT_PREFIX+index;}
 const editorToolbar=document.querySelector('#editor-toolbar');
 const editorStatus=document.querySelector('#editor-status');
 const editorExport=document.querySelector('#editor-export-data');

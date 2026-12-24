@@ -3099,7 +3099,7 @@ function update(dt){
     g.taken=true;score+=g.value||1;playGameSound(g.blue?'powerup':'coin');const heartRestored=awardCoinHeart(g);
     scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);
     if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10';}
-    else{const collected=gems.filter(coin=>!coin.green&&coin.taken).length;message.textContent='GOLD COINS — '+collected+'/100';}if(heartRestored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!';
+    else{const collected=gems.filter(coin=>!coin.green&&coin.taken).length;message.textContent='GOLD COINS — '+collected+'/50';}if(heartRestored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!';
    }
   });
  }else{
@@ -3336,58 +3336,52 @@ canvas.addEventListener('pointermove',e=>{
 });
 ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,e=>{if(editorDrag&&editorDrag.pointerId===e.pointerId)editorDrag=null;}));
 function ensureLevelCoinRewards(index){
- // Keep at least 100 ordinary gold coins and two optional large 10-point coins in every level.
- const goldCount=gems.filter(g=>!g.green&&!g.blue&&!g.redTen&&g.value!==10&&g.value!==20).length;
- const missingGold=Math.max(0,100-goldCount),len=levels[index].length;
- for(let n=0;n<missingGold;n++){
-  const x=140+(len-280)*(n+1)/(missingGold+1);
-  let surfaceY=GROUND;
-  if(index>=24&&index<=27){
-   // Swimming stages distribute the extra coins through the water column.
-   const y=65+((n*97+index*43)%380);
-   gems.push({x,y,taken:false});
-   continue;
+ // Replace scattered ordinary coins with ten clear groups of five (50 total).
+ gems=gems.filter(g=>g.green||g.blue||g.redTen||g.value===10||g.value===20);
+ const len=levels[index].length;
+ const addGroup=(x,y)=>{for(let n=0;n<5;n++)gems.push({x:x+(n-2)*18,y,taken:false,value:1});};
+ if(index===21){
+  // World 6.2: groups follow ten separate platforms through the vertical climb.
+  const route=world6PlatformStates.map(s=>platforms[s.index]).filter(Boolean);
+  for(let n=0;n<10;n++){
+   const p=route[Math.round(n*(route.length-1)/9)];
+   if(p)addGroup(p[0]+p[2]/2,p[1]-38);
   }
-  const platform=platforms.filter(p=>p[0]>0&&x>=p[0]&&x<=p[0]+p[2]).sort((a,b)=>a[1]-b[1])[0];
-  if(platform)surfaceY=platform[1];
-  gems.push({x,y:surfaceY-36,taken:false});
+ }else if(index===22){
+  // World 6.3: ten grouped clusters at staggered heights through the balloon route.
+  for(let n=0;n<10;n++)addGroup(560+(len-1120)*(n+.5)/10,330-((n*137)%650));
+ }else if(index===23){
+  // World 6.4: grouped coins descend in a staggered path down the shaft.
+  for(let n=0;n<10;n++)addGroup(170+(n%2)*360,-12000+(n+.5)*1230);
+ }else if(index>=24&&index<=27){
+  for(let n=0;n<10;n++)addGroup(140+(len-280)*(n+.5)/10,75+((n*137+index*43)%350));
+ }else{
+  for(let n=0;n<10;n++){
+   const x=140+(len-280)*(n+.5)/10;
+   const p=platforms.filter(p=>p[0]>0&&x>=p[0]-90&&x<=p[0]+p[2]+90)
+    .sort((a,b)=>Math.abs((a[0]+a[2]/2)-x)-Math.abs((b[0]+b[2]/2)-x))[0];
+   const y=p?p[1]-38:GROUND-38;
+   addGroup(x,y);
+  }
  }
- // Keep two optional red ten-point coins in each level. World 6 placements
- // sit directly above safe standing surfaces rather than in fall-only gaps.
+ // Two optional red 10-point coins. World 6.1 and 6.2 use safe platforms.
  const tenCoins=gems.filter(g=>g.redTen||g.value===10);
  const missingTen=Math.max(0,2-tenCoins.length);
  let chosen=[];
  if(index===20){
-  // World 6.1: two separate platforms around the middle of the upward route.
   chosen=[platforms[8],platforms[11]].filter(Boolean).map(p=>({x:p[0]+p[2]/2,y:p[1]-42}));
  }else if(index===21){
-  // World 6.2: two different fixed ledges midway up the climb.
-  const fixed=world6PlatformStates
-   .filter(s=>!s.moving&&s.index>24&&s.index<105)
-   .map(s=>platforms[s.index]).filter(Boolean);
-  if(fixed.length){
-   chosen=[fixed[Math.floor(fixed.length*.28)],fixed[Math.floor(fixed.length*.72)]]
-    .filter(Boolean).map(p=>({x:p[0]+p[2]/2,y:p[1]-42}));
-  }
+  const fixed=world6PlatformStates.filter(s=>!s.moving&&s.index>24&&s.index<105).map(s=>platforms[s.index]).filter(Boolean);
+  if(fixed.length)chosen=[fixed[Math.floor(fixed.length*.28)],fixed[Math.floor(fixed.length*.72)]].filter(Boolean).map(p=>({x:p[0]+p[2]/2,y:p[1]-42}));
  }else{
-  const raised=platforms.filter(p=>p[0]>0&&p[2]>=45&&p[1]<GROUND-35)
-   .map(p=>({x:p[0]+p[2]/2,y:p[1]-100}))
-   .sort((a,b)=>a.y-b.y);
-  for(const candidate of raised){
-   if(chosen.every(p=>Math.abs(p.x-candidate.x)>Math.max(260,len*.12))){
-    chosen.push(candidate);
-    if(chosen.length>=missingTen)break;
-   }
-  }
+  const raised=platforms.filter(p=>p[0]>0&&p[2]>=45&&p[1]<GROUND-35).map(p=>({x:p[0]+p[2]/2,y:p[1]-100})).sort((a,b)=>a.y-b.y);
+  for(const candidate of raised){if(chosen.every(p=>Math.abs(p.x-candidate.x)>Math.max(260,len*.12))){chosen.push(candidate);if(chosen.length>=missingTen)break;}}
  }
- while(chosen.length<missingTen){
-  const slot=chosen.length;
-  chosen.push({x:Math.round(len*(slot===0?.34:.72)),y:55});
- }
+ while(chosen.length<missingTen){const slot=chosen.length;chosen.push({x:Math.round(len*(slot===0?.34:.72)),y:55});}
  chosen.slice(0,missingTen).forEach(p=>gems.push({x:Math.max(55,Math.min(len-55,p.x)),y:p.y,taken:false,value:10,redTen:true}));
 }
-function startLevel(index){buildLevel(index);applySavedEditorLayout(index);ensureLevelCoinRewards(index);window.BazForegroundEditor?.loadLevel(index);window.BazInvisibleBoundaryEditor?.loadLevel(index);window.BazSpriteEditor?.loadLevel(index);window.BazCoinEditor?.loadLevel(index);document.querySelector('#edit-level-button').classList.remove('hidden');document.querySelector('#win-eyebrow').textContent='LEVEL COMPLETE';document.querySelector('#win-title').textContent='LEVEL COMPLETE!';document.querySelector('#win-copy').textContent='You made it through the level.';document.querySelector('.advance-note').style.display='';if(index>=24&&index<=27){world7DecorFish=[];world7HeartPickups=[];world7HeartPickupsSpawned=0;world7BossSceneStarted=false;for(let i=0;i<58;i++)world7DecorFish.push({x:180+i*(levels[index].length-360)/58,y:50+(i*67)%390,layer:0,species:i%world7TropicalFishSprites.length,size:13+(i*7%10),direction:i%2?1:-1,phase:i*.7,fleeing:false,speed:0});for(let i=0;i<22;i++)world7DecorFish.push({x:300+i*(levels[index].length-520)/22,y:70+(i*83)%370,layer:1,species:(i*5+Math.floor(i/3))%world7TropicalFishSprites.length,size:(25+(i*11%13))*1.85,direction:i%2?1:-1,phase:i*1.1,fleeing:false,speed:0});const fishCount=7+Math.floor(Math.random()*4),len=levels[index].length,arenaLeft=Math.max(0,len-VIEW_W),species=['lionfish','crab','shark'];for(let i=0;i<fishCount;i++){const x=430+i*(len-700)/fishCount+Math.random()*170,size=43+Math.random()*30,direction=Math.random()<.5?-1:1,kind=species[i%species.length];if(kind==='crab'){const patrolCenter=Math.max(170,Math.min(len-170,x)),patrolHalf=85+Math.random()*65,crabY=GROUND-5;enemies.push({type:'world7Fish',species:kind,x:patrolCenter,y:crabY,baseY:crabY,v:direction*(34+Math.random()*24),phase:Math.random()*6.28,size:Math.max(48,size),min:Math.max(90,patrolCenter-patrolHalf),max:Math.min(len-90,patrolCenter+patrolHalf),alive:true});}else{const y=65+Math.random()*365;enemies.push({type:'world7Fish',species:kind,x,y,baseY:y,v:direction*(48+Math.random()*42),size,phase:Math.random()*6.28,wobble:1.1+Math.random()*1.5,amplitude:10+Math.random()*24,alive:true});}}if(index===27){const len=levels[index].length;enemies.push({type:'world7CrabBoss',x:len-365,y:GROUND-5,v:0,vy:0,size:240,hp:5,maxHp:5,shotsTaken:0,nextShotAllowedAt:0,alive:true,fightStarted:false,state:'walk',attackCooldown:1.8,phase:0,facing:-1,frameIndex:0,frameTimer:0,dashLoopCount:0,extraDashLoops:2,shotCountedThisCycle:false});}}if(index>=24&&index<=27){for(let n=0;n<24;n++){const x=480+n*(levels[index].length-900)/24+Math.random()*65,y=55+Math.random()*360;gems.push({x,y,taken:false,value:1});}}
- const world63TouchControls=index===22,world7Controls=index>=24&&index<=27;document.querySelector('#game-shell').classList.toggle('world63-touch-controls',world63TouchControls);document.querySelector('#speak-touch-button').hidden=true;const jumpTouchButton=document.querySelector('#jump-touch-button'),fireTouchButton=document.querySelector('#fire-touch-button');jumpTouchButton.hidden=world63TouchControls;jumpTouchButton.textContent=world7Controls?'SWIM':'JUMP';jumpTouchButton.setAttribute('aria-label',world7Controls?'Swim':'Jump');fireTouchButton.textContent=world63TouchControls?'↑':'FIRE';fireTouchButton.setAttribute('aria-label',world63TouchControls?'Rise balloon':'Fire');world6StandingPlatformIndex=null;jumpBuffer=0;world5BoarBounceTimer=0;world5BoarBounceAway=1;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;world3BossSceneLocked=false;world5FinaleSceneLocked=false;world3FallingCacti.length=0;player.ducking=false;player.h=44;world7BoostTimer=0;world7BoostCooldown=0;world7BoostDirection=1;world83Entry=null;player.x=index===20?70:260;player.y=index===20?platforms[0][1]-player.h:index>=24&&index<=27?H/2-player.h/2:index>=21&&platforms.length?platforms[0][1]-player.h:index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:GROUND-player.h;player.vx=player.vy=0;player.onGround=index===20||!(index>=24&&index<=27);player.face=1;player.iceRunup=0;scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);livesEl.textContent='♥ ♥ ♥';message.textContent=index===20?'Cloudbreak Summit: watch for crows patrolling between cloud platforms. Jump onto their backs to stomp them; each stomp bounces Baz toward the next cloud. Reach the top. Falling means restarting the level.':index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':index===19?'Deepstone Vault: stomp the giant boar 4 times or hit it with 100 shots. Each stomp bounces Baz away; steer left or right. Blue coins grant a double jump.':index===11?'Desert Vulture: climb the three sandstone steps, dodge its swoops, then land 5 stomps or use 50 fire shots.':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
+function startLevel(index){buildLevel(index);applySavedEditorLayout(index);window.BazForegroundEditor?.loadLevel(index);window.BazInvisibleBoundaryEditor?.loadLevel(index);window.BazSpriteEditor?.loadLevel(index);window.BazCoinEditor?.loadLevel(index);document.querySelector('#edit-level-button').classList.remove('hidden');document.querySelector('#win-eyebrow').textContent='LEVEL COMPLETE';document.querySelector('#win-title').textContent='LEVEL COMPLETE!';document.querySelector('#win-copy').textContent='You made it through the level.';document.querySelector('.advance-note').style.display='';if(index>=24&&index<=27){world7DecorFish=[];world7HeartPickups=[];world7HeartPickupsSpawned=0;world7BossSceneStarted=false;for(let i=0;i<58;i++)world7DecorFish.push({x:180+i*(levels[index].length-360)/58,y:50+(i*67)%390,layer:0,species:i%world7TropicalFishSprites.length,size:13+(i*7%10),direction:i%2?1:-1,phase:i*.7,fleeing:false,speed:0});for(let i=0;i<22;i++)world7DecorFish.push({x:300+i*(levels[index].length-520)/22,y:70+(i*83)%370,layer:1,species:(i*5+Math.floor(i/3))%world7TropicalFishSprites.length,size:(25+(i*11%13))*1.85,direction:i%2?1:-1,phase:i*1.1,fleeing:false,speed:0});const fishCount=7+Math.floor(Math.random()*4),len=levels[index].length,arenaLeft=Math.max(0,len-VIEW_W),species=['lionfish','crab','shark'];for(let i=0;i<fishCount;i++){const x=430+i*(len-700)/fishCount+Math.random()*170,size=43+Math.random()*30,direction=Math.random()<.5?-1:1,kind=species[i%species.length];if(kind==='crab'){const patrolCenter=Math.max(170,Math.min(len-170,x)),patrolHalf=85+Math.random()*65,crabY=GROUND-5;enemies.push({type:'world7Fish',species:kind,x:patrolCenter,y:crabY,baseY:crabY,v:direction*(34+Math.random()*24),phase:Math.random()*6.28,size:Math.max(48,size),min:Math.max(90,patrolCenter-patrolHalf),max:Math.min(len-90,patrolCenter+patrolHalf),alive:true});}else{const y=65+Math.random()*365;enemies.push({type:'world7Fish',species:kind,x,y,baseY:y,v:direction*(48+Math.random()*42),size,phase:Math.random()*6.28,wobble:1.1+Math.random()*1.5,amplitude:10+Math.random()*24,alive:true});}}if(index===27){const len=levels[index].length;enemies.push({type:'world7CrabBoss',x:len-365,y:GROUND-5,v:0,vy:0,size:240,hp:5,maxHp:5,shotsTaken:0,nextShotAllowedAt:0,alive:true,fightStarted:false,state:'walk',attackCooldown:1.8,phase:0,facing:-1,frameIndex:0,frameTimer:0,dashLoopCount:0,extraDashLoops:2,shotCountedThisCycle:false});}}if(index>=24&&index<=27){for(let n=0;n<24;n++){const x=480+n*(levels[index].length-900)/24+Math.random()*65,y=55+Math.random()*360;gems.push({x,y,taken:false,value:1});}}
+ ensureLevelCoinRewards(index);const world63TouchControls=index===22,world7Controls=index>=24&&index<=27;document.querySelector('#game-shell').classList.toggle('world63-touch-controls',world63TouchControls);document.querySelector('#speak-touch-button').hidden=true;const jumpTouchButton=document.querySelector('#jump-touch-button'),fireTouchButton=document.querySelector('#fire-touch-button');jumpTouchButton.hidden=world63TouchControls;jumpTouchButton.textContent=world7Controls?'SWIM':'JUMP';jumpTouchButton.setAttribute('aria-label',world7Controls?'Swim':'Jump');fireTouchButton.textContent=world63TouchControls?'↑':'FIRE';fireTouchButton.setAttribute('aria-label',world63TouchControls?'Rise balloon':'Fire');world6StandingPlatformIndex=null;jumpBuffer=0;world5BoarBounceTimer=0;world5BoarBounceAway=1;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;lives=3;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;world3BossSceneLocked=false;world5FinaleSceneLocked=false;world3FallingCacti.length=0;player.ducking=false;player.h=44;world7BoostTimer=0;world7BoostCooldown=0;world7BoostDirection=1;world83Entry=null;player.x=index===20?70:260;player.y=index===20?platforms[0][1]-player.h:index>=24&&index<=27?H/2-player.h/2:index>=21&&platforms.length?platforms[0][1]-player.h:index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:GROUND-player.h;player.vx=player.vy=0;player.onGround=index===20||!(index>=24&&index<=27);player.face=1;player.iceRunup=0;scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);livesEl.textContent='♥ ♥ ♥';message.textContent=index===20?'Cloudbreak Summit: watch for crows patrolling between cloud platforms. Jump onto their backs to stomp them; each stomp bounces Baz toward the next cloud. Reach the top. Falling means restarting the level.':index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':index===19?'Deepstone Vault: stomp the giant boar 4 times or hit it with 100 shots. Each stomp bounces Baz away; steer left or right. Blue coins grant a double jump.':index===11?'Desert Vulture: climb the three sandstone steps, dodge its swoops, then land 5 stomps or use 50 fire shots.':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(){running=false;mapScreen.classList.remove('hidden');const grid=document.querySelector('#level-grid');grid.innerHTML='';worlds.forEach((w,wi)=>{const section=document.createElement('section');section.className='world-group';const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+w.name;section.appendChild(heading);const row=document.createElement('div');row.className='level-buttons';for(let si=0;si<4;si++){const n=wi*4+si,btn=document.createElement('button');btn.textContent=(wi+1)+'-'+(si+1);btn.disabled=!TEST_LEVEL_SELECT&&n>unlocked;btn.className=n===level?'current':'';btn.title=TEST_LEVEL_SELECT?'Temporary test access':'Complete earlier levels to unlock';btn.addEventListener('click',()=>startLevel(n));row.appendChild(btn)}section.appendChild(row);grid.appendChild(section)})}
 function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}

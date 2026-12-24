@@ -2382,3 +2382,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: JavaScript syntax passed; source checks confirmed the World 7 level-index range and all five supplied coordinate/size combinations. Browser/mobile visual verification has not been performed.
 - Commits: foreground editor `6189b8c767e68712b2817654a78e7f2da2b062f6`; index/cache key `eb352afaf21b5b37574a3eecdd2fd50ed1a3e6b9`.
 - Deployment: pending GitHub Actions verification.
+
+
+## 2026-12-24 — World 8.1 opening Lisa and windmill dialogue
+
+- User requested that World 8.1 begin with Lisa at the same opening position/interaction as World 1.1, but with a new five-line exchange about the large rodent being seen in the windmill.
+- Added the dialogue in this order: Lisa: “The large rodent has been seen in the windmill.”; Baz: “I'm on my way there now.”; Lisa: “Be careful. I think he has got larger.”; Baz: “I'll be careful.”; Lisa: “Good luck Baz. I’ll see you later.” Lisa then automatically walks off.
+- Reused the existing Lisa sprite, speech bubble, nearby interaction button, and walk-off animation. World 1.1's original six-step conversation is preserved. Lisa is initialized at the beginning of level index 28 only; she is hidden in other levels.
+- Files changed: `game.js`, `index.html` (script cache key), and `PROJECT_HISTORY.md`.
+- Validation: pending source syntax checks and GitHub Pages Actions deployment verification. No live browser/mobile playtest has been performed.
+- Scope: World 8.1 opening conversation only; no level layout, windmill scenery, rat encounter, or other gameplay changes.

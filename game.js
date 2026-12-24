@@ -3422,7 +3422,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  const levelLabel=index=>'START LEVEL '+(Math.floor(index/4)+1)+'.'+(index%4+1);
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz walking across the world map');
  const hasPrevious=completedLevels.has(mapLocation),startIndex=hasPrevious?mapLocation:targetLevel;
- let walkerPositionIndex=startIndex,selectedLevel=targetLevel,walkToken=0,activeWalkerAnimation=null;
+ let walkerPositionIndex=startIndex,selectedLevel=targetLevel,walkToken=0;
  const mapDirectionRows={north:0,south:1,west:2,east:3,northwest:4,northeast:5,southwest:6,southeast:7};
  const setWalkerDirection=(from,to)=>{
   const dx=to[0]-from[0],dy=to[1]-from[1];
@@ -3452,12 +3452,17 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
    setWalkerDirection(from,to);
    const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
    const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
-   const step=walker.animate([{left:walker.style.left,top:walker.style.top},{left:nextLeft,top:nextTop}],{duration:Math.max(420,Math.min(1050,distance*3.2)),easing:'ease-in-out',fill:'forwards'});
-   activeWalkerAnimation=step;
-   try{await step.finished;}catch(e){return;}
-   if(token!==walkToken){step.cancel();return;}
-   walker.style.left=nextLeft;walker.style.top=nextTop;step.cancel();activeWalkerAnimation=null;walkerPositionIndex=next;
+   const duration=Math.max(650,Math.min(1300,distance*4));
+   walker.style.transition='none';
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   if(token!==walkToken)return;
+   walker.style.transition='left '+duration+'ms ease-in-out, top '+duration+'ms ease-in-out';
+   walker.style.left=nextLeft;walker.style.top=nextTop;
+   await new Promise(resolve=>setTimeout(resolve,duration+80));
+   if(token!==walkToken)return;
+   walkerPositionIndex=next;
   }
+  walker.style.transition='none';
   walker.classList.remove('is-walking');
   walker.style.backgroundPositionX='0%';walker.style.backgroundPositionY=(100/7)+'%';
   updateStartButton();

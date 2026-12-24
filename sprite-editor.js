@@ -21,7 +21,7 @@
    snowmanWalker:[-58,-120,116,126],snowmanThrower:[-58,-120,116,126],
    world84PatrolRat:[-62,-92,124,98],w3Scorpion:[-54,-88,108,94],
    w5FinalBoar:[-132,-236,264,240],world7CrabBoss:[-180,-220,360,230],
-   world8RatBoss:[-205,-235,410,255],world8Squirrel:[-46,-44,92,88]
+   world8RatBoss:[-205,-235,410,255]
   };
   let b=bounds[e.type];
   if(e.type==='w6Crow'){const s=e.size||70;b=[-s*.62,-s*.52,s*1.24,s*1.04];}

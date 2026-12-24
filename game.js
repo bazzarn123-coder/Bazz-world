@@ -3387,7 +3387,7 @@ speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&
  if(level===28){
   if(lisaScene.count===1){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='The large rodent has been seen in the windmill.';}
   else if(lisaScene.count===2){lisaScene.dialogueSpeaker='baz';lisaScene.dialogueText="I'm on my way there now.";}
-  else if(lisaScene.count===3){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Be careful. I think he has got larger.';}
+  else if(lisaScene.count===3){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText="be careful, don't hurt the squirrels. They're also scared.";}
   else if(lisaScene.count===4){lisaScene.dialogueSpeaker='baz';lisaScene.dialogueText="I'll be careful.";}
   else if(lisaScene.count===5){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Good luck Baz.';}
   else{lisaScene.dialogueHidden=true;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.mode='departing';lisaScene.timer=0;message.textContent='LISA · 6/6';return;}

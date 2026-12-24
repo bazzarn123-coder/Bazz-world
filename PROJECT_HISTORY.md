@@ -2581,3 +2581,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed the old World 7-only score-triggered heart-pickup spawn from the coin collection path so it cannot double-award hearts alongside the new automatic rule. Existing heart UI and damage behavior are retained.
 - Files changed: game.js and index.html (game-script cache key). Game commit: 1493dbcd3e3c879315b0a72038c872477d9e93a1; index commit: 5e5ab20eb6ef6f12a1b17bd366ff44775b54b1ac.
 - Validation: source-level checks confirm both coin-collection paths call the shared reward function and the three-heart cap is enforced. Browser/mobile gameplay testing and GitHub Pages deployment verification are still required.
+
+
+## 2026-12-24 — Grouped coins and five-life system
+
+- Every level now has exactly 50 ordinary gold coins arranged as ten groups of five, spaced along the route. Existing special green/blue coins and high-value bonus coins are preserved.
+- Every level retains at least two optional red 10-point bonus coins. World 6.1 places its two red coins above separate platforms around the middle of the climb. World 6.2 places its two red coins above separate fixed platforms midway up the vertical climb.
+- Baz starts a new game with five lives. Each life contains three hearts. Losing all three hearts consumes one life and restarts the current level with three hearts. Losing the fifth life shows a whole-game restart option that returns to the opening level and resets the five-life and cumulative coin-heart counters.
+- Hearts earned from every 50 cumulative gold-coin points remain capped at three hearts; the five-life count is shown beside the heart display.
+- World 6.1 falling from the cloud route now consumes a life and restarts that level. World 6.2's existing fall-to-start-platform behavior remains unchanged.
+- Updated the game script cache key. No platforms, enemies, or level routes were changed by this update.

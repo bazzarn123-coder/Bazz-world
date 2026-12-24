@@ -3058,7 +3058,7 @@ function update(dt){
  if(level===28||level===29||level===30){
   for(const s of world8Squirrels){
    if(s.alive===false)continue;
-   const squirrelLeft=s.x-42,squirrelRight=s.x+42,squirrelTop=s.y-34,squirrelBottom=s.y+34;
+   const squirrelLeft=s.x-26,squirrelRight=s.x+26,squirrelTop=s.y-18,squirrelBottom=s.y+18;
    const touching=player.x+player.w>squirrelLeft&&player.x<squirrelRight&&player.y+player.h>squirrelTop&&player.y<squirrelBottom;
    if(touching&&invuln<=0){hurt();break;}
   }

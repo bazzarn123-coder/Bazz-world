@@ -1505,8 +1505,8 @@ function buildLevel(index){
  }
  // World 8.1–8.3: one tree-patrolling squirrel and one continuous right-to-left ground runner.
  if(index===28||index===29||index===30){
-  world8Squirrels.push({alive:true,motion:'patrol',x:850,minX:730,maxX:990,y:GROUND-30,direction:1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0});
-  world8Squirrels.push({alive:true,motion:'walk',x:1100,y:GROUND-30,direction:-1,speed:90,phase:0,animTime:0,frame:1});
+  world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'patrol',x:850,minX:730,maxX:990,y:GROUND-30,direction:1,speed:34,animTime:0,restTimer:0,restEvery:3.8,paused:0,frame:0});
+  world8Squirrels.push({type:'world8Squirrel',alive:true,motion:'walk',x:1100,y:GROUND-30,direction:-1,speed:90,phase:0,animTime:0,frame:1});
  }
  // World 8.4 – The Last Beacon: exact platform export (level 32).
  // The two floor sections preserve the 270px gap at x=2578–2848.
@@ -3259,10 +3259,10 @@ window.__bazCameraY=()=>cameraY;
 window.__bazPlayerY=()=>player.y;
 window.__bazEditorWorldPoint=e=>editorWorldPoint(e);
 window.__bazSetEditorCamera=(x,y)=>{camera=Math.max(0,Math.min(levels[level].length-VIEW_W,x));const minY=level===21||level===23?-13200:level===22?-H*4:level===20?-1320:0;cameraY=Math.max(minY,Math.min(0,y));};
-window.__bazSpriteTargets=()=>[...enemies,...world6Crows,...world61CrowBridges];
+window.__bazSpriteTargets=()=>[...enemies,...world6Crows,...world61CrowBridges,...world8Squirrels];
 window.__bazCoinTargets=()=>gems;
 window.__bazClosePlatformEditor=()=>{if(platformEditor)closePlatformEditor();};
-window.__bazAddSpriteTarget=e=>{if(e?.type==='w6Crow')world6Crows.push(e);else if(e?.type==='w6BridgeCrow')world61CrowBridges.push(e);else enemies.push(e);};
+window.__bazAddSpriteTarget=e=>{if(e?.type==='w6Crow')world6Crows.push(e);else if(e?.type==='w6BridgeCrow')world61CrowBridges.push(e);else if(e?.type==='world8Squirrel')world8Squirrels.push(e);else enemies.push(e);};
 window.__bazSpriteRestartLevel=()=>startLevel(level);
 window.__bazPauseGame=()=>{running=false;won=false;dead=false;camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.35));message.textContent='FOREGROUND EDITOR: add an image, then drag it in front of Baz.';};
 window.__bazResumeGame=()=>{running=true;message.textContent='Foreground layout applied. Play the level to test the changes.';};

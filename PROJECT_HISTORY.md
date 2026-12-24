@@ -2570,5 +2570,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Ensures at least two large red 10-point coins per level. Where raised platforms exist, these are placed well above separated raised platforms; otherwise they are placed high above the route as optional collectibles. They are not required to complete any level.
 - Swimming stages receive their additional ordinary gold coins distributed through the water column.
 - The reward setup runs after each level's existing layout is built and saved platform layout is applied, so level restarts do not duplicate the default coins. Existing green/blue/20-point coins and other level content are retained.
-- Files changed: game.js and index.html (game-script cache key). Game commit: 6116246e455df9de7383534f8717433cef32b349; index commit: 0b0e08956f4c8a3afa14645004c4ef0d846084f8.
+- Files changed: game.js and index.html (game-script cache key). Final game commit: 5e7bd4032b9c4f5322f3a79e07caf666defc41e4; final index commit: 740dbd2f02aefdb361c24c9bc7c965064bd9fed1. A follow-up guard ensures levels that already contain two large 10-point coins do not receive extras.
 - Validation: JavaScript syntax passed. Per-level runtime counts and visual placement still require browser/mobile playtesting. GitHub Pages deployment must be verified before describing the change as live.

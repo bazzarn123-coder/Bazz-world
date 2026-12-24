@@ -2543,3 +2543,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Bumped the World 8.3 platform editor storage key from export2 to export3 so an older locally saved layout cannot override the new defaults. Updated the game script cache key.
 - No other level's platform layout, squirrels, enemies, or gameplay was intentionally changed.
 - Validation and deployment: pending syntax/source checks and GitHub Pages Actions verification. No browser/device playtest performed.
+
+## 2026-12-24 — Set World 8.4 default The Last Beacon platform coordinates
+
+- User confirmed the supplied level 32 export is for World 8.4 only.
+- Replaced World 8.4's 23 raised-platform defaults with the 24 supplied platforms, preserving each X/Y, width, 18px height, left/right surface heights, and visible/invisible flag exactly. The existing two floor sections and their gap remain unchanged.
+- The final supplied visible platform at x=3165, y=300 is included; the invisible platform at x=3170, y=380 is also included.
+- Bumped the World 8.4 platform editor storage key to export2 so an older saved layout cannot override the new defaults. Updated the game script cache key.
+- No other world's platform layout, squirrels, enemies, or gameplay was intentionally changed.
+- Validation: JavaScript syntax compilation passed; source assertions confirmed 24 supplied platforms, seven invisible platforms, the final visible platform, and the World 8.4-only index guard. No browser/device playtest has been performed.
+- Deployment: pending GitHub Actions verification.

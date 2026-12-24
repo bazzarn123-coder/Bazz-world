@@ -12,7 +12,7 @@
   // Match the artwork bounds; enemy types use different sprite anchors.
   const bounds={
    wasp:[-48,-48,96,96],w6Wasp:[-30,-30,60,60],
-   w5Crow:[-64,-46,128,92],world8Raven:[-66,-58,132,116],
+   w5Crow:[-64,-46,128,92],world8Raven:[-66,-58,132,116],world8Squirrel:[-50,-50,100,100],
    w4Bat:[-42,-38,84,76],snowOwl:[-88,-68,176,136],
    hedgehog:[-48,-82,96,92],coyote:[-76,-152,152,158],
    cactus:[-82,-194,164,198],penguin:[-42,-166,84,170],

@@ -2459,3 +2459,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept exactly two squirrels per target level: one patrolling on the floor and one continuously walking from right to left. Both now use the same floor baseline (`GROUND-30`), which moves the former ground squirrel up 5px and relocates the former tree squirrel to the floor.
 - Restricted changes to the existing World 8.1–8.3 squirrel setup, movement/rendering, game-script cache key, and this history entry. No other levels or systems changed.
 - Validation: JavaScript syntax compilation passed; source checks confirmed both squirrel types use the shared floor baseline, the patrol remains a patrol, and the walker continues right-to-left. Visual positioning still requires in-game playtesting.
+
+
+## 2026-12-24 — Add World 8 squirrels to the sprite editor
+- Added the World 8.1–8.3 decorative squirrels to the sprite editor's target list, with their own sprite bounds and clone routing.
+- Squirrels can now be selected, moved, copied, pasted, deleted, saved, and exported through the existing sprite editor. Horizontal patrol bounds move with a selected squirrel; its existing movement/animation behavior is otherwise retained.
+- Updated the script cache keys so the editor and game changes load together.
+- No other levels or sprite types were intentionally changed.

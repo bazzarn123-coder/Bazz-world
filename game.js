@@ -80,7 +80,8 @@ const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
 const lisaSprite=new Image();lisaSprite.src='lisa.png?v=20261222-lisa1';
 const lisaScene={x:690,y:GROUND,mode:'idle',count:0,timer:0,talkFrames:[1,2],dialogueText:'',dialogueSpeaker:'',dialogueHidden:false};
 const waspSprite=new Image();waspSprite.src='wasp.png';
-let tinyWasps=[],world6Crows=[],world61CrowBridges=[],world6PlatformStates=[],world6StandingPlatformIndex=null;let world61TopPlatformReached=false,world64Splash=null,world64AudioContext=null;
+let tinyWasps=[],world6Crows=[],world61CrowBridges=[],world6PlatformStates=[],world6StandingPlatformIndex=null,world8Squirrels=[];
+const squirrelSprite=new Image();squirrelSprite.src='squirrel.png?v=20261224-world81-82-squirrels1';let world61TopPlatformReached=false,world64Splash=null,world64AudioContext=null;
 const world64SeaSprite=new Image();world64SeaSprite.src='sea.jpg?v=20261218-world64-water1';let world5CrowSpawnTimer=0,world5FinaleSceneLocked=false;
 const meadowBackground=new Image();meadowBackground.src='w1.1.jpg';
 const meadow2Background=new Image();meadow2Background.src='w1.2.jpg';
@@ -203,7 +204,7 @@ function buildLevel(index){
  else{lisaScene.mode='gone';lisaScene.count=0;lisaScene.timer=0;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';}
  if(index===28){player.x=70;player.y=GROUND-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;camera=0;cameraY=0;}
  if(index===20)world61TopPlatformReached=false;if(index===23)world64Splash=null;const info=levels[index];world=worlds[info.world];let len=info.length;world6TripBalloon=null;
- platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world6Crows=[];world61CrowBridges=[];world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
+ platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world6Crows=[];world61CrowBridges=[];world8Squirrels=[];world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
  if(index===0){
   // World 1-1 platform layout from the user's latest editor export.
   // The ground floor remains fixed; the 15 raised platforms follow the export order.
@@ -1437,6 +1438,26 @@ function buildLevel(index){
    m.leftY=p.left;m.rightY=p.right;m.invisible=true;
   });
  }
+ // World 8.1 and 8.2 wildlife: five tree patrols and five ground runners.
+ // These are decorative sprites, separate from enemies, so they never damage Baz.
+ if(index===28||index===29){
+  const treeHomes=[
+   {x:850,y:286,range:92},
+   {x:1900,y:224,range:105},
+   {x:3050,y:205,range:115},
+   {x:4380,y:260,range:100},
+   {x:5650,y:218,range:108}
+  ];
+  treeHomes.forEach((p,n)=>world8Squirrels.push({
+   layer:'tree',x:p.x,minX:p.x-p.range,maxX:p.x+p.range,y:p.y,
+   direction:n%2===0?1:-1,speed:34+n*3,frame:0,animTime:n*.37,
+   restTimer:n*.83,restEvery:3.8+(n%3)*.7,paused:0
+  }));
+  [1050,2250,3550,4850,6100].forEach((x,n)=>world8Squirrels.push({
+   layer:'ground',x,y:GROUND-25,direction:-1,speed:88+n*4,
+   phase:n*1.31,animTime:n*.29,frame:1
+  }));
+ }
  // World 8.3: ten small patrol rats enter in five staged pairs, using the same sprite, patrol movement and contact damage as World 8.4.
  if(index===30){
   const routeStart=700,routeEnd=len-600;
@@ -2064,6 +2085,44 @@ function updateLisaInteraction(dt){
  const close=Math.abs(player.x+player.w/2-lisaScene.x)<=200;
  button.hidden=!(close&&lisaScene.mode==='idle');
 }
+function updateWorld8Squirrels(dt){
+ if(level!==28&&level!==29)return;
+ const len=levels[level].length;
+ for(const s of world8Squirrels){
+  if(s.layer==='ground'){
+   s.x-=s.speed*dt;
+   if(s.x<camera-115)s.x=len+120;
+   s.animTime+=dt;
+   s.frame=1+(Math.floor(s.animTime*10)%5);
+  }else{
+   if(s.paused>0){s.paused=Math.max(0,s.paused-dt);s.frame=0;continue;}
+   s.restTimer+=dt;
+   if(s.restTimer>=s.restEvery){
+    s.restTimer=0;s.paused=1.25;s.frame=0;continue;
+   }
+   s.x+=s.direction*s.speed*dt;
+   if(s.x<=s.minX||s.x>=s.maxX){
+    s.x=Math.max(s.minX,Math.min(s.maxX,s.x));
+    s.direction*=-1;s.paused=1.25;s.restTimer=0;s.frame=0;continue;
+   }
+   s.animTime+=dt;
+   s.frame=1+(Math.floor(s.animTime*8)%5);
+  }
+ }
+}
+function drawWorld8Squirrels(){
+ if(level!==28&&level!==29)return;
+ for(const s of world8Squirrels){
+  const x=s.x-camera;
+  if(x< -100||x>W+100)continue;
+  const hop=s.layer==='ground'?Math.abs(Math.sin(elapsed*7+s.phase))*13:0;
+  const size=s.layer==='ground'?92:84;
+  const y=s.y-hop;
+  if(!drawSheetSprite(squirrelSprite,6,s.frame,x,y,size,size,s.direction>0?1:-1,0,null,.025)){
+   ctx.save();ctx.translate(x,y);ctx.fillStyle='#a95e2e';ctx.beginPath();ctx.ellipse(0,0,size*.32,size*.2,0,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
+ }
+}
 function drawEnemy(e){
  const bossTypes=['world3Boss','bossWasp','frostBoss','w5FinalBoar','world7CrabBoss','world8RatBoss'];
  if(!e.alive)return;const x=e.x-camera,y=e.y,theme=level>>2;
@@ -2488,13 +2547,13 @@ function drawDebugHitboxes(){
   if(level>=8&&level<=11)for(const v of world3Vultures)if(v.alive)ellipse(v.x,v.y+Math.sin(elapsed*2.3+v.phase)*5,57,40.5);
   if(level>=20&&level<=23)for(const c of world6Crows)if(c.alive&&c.hazard)ellipse(c.x,c.baseY+Math.sin(elapsed*1.8+c.phase)*24,c.size*.32,c.size*.28);
 }
-function draw(){const celebrationBoss=level===31?enemies.find(e=>e.type==='world8RatBoss'&&e.defeated&&e.celebrationStarted&&e.deathTimer>0):null;const celebrationProgress=celebrationBoss?Math.max(0,Math.min(1,(5-celebrationBoss.deathTimer)/(30/9))):0;const easedCelebrationProgress=celebrationProgress*celebrationProgress*(3-2*celebrationProgress);const celebrationFocusX=celebrationBoss?celebrationBoss.celebrateX-camera:W/2;const celebrationSize=(player.ducking?60:76)*1.05*1.6;const celebrationTop=celebrationBoss?celebrationBoss.celebrateY-cameraY-celebrationSize/2:H/2;const celebrationTopLimit=H/2+(16-H/2)/ZOOM;const celebrationMaxZoom=celebrationBoss?Math.max(1,Math.min(3.1,(H-celebrationTopLimit)/(H-celebrationTop))):3.1;const celebrationZoom=1+(celebrationMaxZoom-1)*easedCelebrationProgress;const celebrationFocusY=H;ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);ctx.translate(celebrationFocusX,celebrationFocusY);ctx.scale(celebrationZoom,celebrationZoom);ctx.translate(-celebrationFocusX,-celebrationFocusY);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawWorld61CrowBridges();drawEditorSlopePlatforms();drawPlatformEditorOverlay();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);window.BazSpriteEditor?.draw(camera);if(level===0||level===28)drawLisa();drawWorld7ForegroundFish();world7HeartPickups.forEach(p=>{if(!p.taken&&p.x-camera>-30&&p.x-camera<W+30)drawWorld7HeartPickup(p)});drawWorld3Vultures();if(level===0)drawTinyWasps();if(!window.BazInvisibleBoundaryEditor?.hidesPlayer(player))drawPlayer();drawDebugHitboxes();if((level===0||level===28)&&!lisaScene.dialogueHidden&&lisaScene.dialogueText){const speakerX=level===28||lisaScene.dialogueSpeaker==='lisa'?lisaScene.x-camera:player.x-camera+player.w/2;const speakerY=lisaScene.dialogueSpeaker==='lisa'?lisaScene.y-166:player.y-78;drawDialogueBubble(speakerX,speakerY,lisaScene.dialogueText);}window.BazForegroundEditor?.draw(camera);window.BazInvisibleBoundaryEditor?.draw(camera);ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
+function draw(){const celebrationBoss=level===31?enemies.find(e=>e.type==='world8RatBoss'&&e.defeated&&e.celebrationStarted&&e.deathTimer>0):null;const celebrationProgress=celebrationBoss?Math.max(0,Math.min(1,(5-celebrationBoss.deathTimer)/(30/9))):0;const easedCelebrationProgress=celebrationProgress*celebrationProgress*(3-2*celebrationProgress);const celebrationFocusX=celebrationBoss?celebrationBoss.celebrateX-camera:W/2;const celebrationSize=(player.ducking?60:76)*1.05*1.6;const celebrationTop=celebrationBoss?celebrationBoss.celebrateY-cameraY-celebrationSize/2:H/2;const celebrationTopLimit=H/2+(16-H/2)/ZOOM;const celebrationMaxZoom=celebrationBoss?Math.max(1,Math.min(3.1,(H-celebrationTopLimit)/(H-celebrationTop))):3.1;const celebrationZoom=1+(celebrationMaxZoom-1)*easedCelebrationProgress;const celebrationFocusY=H;ctx.save();ctx.translate(W/2,H/2);ctx.scale(ZOOM,ZOOM);ctx.translate(-W/2,-H/2);ctx.translate(celebrationFocusX,celebrationFocusY);ctx.scale(celebrationZoom,celebrationZoom);ctx.translate(-celebrationFocusX,-celebrationFocusY);drawBackground();drawWorld7BackgroundFish();ctx.save();ctx.translate(0,-cameraY);drawWorld6Balloon();drawScenery();drawWorld7Bubbles();drawWorld64Water();drawWorld6Crows(true);drawPlatforms();drawWorld61CrowBridges();drawEditorSlopePlatforms();drawPlatformEditorOverlay();drawWorld6TripBalloon();drawWorld5WarpTunnel();drawWorld6Crows(false);ctx.save();ctx.translate(0,3);enemies.forEach(drawEnemy);drawWorld8Squirrels();window.BazSpriteEditor?.draw(camera);if(level===0||level===28)drawLisa();drawWorld7ForegroundFish();world7HeartPickups.forEach(p=>{if(!p.taken&&p.x-camera>-30&&p.x-camera<W+30)drawWorld7HeartPickup(p)});drawWorld3Vultures();if(level===0)drawTinyWasps();if(!window.BazInvisibleBoundaryEditor?.hidesPlayer(player))drawPlayer();drawDebugHitboxes();if((level===0||level===28)&&!lisaScene.dialogueHidden&&lisaScene.dialogueText){const speakerX=level===28||lisaScene.dialogueSpeaker==='lisa'?lisaScene.x-camera:player.x-camera+player.w/2;const speakerY=lisaScene.dialogueSpeaker==='lisa'?lisaScene.y-166:player.y-78;drawDialogueBubble(speakerX,speakerY,lisaScene.dialogueText);}window.BazForegroundEditor?.draw(camera);window.BazInvisibleBoundaryEditor?.draw(camera);ctx.restore();gems.forEach(g=>{if(!g.taken&&g.basketOffset===undefined&&g.x-camera>-30&&g.x-camera<W+30)drawGem(g)});powerups.forEach(p=>{if(!p.taken)drawFirepowerPickup(p)});drawBullets();drawSnowballs();drawWorld3FallingCacti();drawWorld64Splash();drawGoal();ctx.restore();ctx.restore();if(invuln>0&&Math.floor(elapsed*14)%2===0){ctx.fillStyle='#ffffff55';ctx.fillRect(0,0,W,H)}}
 function bazInsideInvisibleBoundary(){return !!window.BazInvisibleBoundaryEditor?.hidesPlayer(player);}
 function hurtByCrow(){if(bazInsideInvisibleBoundary()||invuln>0)return;playGameSound('damage');lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();invuln=1.6;message.textContent='A crow hit Baz — one heart lost.';if(lives===0){dead=true;gameOver.classList.remove('hidden');}}
 function hurt(){if(bazInsideInvisibleBoundary()||invuln>0)return;playGameSound('damage');player.ducking=false;player.h=44;const lostDoubleJump=hasDoubleJump,lostFirepower=hasFirepower;if(lostDoubleJump||lostFirepower){hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;bullets.length=0;if(lostFirepower&&[3,7,11,19,27].includes(level)){const direction=Math.random()<.5?1:-1,minX=level===27?Math.max(100,levels[level].length-VIEW_W+100):100,x=Math.max(minX,Math.min(levels[level].length-140,player.x+direction*(360+Math.random()*150))),y=level>=24?Math.max(55,Math.min(H-90,player.y+(Math.random()-.5)*210)):Math.max(90,Math.min(GROUND-75,player.y-80));powerups.push({x,y,taken:false,type:'firepower',replacement:true});}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent=lostFirepower&&[3,7,11,19,27].includes(level)?'Firepower dropped! Find the replacement pickup in the arena.':'Hit! Double jump and firepower lost. No heart lost.';return}lives=Math.max(0,lives-1);livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim();if(lives===0){dead=true;gameOver.classList.remove('hidden');return}player.x=Math.max(70,player.x-180);player.y=300;player.vy=0;invuln=1.6;message.textContent='Ouch! Heart lost — watch your step.'}
 function update(dt){
  syncBackgroundMusic();
- if(won){elapsed+=dt;if(level===23){if(world64Splash){world64Splash.age+=dt;if(world64Splash.age>=.72)startLevel(24);}return;}player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;updateWorld7DecorFish(dt);updateLisaInteraction(dt);if(level===30&&bazInsideInvisibleBoundary()){startLevel(31);return;}if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level===21){for(const state of world6PlatformStates){const p=platforms[state.index];if(state.moving&&state.hiddenUntil<=elapsed){const oldX=p[0];p[0]=state.originX+Math.sin(elapsed*state.speed+state.phase)*state.amplitude;if(world6StandingPlatformIndex===state.index&&player.onGround)player.x+=p[0]-oldX;}if(state.vanishAt!==null&&state.vanishAt<=elapsed){state.hiddenUntil=elapsed+3;state.vanishAt=null;if(world6StandingPlatformIndex===state.index){world6StandingPlatformIndex=null;player.onGround=false;}}else if(state.hiddenUntil>0&&state.hiddenUntil<=elapsed){state.hiddenUntil=0;}}}
+ if(won){elapsed+=dt;if(level===23){if(world64Splash){world64Splash.age+=dt;if(world64Splash.age>=.72)startLevel(24);}return;}player.vx=420;player.face=1;player.anim+=dt*12;player.x+=player.vx*dt;if(player.x-camera>W+player.w)startLevel(level===31?0:level+1);return}if(!running||dead)return;elapsed+=dt;updateWorld7DecorFish(dt);updateLisaInteraction(dt);updateWorld8Squirrels(dt);if(level===30&&bazInsideInvisibleBoundary()){startLevel(31);return;}if(level>=16&&level<=19){world5CrowSpawnTimer-=dt;if(world5CrowSpawnTimer<=0){const direction=Math.random()<.5?1:-1,speed=105+Math.random()*75,y=58+Math.random()*190,x=direction>0?camera-105:camera+W+105;enemies.push({type:'w5Crow',x,y,v:direction*speed,phase:Math.random()*6,alive:true});world5CrowSpawnTimer=2.8+Math.random()*5.2;}}if(level===21){for(const state of world6PlatformStates){const p=platforms[state.index];if(state.moving&&state.hiddenUntil<=elapsed){const oldX=p[0];p[0]=state.originX+Math.sin(elapsed*state.speed+state.phase)*state.amplitude;if(world6StandingPlatformIndex===state.index&&player.onGround)player.x+=p[0]-oldX;}if(state.vanishAt!==null&&state.vanishAt<=elapsed){state.hiddenUntil=elapsed+3;state.vanishAt=null;if(world6StandingPlatformIndex===state.index){world6StandingPlatformIndex=null;player.onGround=false;}}else if(state.hiddenUntil>0&&state.hiddenUntil<=elapsed){state.hiddenUntil=0;}}}
  if(level>=20&&level<=23){const len=levels[level].length;world6Crows.forEach(c=>{if(!c.alive)return;if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;c.x+=c.vx*dt;if(c.vx>0&&c.x>len+100)c.x=-100;if(c.vx<0&&c.x< -100)c.x=len+100;});}
  if(level===20){world61CrowBridges.forEach(c=>{if(!c.alive)return;c.x+=c.vx*dt;if(c.x<c.minX||c.x>c.maxX){c.x=Math.max(c.minX,Math.min(c.maxX,c.x));c.vx*=-1;}c.y=c.surfaceY+22;});}
   if(level===22&&world6TripBalloon){

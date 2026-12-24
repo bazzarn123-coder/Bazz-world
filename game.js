@@ -3049,6 +3049,15 @@ function update(dt){
    else message.textContent='WASP QUEEN STOMPED! '+e.hp+'/'+e.maxHp+' LEFT';
   }else if(hit&&e.type!=='world7Fish'&&e.type!=='world7CrabBoss'&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&e.type!=='world3Boss'&&player.vy>80&&oldY+player.h<top+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){playGameSound('stomp');e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false;playGameSound('stomp')}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
  });
+ // World 8 squirrels are hazards only: they cannot be shot or stomped, but contact hurts Baz.
+ if(level===28||level===29||level===30){
+  for(const s of world8Squirrels){
+   if(s.alive===false)continue;
+   const squirrelLeft=s.x-42,squirrelRight=s.x+42,squirrelTop=s.y-34,squirrelBottom=s.y+34;
+   const touching=player.x+player.w>squirrelLeft&&player.x<squirrelRight&&player.y+player.h>squirrelTop&&player.y<squirrelBottom;
+   if(touching&&invuln<=0){hurt();break;}
+  }
+ }
  // Large flying vultures are independent of the ground-enemy list.
  // Use an ellipse matching their enlarged 114 x 81 pixel sprite for contact damage.
  if(level>=8&&level<=11){

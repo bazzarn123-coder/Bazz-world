@@ -2521,8 +2521,8 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation and GitHub Pages deployment verification pending.
 
 ## 2026-12-24 — Expand World 8.2 squirrel patrols
-- Expanded World 8.2 to exactly 15 squirrels: six floor patrollers, six continuous right-to-left floor runners, and three additional patrollers on elevated invisible platforms.
-- Added three solid invisible platforms at the same reachable height, spaced along World 8.2. Each elevated squirrel patrols only across its supporting platform.
+- Expanded World 8.2 to exactly 15 squirrels: six floor patrollers, six continuous right-to-left floor runners, and three additional patrollers sitting on existing invisible platforms.
+- The three elevated squirrels use existing platforms at x=1970, x=3225, and x=5340; no new platforms are created.
 - Kept the World 8.1 delayed runner start condition and all World 8.1 and 8.3 squirrel setups unchanged. Existing squirrel collision behavior and sprite-editor integration are retained.
 - Files changed: `game.js`, `index.html` (game-script cache key), and this history entry.
-- Validation: pending source/syntax checks and GitHub Pages deployment verification; visual playtesting remains outstanding.
+- Validation: source checks and GitHub Pages deployment verification pending; visual playtesting remains outstanding.

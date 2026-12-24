@@ -2486,3 +2486,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Changed only Lisa's third dialogue line to: “be careful, don't hurt the squirrels. They're also scared.”
 - Kept the sixth-press bubble dismissal and Lisa walk-off behavior unchanged. No other levels or dialogue were changed.
+
+
+## 2026-12-24 — Delay World 8.1 running squirrels until Baz leaves the opening screen
+- Kept all World 8.1 running squirrels hidden and stationary while the opening camera remains at its starting position during Lisa's conversation.
+- They become visible and begin their existing continuous right-to-left movement once Baz advances far enough for the camera to start scrolling. The patrolling squirrels are unchanged.
+- World 8.2 and 8.3 squirrel behavior is unchanged. Updated the game-script cache key.
+- Validation: pending JavaScript syntax checks and GitHub Pages deployment verification.

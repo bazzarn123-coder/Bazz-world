@@ -2352,3 +2352,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Scope: World 6.1 patrol crows only. No other levels changed.
 - JavaScript syntax passed with `new Function(game.js)`. No browser/device gameplay test or deployment verification has been performed.
 - Game commit: 034b9d0d757af1ac1f62d5f26ebf17ca0dd2a1b7; index cache key: `20261223-world61-patrol-crows2`, commit: 65c8009380e99ec1a66664db196efc67979cc1a6.
+
+## 2026-12-24 — Foreground editor repository-only image import
+
+- User explicitly limited this change to the foreground editor and requested that its import action use images from the BAZWORLD repository only.
+- Replaced the foreground editor's device file-picker/FileReader import with a repository image picker. It reads image paths from the public repository's Git tree on `main`, lists available PNG/JPEG/GIF/WebP/SVG files, and imports the selected asset directly from `raw.githubusercontent.com`. No local-device file import remains in the foreground editor.
+- The change is isolated to `foreground-editor.js` plus its script cache key in `index.html`. No sprite editor, platform editor, gameplay, or other editor code was changed.
+- Validation: JavaScript syntax parsing passed with `new Function`; source checks confirmed the old file input is removed at runtime, the repository picker uses the BAZWORLD Git tree, and the import action uses the selected repository path. Browser/mobile interaction and deployment are pending.
+- Deployment: not yet verified; check the latest GitHub Pages Actions run before asking the user to test.

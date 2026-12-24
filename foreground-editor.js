@@ -2,9 +2,9 @@
 (function(){
  const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
  const toolbar=document.querySelector('#foreground-toolbar'),status=document.querySelector('#foreground-status');
- const fileInput=document.querySelector('#foreground-image-input'),exportArea=document.querySelector('#foreground-export-data');
+ const exportArea=document.querySelector('#foreground-export-data');
  const showTools=document.querySelector('#foreground-show-tools');
- let active=false,selected=-1,drag=null,levelIndex=0,items=[],counter=0;
+ let active=false,selected=-1,drag=null,levelIndex=0,items=[],counter=0,repositoryPicker=null,repositoryImages=null;
  const images=new Map();
  const keyFor=i=>'bazworld-foreground-layout-v1-'+i;
  function loadImage(item){let img=images.get(item.id);if(!img){img=new Image();img.onload=()=>{if(item.fitHeight){item.h=item.fitHeight;item.w=item.h*img.naturalWidth/img.naturalHeight;item.y=(item.baseY||468)-item.h;}};img.src=item.src;images.set(item.id,img);}else if(img.complete&&img.naturalWidth&&item.fitHeight){item.h=item.fitHeight;item.w=item.h*img.naturalWidth/img.naturalHeight;item.y=(item.baseY||468)-item.h;}return img;}
@@ -18,8 +18,50 @@
  canvas.addEventListener('pointerdown',e=>{if(!active)return;e.preventDefault();const q=point(e);let hit=-1,mode='move';for(let i=items.length-1;i>=0;i--){const p=items[i];if(Math.hypot(q.x-(p.x+p.w),q.y-(p.y+p.h))<22){hit=i;mode='resize';break;}if(q.x>=p.x&&q.x<=p.x+p.w&&q.y>=p.y&&q.y<=p.y+p.h){hit=i;break;}}if(hit<0){selected=-1;status.textContent='Select an image or use ADD IMAGE.';return;}selected=hit;const p=items[hit];drag={pointerId:e.pointerId,mode,sx:q.x,sy:q.y,original:{x:p.x,y:p.y,w:p.w,h:p.h}};canvas.setPointerCapture(e.pointerId);status.textContent='Selected image '+(hit+1)+' · drag to move or resize.';});
  canvas.addEventListener('pointermove',e=>{if(!active||!drag||drag.pointerId!==e.pointerId)return;const q=point(e),d=drag,p=items[selected],dx=q.x-d.sx,dy=q.y-d.sy;if(!p)return;if(d.mode==='resize'){const ratio=d.original.w/Math.max(1,d.original.h);p.w=Math.max(24,d.original.w+dx);p.h=Math.max(24,d.original.h+dy);if(Math.abs(dx)>Math.abs(dy))p.h=p.w/ratio;else p.w=p.h*ratio;}else{p.x=Math.max(0,d.original.x+dx);p.y=Math.max(0,d.original.y+dy);}});
  ['pointerup','pointercancel','lostpointercapture'].forEach(t=>canvas.addEventListener(t,e=>{if(drag&&drag.pointerId===e.pointerId)drag=null;}));
- document.querySelector('#foreground-add-image').addEventListener('click',()=>fileInput.click());
- fileInput.addEventListener('change',()=>{const f=fileInput.files&&fileInput.files[0];if(!f)return;if(!f.type.startsWith('image/')){status.textContent='Choose an image file.';return;}const reader=new FileReader();reader.onload=()=>addImage(String(reader.result),f.name);reader.onerror=()=>status.textContent='Could not read that image.';reader.readAsDataURL(f);fileInput.value='';});
+ // Foreground imports are restricted to image files committed in this repository.
+ const oldFileInput=document.querySelector('#foreground-image-input');if(oldFileInput)oldFileInput.remove();
+ async function getRepositoryImages(){
+  if(repositoryImages)return repositoryImages;
+  const response=await fetch('https://api.github.com/repos/bazzarn123-coder/Bazz-world/git/trees/main?recursive=1',{headers:{Accept:'application/vnd.github+json'}});
+  if(!response.ok)throw new Error('GitHub returned '+response.status);
+  const tree=await response.json();
+  if(!Array.isArray(tree.tree))throw new Error('Repository file list was unavailable.');
+  repositoryImages=tree.tree.filter(file=>file.type==='blob'&&/\.(png|jpe?g|gif|webp|svg)$/i.test(file.path)).sort((a,b)=>a.path.localeCompare(b.path));
+  return repositoryImages;
+ }
+ function closeRepositoryPicker(){if(repositoryPicker){repositoryPicker.remove();repositoryPicker=null;}}
+ async function openRepositoryPicker(){
+  if(repositoryPicker){closeRepositoryPicker();return;}
+  const row=document.createElement('div');row.className='editor-toolbar-row';row.style.gap='6px';row.style.padding='4px 0';
+  const select=document.createElement('select');select.setAttribute('aria-label','Choose an image from the BAZWORLD repository');select.style.cssText='max-width:min(58vw,360px);min-width:150px;padding:8px;border:1px solid #a7d8ff;border-radius:6px;background:#fff;color:#123b52;font:11px sans-serif;';
+  const importButton=document.createElement('button');importButton.type='button';importButton.textContent='IMPORT SELECTED';
+  const cancelButton=document.createElement('button');cancelButton.type='button';cancelButton.className='editor-secondary';cancelButton.textContent='CANCEL';
+  cancelButton.addEventListener('click',closeRepositoryPicker);
+  importButton.addEventListener('click',()=>{
+   const file=repositoryImages&&repositoryImages.find(entry=>entry.path===select.value);
+   if(!file){status.textContent='Select an image from the repository first.';return;}
+   const encodedPath=file.path.split('/').map(part=>encodeURIComponent(part)).join('/');
+   const src='https://raw.githubusercontent.com/bazzarn123-coder/Bazz-world/main/'+encodedPath+'?v='+encodeURIComponent(file.sha.slice(0,12));
+   closeRepositoryPicker();addImage(src,file.path.split('/').pop());
+  });
+  row.append(select,importButton,cancelButton);repositoryPicker=row;
+  const statusRow=toolbar.querySelector('.editor-toolbar-row');if(statusRow)statusRow.after(row);else toolbar.append(row);
+  select.disabled=true;select.add(new Option('Loading repository images…',''));
+  status.textContent='Loading images from your BAZWORLD repository…';
+  try{
+   const files=await getRepositoryImages();
+   if(!repositoryPicker)return;
+   select.replaceChildren();
+   if(!files.length){select.add(new Option('No repository images found',''));status.textContent='No image files were found in the repository.';return;}
+   files.forEach(file=>select.add(new Option(file.path,file.path)));
+   select.disabled=false;status.textContent=files.length+' repository images available. Choose one to import.';
+  }catch(error){
+   if(repositoryPicker){select.replaceChildren();select.add(new Option('Could not load repository images',''));status.textContent='Could not load images from your repository. Check your connection and try again.';}
+   repositoryImages=null;
+  }
+ }
+ document.querySelector('#foreground-add-image').textContent='IMPORT FROM REPOSITORY';
+ document.querySelector('#foreground-add-image').addEventListener('click',openRepositoryPicker);
  document.querySelector('#foreground-delete').addEventListener('click',()=>{if(selected<0||!items[selected]){status.textContent='Select an image to delete.';return;}items.splice(selected,1);selected=-1;status.textContent='Selected foreground image deleted.';});
  document.querySelector('#foreground-save').addEventListener('click',()=>{try{localStorage.setItem(keyFor(levelIndex),JSON.stringify({version:1,items}));status.textContent='Foreground layout saved on this device · Level '+(levelIndex+1);}catch(e){status.textContent='Could not save. The image may be too large for browser storage.';}});
  document.querySelector('#foreground-export').addEventListener('click',async()=>{const data=JSON.stringify({level:levelIndex+1,images:items.map(({id,name,x,y,w,h,src})=>({id,name,x:Math.round(x),y:Math.round(y),width:Math.round(w),height:Math.round(h),src}))},null,2);exportArea.value=data;exportArea.classList.remove('hidden');exportArea.focus();exportArea.select();exportArea.setSelectionRange(0,exportArea.value.length);try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(data);status.textContent='Copied — ready to paste into ChatGPT.';return;}}catch(e){}try{const copied=document.execCommand('copy');status.textContent=copied?'Copied — ready to paste into ChatGPT.':'Exported below. Press and hold the text, then choose Copy.';}catch(e){status.textContent='Exported below. Press and hold the text, then choose Copy.';}});

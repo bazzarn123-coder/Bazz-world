@@ -1449,12 +1449,12 @@ function buildLevel(index){
    {x:5650,y:218,range:108}
   ];
   treeHomes.forEach((p,n)=>world8Squirrels.push({
-   layer:'tree',x:p.x,minX:p.x-p.range,maxX:p.x+p.range,y:p.y,
+   type:'world8Squirrel',alive:true,layer:'tree',x:p.x,minX:p.x-p.range,maxX:p.x+p.range,y:p.y,
    direction:n%2===0?1:-1,speed:34+n*3,frame:0,animTime:n*.37,
    restTimer:n*.83,restEvery:3.8+(n%3)*.7,paused:0
   }));
   [1050,2250,3550,4850,6100].forEach((x,n)=>world8Squirrels.push({
-   layer:'ground',x,y:GROUND-25,direction:-1,speed:88+n*4,
+   type:'world8Squirrel',alive:true,layer:'ground',x,y:GROUND-25,direction:-1,speed:88+n*4,
    phase:n*1.31,animTime:n*.29,frame:1
   }));
  }
@@ -2089,6 +2089,7 @@ function updateWorld8Squirrels(dt){
  if(level!==28&&level!==29)return;
  const len=levels[level].length;
  for(const s of world8Squirrels){
+  if(s.alive===false)continue;
   if(s.layer==='ground'){
    s.x-=s.speed*dt;
    if(s.x<camera-115)s.x=len+120;
@@ -2113,6 +2114,7 @@ function updateWorld8Squirrels(dt){
 function drawWorld8Squirrels(){
  if(level!==28&&level!==29)return;
  for(const s of world8Squirrels){
+  if(s.alive===false)continue;
   const x=s.x-camera;
   if(x< -100||x>W+100)continue;
   const hop=s.layer==='ground'?Math.abs(Math.sin(elapsed*7+s.phase))*13:0;
@@ -3282,10 +3284,10 @@ window.__bazCameraY=()=>cameraY;
 window.__bazPlayerY=()=>player.y;
 window.__bazEditorWorldPoint=e=>editorWorldPoint(e);
 window.__bazSetEditorCamera=(x,y)=>{camera=Math.max(0,Math.min(levels[level].length-VIEW_W,x));const minY=level===21||level===23?-13200:level===22?-H*4:level===20?-1320:0;cameraY=Math.max(minY,Math.min(0,y));};
-window.__bazSpriteTargets=()=>[...enemies,...world6Crows,...world61CrowBridges];
+window.__bazSpriteTargets=()=>[...enemies,...world6Crows,...world61CrowBridges,...world8Squirrels];
 window.__bazCoinTargets=()=>gems;
 window.__bazClosePlatformEditor=()=>{if(platformEditor)closePlatformEditor();};
-window.__bazAddSpriteTarget=e=>{if(e?.type==='w6Crow')world6Crows.push(e);else if(e?.type==='w6BridgeCrow')world61CrowBridges.push(e);else enemies.push(e);};
+window.__bazAddSpriteTarget=e=>{if(e?.type==='w6Crow')world6Crows.push(e);else if(e?.type==='w6BridgeCrow')world61CrowBridges.push(e);else if(e?.type==='world8Squirrel')world8Squirrels.push(e);else enemies.push(e);};
 window.__bazSpriteRestartLevel=()=>startLevel(level);
 window.__bazPauseGame=()=>{running=false;won=false;dead=false;camera=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.35));message.textContent='FOREGROUND EDITOR: add an image, then drag it in front of Baz.';};
 window.__bazResumeGame=()=>{running=true;message.textContent='Foreground layout applied. Play the level to test the changes.';};

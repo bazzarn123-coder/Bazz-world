@@ -2633,3 +2633,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - No level content, gameplay physics, saved completion data, or coin/life rules were changed.
 - Validation: full game.js syntax compilation and targeted source checks passed. Browser/mobile visual playtest and GitHub Pages deployment verification are pending.
 - Files changed: game.js and index.html (game script cache key), plus this history entry.
+
+## 2026-12-24 — 2.5D overworld implementation status and deployment
+
+- Final implementation commits: game map rendering/progression 652ed0e6bc6798752ded0645f06dce594bd05168 and follow-up per-level map transition/walker movement af525b04a76c34253aafb4ba4e5037e52174b627; CSS map scene 14db95dc90928a6f9a46883eaeb07cf171ef1095 and specificity correction 585e47f390e30d0d38a1ccb6746aa791fbab1676; HTML cache/instruction commits 5f7c737bd46f078f5fb7c511037506fc21ef3f7a, 2370d9f492ff2ea0cd22b51ba17463e03791c94d, and d6edab182a6871ccb0995d9486ca49bb663d624e; README c4455f1ea79a74822c5baea0eaeaffea229cfb51.
+- Full current game.js syntax compilation passed after the final game change. Targeted checks confirmed the four map nodes, completed-level replay, locked unfinished nodes, per-level map interstitial, and retained World 6.4 special transition.
+- GitHub Pages workflow run 51636201859 (run #1824), for history commit 1879fc0658929abebbc59d2efef17410f4a908c4, completed successfully. The Deploy site step succeeded.
+- Live phone/browser visual testing has not been performed. The user should inspect the map in landscape and check that Baz's sprite animation follows the path correctly.
+- No bonus levels were added; these remain optional future content, not represented by non-functional blocks.

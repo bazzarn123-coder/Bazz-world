@@ -2480,3 +2480,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Restored Lisa's fifth dialogue line, “Good luck Baz.” The sixth Speak press now clears and hides all dialogue bubbles before starting her walk-off.
 - Restricted to the World 8.1 opening interaction. World 1.1 dialogue and all other gameplay remain unchanged.
 - Updated the game script cache key.
+
+
+## 2026-12-24 — Update World 8.1 Lisa's third speech line
+
+- Changed only Lisa's third dialogue line to: “be careful, don't hurt the squirrels. They're also scared.”
+- Kept the sixth-press bubble dismissal and Lisa walk-off behavior unchanged. No other levels or dialogue were changed.

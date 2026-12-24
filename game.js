@@ -3410,49 +3410,73 @@ function ensureLevelCoinRewards(index){
 function startLevel(index){buildLevel(index);applySavedEditorLayout(index);window.BazForegroundEditor?.loadLevel(index);window.BazInvisibleBoundaryEditor?.loadLevel(index);window.BazSpriteEditor?.loadLevel(index);window.BazCoinEditor?.loadLevel(index);document.querySelector('#edit-level-button').classList.remove('hidden');document.querySelector('#win-eyebrow').textContent='LEVEL COMPLETE';document.querySelector('#win-title').textContent='LEVEL COMPLETE!';document.querySelector('#win-copy').textContent='You made it through the level.';document.querySelector('.advance-note').style.display='';if(index>=24&&index<=27){world7DecorFish=[];world7HeartPickups=[];world7HeartPickupsSpawned=0;world7BossSceneStarted=false;for(let i=0;i<58;i++)world7DecorFish.push({x:180+i*(levels[index].length-360)/58,y:50+(i*67)%390,layer:0,species:i%world7TropicalFishSprites.length,size:13+(i*7%10),direction:i%2?1:-1,phase:i*.7,fleeing:false,speed:0});for(let i=0;i<22;i++)world7DecorFish.push({x:300+i*(levels[index].length-520)/22,y:70+(i*83)%370,layer:1,species:(i*5+Math.floor(i/3))%world7TropicalFishSprites.length,size:(25+(i*11%13))*1.85,direction:i%2?1:-1,phase:i*1.1,fleeing:false,speed:0});const fishCount=7+Math.floor(Math.random()*4),len=levels[index].length,arenaLeft=Math.max(0,len-VIEW_W),species=['lionfish','crab','shark'];for(let i=0;i<fishCount;i++){const x=430+i*(len-700)/fishCount+Math.random()*170,size=43+Math.random()*30,direction=Math.random()<.5?-1:1,kind=species[i%species.length];if(kind==='crab'){const patrolCenter=Math.max(170,Math.min(len-170,x)),patrolHalf=85+Math.random()*65,crabY=GROUND-5;enemies.push({type:'world7Fish',species:kind,x:patrolCenter,y:crabY,baseY:crabY,v:direction*(34+Math.random()*24),phase:Math.random()*6.28,size:Math.max(48,size),min:Math.max(90,patrolCenter-patrolHalf),max:Math.min(len-90,patrolCenter+patrolHalf),alive:true});}else{const y=65+Math.random()*365;enemies.push({type:'world7Fish',species:kind,x,y,baseY:y,v:direction*(48+Math.random()*42),size,phase:Math.random()*6.28,wobble:1.1+Math.random()*1.5,amplitude:10+Math.random()*24,alive:true});}}if(index===27){const len=levels[index].length;enemies.push({type:'world7CrabBoss',x:len-365,y:GROUND-5,v:0,vy:0,size:240,hp:5,maxHp:5,shotsTaken:0,nextShotAllowedAt:0,alive:true,fightStarted:false,state:'walk',attackCooldown:1.8,phase:0,facing:-1,frameIndex:0,frameTimer:0,dashLoopCount:0,extraDashLoops:2,shotCountedThisCycle:false});}}if(index>=24&&index<=27){for(let n=0;n<24;n++){const x=480+n*(levels[index].length-900)/24+Math.random()*65,y=55+Math.random()*360;gems.push({x,y,taken:false,value:1});}}
  ensureLevelCoinRewards(index);const world63TouchControls=index===22,world7Controls=index>=24&&index<=27;document.querySelector('#game-shell').classList.toggle('world63-touch-controls',world63TouchControls);document.querySelector('#speak-touch-button').hidden=true;const jumpTouchButton=document.querySelector('#jump-touch-button'),fireTouchButton=document.querySelector('#fire-touch-button');jumpTouchButton.hidden=world63TouchControls;jumpTouchButton.textContent=world7Controls?'SWIM':'JUMP';jumpTouchButton.setAttribute('aria-label',world7Controls?'Swim':'Jump');fireTouchButton.textContent=world63TouchControls?'↑':'FIRE';fireTouchButton.setAttribute('aria-label',world63TouchControls?'Rise balloon':'Fire');world6StandingPlatformIndex=null;jumpBuffer=0;world5BoarBounceTimer=0;world5BoarBounceAway=1;hasFirepower=false;hasDoubleJump=false;doubleJumpAvailable=false;running=true;won=dead=grabbed=false;grabTimer=0;levelTransitionTimer=0;elapsed=0;invuln=0;fireCooldown=0;bullets.length=0;snowballs.length=0;world3BossSceneLocked=false;world5FinaleSceneLocked=false;world3FallingCacti.length=0;player.ducking=false;player.h=44;world7BoostTimer=0;world7BoostCooldown=0;world7BoostDirection=1;world83Entry=null;player.x=index===20?70:260;player.y=index===20?platforms[0][1]-player.h:index>=24&&index<=27?H/2-player.h/2:index>=21&&platforms.length?platforms[0][1]-player.h:index<=3?GROUND-player.h:index>=4&&index<=7?FROST_GROUND-player.h:GROUND-player.h;player.vx=player.vy=0;player.onGround=index===20||!(index>=24&&index<=27);player.face=1;player.iceRunup=0;scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);updateLifeDisplay();message.textContent=index===20?'Cloudbreak Summit: watch for crows patrolling between cloud platforms. Jump onto their backs to stomp them; each stomp bounces Baz toward the next cloud. Reach the top. Falling means restarting the level.':index===7?'Icebound Gate: defeat the Frost King with 50 shots OR three stomps. Approach him, then jump onto his belly slide!':index===19?'Deepstone Vault: stomp the giant boar 4 times or hit it with 100 shots. Each stomp bounces Baz away; steer left or right. Blue coins grant a double jump.':index===11?'Desert Vulture: climb the three sandstone steps, dodge its swoops, then land 5 stomps or use 50 fire shots.':'Explore '+levels[index].name+'. Reach the flag to finish.';startScreen.classList.add('hidden');winScreen.classList.add('hidden');gameOver.classList.add('hidden');mapScreen.classList.add('hidden')}
 function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
- running=false;mapAdvancePending=advanceOnClose;mapWorld=Math.max(0,Math.min(worlds.length-1,worldIndex));
+ running=false;mapAdvancePending=advanceOnClose;
+ let targetLevel=LEVEL_COUNT-1;
+ for(let i=0;i<LEVEL_COUNT;i++){if(!completedLevels.has(i)){targetLevel=i;break;}}
+ mapWorld=Math.floor(targetLevel/4);
  try{localStorage.setItem(MAP_WORLD_KEY,String(mapWorld));}catch(e){}
  mapScreen.classList.remove('hidden');
  const grid=document.querySelector('#level-grid');grid.innerHTML='';grid.classList.add('overworld-map');
- const w=worlds[mapWorld],first=mapWorld*4,targetLevel=firstIncompleteLevelInWorld(mapWorld),targetStage=targetLevel-first;
- const section=document.createElement('section');section.className='map-world-layout';
- const heading=document.createElement('h3');heading.textContent='WORLD '+(mapWorld+1)+' · '+w.name;section.appendChild(heading);
- const scene=document.createElement('div');scene.className='map-route-scene world-map-'+mapWorld;
- scene.innerHTML='<svg class="map-route-svg" viewBox="0 0 1000 480" preserveAspectRatio="none" aria-hidden="true"><path class="map-route-shadow" d="M130 346 C215 345 260 230 385 211 C500 194 520 295 635 326 C760 355 770 195 865 163"/><path class="map-route-road" d="M130 346 C215 345 260 230 385 211 C500 194 520 295 635 326 C760 355 770 195 865 163"/><path class="map-route-centre" d="M130 346 C215 345 260 230 385 211 C500 194 520 295 635 326 C760 355 770 195 865 163"/></svg>';
- const nodes=[{x:13,y:72},{x:38.5,y:44},{x:63.5,y:68},{x:86.5,y:34}];
- for(let si=0;si<4;si++){
-  const n=first+si,done=completedLevels.has(n),isTarget=n===targetLevel,btn=document.createElement('button');
-  btn.type='button';btn.className='map-level-block '+(done?'completed ':'locked ')+(isTarget?'current':'');
-  btn.style.left=nodes[si].x+'%';btn.style.top=nodes[si].y+'%';btn.disabled=!done;
-  btn.title=done?'Completed — select to replay '+levels[n].name:isTarget?'Next level — use ENTER WORLD to begin':'Locked — complete the previous level first';
-  const number=document.createElement('strong');number.textContent=(mapWorld+1)+'-'+(si+1);
-  const name=document.createElement('span');name.textContent=levels[n].name;
-  const state=document.createElement('small');state.textContent=done?'CLEARED':isTarget?'NEXT LEVEL':'LOCKED';
-  btn.append(number,name,state);
-  if(done)btn.addEventListener('click',()=>startLevel(n));
-  scene.appendChild(btn);
- }
- const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz walking along the world map path');
- const previousInWorld=mapLocation>=first&&mapLocation<first+4;
- const previousStage=previousInWorld?mapLocation-first:-1;
- const startStage=previousInWorld?Math.min(previousStage,targetStage):targetStage;
- walker.style.left=(previousInWorld?nodes[startStage].x:(mapWorld===0?nodes[0].x:3))+'%';
- walker.style.top=(previousInWorld?nodes[startStage].y:(mapWorld===0?nodes[0].y:80))+'%';scene.appendChild(walker);
- const segments=[
-  [{x:13,y:72},{x:23,y:60},{x:38.5,y:44}],
-  [{x:38.5,y:44},{x:51,y:53},{x:63.5,y:68}],
-  [{x:63.5,y:68},{x:78,y:55},{x:86.5,y:34}]
+ const scene=document.createElement('div');scene.className='map-grand-scene';
+ const townPositions=[
+  {x:3,y:3},{x:28,y:2},{x:54,y:4},{x:77,y:27},
+  {x:68,y:69},{x:40,y:70},{x:12,y:68},{x:2,y:36}
  ];
- if(previousInWorld&&startStage<targetStage){
-  const points=[];
-  for(let si=startStage;si<targetStage;si++)points.push(...segments[si].slice(points.length?1:0));
-  const animation=walker.animate(points.map(p=>({left:p.x+'%',top:p.y+'%'})),{duration:Math.max(1300,(targetStage-startStage)*900),easing:'ease-in-out',fill:'forwards'});
-  animation.onfinish=()=>{walker.style.left=nodes[targetStage].x+'%';walker.style.top=nodes[targetStage].y+'%';animation.cancel();};
- }else if(!previousInWorld&&mapWorld>0&&targetStage===0){
-  const animation=walker.animate([{left:'3%',top:'80%'},{left:'8%',top:'77%'},{left:nodes[0].x+'%',top:nodes[0].y+'%'}],{duration:1400,easing:'ease-in-out',fill:'forwards'});
-  animation.onfinish=()=>{walker.style.left=nodes[0].x+'%';walker.style.top=nodes[0].y+'%';animation.cancel();};
+ const localNodes=[{x:12,y:34},{x:66,y:28},{x:74,y:66},{x:18,y:78}];
+ const landmarks=['🌳','❄️','🏜️','🌲','💎','☁️','🐚','🏰'];
+ const coords=[];
+ const routeSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ routeSvg.setAttribute('class','map-grand-route');routeSvg.setAttribute('viewBox','0 0 1500 950');routeSvg.setAttribute('preserveAspectRatio','none');routeSvg.setAttribute('aria-hidden','true');
+ const routePath=document.createElementNS('http://www.w3.org/2000/svg','path');
+ let d='';
+ for(let wi=0;wi<8;wi++){
+  const pos=townPositions[wi],town=document.createElement('section');
+  town.className='map-town world-map-'+wi;town.style.left=pos.x+'%';town.style.top=pos.y+'%';
+  const heading=document.createElement('h3');heading.textContent='WORLD '+(wi+1)+' · '+worlds[wi].short;town.appendChild(heading);
+  const landmark=document.createElement('div');landmark.className='map-town-landmark';landmark.textContent=landmarks[wi];landmark.setAttribute('aria-hidden','true');town.appendChild(landmark);
+  for(let si=0;si<4;si++){
+   const index=wi*4+si,local=localNodes[si],point={
+    x:1500*(pos.x/100+.20*local.x/100),
+    y:950*(pos.y/100+.25*local.y/100)
+   };
+   coords[index]=point;
+   const done=completedLevels.has(index),isTarget=index===targetLevel,btn=document.createElement('button');
+   btn.type='button';btn.className='map-level-block '+(done?'completed ':'locked ')+(isTarget?'current':'');
+   btn.style.left=local.x+'%';btn.style.top=local.y+'%';btn.disabled=!done;
+   btn.title=done?'Completed — select to replay '+levels[index].name:isTarget?'Next level — use ENTER WORLD to begin':'Locked — complete the previous level first';
+   const number=document.createElement('strong');number.textContent=(wi+1)+'-'+(si+1);
+   const name=document.createElement('span');name.textContent=levels[index].name;
+   const state=document.createElement('small');state.textContent=done?'CLEARED':isTarget?'NEXT':'LOCKED';
+   btn.append(number,name,state);if(done)btn.addEventListener('click',()=>startLevel(index));town.appendChild(btn);
+  }
+  scene.appendChild(town);
  }
- grid.appendChild(section);section.appendChild(scene);
+ for(let i=0;i<coords.length;i++){
+  const p=coords[i];
+  if(i===0)d+='M '+p.x+' '+p.y;
+  else{
+   const prev=coords[i-1],midX=(prev.x+p.x)/2,midY=(prev.y+p.y)/2;
+   const bend=(i%2===0?1:-1)*Math.min(55,Math.hypot(p.x-prev.x,p.y-prev.y)*.12);
+   d+=' Q '+(midX+bend)+' '+(midY-bend)+' '+p.x+' '+p.y;
+  }
+ }
+ routePath.setAttribute('d',d);routePath.setAttribute('class','map-grand-road-shadow');routeSvg.appendChild(routePath);
+ const road=document.createElementNS('http://www.w3.org/2000/svg','path');road.setAttribute('d',d);road.setAttribute('class','map-grand-road');routeSvg.appendChild(road);
+ const centre=document.createElementNS('http://www.w3.org/2000/svg','path');centre.setAttribute('d',d);centre.setAttribute('class','map-grand-road-centre');routeSvg.appendChild(centre);
+ scene.prepend(routeSvg);
+ const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz walking across the world map');
+ const hasPrevious=completedLevels.has(mapLocation),startIndex=hasPrevious?mapLocation:targetLevel;
+ const start=coords[startIndex]||coords[targetLevel],finish=coords[targetLevel];
+ walker.style.left=(start.x/1500*100)+'%';walker.style.top=(start.y/950*100)+'%';scene.appendChild(walker);
+ if(hasPrevious&&targetLevel>startIndex){
+  const frames=[];
+  for(let i=startIndex+1;i<=targetLevel;i++)frames.push({left:(coords[i].x/1500*100)+'%',top:(coords[i].y/950*100)+'%'});
+  const animation=walker.animate(frames,{duration:Math.min(12000,Math.max(1800,(targetLevel-startIndex)*650)),easing:'ease-in-out',fill:'forwards'});
+  animation.onfinish=()=>{walker.style.left=(finish.x/1500*100)+'%';walker.style.top=(finish.y/950*100)+'%';animation.cancel();};
+ }
+ grid.appendChild(scene);
+ const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';
+ const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Travel between eight towns. Each town has four level blocks. Follow the winding roads with Baz to explore the whole world.';
  document.querySelector('#map-close').textContent=advanceOnClose?'ENTER WORLD':'RETURN TO LEVEL';
 }function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}

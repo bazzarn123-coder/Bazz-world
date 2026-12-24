@@ -3440,6 +3440,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  };
  walker.style.backgroundPositionX='0%';walker.style.backgroundPositionY=(100/7)+'%';
  walker.style.left=(markerPoints[startIndex][0]/1193*100)+'%';walker.style.top=(markerPoints[startIndex][1]/526*100)+'%';scene.appendChild(walker);
+ grid.appendChild(scene);
  if(hasPrevious&&targetLevel>startIndex){
   walker.classList.add('is-walking');
   (async()=>{
@@ -3455,7 +3456,6 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
    walker.style.backgroundPositionX='0%';
   })();
  }
- grid.appendChild(scene);
  window.dispatchEvent(new CustomEvent("bazworld-map-rendered",{detail:{scene,markerPoints}}));
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';
  const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Travel between eight themed regions. Each region has four level markers. Follow the map with Baz to explore the whole world.';

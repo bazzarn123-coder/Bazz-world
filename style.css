@@ -621,3 +621,108 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #sprite-show-tools{position:absolute;z-index:7;top:10px;left:10px;}
 @media(max-width:700px){#sprite-toolbar{left:5px;right:5px;top:5px;padding:5px;max-height:38%;overflow:auto;}#sprite-toolbar button{padding:6px 7px;font-size:8px;}#sprite-status{flex-basis:100%;}}
 #game-shell.phone-fullscreen #sprite-toolbar{top:8px;left:8px;right:auto;width:min(540px,calc(100% - 16px));}
+
+/* Original BAZWORLD overworld: eight themed islands joined by a winding route. */
+.map-panel{
+  width:min(1080px,98%);
+  max-height:96%;
+  padding:clamp(12px,2.2vw,24px);
+  border:4px solid #f5d477;
+  background:linear-gradient(180deg,#246c91 0%,#174e78 58%,#123b61 100%);
+  box-shadow:0 0 0 4px #65452f,0 12px 0 #342a40,0 24px 60px #000b;
+}
+.map-panel>.eyebrow{color:#b8f7d4;text-shadow:0 2px #17405a}
+.map-panel>h2{color:#ffe681;text-shadow:3px 3px 0 #9c553b;letter-spacing:.04em}
+.map-panel>p{color:#e2f6ff;font-size:clamp(10px,1.5vw,14px);margin-bottom:12px}
+#level-grid{
+  position:relative;
+  isolation:isolate;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(8px,1.5vw,18px);
+  max-height:64vh;
+  padding:clamp(10px,2vw,22px);
+  overflow:auto;
+  border:3px solid #9ce4e5;
+  border-radius:18px;
+  background:
+    radial-gradient(ellipse at 12% 20%,#4b9b78 0 8%,transparent 8.5%),
+    radial-gradient(ellipse at 40% 76%,#397e6d 0 11%,transparent 11.5%),
+    radial-gradient(ellipse at 83% 28%,#4b9877 0 10%,transparent 10.5%),
+    radial-gradient(ellipse at 68% 88%,#357b72 0 8%,transparent 8.5%),
+    repeating-linear-gradient(25deg,#267fa0 0 24px,#2b88a5 25px 48px);
+  box-shadow:inset 0 0 0 3px #ffffff25,inset 0 10px 28px #0b365b88;
+}
+#level-grid::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:12% 5%;
+  border:5px dashed #f6d987;
+  border-left-color:transparent;
+  border-right-color:transparent;
+  border-radius:48%;
+  opacity:.75;
+  transform:rotate(-8deg);
+  pointer-events:none;
+}
+.world-group{
+  position:relative;
+  z-index:1;
+  min-width:0;
+  padding:clamp(9px,1.3vw,15px);
+  border:3px solid #f7e6a0;
+  border-radius:32px 42px 28px 38px;
+  background:linear-gradient(145deg,#8acb82,#4c9a69 65%,#34765b);
+  box-shadow:0 5px 0 #285b4c,0 8px 0 #1b4560,0 8px 12px #092b42aa,inset 0 3px #ffffff66;
+}
+.world-group:nth-child(2),.world-group:nth-child(6){border-radius:42px 26px 38px 30px;background:linear-gradient(145deg,#e7f8ff,#83c9df 62%,#4b91b2);box-shadow:0 5px 0 #477f9a,0 8px 0 #1b4560,0 8px 12px #092b42aa,inset 0 3px #fff9;}
+.world-group:nth-child(3){background:linear-gradient(145deg,#f7d68a,#c99150 65%,#93603f);box-shadow:0 5px 0 #795033,0 8px 0 #1b4560,0 8px 12px #092b42aa,inset 0 3px #fff9;}
+.world-group:nth-child(4),.world-group:nth-child(8){background:linear-gradient(145deg,#8bbd78,#426c58 65%,#2d4b49);box-shadow:0 5px 0 #294a40,0 8px 0 #1b4560,0 8px 12px #092b42aa,inset 0 3px #ffffff55;}
+.world-group:nth-child(5){background:linear-gradient(145deg,#b5a2e8,#6d70b4 65%,#414d83);box-shadow:0 5px 0 #3d4678,0 8px 0 #1b4560,0 8px 12px #092b42aa,inset 0 3px #fff9;}
+.world-group:nth-child(7){background:linear-gradient(145deg,#75d9d4,#25899b 65%,#17566e);box-shadow:0 5px 0 #174f64,0 8px 0 #1b4560,0 8px 12px #092b42aa,inset 0 3px #fff9;}
+.world-group h3{
+  min-height:2.5em;
+  display:grid;
+  place-items:center;
+  margin:0 0 8px;
+  color:#fff7d5;
+  font:900 clamp(9px,1.1vw,12px) 'DM Mono',monospace;
+  line-height:1.25;
+  letter-spacing:.04em;
+  text-align:center;
+  text-shadow:0 2px 2px #183b48,1px 1px #183b48;
+}
+.level-buttons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.level-buttons button{
+  min-width:0;
+  padding:clamp(6px,.9vw,10px) 2px;
+  margin:0;
+  border:2px solid #fff4bd;
+  border-radius:9px 9px 13px 13px;
+  background:linear-gradient(#fff5a0,#e7a844);
+  color:#573a27;
+  font:900 clamp(8px,1vw,11px) 'DM Mono',monospace;
+  box-shadow:0 3px 0 #9a6035,0 4px 0 #694a37;
+}
+.level-buttons button:disabled{background:linear-gradient(#8494a0,#53697a);color:#d0d8dd;border-color:#a8b9c2;box-shadow:0 3px 0 #344d5c;cursor:not-allowed}
+.level-buttons button.current{outline:3px solid #fff;outline-offset:2px;background:linear-gradient(#fffbd0,#ffcf57);color:#743e28;animation:map-node-pulse 1.8s ease-in-out infinite}
+@keyframes map-node-pulse{50%{filter:brightness(1.18);transform:translateY(-2px)}}
+.map-panel>#map-close{display:block;margin:14px auto 3px}
+@media(max-width:700px){
+ .map-panel{width:98%;padding:10px 8px}
+ #level-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:10px;max-height:61vh}
+ .world-group{padding:8px;border-width:2px}
+ .world-group h3{font-size:9px;min-height:2.4em}
+ .level-buttons{gap:4px}
+ .level-buttons button{font-size:9px;padding:7px 1px}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .map-panel{padding:8px 12px}
+ .map-panel>h2{font-size:24px;margin:5px 0}
+ .map-panel>p{margin-bottom:6px}
+ #level-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-height:54vh;gap:7px;padding:8px}
+ .world-group{padding:6px}
+ .world-group h3{font-size:8px;margin-bottom:5px}
+ .level-buttons button{font-size:8px;padding:5px 1px}
+ .map-panel>#map-close{margin:8px auto 0;padding:8px 14px}
+}

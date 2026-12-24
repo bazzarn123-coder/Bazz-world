@@ -2392,3 +2392,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Files changed: `game.js`, `index.html` (script cache key), and `PROJECT_HISTORY.md`.
 - Validation: pending source syntax checks and GitHub Pages Actions deployment verification. No live browser/mobile playtest has been performed.
 - Scope: World 8.1 opening conversation only; no level layout, windmill scenery, rat encounter, or other gameplay changes.
+
+
+## 2026-12-24 — World 8.1 Lisa/Baz opening spacing adjustment
+
+- User reported that Baz and Lisa overlapped at the start of World 8.1 and requested roughly two to three times more separation, with Lisa raised by 10 px.
+- Explicitly reset Baz to the World 8.1 starting position (x=70, grounded, stationary, camera at zero) so his position cannot carry over from the previous level. Moved Lisa to x=1450, giving approximately 1,380 world pixels between their starting centres; she remains visible as Baz approaches.
+- Raised Lisa by 10 px and tied her sprite and speech-bubble anchor to her adjusted Y position. World 1.1 Lisa positioning and dialogue remain unchanged.
+- Scope: World 8.1 opening positioning only. No dialogue, scenery, level geometry, or other gameplay changed.
+- Validation and deployment: source syntax check and GitHub Pages workflow verification pending.

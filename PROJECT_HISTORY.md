@@ -2371,3 +2371,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: foreground editor `cd9a2d1a30ca6cf5dd5d6c0b2901545e4be7c70c`; index/cache key `456b15c33b674f49943cf78c359abed12f62b124`.
 - Deployment: pending GitHub Actions verification.
 - Scope: no other level layouts, game logic, sprite/platform editors, or boss-scene code were changed.
+
+
+## 2026-12-24 — Apply ordered seaweed layout across World 7
+
+- User requested that the same five seaweed placements from level 25 be added in the same order to every level in World 7.
+- Applied the five supplied X/Y coordinates, widths/heights, and image sources in the same order to level indices 24–27 (levels 25–28 / World 7.1–7.4). Each level receives its own unique image IDs.
+- Kept the placements within the supplied coordinate range; no extra placements were added in the level 7.4 boss arena. Boss/gameplay code was not modified.
+- Changed only `foreground-editor.js`, its cache key in `index.html`, and this history entry. Other worlds and editor systems are unchanged.
+- Validation: JavaScript syntax passed; source checks confirmed the World 7 level-index range and all five supplied coordinate/size combinations. Browser/mobile visual verification has not been performed.
+- Commits: foreground editor `6189b8c767e68712b2817654a78e7f2da2b062f6`; index/cache key `eb352afaf21b5b37574a3eecdd2fd50ed1a3e6b9`.
+- Deployment: pending GitHub Actions verification.

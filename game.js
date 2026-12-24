@@ -3422,7 +3422,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  const levelLabel=index=>'START LEVEL '+(Math.floor(index/4)+1)+'.'+(index%4+1);
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz walking across the world map');
  const hasPrevious=completedLevels.has(mapLocation),startIndex=hasPrevious?mapLocation:targetLevel;
- let walkerPositionIndex=startIndex,selectedLevel=targetLevel,walkToken=0;
+ let walkerPositionIndex=startIndex,selectedLevel=targetLevel,walkToken=0,activeWalkerAnimation=null;
  const mapDirectionRows={north:0,south:1,west:2,east:3,northwest:4,northeast:5,southwest:6,southeast:7};
  const setWalkerDirection=(from,to)=>{
   const dx=to[0]-from[0],dy=to[1]-from[1];
@@ -3438,10 +3438,12 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  const startButton=document.querySelector('#map-close');
  const updateStartButton=()=>{
   startButton.textContent=levelLabel(selectedLevel);
+  startButton.dataset.levelIndex=String(selectedLevel);
   startButton.disabled=walkerPositionIndex!==selectedLevel;
  };
  const walkToLevel=async destination=>{
   const token=++walkToken;
+  if(activeWalkerAnimation){activeWalkerAnimation.cancel();activeWalkerAnimation=null;}
   walker.classList.add('is-walking');
   const direction=destination>=walkerPositionIndex?1:-1;
   while(walkerPositionIndex!==destination){
@@ -3451,9 +3453,10 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
    const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
    const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
    const step=walker.animate([{left:walker.style.left,top:walker.style.top},{left:nextLeft,top:nextTop}],{duration:Math.max(420,Math.min(1050,distance*3.2)),easing:'ease-in-out',fill:'forwards'});
+   activeWalkerAnimation=step;
    try{await step.finished;}catch(e){return;}
    if(token!==walkToken){step.cancel();return;}
-   walker.style.left=nextLeft;walker.style.top=nextTop;step.cancel();walkerPositionIndex=next;
+   walker.style.left=nextLeft;walker.style.top=nextTop;step.cancel();activeWalkerAnimation=null;walkerPositionIndex=next;
   }
   walker.classList.remove('is-walking');
   walker.style.backgroundPositionX='0%';walker.style.backgroundPositionY=(100/7)+'%';
@@ -3560,7 +3563,7 @@ mapButton.addEventListener('pointerup',e=>{
   activateMap(e);
  }
 });
-document.querySelector('#map-close').addEventListener('click',()=>{if(document.querySelector('#map-close').disabled)return;const label=document.querySelector('#map-close').textContent;const match=label.match(/START LEVEL (\\d+)\\.(\\d+)/);if(!match)return;const selected=(Number(match[1])-1)*4+(Number(match[2])-1);mapAdvancePending=false;mapScreen.classList.add('hidden');startLevel(selected);});
+document.querySelector('#map-close').addEventListener('click',()=>{const button=document.querySelector('#map-close');if(button.disabled)return;const selected=Number(button.dataset.levelIndex);if(!Number.isInteger(selected)||selected<0||selected>=LEVEL_COUNT)return;mapAdvancePending=false;mapScreen.classList.add('hidden');startLevel(selected);});
 function requestJump(){if(platformEditor)return;if(level>=24&&level<=27){return;}if(level>=8&&running&&!dead&&!won){jumpBuffer=.2;if(player.onGround){player.vy=-610;player.onGround=false;jumpBuffer=0;}}}
 function tryWorld5Warp(){const warpDx=Math.abs(player.x+player.w/2-world5WarpX()),warpDy=Math.abs(player.y+player.h/2-(GROUND-102));if(level===16&&running&&!dead&&!won&&warpDx<10&&warpDy<100){keys.ArrowUp=keys.Space=keys.KeyW=false;jumpBuffer=0;message.textContent='WARPING TO WORLD 8.1…';startLevel(28);return true;}return false;}
 addEventListener('keydown',e=>{if(platformEditor){if(e.code==='Escape'){closePlatformEditor();e.preventDefault();return;}if(e.code==='ArrowLeft'||e.code==='ArrowRight'){camera=Math.max(0,Math.min(levels[level].length-VIEW_W,camera+(e.code==='ArrowLeft'?-420:420)));e.preventDefault();}return;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=true;if(!e.repeat&&['KeyF','KeyX'].includes(e.code))firePressed=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code)){if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Swim upward in World 7; do not trigger Boost. */}else if(level===22&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Up is intentionally ignored in World 6.3. */}else if(level>=8)requestJump();else jumpBuffer=.2;}if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});

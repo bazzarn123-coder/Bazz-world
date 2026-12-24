@@ -3357,7 +3357,7 @@ function ensureLevelCoinRewards(index){
   .map(p=>({x:p[0]+p[2]/2,y:p[1]-100}))
   .sort((a,b)=>a.y-b.y);
  const chosen=[];
- for(const candidate of raised){
+ if(missingTen>0)for(const candidate of raised){
   if(chosen.every(p=>Math.abs(p.x-candidate.x)>Math.max(260,len*.12))){
    chosen.push(candidate);
    if(chosen.length===missingTen)break;

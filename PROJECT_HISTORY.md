@@ -2418,3 +2418,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Explicitly anchor all World 8.1 dialogue bubbles to Lisa, including the final “Good luck Baz” line, rather than switching the bubble anchor to Baz based on the speaker flag.
 - The existing sixth-press handler clears the dialogue text and speaker immediately, then switches Lisa to her leftward walk-off; no additional speech is displayed.
 - Updated the game script cache key. Game commit: 3f5255c12258c5c95642ebc13e20d2c220663726; index commit: ecc6e2ddcdc9697e8aa4eaaa86ea8ef8822a6dc9.
+
+
+## 2026-12-24 — World 8.1 Lisa bubble dismissal latch
+
+- Added a persistent dialogue-hidden flag for World 8.1. The sixth Speak press sets it before Lisa enters her walk-off, and drawing checks the flag so the bubble cannot reappear while she leaves.
+- The flag resets only when a level is rebuilt. World 1.1 dialogue behavior is unchanged.
+- Updated the game script cache key to `20261224-world81-lisa-bubble4`.

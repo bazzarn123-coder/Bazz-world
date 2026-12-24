@@ -2553,3 +2553,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - No other world's platform layout, squirrels, enemies, or gameplay was intentionally changed.
 - Validation: JavaScript syntax compilation passed; source assertions confirmed 24 supplied platforms, seven invisible platforms, the final visible platform, and the World 8.4-only index guard. No browser/device playtest has been performed.
 - Deployment: pending GitHub Actions verification.
+
+
+## 2026-12-24 — Add supplied tree image to World 8.2
+
+- Added the supplied `tree.png` foreground image to level index 29 (World 8.2) at exactly x=6796, y=17, width=607, height=501, using the supplied repository image URL.
+- No platforms, squirrels, other foreground images, or gameplay logic were changed. Existing locally saved foreground additions continue to load.
+- Updated the foreground editor script cache key.
+- Commits: foreground editor 138bb6040af8d221de61aa75e7966f089cb2bde8; index 48ec9c9c43bbdfa40f08d1e380d55e24e6d16d5a.
+- Validation: source placement and level-index checks are pending; no browser/mobile visual test has been performed. GitHub Pages deployment must be checked before reporting the image live.

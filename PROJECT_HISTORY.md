@@ -2466,3 +2466,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Squirrels can now be selected, moved, copied, pasted, deleted, saved, and exported through the existing sprite editor. Horizontal patrol bounds move with a selected squirrel; its existing movement/animation behavior is otherwise retained.
 - Updated the script cache keys so the editor and game changes load together.
 - No other levels or sprite types were intentionally changed.
+
+
+## 2026-12-24 — World 8 squirrels harm Baz on contact only
+- Made the World 8.1–8.3 squirrels contact hazards. Touching a squirrel calls the existing player damage handler, including its normal invulnerability and health/power-up behavior.
+- Squirrels remain immune to fire shots and stomps: they are not added to the enemy damage/defeat logic.
+- Restricted the contact check to level indices 28, 29, and 30. Squirrels remain present and keep their existing movement/animation behavior after contact.
+- Updated the game script cache key. No other levels or enemy behavior intentionally changed.

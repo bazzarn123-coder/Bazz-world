@@ -2657,3 +2657,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a dedicated overworld map editor. It provides draggable coordinate pins for all 32 level markers and eight world positions, numeric X/Y editing, save-to-browser, and JSON export. Map coordinates use the source map's 1193 × 526 coordinate space.
 - The map editor is separate from level gameplay and does not change the map's completion/unlock logic.
 - Implementation and deployment verification: pending.
+
+
+- Follow-up implementation record: deleted the four retired editor source files from the repository after removing their script includes. The legacy editor markup remains hidden as inert compatibility markup for existing game initialisation references; no old editor controls are visible in play.
+- The new map editor was corrected to support selecting locked as well as completed level pins while editing, to prevent accidental level starts during map editing, and to initialise correctly if the game automatically opens the map on page load.
+- Final implementation commits: index be7d68dd9b567fc91e407514567066faeea66f33; map CSS 65788228daa7544cd58375ff73262d463f6f8bc6; map render hook a8ddf4d6fd6f5309a088a1cb323ab3a99ef9e33; map editor file b353b331380254f22413d7dfe77faac513422139; editor guard 0e06a9226decc2129273eab5d1f8bffc4a1c8775; map editor follow-up cc8b5f354bc4f181e929538bffb458c6af952783; retired editor file deletions a81d35b1008f758b76f0b1c128dfc49d72e0fbcf, cbabbcc8f33e1be868eb2a379c2a209b2b586323, 36b004b6c1b989971779406a9ff2cd426a158f5e, and bc11605301c0cf3399e89c00c6c5690192296ba2.
+- Validation: JavaScript syntax checks for game.js and map-editor.js passed. Source checks confirmed the four old script includes are gone, the new map editor is loaded, and the map-render event hook and retired-editor hiding styles are present. No browser/device interaction test has been performed.
+- GitHub Pages deployment: workflow run 51645281394 was queued for the then-current push. Re-check the latest run after this history update; do not report deployment success until confirmed.

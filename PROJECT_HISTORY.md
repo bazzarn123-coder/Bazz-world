@@ -3098,3 +3098,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a green `0/10` progress label beneath the HUD in World 6.3, above the existing ten-coin icon display.
 - The number updates as green coins are collected and reaches `10/10`; existing coin icons continue to fill as before.
 - JavaScript syntax check passed.
+
+
+## World 6.4 bird countdown and enlarged hazard birds — 25 December 2026
+
+- Added a visible remaining-bird counter beneath the HUD, starting at 10 and decreasing by one for each large hazard bird Baz shoots or stomps.
+- Enlarged the ten large World 6.4 hazard birds by 30%. Other worlds and background birds are unchanged.
+- Updated the game and stylesheet cache keys. JavaScript syntax and live gameplay verification pending.

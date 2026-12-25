@@ -60,7 +60,11 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
    behind a full-screen rotate prompt until the device is landscape. */
 #rotate-screen{display:none;}
 #rotate-screen .rotate-card{display:grid;justify-items:center;gap:18px;padding:30px 42px;border:4px solid #f7d36a;border-radius:12px;background:linear-gradient(180deg,#3978a3,#18314f);box-shadow:0 0 0 4px #6b452e,0 12px 0 #342a40;color:#fff;text-align:center;}
-#rotate-screen .rotate-symbol{font-size:64px;line-height:1;color:#ffe36e;transform:rotate(-45deg);text-shadow:3px 4px 0 #9b4d38;}
+#rotate-screen .rotate-symbol{position:relative;width:46px;height:72px;border:5px solid #ffe36e;border-radius:9px;background:linear-gradient(145deg,#8fdcf0,#3978a3);font-size:0;line-height:1;box-shadow:3px 4px 0 #9b4d38;animation:rotate-phone-prompt 1.8s ease-in-out infinite;}
+#rotate-screen .rotate-symbol::before{content:"";position:absolute;left:5px;right:5px;top:5px;bottom:9px;border-radius:2px;background:linear-gradient(145deg,#d5f6ff,#6bb7d5);}
+#rotate-screen .rotate-symbol::after{content:"";position:absolute;left:50%;bottom:2px;width:4px;height:4px;border-radius:50%;background:#ffe36e;transform:translateX(-50%);}
+@keyframes rotate-phone-prompt{0%,15%{transform:rotate(0deg)}55%,75%{transform:rotate(90deg)}100%{transform:rotate(0deg)}}
+@media(prefers-reduced-motion:reduce){#rotate-screen .rotate-symbol{animation:none;transform:rotate(90deg);}}
 #rotate-screen strong{font:900 20px 'DM Mono',monospace;letter-spacing:.14em;color:#ffe36e;}
 @media (orientation:portrait) and (max-width:900px){
   #game-shell.phone-fullscreen #rotate-screen,

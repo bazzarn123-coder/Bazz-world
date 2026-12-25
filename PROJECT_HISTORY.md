@@ -2885,3 +2885,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Created safety branch `rollback/2026-12-25-before-map-double-tap-test` at the prior deployed source commit `b580a717e3c457cd5b32f424d186d4c6d49f30cd`.
 - Validation: JavaScript syntax check passed. Deployment and user retest pending.
 - Next comparison requested: after the user tests the double-tap version, change the same marker handler back to single-tap selection (do not roll back the rest of the project).
+
+
+## 2026-12-25 — Temporarily require three rapid taps to select a map level
+
+- User proposed a three-tap test after the double-tap test still required four rapid physical taps to make Baz move.
+- Changed only the available-level marker selection test: three taps on the same marker within the existing 700 ms window now trigger the existing selection and walk behaviour. The first two taps only increment the temporary test count.
+- Updated the game script cache key to `20261225-map-triple-tap-test1`.
+- Created safety branch `rollback/2026-12-25-before-map-triple-tap-test` at the pre-test main commit `20e35d78ed2c96dc0e618ca724d03ddd2fead84e`.
+- No movement logic, marker state transitions, level progression rules, or gameplay controls were changed.
+- Deployment and user retest pending.

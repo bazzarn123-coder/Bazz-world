@@ -2973,3 +2973,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Created safety branch `rollback/2026-12-25-before-wasp-shot-hitbox` before editing.
 - Validation: `game.js` JavaScript syntax compilation passed; GitHub Pages deployment and playtesting pending.
 - Reversal: restore `game.js` and `index.html` from the safety branch.
+
+
+## 2026-12-25 — Show cumulative coins in the gameplay HUD
+
+- User asked to keep the existing per-level coin count unchanged and add a separate cumulative total on the right side of the HUD, so the 100-coin extra-life milestones are easy to see.
+- Added a dedicated TOTAL COINS display. It increments by the face value of each collected gold coin across level transitions, while the existing per-level counter continues to reset and display its original level total.
+- The cumulative display resets only when the player chooses to restart the whole game; ordinary level changes and lost-life restarts do not reset it. The existing 100-coin one-up milestone logic is unchanged.
+- Created rollback branch `rollback/2026-12-25-before-total-coin-counter` at pre-change commit `afcd5ec77ce144a3d2de816ac95c5cb10c7e3edb`.
+- Validation: JavaScript syntax compilation passed. Deployment and mobile visual testing pending.

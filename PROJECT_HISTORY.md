@@ -3053,3 +3053,6 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Created rollback branch `rollback/2026-12-25-before-world63-filled-circles` at pre-change main commit `03345fa1585f5875789e328fe6132f867f52cc3a`.
 - Bumped the stylesheet and game script cache keys to `20261225-world63-filled-circles1`.
 - Validation and deployment pending.
+## 2026-12-25 — Add a direct windmill-door exit to World 8.3
+- Added a World 8.3 exit trigger at the existing end-of-level goal position. Walking up to the end door now completes 8.3 and advances to World 8.4; the old invisible-boundary dependency is no longer required for this transition.
+- World 6.4 and all other level exit conditions remain unchanged. The Nightfall Bridge platforms, scenery, enemies, and saved progress are untouched.

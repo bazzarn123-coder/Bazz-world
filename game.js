@@ -2059,12 +2059,12 @@ function drawDialogueBubble(centerX,anchorY,text){
  }
  const width=Math.min(W-16,Math.max(210,...lines.map(line=>ctx.measureText(line).width+padX*2)));
  const height=lines.length*lineHeight+padY*2;
- const left=Math.max(8,Math.min(W-width-8,centerX-width/2));
+ const left=centerX-width/2;
  const top=Math.max(8,anchorY-height-34);
  const right=left+width,bottom=top+height,r=13;
  ctx.fillStyle='#fffdf3';ctx.strokeStyle='#493b32';ctx.lineWidth=2.5;
  ctx.beginPath();ctx.moveTo(left+r,top);ctx.lineTo(right-r,top);ctx.quadraticCurveTo(right,top,right,top+r);ctx.lineTo(right,bottom-r);ctx.quadraticCurveTo(right,bottom,right-r,bottom);
- const tailX=Math.max(left+24,Math.min(right-24,centerX));
+ const tailX=centerX;
  ctx.lineTo(tailX+9,bottom);ctx.lineTo(tailX,bottom+14);ctx.lineTo(tailX-9,bottom);ctx.lineTo(left+r,bottom);ctx.quadraticCurveTo(left,bottom,left,bottom-r);ctx.lineTo(left,top+r);ctx.quadraticCurveTo(left,top,left+r,top);ctx.closePath();ctx.fill();ctx.stroke();
  ctx.fillStyle='#252525';ctx.textAlign='left';ctx.textBaseline='top';
  lines.forEach((line,i)=>ctx.fillText(line,left+padX,top+padY+i*lineHeight));

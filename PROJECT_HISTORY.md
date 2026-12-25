@@ -3033,3 +3033,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated both asset query strings to `20261225-world63-green-counter2` so the deployed page requests the current JavaScript and stylesheet. No gameplay or counter logic was changed.
 - Created rollback branch `rollback/2026-12-25-before-world63-cache-fix` at pre-change main commit `523304d8a5ce9f5889cbd2ffde98d188644cd589`.
 - Deployment and mobile verification pending.
+
+
+## 2026-12-25 — Replace World 6.3 numeric countdown with ten green coin icons
+
+- User clarified that the World 6.3 indicator should be ten green coin icons arranged as two rows of five, not a numeric countdown.
+- Replaced the text counter with ten individually styled green coin icons. As each green coin is collected, the corresponding icon is hidden, leaving the remaining icons visible in their original five-and-five positions.
+- The indicator remains limited to World 6.3. The existing coin collection tracking, ten-coin exit requirement, and all other gameplay logic remain unchanged.
+- Created rollback branch `rollback/2026-12-25-before-world63-green-coin-icons` at pre-change main commit `96471a662c64f903b717c96c42e0a125b4a95eac`.
+- Updated JavaScript and stylesheet cache keys to `20261225-world63-green-coin-icons1`.
+- Validation and deployment pending.

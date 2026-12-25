@@ -3178,3 +3178,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Existing keyboard, touch, level progression, and gameplay actions are intended to remain unchanged.
 - Files changed: `game.js`, `index.html`, and `style.css`.
 - Validation and GitHub Pages deployment are pending. Physical controller testing is still required, including checking the controller's reported button indices in the Android browser/WebView.
+
+
+## 2026-12-25 — World map controller panel visibility and World 2.3 hidden ice block
+
+- Follow-up testing found the controller setup button was not visible on the full-screen world map. Moved the button and its settings panel inside the map panel and explicitly layered them above the map artwork, including phone fullscreen.
+- Removed the first unintended invisible ice collision platform in World 2.3 (Frozen Ruins), at x=1220. Other World 2.3 platform layout entries remain unchanged.
+- Updated the game script cache key. JavaScript/CSS validation and GitHub Pages deployment pending; controller and level need in-game verification after deployment.

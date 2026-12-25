@@ -3062,3 +3062,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed the ten-circle markup and styling. Green-coin collection, the ten-coin landing restriction, and exit requirement are unchanged.
 - Created rollback branch `rollback/2026-12-25-before-world63-numeric-count` at pre-change commit `8246b451128b950e0e3c6f229f5032814cd7e9f6`.
 - Cache keys updated to `20261225-world63-numeric-count1`.
+
+
+## 2026-12-25 — Unlock all 32 levels on the world map
+
+- User explicitly requested access to every level without using incognito mode or resetting the game.
+- Changed the world-map availability list so all 32 level markers are selectable. The map instructions now state that all levels are unlocked.
+- Kept the saved completed-level list unchanged: previously completed levels remain marked completed, and uncompleted levels are accessible without being falsely recorded as completed. Existing gameplay, level objectives, coin totals, lives, and saved progress are unchanged.
+- Created rollback branch `rollback/2026-12-25-before-cloudtop-counter-fix` at pre-change commit `d3e5233434e8d040380acdea325658c2fb4e2f91`.
+- Source commit: `6fd7c0e5d580132451444116f40fe3f7a69267ab`. Deployment and mobile verification pending.

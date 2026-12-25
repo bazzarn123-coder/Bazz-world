@@ -1990,12 +1990,19 @@ function drawWorld3Vultures(){
    drawSheetSprite(vultureSprite,6,Math.floor(elapsed*9+v.phase),v.x-camera,v.y+Math.sin(elapsed*2.3+v.phase)*5,114,81,v.dir,0,null,.055);
   });
  }
+ function drawFullEnemyImage(img,x,y,w,h,flip=-1){
+ if(!img.complete||!img.naturalWidth||!img.naturalHeight)return false;
+ ctx.save();ctx.translate(x,y);ctx.scale(flip,1);
+ ctx.drawImage(img,-w/2,-h/2,w,h);
+ ctx.restore();return true;
+}
  function drawCoyoteFrame(img,frame,x,y,w,h,flip=-1){
- if(!img.complete||!img.naturalWidth)return false;
+ if(!img.complete||!img.naturalWidth||!img.naturalHeight)return false;
  const cellWidth=img.naturalWidth/COYOTE_FRAME_COUNT;
- const inset=Math.min(10,cellWidth*.08);
+ if(!Number.isFinite(cellWidth)||cellWidth<1)return drawFullEnemyImage(img,x,y,w,h,flip);
  const frameIndex=((frame%COYOTE_FRAME_COUNT)+COYOTE_FRAME_COUNT)%COYOTE_FRAME_COUNT;
- const sx=Math.round(frameIndex*cellWidth+inset),right=Math.round((frameIndex+1)*cellWidth-inset);
+ const sx=Math.floor(frameIndex*cellWidth),right=Math.floor((frameIndex+1)*cellWidth);
+ if(right<=sx||right>img.naturalWidth)return drawFullEnemyImage(img,x,y,w,h,flip);
  ctx.save();ctx.translate(x,y);ctx.scale(flip,1);
  ctx.drawImage(img,sx,0,right-sx,img.naturalHeight,-w/2,-h/2,w,h);
  ctx.restore();return true;
@@ -2131,7 +2138,7 @@ function drawEnemy(e){
  if(e.type==='coyote'){
   const frame=Math.floor(elapsed*14+(e.phase||0))%COYOTE_FRAME_COUNT;
   if(!drawCoyoteFrame(coyoteSprite,frame,x,y-47,138,102,-1)){
-   ctx.fillStyle='#a96d3f';ctx.beginPath();ctx.ellipse(x,y-20,34,18,0,0,Math.PI*2);ctx.fill();
+   drawFullEnemyImage(coyoteSprite,x,y-47,138,102,-1);
   }
   return;
  }
@@ -2172,8 +2179,10 @@ function drawEnemy(e){
  }
  if(e.type==='w5Crow'){
   const frame=Math.floor(elapsed*12+(e.phase||0))%6;
-  // World 6 uses the repository's existing crow.png sprite sheet directly.
-  drawSheetSprite(world5CrowSprite,6,frame,x,y,112,78,e.v>=0?1:-1,0,null,.04);
+  // Keep the enemy visible if a future asset edit makes the six-frame crop unusable.
+  if(!drawSheetSprite(world5CrowSprite,6,frame,x,y,112,78,e.v>=0?1:-1,0,null,.04)){
+   drawFullEnemyImage(world5CrowSprite,x,y,112,78,e.v>=0?1:-1);
+  }
   return;
  }
  if(e.type==='w5Boar'){

@@ -3091,3 +3091,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Bird hits count when Baz shoots or stomps one of the ten large hazard birds. Background birds do not count.
 - If Baz reaches the water before ten hits, he is returned to the top starting platform; already-hit birds remain defeated and the count carries over. The water splash and level completion are allowed once the count reaches ten.
 - JavaScript syntax check passed. Requires live gameplay testing on the vertical descent.
+
+
+## World 6.3 green coin numeric counter — 25 December 2026
+
+- Added a green `0/10` progress label beneath the HUD in World 6.3, above the existing ten-coin icon display.
+- The number updates as green coins are collected and reaches `10/10`; existing coin icons continue to fill as before.
+- JavaScript syntax check passed.

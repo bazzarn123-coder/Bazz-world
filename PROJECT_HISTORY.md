@@ -3056,3 +3056,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 ## 2026-12-25 — Add a direct windmill-door exit to World 8.3
 - Added a World 8.3 exit trigger at the existing end-of-level goal position. Walking up to the end door now completes 8.3 and advances to World 8.4; the old invisible-boundary dependency is no longer required for this transition.
 - World 6.4 and all other level exit conditions remain unchanged. The Nightfall Bridge platforms, scenery, enemies, and saved progress are untouched.
+
+
+## 2026-12-25 — Return to the world map after the World 8.3 doorway
+
+- User approved changing the World 8.3 invisible doorway so it no longer starts World 8.4 automatically.
+- When Baz enters the existing World 8.3 invisible boundary, the game now explicitly records level index 30 (World 8.3) as completed and returns to the world map. The existing map progression logic then exposes the next globally incomplete level; the player must select and start 8.4 manually.
+- World 8.4's level content, boss, and completion trigger are unchanged. The existing saved completion list is preserved; this change does not reset or manufacture completion records for other levels.
+- Updated the game script cache key to `20261225-world83-door-to-map1`.
+- Validation: exact transition replacement and JavaScript syntax compilation passed. GitHub Pages deployment and user testing pending.
+- Reversibility: restore the previous World 8.3 boundary branch in `update(dt)` and its prior cache key. No level layouts, assets, or unrelated progression rules were changed.

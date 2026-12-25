@@ -3121,3 +3121,8 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the World 6.3 green-coin progress counter (`0/10` through `10/10`) and positioned it above the fullscreen game stage on mobile.
 - Positioned the World 6.4 birds-left counter above the fullscreen game stage on mobile, starting at 10 and decreasing as large hazard birds are stomped or shot.
 - Refreshed game and stylesheet cache keys. Syntax and live gameplay verification pending.
+
+## World 6.4 bird counter hidden on map — 25 December 2026
+
+- Hide the World 6.4 birds-left counter whenever the world map is opened, so it only appears during World 6.4 gameplay.
+- Refresh the game script cache key. No other gameplay or map behaviour changed.

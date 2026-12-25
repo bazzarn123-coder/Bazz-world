@@ -3564,17 +3564,8 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   if(done||isTarget)marker.addEventListener('click',()=>{
    window.__bazMapDiag.record({kind:'marker-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',markerId:marker.dataset.mapDiagId,levelIndex:index,disabled:marker.disabled,ariaDisabled:marker.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(marker).pointerEvents});
    if(window.__bazMapEditing)return;
-   const now=performance.now();
-   const pending=__mapDiag.pendingLevelTap;
-   const tapCount=pending?.levelIndex===index&&now-pending.time<=700?pending.count+1:1;
-   if(tapCount>=3){
-    __mapDiag.pendingLevelTap=null;
-    window.__bazMapDiag.record({kind:'marker-triple-tap-accepted',tapSeq:__mapDiag.lastTapSeq,levelIndex:index});
-    selectedLevel=index;updateStartButton();walkToLevel(index);
-   }else{
-    __mapDiag.pendingLevelTap={levelIndex:index,time:now,count:tapCount};
-    window.__bazMapDiag.record({kind:'marker-triple-tap-progress',tapSeq:__mapDiag.lastTapSeq,levelIndex:index,tapCount});
-   }
+   window.__bazMapDiag.record({kind:'marker-single-tap-accepted',tapSeq:__mapDiag.lastTapSeq,levelIndex:index});
+   selectedLevel=index;updateStartButton();walkToLevel(index);
   });
   scene.appendChild(marker);
  });

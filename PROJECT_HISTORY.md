@@ -3000,3 +3000,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Created rollback branch `rollback/2026-12-25-before-world44-accessibility-countdown` at `40f924d7be6b1b542d679633f858d96102049f16`.
 - Validation: `game.js` passed JavaScript syntax compilation in the editing runtime. Deployment and mobile playtesting pending.
 - Commits: game `8a6dbbe890d3f743f69abc5da611a29ec303a8af`; index `7e99ba71952b75b54e09e81bdb34c1f36f79f6fc`; stylesheet `09593fad8d636eb2195475d54bd1505fc11f8d5b`.
+
+
+## 2026-12-25 — Fix invisible crow hazards in World 6.2
+
+- User reported being hit by something invisible while climbing World 6.2. Inspection found that World 6.2 creates ten active large crow hazards. The crow renderer was suppressing any crow at or beyond `goal.x - 450`, a visual cutoff intended for exit areas; World 6.2's goal is on the same single-screen climb, so most of its crows were hidden while their collision checks remained active. This caused visible hitboxes/invisible hazards.
+- Changed only the crow rendering cutoff so World 6.2 draws its active crows even inside that exit-side region. Collision, crow count, movement, damage, platform layout, and other levels are unchanged. Existing sprite-sheet fallback continues to draw a visible crow if the image has not loaded.
+- Created rollback branch `rollback/2026-12-25-before-world62-crow-visibility-fix` at pre-change main commit `ca5282a74fdb1a1963a03b6683db806f2ef17f50`.
+- Validation: `game.js` passed JavaScript syntax compilation; deployment and device testing pending.

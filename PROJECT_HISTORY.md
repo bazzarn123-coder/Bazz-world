@@ -3159,3 +3159,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Validation: stylesheet brace balance passed (0 unmatched braces); source inspection confirmed the responsive rules are appended after the previous desktop touch-control hiding rule. No physical Galaxy S8 or other phone was available for visual/touch testing. GitHub Pages deployment verification is pending.
 - Rollback: the existing `rollback/finished` branch remains untouched at its original commit `b9dc285a3b3ab7a48873a106a4de5e649df8d790`. Restore `style.css` and `index.html` from that branch to return to the saved finished baseline.
 - APK note: if the APK bundles local copies of the website files, rebuild the APK with the updated files after deployment; an APK configured to load the hosted game may pick up the update after refreshing its web content.
+
+
+## USB and Bluetooth gamepad support — 25 December 2026
+
+- Added browser Gamepad API polling for connected USB and Bluetooth controllers.
+- Left analogue stick and D-pad control left/right movement; the vertical stick and D-pad provide the existing up/down actions where supported.
+- Standard gamepad A (button 0) triggers jump; standard X (button 2) or right trigger (button 7) fires. Fire can also hold the World 6.3 balloon ascent control. Jump is edge-triggered to avoid repeated jump requests while the button remains held.
+- Preserved keyboard and touch controls. Updated the start-screen control hint and refreshed the game script cache key.
+- Controller mapping follows the standard browser gamepad layout. Controllers exposing a non-standard mapping may require a later adjustment. Physical USB/Bluetooth controller testing remains necessary.

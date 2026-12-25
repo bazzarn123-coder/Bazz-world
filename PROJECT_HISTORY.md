@@ -2683,3 +2683,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the game paused behind the splash and retained the existing world-map renderer, progression state, and full-screen layout. No level or save data was changed.
 - Updated the CSS and game script cache keys in `index.html`.
 - Files changed: `index.html`, `style.css`, `game.js`, and this history entry. Browser/mobile runtime testing and deployment verification are pending.
+
+
+## 2026-12-25 — Animate the rotate-to-landscape prompt
+
+- User requested a small animated icon that communicates turning the phone to landscape whenever the device is in portrait mode.
+- Replaced the static rotate glyph with a simple phone outline that repeatedly rotates from portrait to landscape within the existing rotate prompt. The prompt remains limited to portrait mobile orientation, and reduced-motion preferences receive a static landscape phone icon.
+- Updated the stylesheet cache key. No gameplay, splash, map, or progression behaviour was changed.
+- Files changed: `style.css`, `index.html`, and this history entry. Syntax and deployment verification pending.

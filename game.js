@@ -3443,18 +3443,25 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   walkerMoving=true;
   walker.classList.add('is-walking');
   (async()=>{
-   while(walkerPositionIndex!==walkDestination){
-    const direction=walkDestination>walkerPositionIndex?1:-1;
-    const next=walkerPositionIndex+direction,from=markerPoints[walkerPositionIndex],to=markerPoints[next];
-    const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
-    const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
-    const duration=Math.max(800,Math.min(1600,distance*5));
-    walker.style.transition='none';
-    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-    walker.style.transition='left '+duration+'ms ease-in-out, top '+duration+'ms ease-in-out';
-    walker.style.left=nextLeft;walker.style.top=nextTop;
-    await new Promise(resolve=>setTimeout(resolve,duration+80));
-    walkerPositionIndex=next;
+   while(true){
+    while(walkerPositionIndex!==walkDestination){
+     const direction=walkDestination>walkerPositionIndex?1:-1;
+     const next=walkerPositionIndex+direction,from=markerPoints[walkerPositionIndex],to=markerPoints[next];
+     const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
+     const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
+     const duration=Math.max(800,Math.min(1600,distance*5));
+     walker.style.transition='none';
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     walker.style.transition='left '+duration+'ms ease-in-out, top '+duration+'ms ease-in-out';
+     walker.style.left=nextLeft;walker.style.top=nextTop;
+     await new Promise(resolve=>setTimeout(resolve,duration+80));
+     walkerPositionIndex=next;
+    }
+    // Keep the movement request open for one frame at the destination.
+    // A tap arriving as the previous journey ends can then update the
+    // destination instead of being discarded by the finishing handler.
+    await new Promise(resolve=>requestAnimationFrame(resolve));
+    if(walkerPositionIndex===walkDestination)break;
    }
    walker.style.transition='none';
    walker.classList.remove('is-walking');

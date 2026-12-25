@@ -3475,14 +3475,13 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
 const shell=document.querySelector('#game-shell');
 async function enterFullscreen(){
- // Apply the full-viewport layout immediately. This works even on mobile
- // browsers that do not permit the Fullscreen API for ordinary page elements.
+ // Apply the full-viewport layout immediately, then request native fullscreen
+ // on the game itself so the mobile browser controls are hidden as well.
  shell.classList.add('phone-fullscreen');
- if(document.fullscreenElement)return;
- const fullscreenTarget=document.documentElement;
- if(fullscreenTarget.requestFullscreen){
+ if(document.fullscreenElement===shell)return;
+ if(shell.requestFullscreen){
   try{
-   await fullscreenTarget.requestFullscreen();
+   await shell.requestFullscreen();
    if(screen.orientation?.lock)await screen.orientation.lock('landscape').catch(()=>{});
   }catch(error){
    // Keep the CSS full-viewport fallback active when native fullscreen is denied.

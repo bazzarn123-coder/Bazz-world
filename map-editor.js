@@ -41,8 +41,8 @@ function applyMode(){if(!scene)return;scene.classList.toggle('map-editing',editi
 function toggle(){editing=!editing;window.__bazMapEditing=editing;applyMode();status(editing?'Drag any level marker or WORLD pin. Use X/Y for exact coordinates.':'Map editing closed. Save before leaving if you changed positions.');}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(coords));saved=JSON.parse(JSON.stringify(coords));status('Saved all 40 map positions in this browser.');}catch(e){status('Could not save map coordinates in browser storage.');}}
 function exportData(){const text=JSON.stringify({mapWidth:MAP_W,mapHeight:MAP_H,worlds:coords.worlds,levels:coords.levels},null,2);const area=document.createElement('textarea');area.value=text;area.style.cssText='width:100%;min-height:160px;margin-top:6px;font:11px monospace';controls.appendChild(area);area.focus();area.select();status('Coordinates exported below. Copy the JSON to make these positions part of the game source.');}
-window.addEventListener('bazworld-map-rendered',e=>{ensureControls();decorate(e.detail);});
+window.addEventListener('bazworld-map-rendered',e=>{decorate(e.detail);});
 const existingScene=document.querySelector('#level-grid .map-grand-scene');
-if(existingScene){ensureControls();const points=Array.from(existingScene.querySelectorAll('.map-level-marker')).map(m=>[parseFloat(m.style.left)*MAP_W/100,parseFloat(m.style.top)*MAP_H/100]);decorate({scene:existingScene,markerPoints:points});}
+if(existingScene){const points=Array.from(existingScene.querySelectorAll('.map-level-marker')).map(m=>[parseFloat(m.style.left)*MAP_W/100,parseFloat(m.style.top)*MAP_H/100]);decorate({scene:existingScene,markerPoints:points});}
 window.addEventListener('pointermove',moveDrag);window.addEventListener('pointerup',endDrag);window.addEventListener('pointercancel',endDrag);
 })();

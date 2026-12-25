@@ -37,7 +37,11 @@ mapWorld=firstIncompleteWorld();
 try{const savedLocation=Number(localStorage.getItem(LAST_MAP_LOCATION_KEY));if(Number.isInteger(savedLocation)&&savedLocation>=0&&savedLocation<LEVEL_COUNT&&completedLevels.has(savedLocation))mapLocation=savedLocation;}catch(e){}
 function saveCompletedLevel(index){completedLevels.add(index);mapLocation=index;mapWorld=firstIncompleteWorld();try{localStorage.setItem(COMPLETED_LEVELS_KEY,JSON.stringify([...completedLevels].sort((a,b)=>a-b)));localStorage.setItem(LAST_MAP_LOCATION_KEY,String(index));localStorage.setItem(MAP_WORLD_KEY,String(mapWorld));}catch(e){}}
 const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=false,fireButtonHeld=false;
-const gamepadInput={left:false,right:false,up:false,down:false,jump:false,fire:false,previousJump:false,previousFire:false};
+const CONTROLLER_BINDINGS_KEY='bazworld-controller-bindings-v1';
+const controllerBindings={jump:0,fire:2,select:0,back:1};
+try{const saved=JSON.parse(localStorage.getItem(CONTROLLER_BINDINGS_KEY)||'{}');for(const action of Object.keys(controllerBindings)){if(Number.isInteger(saved[action])&&saved[action]>=0&&saved[action]<=31)controllerBindings[action]=saved[action];}}catch(e){}
+let controllerCaptureAction=null;
+const gamepadInput={left:false,right:false,up:false,down:false,jump:false,fire:false,select:false,back:false,previousJump:false,previousFire:false,previousSelect:false,previousBack:false,previousMapLeft:false,previousMapRight:false};
 let gameAudioContext=null,audioUnlocked=false,backgroundMusicTimer=null,backgroundMusicActive=false,backgroundMusicStep=0,backgroundMusicBossMode=false,musicEnabled=true,soundEffectsEnabled=true;
 function playGameSound(kind){if(!soundEffectsEnabled)return;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;gameAudioContext=gameAudioContext||new AudioCtx();const ac=gameAudioContext;if(ac.state==='suspended')ac.resume();const presets={jump:[720,1120,.13,'triangle',.0175],doubleJump:[980,1480,.15,'sine',.0175],fire:[1120,720,.1,'triangle',.0175],coin:[980,1540,.17,'sine',.075],powerup:[740,1580,.34,'sine',.085],damage:[440,245,.2,'triangle',.065],stomp:[520,330,.12,'sine',.06],defeat:[620,1480,.36,'triangle',.075],finish:[920,1840,.5,'sine',.08]};const p=presets[kind];if(!p)return;const [start,end,duration,wave,volume]=p,now=ac.currentTime,osc=ac.createOscillator(),gain=ac.createGain();osc.type=wave;osc.frequency.setValueAtTime(start,now);osc.frequency.exponentialRampToValueAtTime(Math.max(1,end),now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain);gain.connect(ac.destination);osc.start(now);osc.stop(now+duration+.01);if(kind==='coin'||kind==='powerup'||kind==='defeat'||kind==='finish'){const second=ac.createOscillator(),g2=ac.createGain();second.type='sine';second.frequency.setValueAtTime(end*1.33,now+duration*.24);g2.gain.setValueAtTime(.0001,now);g2.gain.linearRampToValueAtTime(volume*.48,now+duration*.24+.01);g2.gain.exponentialRampToValueAtTime(.001,now+duration*.88);second.connect(g2);g2.connect(ac.destination);second.start(now+duration*.24);second.stop(now+duration*.92);}}catch(e){}}
 function isBossMusicActive(){
@@ -2577,27 +2581,57 @@ function pollGamepad(){
  }
  if(!pad){
   gamepadInput.left=gamepadInput.right=gamepadInput.up=gamepadInput.down=false;
-  gamepadInput.jump=gamepadInput.fire=false;
-  gamepadInput.previousJump=gamepadInput.previousFire=false;
+  gamepadInput.jump=gamepadInput.fire=gamepadInput.select=gamepadInput.back=false;
+  gamepadInput.previousJump=gamepadInput.previousFire=gamepadInput.previousSelect=gamepadInput.previousBack=false;
+  gamepadInput.previousMapLeft=gamepadInput.previousMapRight=false;
   return;
  }
  const pressed=index=>!!pad.buttons[index]&&(pad.buttons[index].pressed||pad.buttons[index].value>.5);
+ if(controllerCaptureAction){
+  const buttonIndex=pad.buttons.findIndex(button=>button&&(button.pressed||button.value>.5));
+  if(buttonIndex>=0){
+   controllerBindings[controllerCaptureAction]=buttonIndex;
+   try{localStorage.setItem(CONTROLLER_BINDINGS_KEY,JSON.stringify(controllerBindings));}catch(e){}
+   controllerCaptureAction=null;window.__bazControllerSettings?.refresh();
+   message.textContent='CONTROLLER BUTTON SAVED';
+  }
+  gamepadInput.previousJump=gamepadInput.jump;gamepadInput.previousFire=gamepadInput.fire;
+  gamepadInput.previousSelect=gamepadInput.select;gamepadInput.previousBack=gamepadInput.back;
+  return;
+ }
  const axisX=pad.axes&&Number.isFinite(pad.axes[0])?pad.axes[0]:0;
  const axisY=pad.axes&&Number.isFinite(pad.axes[1])?pad.axes[1]:0;
  gamepadInput.left=axisX<-.28||pressed(14);
  gamepadInput.right=axisX>.28||pressed(15);
  gamepadInput.up=axisY<-.35||pressed(12);
  gamepadInput.down=axisY>.35||pressed(13);
- gamepadInput.jump=pressed(0);
- gamepadInput.fire=pressed(2)||pressed(7);
- if(gamepadInput.jump&&!gamepadInput.previousJump){
-  if(level>=24&&level<=27){/* Up is used to swim in World 7; the jump button does not trigger Boost. */}
-  else if(level>=8)requestJump();
-  else jumpBuffer=.2;
+ gamepadInput.jump=pressed(controllerBindings.jump);
+ gamepadInput.fire=pressed(controllerBindings.fire);
+ gamepadInput.select=pressed(controllerBindings.select);
+ gamepadInput.back=pressed(controllerBindings.back);
+ if(!mapScreen.classList.contains('hidden')){
+  const settingsOpen=!document.querySelector('#controller-settings').classList.contains('hidden');
+  if(settingsOpen){
+   if(gamepadInput.back&&!gamepadInput.previousBack)window.__bazControllerSettings?.close();
+  }else{
+   const mapLeft=gamepadInput.left||gamepadInput.up,mapRight=gamepadInput.right||gamepadInput.down;
+   if(mapLeft&&!gamepadInput.previousMapLeft)window.__bazMapController?.move(-1);
+   if(mapRight&&!gamepadInput.previousMapRight)window.__bazMapController?.move(1);
+   if(gamepadInput.select&&!gamepadInput.previousSelect)window.__bazMapController?.confirm();
+   if(gamepadInput.back&&!gamepadInput.previousBack)window.__bazControllerSettings?.open();
+  }
+ }else{
+  if(gamepadInput.jump&&!gamepadInput.previousJump){
+   if(level>=24&&level<=27){/* Up is used to swim in World 7; the jump button does not trigger Boost. */}
+   else if(level>=8)requestJump();
+   else jumpBuffer=.2;
+  }
+  if(gamepadInput.fire&&!gamepadInput.previousFire)firePressed=true;
  }
- if(gamepadInput.fire&&!gamepadInput.previousFire)firePressed=true;
- gamepadInput.previousJump=gamepadInput.jump;
- gamepadInput.previousFire=gamepadInput.fire;
+ gamepadInput.previousJump=gamepadInput.jump;gamepadInput.previousFire=gamepadInput.fire;
+ gamepadInput.previousSelect=gamepadInput.select;gamepadInput.previousBack=gamepadInput.back;
+ gamepadInput.previousMapLeft=gamepadInput.left||gamepadInput.up;
+ gamepadInput.previousMapRight=gamepadInput.right||gamepadInput.down;
 }
 function update(dt){
  pollGamepad();
@@ -3581,7 +3615,11 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  if(targetLevel>startIndex&&(advanceOnClose||hasPrevious))requestAnimationFrame(()=>walkToLevel(targetLevel));
  window.dispatchEvent(new CustomEvent("bazworld-map-rendered",{detail:{scene,markerPoints}}));
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';
- const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Select any completed level to travel there, or follow Baz to the next level.';
+ const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Use the controller D-pad or left stick to choose a level, then press your SELECT button to start.';
+ window.__bazMapController={
+  move:delta=>{let next=selectedLevel+delta;while(next>=0&&next<LEVEL_COUNT&&!scene.__levelAvailability[next])next+=delta;if(next<0||next>=LEVEL_COUNT)return;selectedLevel=next;updateStartButton();walkToLevel(next);},
+  confirm:()=>{if(walkerPositionIndex!==selectedLevel){walkToLevel(selectedLevel);return;}startButton.click();}
+ };
 }function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
 const shell=document.querySelector('#game-shell');
@@ -3646,6 +3684,25 @@ speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&
  else if(lisaScene.count===5){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Good luck Baz.';}
  else{lisaScene.dialogueHidden=true;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.mode='departing';lisaScene.timer=0;message.textContent='LISA · 6/6';return;}
  lisaScene.talkFrames=[1,2,3];lisaScene.mode='speaking';lisaScene.timer=0;message.textContent=(lisaScene.dialogueSpeaker==='lisa'?'LISA':'BAZ')+' · '+lisaScene.count+'/6';});
+const controllerSettings=document.querySelector('#controller-settings'),controllerButton=document.querySelector('#map-controller-button');
+const controllerButtonNames=['A','B','X','Y','LB','RB','LT','RT','SELECT','START','LS','RS','↑','↓','←','→'];
+function controllerButtonName(index){return controllerButtonNames[index]||('BUTTON '+(index+1));}
+function refreshControllerSettings(){
+ for(const action of ['jump','fire','select','back']){
+  const button=document.querySelector('#controller-bind-'+action);
+  if(button)button.textContent=(action==='select'?'MAP SELECT':action.toUpperCase())+' · '+(controllerCaptureAction===action?'PRESS A BUTTON':controllerButtonName(controllerBindings[action]));
+ }
+ const status=document.querySelector('#controller-status');
+ if(status)status.textContent=controllerCaptureAction?'Press the button you want to assign on your controller.':'Left stick / D-pad moves around the map.';
+}
+function openControllerSettings(){controllerCaptureAction=null;refreshControllerSettings();controllerSettings.classList.remove('hidden');}
+function closeControllerSettings(){controllerCaptureAction=null;controllerSettings.classList.add('hidden');refreshControllerSettings();}
+window.__bazControllerSettings={open:openControllerSettings,close:closeControllerSettings,refresh:refreshControllerSettings};
+controllerButton.addEventListener('click',openControllerSettings);
+document.querySelector('#controller-settings-close').addEventListener('click',closeControllerSettings);
+for(const action of ['jump','fire','select','back'])document.querySelector('#controller-bind-'+action).addEventListener('click',()=>{controllerCaptureAction=action;refreshControllerSettings();});
+document.querySelector('#controller-reset').addEventListener('click',()=>{controllerBindings.jump=0;controllerBindings.fire=2;controllerBindings.select=0;controllerBindings.back=1;controllerCaptureAction=null;try{localStorage.setItem(CONTROLLER_BINDINGS_KEY,JSON.stringify(controllerBindings));}catch(e){}refreshControllerSettings();});
+refreshControllerSettings();
 const mapButton=document.querySelector('#map-button');
 let lastTouchMap=0;
 function activateMap(e){
@@ -3663,7 +3720,7 @@ mapButton.addEventListener('pointerup',e=>{
   activateMap(e);
  }
 });
-document.querySelector('#map-close').addEventListener('click',()=>{const button=document.querySelector('#map-close');window.__bazMapDiag.record({kind:'back-control-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',disabled:button.disabled,ariaDisabled:button.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(button).pointerEvents,selectedLevel:button.dataset.levelIndex});if(button.disabled)return;const selected=Number(button.dataset.levelIndex);if(!Number.isInteger(selected)||selected<0||selected>=LEVEL_COUNT)return;mapAdvancePending=false;mapScreen.classList.add('hidden');startLevel(selected);});
+document.querySelector('#map-close').addEventListener('click',()=>{const button=document.querySelector('#map-close');window.__bazMapDiag.record({kind:'back-control-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',disabled:button.disabled,ariaDisabled:button.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(button).pointerEvents,selectedLevel:button.dataset.levelIndex});if(button.disabled)return;const selected=Number(button.dataset.levelIndex);if(!Number.isInteger(selected)||selected<0||selected>=LEVEL_COUNT)return;window.__bazMapController=null;mapAdvancePending=false;mapScreen.classList.add('hidden');startLevel(selected);});
 function requestJump(){if(platformEditor)return;if(level>=24&&level<=27){return;}if(level>=8&&running&&!dead&&!won){jumpBuffer=.2;if(player.onGround){player.vy=-610;player.onGround=false;jumpBuffer=0;}}}
 addEventListener('keydown',e=>{if(platformEditor){if(e.code==='Escape'){closePlatformEditor();e.preventDefault();return;}if(e.code==='ArrowLeft'||e.code==='ArrowRight'){camera=Math.max(0,Math.min(levels[level].length-VIEW_W,camera+(e.code==='ArrowLeft'?-420:420)));e.preventDefault();}return;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=true;if(!e.repeat&&['KeyF','KeyX'].includes(e.code))firePressed=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code)){if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Swim upward in World 7; do not trigger Boost. */}else if(level===22&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Up is intentionally ignored in World 6.3. */}else if(level>=8)requestJump();else jumpBuffer=.2;}if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
 addEventListener('keyup',e=>{keys[e.code]=false;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=false;});

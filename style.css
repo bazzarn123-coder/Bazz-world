@@ -67,8 +67,7 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 @media(prefers-reduced-motion:reduce){#rotate-screen .rotate-symbol{animation:none;transform:rotate(90deg);}}
 #rotate-screen strong{font:900 20px 'DM Mono',monospace;letter-spacing:.14em;color:#ffe36e;}
 @media (orientation:portrait) and (max-width:900px){
-  #game-shell.phone-fullscreen #rotate-screen,
-  :fullscreen #game-shell #rotate-screen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:24px;background:#10172b;}
+  #rotate-screen{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;padding:24px;background:#10172b;}
   #game-shell.phone-fullscreen #stage,
   :fullscreen #game-shell #stage{visibility:hidden;}
   #game-shell.phone-fullscreen .topbar,

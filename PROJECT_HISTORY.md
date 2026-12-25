@@ -2664,3 +2664,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Final implementation commits: index be7d68dd9b567fc91e407514567066faeea66f33; map CSS 65788228daa7544cd58375ff73262d463f6f8bc6; map render hook a8ddf4d6fd6f5309a088a1cb323ab3a99ef9e33; map editor file b353b331380254f22413d7dfe77faac513422139; editor guard 0e06a9226decc2129273eab5d1f8bffc4a1c8775; map editor follow-up cc8b5f354bc4f181e929538bffb458c6af952783; retired editor file deletions a81d35b1008f758b76f0b1c128dfc49d72e0fbcf, cbabbcc8f33e1be868eb2a379c2a209b2b586323, 36b004b6c1b989971779406a9ff2cd426a158f5e, and bc11605301c0cf3399e89c00c6c5690192296ba2.
 - Validation: JavaScript syntax checks for game.js and map-editor.js passed. Source checks confirmed the four old script includes are gone, the new map editor is loaded, and the map-render event hook and retired-editor hiding styles are present. No browser/device interaction test has been performed.
 - GitHub Pages deployment: workflow run 51645281394 was queued for the then-current push. Re-check the latest run after this history update; do not report deployment success until confirmed.
+
+
+## 2026-12-25 — Open directly on the world map
+
+- User requested removal of the opening splash screen so the first screen shown on launch is the existing world map.
+- Updated the startup sequence in `game.js`: initialise the existing level state, keep gameplay paused, apply the existing full-screen map presentation class, hide the opening splash overlay, and immediately render the map at the first unfinished level. The existing level markers, unlock/progress data, Baz movement, and level-entry button remain in use.
+- Updated the `game.js` cache key in `index.html` so browsers request the new startup code.
+- Files changed: `game.js`, `index.html`, and this history entry. Game commit: `3971978f2b169f1fdd22a4b8ce28e549f1156624`; index commit: `eff0a7b639b50e0ed90cfe34d97f55763c027c58`.
+- Validation: source-level replacement guards confirmed the intended startup block and cache key were present before editing. No browser/mobile runtime test has been performed. GitHub Pages deployment must be verified before reporting the change as live.
+- Reversibility: restore the previous startup block in `game.js` and prior script cache key in `index.html`; no level progression or saved completion data was changed.

@@ -777,7 +777,7 @@ function buildLevel(index){
     const largeCrows=Array.from({length:crowCount},(_,n)=>{
      const baseY=-620-n*920;
      const x=len*(n+1)/(crowCount+1);
-     return {type:'w6Crow',x,y:baseY,baseY,vx:n%2===0?88:-88,phase:n*1.37+info.stage*.6,alive:true,hazard:true,size:(114+(n%3)*12)*(info.stage===3?1.4:1)};
+     return {type:'w6Crow',x,y:baseY,baseY,vx:n%2===0?88:-88,phase:n*1.37+info.stage*.6,alive:true,hazard:true,size:(114+(n%3)*12)*(info.stage===3?1.82:1)};
     });
     const smallCrowCount=8;
     const smallCrows=Array.from({length:smallCrowCount},(_,n)=>{

@@ -3174,7 +3174,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - User reported that the controller worked during levels but could not operate the world map, and requested a controller button at the top of the map for configuring controller buttons.
 - Added world-map navigation using the controller left stick or D-pad: left/up moves to the previous available level, right/down moves to the next available level, and the configured map-select button confirms/starts the selected level after Baz reaches it. Locked levels remain unavailable.
-- Added a CONTROLLER button at the top of the map. Its setup panel lets the player assign Jump, Fire, Map Select, and Back to physical controller buttons, and reset the defaults. The settings are saved in browser local storage. Default mapping remains A for Jump/Map Select, X for Fire, and B for Back; stick/D-pad movement remains fixed.
+- Added a CONTROLLER button at the top of the map. Its setup panel lets the player assign Jump, Fire, Map Select, and a Settings/Back button to physical controller buttons, and reset the defaults. The settings are saved in browser local storage. Default mapping remains A for Jump/Map Select, X for Fire, and B for Back; stick/D-pad movement remains fixed.
 - Existing keyboard, touch, level progression, and gameplay actions are intended to remain unchanged.
 - Files changed: `game.js`, `index.html`, and `style.css`.
 - Validation and GitHub Pages deployment are pending. Physical controller testing is still required, including checking the controller's reported button indices in the Android browser/WebView.

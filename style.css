@@ -1013,3 +1013,31 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-shell.phone-fullscreen #world63-green-count{min-width:0;font-size:19px;line-height:1;}
 #game-shell.phone-fullscreen #world63-green-counter .world63-green-row{grid-template-columns:repeat(5,12px);gap:3px;}
 #game-shell.phone-fullscreen #world63-green-counter .green-coin-icon{width:12px;height:12px;border-width:1px;}
+
+
+/* Fit compact landscape phones (including wide CSS viewports such as Galaxy S8)
+   and keep touch controls available when a device also reports a hover pointer. */
+@media (any-pointer: coarse){
+  .touch-controls{display:flex!important;}
+}
+@media (orientation:landscape) and (max-height:600px) and (max-width:900px){
+  #game-shell.phone-fullscreen .topbar{padding:4px 8px;}
+  #game-shell.phone-fullscreen .hud{gap:clamp(2px,.6vw,6px);}
+  #game-shell.phone-fullscreen .hud-item{padding:2px 2px;overflow:hidden;}
+  #game-shell.phone-fullscreen .hud-label{font-size:clamp(5px,.85vw,7px);letter-spacing:.06em;margin-bottom:1px;}
+  #game-shell.phone-fullscreen .hud-item strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:clamp(7px,1.15vw,9px);}
+  #game-shell.phone-fullscreen .hud .audio-toggle{padding:3px 4px;font-size:clamp(6px,.85vw,7px);}
+}
+@media (any-pointer:coarse) and (orientation:landscape) and (max-height:600px){
+  .touch-controls{display:flex!important;}
+  .touch-controls .move-joystick{
+    top:auto;bottom:max(8px,env(safe-area-inset-bottom));transform:none;
+    width:clamp(112px,32vh,148px);height:clamp(112px,32vh,148px);opacity:.22;
+  }
+  .touch-controls .action-buttons{
+    top:auto;bottom:max(8px,env(safe-area-inset-bottom));right:max(8px,env(safe-area-inset-right));
+    transform:none;gap:clamp(5px,1.5vh,8px);
+  }
+  .touch-controls .jump{width:clamp(56px,18vh,74px);height:clamp(54px,17vh,70px);}
+  .touch-controls .fire{width:clamp(52px,16vh,66px);height:clamp(52px,16vh,66px);}
+}

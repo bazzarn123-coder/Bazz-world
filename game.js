@@ -591,7 +591,7 @@ function buildLevel(index){
     {x:4460,y:410,width:60,height:18,leftHeight:410,rightHeight:411,invisible:true},
     {x:5405,y:415,width:60,height:18,leftHeight:415,rightHeight:416,invisible:true},
     {x:2165,y:410,width:60,height:18,leftHeight:410,rightHeight:411,invisible:true},
-    {x:1220,y:415,width:50,height:18,leftHeight:415,rightHeight:416,invisible:true},
+    // Removed the unintended invisible ice collision block near the start of World 2.3.
     {x:740,y:410,width:190,height:18,leftHeight:410,rightHeight:410,invisible:false},
     {x:4035,y:420,width:150,height:18,leftHeight:420,rightHeight:420,invisible:false}
    ];

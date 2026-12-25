@@ -2408,7 +2408,7 @@ function drawWorld61CrowBridges(){
   if(!c.alive||Boolean(c.hazard)===backgroundOnly)return;
   if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;
   const x=c.x-camera,y=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
-  if(c.x>=goal.x-450||x< -130||x>W+130||y-cameraY< -130||y-cameraY>H+130)return;
+  if((level!==21&&c.x>=goal.x-450)||x< -130||x>W+130||y-cameraY< -130||y-cameraY>H+130)return;
   const direction=c.vx>=0?1:-1;
   if(!drawSheetSprite(world5CrowSprite,6,Math.floor(elapsed*9+c.phase),x,y,c.size,c.size*.78,direction)){
    // Always render a visible fallback while the sprite sheet is loading or unavailable.

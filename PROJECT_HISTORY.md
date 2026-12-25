@@ -3129,5 +3129,5 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## World 6.4 bird size increase — 25 December 2026
 
-- Increased the World 6.4 large hazard birds from 30% to 40% above their normal size, leaving bird sizes in other stages and worlds unchanged.
+- Increased the World 6.4 large hazard birds by a further 40% on top of their previous 30% enlargement (1.3 × 1.4 = 1.82, or 82% above original size), leaving bird sizes in other stages and worlds unchanged.
 - Refreshed the game script cache key.

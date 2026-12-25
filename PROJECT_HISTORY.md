@@ -3126,3 +3126,8 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Hide the World 6.4 birds-left counter whenever the world map is opened, so it only appears during World 6.4 gameplay.
 - Refresh the game script cache key. No other gameplay or map behaviour changed.
+
+## World 6.4 bird size increase — 25 December 2026
+
+- Increased the World 6.4 large hazard birds from 30% to 40% above their normal size, leaving bird sizes in other stages and worlds unchanged.
+- Refreshed the game script cache key.

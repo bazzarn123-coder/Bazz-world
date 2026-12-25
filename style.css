@@ -1041,3 +1041,13 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   .touch-controls .jump{width:clamp(56px,18vh,74px);height:clamp(54px,17vh,70px);}
   .touch-controls .fire{width:clamp(52px,16vh,66px);height:clamp(52px,16vh,66px);}
 }
+
+
+/* Controller access and remapping on the illustrated world map. */
+#map-controller-button{position:absolute;z-index:20;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));padding:10px 16px;border:2px solid #fff0a8;border-radius:9px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 11px 'DM Mono',monospace;letter-spacing:.06em;box-shadow:0 4px 0 #a85b32;cursor:pointer;}
+#controller-settings{position:absolute;z-index:21;top:54px;right:max(12px,env(safe-area-inset-right));width:min(310px,calc(100vw - 24px));padding:14px;border:3px solid #f7d36a;border-radius:12px;background:linear-gradient(180deg,#246c91,#123b61);color:#fff;box-shadow:0 8px 0 #65452f,0 16px 35px #000b;text-align:center;}
+#controller-settings h3{margin:0 0 6px;color:#ffe681;font:900 15px 'DM Mono',monospace;}
+#controller-settings p{margin:0 0 9px;color:#e2f6ff;font-size:10px;}
+#controller-settings button{display:block;width:100%;margin:5px 0;padding:9px 8px;border:2px solid #fff0a8;border-radius:7px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 10px 'DM Mono',monospace;}
+#controller-settings button.secondary{background:linear-gradient(#4e83b2,#31577f);color:#fff;}
+@media(orientation:landscape) and (max-height:600px){#map-controller-button{top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));padding:7px 10px;font-size:9px;}#controller-settings{top:42px;right:8px;width:min(270px,calc(100vw - 16px));padding:9px;}#controller-settings button{padding:6px;margin:3px 0;}}

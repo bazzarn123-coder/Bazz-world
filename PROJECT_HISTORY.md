@@ -2823,3 +2823,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Replaced the large pulsing green ready-level ring with a smaller, static pastel-yellow ring. It remains separate from the invisible clickable marker.
 - Updated the game and stylesheet cache keys. No level content, saved completion data, or gameplay controls were changed.
 - Validation and GitHub Pages deployment verification pending. User testing is required to confirm replay navigation.
+
+
+## 2026-12-25 — Keep Lisa dialogue bubbles attached to Lisa in Worlds 1 and 8
+
+- User requested that every Lisa/Baz conversation bubble remain with Lisa, including when Baz walks away before the dialogue cycle finishes. The bubble should disappear normally when the conversation cycle is explicitly completed.
+- Removed the bubble's horizontal screen-edge clamping and kept its speech tail centred on Lisa's screen position. This prevents the bubble from appearing detached at the edge of the screen when the camera follows Baz away from Lisa.
+- Applied the shared Lisa bubble renderer to both World 1.1 (level index 0) and World 8.1 (level index 28). Existing dialogue text, timing, Speak interaction, and final dismissal behaviour are unchanged.
+- Updated the game script cache key to `20261225-lisa-bubble-anchor1`.
+- Validation: source-level replacement checks passed; JavaScript syntax and GitHub Pages deployment verification pending. User device testing is required.
+- Reversibility: restore the prior horizontal clamp and prior game.js cache key. No level layouts, saved progress, enemies, or other dialogue sequences were changed.

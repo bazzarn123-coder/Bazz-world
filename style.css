@@ -939,10 +939,9 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #rotate-screen{padding:0;overflow:hidden;background:#10172b;}
 #rotate-screen img{display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;}
 
-/* Four-way map joystick: each press moves Baz by one connected completed marker. */
-.map-joystick{position:absolute;z-index:12;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:clamp(88px,13vw,116px);height:clamp(88px,13vw,116px);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:3px;padding:5px;border:2px solid #ffffff80;border-radius:50%;background:radial-gradient(circle,#dcecf044 0 23%,transparent 25%),rgba(10,28,43,.62);box-shadow:inset 0 0 0 2px #07182755,0 2px 8px #07182755;opacity:.5;touch-action:manipulation;}
-.map-joystick button{display:grid;place-items:center;min-width:0;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;color:transparent;font:900 clamp(18px,3vw,25px)/1 sans-serif;box-shadow:none;touch-action:manipulation;}
-.map-joystick button:disabled{opacity:1;filter:none;box-shadow:none;}
-.map-joystick button:hover,.map-joystick button:active,.map-joystick button:focus-visible{background:transparent;border:0;outline:none;filter:none;box-shadow:none;}
-.map-joystick-up{grid-area:1/2}.map-joystick-left{grid-area:2/1}.map-joystick-right{grid-area:2/3}.map-joystick-down{grid-area:3/2}
-@media(max-width:700px){.map-joystick{width:84px;height:84px;left:max(8px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));}}
+/* One circular map thumbstick: its full surface senses the direction of a press or drag. */
+.map-joystick{position:absolute;z-index:12;left:max(12px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));width:clamp(100px,15vw,132px);height:clamp(100px,15vw,132px);border:2px solid #ffffff80;border-radius:50%;background:radial-gradient(circle,#dcecf044 0 24%,#dcecf018 25% 58%,transparent 60%),rgba(10,28,43,.62);box-shadow:inset 0 0 0 3px #07182755,0 2px 8px #07182755;opacity:.5;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;}
+.map-joystick:active{cursor:grabbing;}
+.map-joystick-knob{position:absolute;left:50%;top:50%;width:38%;height:38%;border:2px solid #ffffffa0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffffaa,#8db9d477 55%,#193c5c99);box-shadow:0 2px 7px #07182788,inset 0 1px 3px #ffffff80;transform:translate(-50%,-50%);pointer-events:none;}
+.map-joystick:focus-visible{outline:2px solid #ffe58a;outline-offset:4px;}
+@media(max-width:700px){.map-joystick{width:100px;height:100px;left:max(8px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));}}

@@ -8,7 +8,7 @@ window.addEventListener('unhandledrejection',event=>window.__bazMapDiag.record({
 
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=false;
-const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),totalCoinsEl=document.querySelector('#total-coins'),rockCounterEl=document.querySelector('#world44-rock-counter'),message=document.querySelector('#message');
+const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),totalCoinsEl=document.querySelector('#total-coins'),rockCounterEl=document.querySelector('#world44-rock-counter'),greenCoinCounterEl=document.querySelector('#world63-green-counter'),message=document.querySelector('#message');
 const startScreen=document.querySelector('#start-screen'),winScreen=document.querySelector('#win-screen'),gameOver=document.querySelector('#game-over'),mapScreen=document.querySelector('#map-screen');
 // Slightly tighter framing keeps BAZ and nearby hazards readable on phones.
 const W=960,H=540,GROUND=468,FROST_GROUND=468,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/ZOOM,VIEW_H=H/ZOOM;
@@ -3161,7 +3161,7 @@ function update(dt){
  const crabBossDefeated=level===27&&!enemies.some(e=>e.type==='world7CrabBoss'&&e.alive);
  const ratBossDefeated=level===31&&!enemies.some(e=>e.type==='world8RatBoss'&&e.alive);
  const world44RockMonstersRemaining=level===15?enemies.filter(e=>(e.type==='w4RockFloor'||e.type==='w4RockPlatform')&&e.alive).length:0;
-  if(rockCounterEl){rockCounterEl.classList.toggle('hidden',level!==15);if(level===15)rockCounterEl.textContent='ROCK MONSTERS REMAINING · '+world44RockMonstersRemaining;}
+  if(rockCounterEl){rockCounterEl.classList.toggle('hidden',level!==15);if(level===15)rockCounterEl.textContent='ROCK MONSTERS REMAINING · '+world44RockMonstersRemaining;}if(greenCoinCounterEl){greenCoinCounterEl.classList.toggle('hidden',level!==22);if(level===22)greenCoinCounterEl.textContent='GREEN COINS COLLECTED · '+greenCoinsCollected+'/10';}
  const reachedLevelExit=level===23||level===30?false:level===20?world61TopPlatformReached&&player.x+player.w>=goal.x+80:level===31?ratBossDefeated&&player.x+player.w>=goal.x+80:level===27?crabBossDefeated&&player.x+player.w>=goal.x+80:level===22?world6TripBalloon?.mode==='landed'&&greenCoinsCollected>=10&&player.x+player.w>=goal.x+80:level===21?(player.x+player.w>=goal.x+80&&player.y+player.h<=goal.y+110):level===15?world44RockMonstersRemaining===0&&player.x+player.w>=goal.x+80:player.x+player.w>=goal.x+80;
  if(level===15&&world44RockMonstersRemaining===0&&!world4ExitUnlockedNotified){world4ExitUnlockedNotified=true;message.textContent='ALL ROCK MONSTERS DEFEATED — EXIT UNLOCKED!';}
  else if(level===15&&player.x+player.w>=goal.x+80&&world44RockMonstersRemaining>0&&player.onGround){message.textContent='ELIMINATE ALL ROCK MONSTERS TO UNLOCK THE EXIT — '+world44RockMonstersRemaining+' REMAINING.';}

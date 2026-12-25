@@ -2852,3 +2852,15 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added movement-entry/queued and transition/timer completion diagnostics with move sequence, associated tap sequence, node positions, active timer/transition IDs, and transitionend status.
 - No movement timing, CSS duration, marker state, progression rule, or gameplay logic was intentionally changed. Diagnostics only; no device reproduction or console-log collection has yet been performed.
 - Temporary instrumentation is reversible by restoring `game.js`, `map-editor.js`, and `index.html` from the rollback branch and removing this history entry.
+
+
+## 2026-12-25 — Put temporary map diagnostics on the map screen
+
+- User explained that browser-console logs cannot be collected on their phone and asked for a temporary test directly on the map.
+- Added a compact on-map diagnostic panel that mirrors the existing input and movement diagnostic events, displays tap/movement sequence counts, and reports uncaught JavaScript errors and unhandled promise rejections in red.
+- The panel asks the user to tap a completed level to walk Baz backwards and report the exact error text if one appears. It also shows the latest input and movement events if no error occurs.
+- Kept the existing diagnostic instrumentation and its console output. No gameplay rules, marker state transitions, CSS movement durations, or movement logic were changed.
+- Files changed: `game.js`, `map-editor.js`, `style.css`, `index.html`, and this history entry. Cache keys updated to `20261225-map-onscreen-test1`.
+- Rollback branch created before editing: `rollback/2026-12-25-before-onscreen-map-test`, based on `8a85df7783a9c08d434bf110c38e92da4127a1de`.
+- Validation: JavaScript syntax checks passed using `new Function` for `game.js` and `map-editor.js`. GitHub Pages deployment verification pending. User has not yet tested the on-screen panel.
+- Reversibility: remove the temporary diagnostic panel and restore the previous diagnostic logging/cache keys; no map travel or level progression behaviour was intentionally changed.

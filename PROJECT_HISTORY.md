@@ -3083,3 +3083,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Suppressed the separate projectile rendering while Baz is hidden inside a World 5.1 boundary, preventing shots from showing through the tunnel.
 - Added World 5.1 crow contact damage using the existing hurt handler. Other worlds and their crow behaviours are unchanged.
 - Updated the game script cache key. Validation and deployment verification pending.
+
+
+## World 6.4 ten-bird objective — 25 December 2026
+
+- Added a World 6.4 objective requiring Baz to hit ten birds before reaching the water.
+- Bird hits count when Baz shoots or stomps one of the ten large hazard birds. Background birds do not count.
+- If Baz reaches the water before ten hits, he is returned to the top starting platform; already-hit birds remain defeated and the count carries over. The water splash and level completion are allowed once the count reaches ten.
+- JavaScript syntax check passed. Requires live gameplay testing on the vertical descent.

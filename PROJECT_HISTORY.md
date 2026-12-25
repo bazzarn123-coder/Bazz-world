@@ -3146,3 +3146,16 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## 2026-12-25 — World 8.4 rat boss defeat pose
 - Changed the defeated rat boss animation to hold sprite-sheet frame 10 for the full defeat sequence, instead of alternating frames 10 and 11. Celebration duration and congratulations/map transition are unchanged.
+
+
+## 2026-12-25 — Responsive landscape phone fit, including Galaxy S8
+
+- User confirmed an APK already exists and asked to make the game fit a wider range of phone screen sizes, specifically including Samsung Galaxy S8.
+- Inspected the existing fullscreen layout and touch-control media rules. The desktop-oriented rule `@media (hover:hover) and (min-width:701px)` could hide touch controls on a wide landscape phone if its browser reports a hover-capable pointer. The fullscreen HUD also kept fixed, non-wrapping text sizes that could overflow narrow landscape widths.
+- Added a coarse-pointer override so touch controls remain available even when the device also reports a hover pointer. Added compact viewport-based sizing for the joystick, jump/fire buttons, HUD labels/values, and audio toggles on short landscape screens up to 900 CSS pixels wide. Long HUD values now truncate rather than spill across neighbouring items.
+- Kept the existing landscape-only play prompt, full-screen canvas behaviour, game dimensions, gameplay, controls logic, and level content unchanged. No JavaScript was changed.
+- Files changed: `style.css` and the stylesheet cache reference in `index.html`.
+- Commits: stylesheet `e3f4501ee4a085d3d476328f30fe2de7468d3c91`; HTML cache refresh `1a63c41563173aafb0204da09cbde87b40557ccb`.
+- Validation: stylesheet brace balance passed (0 unmatched braces); source inspection confirmed the responsive rules are appended after the previous desktop touch-control hiding rule. No physical Galaxy S8 or other phone was available for visual/touch testing. GitHub Pages deployment verification is pending.
+- Rollback: the existing `rollback/finished` branch remains untouched at its original commit `b9dc285a3b3ab7a48873a106a4de5e649df8d790`. Restore `style.css` and `index.html` from that branch to return to the saved finished baseline.
+- APK note: if the APK bundles local copies of the website files, rebuild the APK with the updated files after deployment; an APK configured to load the hosted game may pick up the update after refreshing its web content.

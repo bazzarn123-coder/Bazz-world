@@ -11,14 +11,20 @@
    const saved=JSON.parse(localStorage.getItem(keyFor(i))||'null');
    if(saved&&Array.isArray(saved.items)){
     items=saved.items.filter(v=>v&&Number.isFinite(v.x)&&Number.isFinite(v.y)&&Number.isFinite(v.w)&&Number.isFinite(v.h)).map(v=>({...v}));
+    if(i===16&&items.length===1&&items[0].id==='boundary-1'&&items[0].x===3135&&items[0].y===286&&items[0].w===219&&items[0].h===158){
+     items[0]={id:'boundary-1',x:3141,y:332,w:218,h:99};
+     try{localStorage.setItem(keyFor(i),JSON.stringify({version:1,items}));}catch(e){}
+    }
     if(i===30&&items.length===0){
      items=[{id:'boundary-1',x:4107,y:148,w:170,h:293}];
     }
+   }else if(i===16){
+    items=[{id:'boundary-1',x:3141,y:332,w:218,h:99}];
    }else if(i===30){
     items=[{id:'boundary-1',x:4107,y:148,w:170,h:293}];
    }
   }catch(e){
-   items=i===30?[{id:'boundary-1',x:4107,y:148,w:170,h:293}]:[];
+   items=i===16?[{id:'boundary-1',x:3141,y:332,w:218,h:99}]:i===30?[{id:'boundary-1',x:4107,y:148,w:170,h:293}]:[];
   }
   counter=items.length;
  }

@@ -2946,3 +2946,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: game `0b96ee4477437067e818fff492e4b05d7b53d487`; stylesheet `1f75fde82663504690e974e0a833f3dfbf41be6d`; index/cache keys `c966488637d88e10700f8b5c656af44714d2536c`.
 - Validation: JavaScript syntax compilation passed; tester panel and CSS absence verified; existing movement diagnostic logging remains. GitHub Pages deployment verification pending.
 - Reversal: restore `game.js`, `style.css`, and `index.html` from the safety branch.
+
+
+## 2026-12-25 — Enlarge gameplay hearts and lives count
+
+- User requested larger, icon-style three-heart display and a larger white lives count in the gameplay HUD.
+- Updated only the HUD rendering: each of the three heart slots is an individually styled full/empty heart icon; the remaining lives count is displayed separately in larger white text.
+- Added responsive sizing for mobile and phone-fullscreen layouts. Health, damage, coin recovery, and lives rules are unchanged.
+- Created safety branch `rollback/2026-12-25-before-larger-heart-hud` at pre-change commit `ff5ae4b5ebb81f24b406f896c8ea02c6134d2f4b`.
+- Validation: JavaScript syntax check passed; deployment pending. User visual testing pending.
+- Reversal: restore `game.js`, `style.css`, and `index.html` from the safety branch.

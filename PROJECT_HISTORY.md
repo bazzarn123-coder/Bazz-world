@@ -3185,3 +3185,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Follow-up testing found the controller setup button was not visible on the full-screen world map. Moved the button and its settings panel inside the map panel and explicitly layered them above the map artwork, including phone fullscreen.
 - Removed the first unintended invisible ice collision platform in World 2.3 (Frozen Ruins), at x=1220. Other World 2.3 platform layout entries remain unchanged.
 - Updated the game script cache key. JavaScript/CSS validation and GitHub Pages deployment pending; controller and level need in-game verification after deployment.
+
+
+## 2026-12-25 — Add World 3.2–3.4 hazards
+
+- Implemented the approved hazard plan: World 3.1 (level index 8) remains unchanged; World 3.2 receives quicksand; World 3.3 receives quicksand, collapsing platforms, and falling rocks; World 3.4 receives all three with a denser quicksand layout and more frequent falling rocks. The existing World 3.4 Vulture boss remains in place.
+- Integrated the uploaded `quicksand.png`, `Collapsing Platforms.png`, and `falling rocks.png` sprite strips. Quicksand slows and gradually sinks Baz while he crosses it; collapsing platforms begin a short collapse sequence after Baz lands; falling rocks show a ground warning before dropping and can damage Baz.
+- Changed only World 3 hazard setup, rendering, and update/collision logic, plus the game-script cache key. No changes to World 3.1, other worlds, backgrounds, or the existing Vulture boss encounter were intended.
+- Created rollback branch `rollback/2026-12-25-before-world3-hazards` at pre-change commit `cf448249f6565b87bcd037ae2cff4d79903e857c`.
+- Validation: JavaScript syntax compilation passed in the editing runtime. GitHub Pages deployment and in-game visual/physics testing are pending.

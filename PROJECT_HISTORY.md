@@ -2756,3 +2756,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Found that `index.html` still referenced the `20261225-map-stars1` cache keys even though the map game and stylesheet had been updated in later commits. This could leave the browser using an older cached version of the map code and styling.
 - Bumped both the `game.js` and `style.css` cache keys to `20261225-map-stars2` so the current map implementation is requested. No gameplay, completion records, level data, or joystick logic was changed in this cache-refresh pass.
 - Validation: confirmed both asset references use the new key and the current map source contains completion persistence, gold-star marker text, and backward movement candidates. Live mobile behaviour still requires confirmation. GitHub Pages deployment status pending.
+
+## 2026-12-25 — Replace the overworld map buttons with a proper thumbstick
+
+- User approved replacing the four separate invisible directional buttons with one circular, touch-sensitive joystick.
+- Replaced the four-button grid in `game.js` with a single circular control. Pressing or dragging anywhere on the pad determines the intended direction, moves Baz to the adjacent connected completed/next level, and moves the central thumb visually. The route restrictions, completed-level data, star markers, and Start button selection remain unchanged. Arrow keys also work when the thumbstick has keyboard focus.
+- Replaced the old four-button CSS with a circular pad and central thumb. Kept the control at the lower-left of the map and retained 50% opacity. No level, enemy, platform, or gameplay code was changed.
+- Updated the game and stylesheet query keys in `index.html` to `20261225-map-thumbstick1`.
+- Validation: full `game.js` syntax compilation passed using `new Function(game.js)`; exact replacement checks passed for the joystick code, CSS, and cache key. No browser or physical-device test has been performed.
+- Commits: game `6f7fdc696cb83d745b2f829aff6b8e5119396cdc`; stylesheet `293887d7135cafb8ae1bc495af1f744836df5b51`; HTML/cache key `c1313a0fac7cd347f0d4a2eced5355c86347b04c`.
+- GitHub Pages deployment: pending verification. Do not describe the new joystick as live until the latest Actions run's Deploy site step succeeds.
+- Reversibility: restore the previous four directional button block and its CSS, and revert the two asset query keys. Level data, progress storage, map route, and gameplay remain unchanged.

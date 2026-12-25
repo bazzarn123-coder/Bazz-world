@@ -2459,7 +2459,7 @@ function updateWorld7DecorFish(dt){
  }
  world7DecorFish=world7DecorFish.filter(f=>!f.fleeing||(f.x>-180&&f.x<levels[level].length+180));
 }
-function updateLifeDisplay(){livesEl.textContent=('♥ '.repeat(lives)+'♡ '.repeat(3-lives)).trim()+'  |  '+gameLives+' LIVES';}
+function updateLifeDisplay(){livesEl.innerHTML=Array.from({length:3},(_,i)=>'<span class="heart-icon '+(i<lives?'heart-full':'heart-empty')+'">'+(i<lives?'♥':'♡')+'</span>').join('')+'<span class="lives-count">'+gameLives+' LIVES</span>';}
 function loseLife(reason){
  gameLives=Math.max(0,gameLives-1);updateLifeDisplay();
  if(gameLives>0){

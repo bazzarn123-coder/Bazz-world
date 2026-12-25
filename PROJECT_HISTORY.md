@@ -2705,3 +2705,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed the splash-screen activation to request the browser Fullscreen API on the game shell itself, rather than the document root. This lets compatible mobile browsers hide their address/navigation controls when the user taps the splash.
 - Kept the existing CSS full-viewport fallback for browsers that deny native fullscreen. No splash artwork, rotate prompt, map, gameplay, or progression logic was changed.
 - Updated the game script cache key. Runtime testing on the user's Android browser is still required to confirm the browser grants fullscreen.
+
+
+## 2026-12-25 — Restore the original native fullscreen target
+
+- Reverted the fullscreen request target to `document.documentElement`, matching the implementation used before the splash screen was introduced and before the recent attempted fix.
+- The splash tap still calls `enterFullscreen()` directly from its pointer event. This restores the original fullscreen request path without changing map or gameplay behaviour.

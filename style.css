@@ -988,6 +988,11 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .green-coin-icon.collected{background:radial-gradient(circle at 35% 30%,#d6ff9a 0 12%,#71e34e 28%,#159b45 72%,#087034 100%);border-color:#d6ffd9;box-shadow:inset 0 0 0 2px #ffffff55,0 2px 3px #0008;}
 @media(max-width:700px){.world63-green-counter{margin:-5px 0 8px auto;padding:6px 9px;}.world63-green-row{grid-template-columns:repeat(5,20px);gap:5px;}.green-coin-icon{width:20px;height:20px;}}
 
+/* World 6.4 remaining-bird countdown. */
+.world64-bird-counter{width:max-content;max-width:100%;margin:-7px 0 10px auto;padding:8px 16px;border:1px solid #7bdff2aa;border-radius:10px;background:#102b3aef;color:#b9f4ff;font:800 15px 'DM Mono',monospace;letter-spacing:.1em;text-align:center;text-shadow:0 0 8px #37bce777;box-shadow:0 4px 14px #0004;}
+.world64-bird-counter.hidden{display:none!important;}
+@media(max-width:700px){.world64-bird-counter{margin:-5px 0 8px auto;padding:6px 11px;font-size:13px;}}
+
 /* Raise the Windmill City completion flag after World 8.4 is completed. */
 .map-windmill-flag{position:absolute;z-index:5;width:34px;height:58px;transform:translate(-12%,-92%);pointer-events:none;}
 .map-windmill-flag-pole{position:absolute;left:3px;bottom:0;width:4px;height:54px;border-radius:2px;background:linear-gradient(90deg,#6b4327,#f5d9a2 55%,#74482a);box-shadow:1px 1px 2px #17233b99;transform-origin:bottom;animation:windmill-pole-rise .55s ease-out both;}

@@ -2982,3 +2982,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - The cumulative display resets only when the player chooses to restart the whole game; ordinary level changes and lost-life restarts do not reset it. The existing 100-coin one-up milestone logic is unchanged.
 - Created rollback branch `rollback/2026-12-25-before-total-coin-counter` at pre-change commit `afcd5ec77ce144a3d2de816ac95c5cb10c7e3edb`.
 - Validation: JavaScript syntax compilation passed. Deployment and mobile visual testing pending.
+
+
+## 2026-12-25 — Remove remaining double-jump pickups and add the World 4.4 rock-monster objective
+
+- Removed the remaining blue double-jump coin placements from the World 4 levels, including the opening coin placements on levels 4.1, 4.2, and 4.4 and the generated bonus placement used across World 4. No level now generates a blue double-jump pickup. The double-jump movement code is left untouched; no gameplay ability or other pickup was changed.
+- Added an opening instruction splash when entering World 4.4 (Thornroot Hall). It pauses gameplay until START LEVEL is tapped and tells the player to eliminate every rock monster to unlock the exit.
+- World 4.4's exit now remains locked while any w4RockFloor or w4RockPlatform enemy is alive. Bats are not part of this requirement. Once all rock monsters are defeated, the exit unlocks and the player can complete the level by reaching it.
+- Created rollback branch rollback/2026-12-25-before-world44-rock-monster-objective at pre-change commit 760ea0ece7b0668783f6e1c33c1ace2b5a46a010.
+- Validation: JavaScript syntax compilation passed; generated blue pickup placements reduced from 4 to 0. Deployment and mobile playtesting pending.

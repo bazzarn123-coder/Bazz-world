@@ -3043,3 +3043,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Created rollback branch `rollback/2026-12-25-before-world63-green-coin-icons` at pre-change main commit `96471a662c64f903b717c96c42e0a125b4a95eac`.
 - Updated JavaScript and stylesheet cache keys to `20261225-world63-green-coin-icons1`.
 - Validation and deployment pending.
+
+
+## 2026-12-25 — Show World 6.3 green-coin progress as filling circles
+
+- User clarified the indicator should be ten empty circles, arranged in two rows of five. Each green coin collected fills one circle green; circles remain visible rather than disappearing.
+- Updated the icon styling so uncollected positions are empty outlined circles and collected positions are filled green circles. The existing update logic already marks the first N circles as collected based on the number of green coins taken.
+- No coin collection, balloon, landing, or exit logic changed. The ten-coin requirement remains intact.
+- Created rollback branch `rollback/2026-12-25-before-world63-filled-circles` at pre-change main commit `03345fa1585f5875789e328fe6132f867f52cc3a`.
+- Bumped the stylesheet and game script cache keys to `20261225-world63-filled-circles1`.
+- Validation and deployment pending.

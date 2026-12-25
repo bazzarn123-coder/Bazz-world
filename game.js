@@ -3573,7 +3573,17 @@ function dismissSplash(e){
  mapWorld=firstIncompleteWorld();
  showMap(mapWorld,false);
 }
-splashScreen.addEventListener('pointerdown',dismissSplash);
+let lastSplashTouch=0;
+splashScreen.addEventListener('pointerup',e=>{
+ if(e.pointerType==='touch'){
+  lastSplashTouch=performance.now();
+  dismissSplash(e);
+ }
+});
+splashScreen.addEventListener('click',e=>{
+ if(performance.now()-lastSplashTouch<700)return;
+ dismissSplash(e);
+});
 splashScreen.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){dismissSplash(e);}});
 requestAnimationFrame(frame);
 })();

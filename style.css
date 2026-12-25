@@ -981,6 +981,7 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 
 /* World 6.3 green-coin countdown, shown separately beneath the HUD. */
 .world63-green-counter{width:max-content;max-width:100%;margin:-7px 0 10px auto;padding:7px 12px;display:flex;flex-direction:column;gap:5px;border:1px solid #65e68caa;border-radius:10px;background:#102b20ef;box-shadow:0 4px 14px #0004;}
+.world63-green-count{color:#71e34e;font:800 14px 'DM Mono',monospace;letter-spacing:.08em;text-align:center;text-shadow:0 0 8px #159b4577;}
 .world63-green-counter.hidden{display:none!important;}
 .world63-green-row{display:grid;grid-template-columns:repeat(5,22px);gap:6px;justify-content:center;}
 .green-coin-icon{display:block;width:22px;height:22px;border:2px solid #9be9ad;border-radius:50%;background:transparent;box-shadow:inset 0 0 0 2px #173d27,0 2px 3px #0008;}

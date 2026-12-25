@@ -3016,3 +3016,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a World 6.2-only damage response: retain Baz's current position, apply a short upward recoil and invulnerability window, and reduce one heart when no damage-absorbing power-up is active. Existing firepower/double-jump hit absorption remains respected. Other levels retain their existing damage response.
 - Created rollback branch `rollback/2026-12-25-before-world62-crow-damage-fix` at the pre-change main commit `77b5a96b009d8a7db016a64c0d15af95224ee266`.
 - Validation: source change is limited to the World 6.2 branch in `hurt()`; syntax check and deployment pending.
+
+
+## 2026-12-25 — Add a green-coin countdown to World 6.3
+
+- User requested a separate countdown showing how many of the ten required green coins have been collected in World 6.3.
+- Added a dedicated counter immediately below the HUD. It starts at 0/10, updates as each green coin is collected, and remains visible during the balloon route. It is hidden in all other levels.
+- Kept the existing green-coin collection, landing restriction, and exit requirement unchanged; this is a display-only addition.
+- Created rollback branch `rollback/2026-12-25-before-world63-green-coin-counter` at pre-change main commit `776b40e8e9a6c9c7265a80f37c79f439ee30d74d`.
+- JavaScript syntax and deployment verification pending.

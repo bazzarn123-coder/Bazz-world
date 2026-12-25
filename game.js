@@ -3425,7 +3425,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  const levelLabel=index=>'START LEVEL '+(Math.floor(index/4)+1)+'.'+(index%4+1);
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz moving across the world map');
  const hasPrevious=completedLevels.has(mapLocation),startIndex=advanceOnClose&&completedLevels.has(level)?level:(hasPrevious?mapLocation:targetLevel);
- let walkerPositionIndex=startIndex,selectedLevel=targetLevel,walkToken=0,walkerMoving=false;
+ let walkerPositionIndex=startIndex,selectedLevel=targetLevel,walkDestination=startIndex,walkerMoving=false;
  const setWalkerPosition=index=>{
   walker.style.left=(markerPoints[index][0]/1193*100)+'%';
   walker.style.top=(markerPoints[index][1]/526*100)+'%';
@@ -3437,28 +3437,30 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   startButton.dataset.levelIndex=String(selectedLevel);
   startButton.disabled=walkerPositionIndex!==selectedLevel;
  };
- const walkToLevel=async destination=>{
-  const token=++walkToken;walkerMoving=true;
+ const walkToLevel=destination=>{
+  walkDestination=destination;
+  if(walkerMoving)return;
+  walkerMoving=true;
   walker.classList.add('is-walking');
-  const direction=destination>=walkerPositionIndex?1:-1;
-  while(walkerPositionIndex!==destination){
-   if(token!==walkToken)return;
-   const next=walkerPositionIndex+direction,from=markerPoints[walkerPositionIndex],to=markerPoints[next];
-   const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
-   const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
-   const duration=Math.max(800,Math.min(1600,distance*5));
+  (async()=>{
+   while(walkerPositionIndex!==walkDestination){
+    const direction=walkDestination>walkerPositionIndex?1:-1;
+    const next=walkerPositionIndex+direction,from=markerPoints[walkerPositionIndex],to=markerPoints[next];
+    const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
+    const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
+    const duration=Math.max(800,Math.min(1600,distance*5));
+    walker.style.transition='none';
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    walker.style.transition='left '+duration+'ms ease-in-out, top '+duration+'ms ease-in-out';
+    walker.style.left=nextLeft;walker.style.top=nextTop;
+    await new Promise(resolve=>setTimeout(resolve,duration+80));
+    walkerPositionIndex=next;
+   }
    walker.style.transition='none';
-   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-   if(token!==walkToken)return;
-   walker.style.transition='left '+duration+'ms ease-in-out, top '+duration+'ms ease-in-out';
-   walker.style.left=nextLeft;walker.style.top=nextTop;
-   await new Promise(resolve=>setTimeout(resolve,duration+80));
-   if(token!==walkToken)return;
-   walkerPositionIndex=next;
-  }
-  walker.style.transition='none';
-  walker.classList.remove('is-walking');walkerMoving=false;
-  updateStartButton();
+   walker.classList.remove('is-walking');
+   walkerMoving=false;
+   updateStartButton();
+  })();
  };
  markerPoints.forEach(([x,y],index)=>{
   const done=completedLevels.has(index),isTarget=index===targetLevel;

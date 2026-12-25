@@ -3025,3 +3025,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the existing green-coin collection, landing restriction, and exit requirement unchanged; this is a display-only addition.
 - Created rollback branch `rollback/2026-12-25-before-world63-green-coin-counter` at pre-change main commit `776b40e8e9a6c9c7265a80f37c79f439ee30d74d`.
 - JavaScript syntax and deployment verification pending.
+
+
+## 2026-12-25 — Force-refresh World 6.3 green-coin counter assets
+
+- User reported the World 6.3 green-coin count still did not appear after the earlier deployment. Inspection confirmed the counter element, update logic, and CSS were present, but `index.html` still referenced older cache keys for both `game.js` and `style.css`. Browsers could therefore continue using stale assets without the counter.
+- Updated both asset query strings to `20261225-world63-green-counter2` so the deployed page requests the current JavaScript and stylesheet. No gameplay or counter logic was changed.
+- Created rollback branch `rollback/2026-12-25-before-world63-cache-fix` at pre-change main commit `523304d8a5ce9f5889cbd2ffde98d188644cd589`.
+- Deployment and mobile verification pending.

@@ -1,10 +1,39 @@
 (() => {
 'use strict';
 const __mapDiag=window.__bazMapDiag=window.__bazMapDiag||{tapSeq:0,moveSeq:0,lastTapSeq:0,pointerSeq:new Map(),activeTimerId:null,activeTransitionId:null};
+
+const __mapDiagPanel=(()=>{
+ const panel=document.createElement('div');
+ panel.id='map-diagnostic-panel';
+ panel.setAttribute('role','status');
+ panel.setAttribute('aria-live','polite');
+ panel.innerHTML='<strong>MAP INPUT TEST</strong><div class="map-diag-instructions">Tap a completed level to walk Baz backwards. If ERROR appears, tell me the exact text.</div><div class="map-diag-summary">Waiting for map input…</div><ol class="map-diag-events"></ol>';
+ const mapPanel=document.querySelector('#map-screen .map-panel');
+ if(mapPanel)mapPanel.appendChild(panel);
+ return panel;
+})();
+const __mapDiagEventList=[];
+window.__bazMapDiag.record=data=>{
+ console.log('[BAZ MAP DIAG]',data);
+ const kind=String(data?.kind||'event');
+ if(!/^(input-pointerdown|input-click|marker-click-handler|movement-entry|movement-queued|transition-start|transitionend|movement-timeout-complete|movement-node-committed|javascript-error|promise-error)$/.test(kind))return;
+ const parts=[];
+ for(const key of ['tapSeq','moveSeq','fromNode','toNode','queued','guard','transitionId','transitionEndFired','committedCurrentNode','markerId','levelIndex'])if(data[key]!==undefined&&data[key]!==null)parts.push(key+'='+data[key]);
+ if(data.error)parts.push('ERROR: '+data.error);
+ __mapDiagEventList.push(kind+(parts.length?' · '+parts.join(' · '):''));
+ if(__mapDiagEventList.length>8)__mapDiagEventList.shift();
+ __mapDiagPanel.querySelector('.map-diag-summary').textContent='TAPS '+(__mapDiag.tapSeq||0)+' · MOVES '+(__mapDiag.moveSeq||0);
+ const list=__mapDiagPanel.querySelector('.map-diag-events');
+ list.replaceChildren(...__mapDiagEventList.map(value=>{const li=document.createElement('li');li.textContent=value;return li;}));
+ if(kind==='javascript-error'||kind==='promise-error')__mapDiagPanel.classList.add('has-error');
+};
+window.addEventListener('error',event=>window.__bazMapDiag.record({kind:'javascript-error',error:event.message||'Unknown script error',filename:event.filename||'',line:event.lineno||''}));
+window.addEventListener('unhandledrejection',event=>window.__bazMapDiag.record({kind:'promise-error',error:String(event.reason?.message||event.reason||'Unknown promise rejection')}));
+
 const __mapDiagTarget=e=>e.target?.closest?.('#map-close,.map-level-marker');
 const __mapDiagState=el=>({target:el?{tag:el.tagName,id:el.id||null,className:typeof el.className==='string'?el.className:null}:null,disabled:!!el?.disabled,ariaDisabled:el?.getAttribute?.('aria-disabled'),pointerEvents:el?getComputedStyle(el).pointerEvents:null});
-document.addEventListener('pointerdown',e=>{const el=__mapDiagTarget(e);if(!el)return;const seq=++__mapDiag.tapSeq;__mapDiag.lastTapSeq=seq;__mapDiag.pointerSeq.set(e.pointerId,seq);console.log('[BAZ MAP DIAG]',{kind:'input-pointerdown',tapSeq:seq,listenerSource:'capture',pointerId:e.pointerId,eventTarget:e.target, ...__mapDiagState(el)});},true);
-document.addEventListener('click',e=>{const el=__mapDiagTarget(e);if(!el)return;let seq=__mapDiag.pointerSeq.get(e.pointerId);if(!seq){seq=++__mapDiag.tapSeq;__mapDiag.lastTapSeq=seq;}__mapDiag.pointerSeq.delete(e.pointerId);console.log('[BAZ MAP DIAG]',{kind:'input-click',tapSeq:seq,listenerSource:'capture',eventTarget:e.target,...__mapDiagState(el)});},true);
+document.addEventListener('pointerdown',e=>{const el=__mapDiagTarget(e);if(!el)return;const seq=++__mapDiag.tapSeq;__mapDiag.lastTapSeq=seq;__mapDiag.pointerSeq.set(e.pointerId,seq);window.__bazMapDiag.record({kind:'input-pointerdown',tapSeq:seq,listenerSource:'capture',pointerId:e.pointerId,eventTarget:e.target, ...__mapDiagState(el)});},true);
+document.addEventListener('click',e=>{const el=__mapDiagTarget(e);if(!el)return;let seq=__mapDiag.pointerSeq.get(e.pointerId);if(!seq){seq=++__mapDiag.tapSeq;__mapDiag.lastTapSeq=seq;}__mapDiag.pointerSeq.delete(e.pointerId);window.__bazMapDiag.record({kind:'input-click',tapSeq:seq,listenerSource:'capture',eventTarget:e.target,...__mapDiagState(el)});},true);
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=false;
 const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');
@@ -3446,9 +3475,9 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   const moveSeq=++__mapDiag.moveSeq;
   const fromNode=walkerPositionIndex;
   const queued=walkerMoving;
-  console.log('[BAZ MAP DIAG]',{kind:'movement-entry',moveSeq,tapSeq:__mapDiag.lastTapSeq,fromNode,toNode:destination,activeTimerId:__mapDiag.activeTimerId,activeTransitionId:__mapDiag.activeTransitionId,skipped:false,queued,guard:queued?'walkerMoving':null});
+  window.__bazMapDiag.record({kind:'movement-entry',moveSeq,tapSeq:__mapDiag.lastTapSeq,fromNode,toNode:destination,activeTimerId:__mapDiag.activeTimerId,activeTransitionId:__mapDiag.activeTransitionId,skipped:false,queued,guard:queued?'walkerMoving':null});
   walkDestination=destination;
-  if(walkerMoving){console.log('[BAZ MAP DIAG]',{kind:'movement-queued',moveSeq,tapSeq:__mapDiag.lastTapSeq,fromNode,toNode:destination,guard:'walkerMoving'});return;}
+  if(walkerMoving){window.__bazMapDiag.record({kind:'movement-queued',moveSeq,tapSeq:__mapDiag.lastTapSeq,fromNode,toNode:destination,guard:'walkerMoving'});return;}
   walkerMoving=true;
   walker.classList.add('is-walking');
   (async()=>{
@@ -3464,15 +3493,15 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
      const transitionId=moveSeq+':'+walkerPositionIndex+'>'+next;
      let transitionEndFired=false;
      __mapDiag.activeTransitionId=transitionId;
-     console.log('[BAZ MAP DIAG]',{kind:'transition-start',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,fromNode:walkerPositionIndex,toNode:next,duration});
+     window.__bazMapDiag.record({kind:'transition-start',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,fromNode:walkerPositionIndex,toNode:next,duration});
      walker.style.transition='left '+duration+'ms ease-in-out, top '+duration+'ms ease-in-out';
      walker.style.left=nextLeft;walker.style.top=nextTop;
-     const onTransitionEnd=event=>{if(event.target!==walker||(event.propertyName!=='left'&&event.propertyName!=='top'))return;transitionEndFired=true;console.log('[BAZ MAP DIAG]',{kind:'transitionend',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,propertyName:event.propertyName,transitionEndFired:true,committedCurrentNode:walkerPositionIndex});};
+     const onTransitionEnd=event=>{if(event.target!==walker||(event.propertyName!=='left'&&event.propertyName!=='top'))return;transitionEndFired=true;window.__bazMapDiag.record({kind:'transitionend',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,propertyName:event.propertyName,transitionEndFired:true,committedCurrentNode:walkerPositionIndex});};
      walker.addEventListener('transitionend',onTransitionEnd);
-     await new Promise(resolve=>{const timerId=window.setTimeout(()=>{__mapDiag.activeTimerId=null;console.log('[BAZ MAP DIAG]',{kind:'movement-timeout-complete',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,timerId,transitionEndFired,committedCurrentNode:walkerPositionIndex});resolve();},duration+80);__mapDiag.activeTimerId=timerId;});
+     await new Promise(resolve=>{const timerId=window.setTimeout(()=>{__mapDiag.activeTimerId=null;window.__bazMapDiag.record({kind:'movement-timeout-complete',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,timerId,transitionEndFired,committedCurrentNode:walkerPositionIndex});resolve();},duration+80);__mapDiag.activeTimerId=timerId;});
      walker.removeEventListener('transitionend',onTransitionEnd);
      walkerPositionIndex=next;
-     console.log('[BAZ MAP DIAG]',{kind:'movement-node-committed',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,transitionEndFired,committedCurrentNode:walkerPositionIndex});
+     window.__bazMapDiag.record({kind:'movement-node-committed',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,transitionEndFired,committedCurrentNode:walkerPositionIndex});
      if(__mapDiag.activeTransitionId===transitionId)__mapDiag.activeTransitionId=null;
     }
     // Keep the movement request open for one frame at the destination.
@@ -3489,14 +3518,14 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  };
  markerPoints.forEach(([x,y],index)=>{
   const done=completedLevels.has(index),isTarget=index===targetLevel;
-  const marker=document.createElement('button');marker.dataset.mapDiagId='game-level-'+index+'-'+Date.now();console.log('[BAZ MAP DIAG]',{kind:'marker-created',markerId:marker.dataset.mapDiagId,levelIndex:index,listenerSource:'game',reason:'renderMap markerPoints.forEach',stack:new Error().stack});marker.type='button';marker.textContent=done?'★':'';
+  const marker=document.createElement('button');marker.dataset.mapDiagId='game-level-'+index+'-'+Date.now();window.__bazMapDiag.record({kind:'marker-created',markerId:marker.dataset.mapDiagId,levelIndex:index,listenerSource:'game',reason:'renderMap markerPoints.forEach',stack:new Error().stack});marker.type='button';marker.textContent=done?'★':'';
   marker.className='map-level-marker '+(done?'completed ':'locked ')+(isTarget?'current':'');
   marker.style.left=(x/1193*100)+'%';marker.style.top=(y/526*100)+'%';
   marker.disabled=!(done||isTarget);
   marker.setAttribute('aria-label','World '+(Math.floor(index/4)+1)+', level '+(index%4+1)+': '+levels[index].name+' — '+(done?'completed, select to replay':isTarget?'next level':'locked'));
   marker.title=done?'Completed — walk Baz here to replay '+levels[index].name:isTarget?'Next level — '+levelLabel(index):'Locked — complete the previous level first';
   if(done||isTarget)marker.addEventListener('click',()=>{
-   console.log('[BAZ MAP DIAG]',{kind:'marker-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',markerId:marker.dataset.mapDiagId,levelIndex:index,disabled:marker.disabled,ariaDisabled:marker.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(marker).pointerEvents});
+   window.__bazMapDiag.record({kind:'marker-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',markerId:marker.dataset.mapDiagId,levelIndex:index,disabled:marker.disabled,ariaDisabled:marker.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(marker).pointerEvents});
    if(window.__bazMapEditing)return;
    selectedLevel=index;updateStartButton();walkToLevel(index);
   });
@@ -3589,7 +3618,7 @@ mapButton.addEventListener('pointerup',e=>{
   activateMap(e);
  }
 });
-document.querySelector('#map-close').addEventListener('click',()=>{const button=document.querySelector('#map-close');console.log('[BAZ MAP DIAG]',{kind:'back-control-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',disabled:button.disabled,ariaDisabled:button.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(button).pointerEvents,selectedLevel:button.dataset.levelIndex});if(button.disabled)return;const selected=Number(button.dataset.levelIndex);if(!Number.isInteger(selected)||selected<0||selected>=LEVEL_COUNT)return;mapAdvancePending=false;mapScreen.classList.add('hidden');startLevel(selected);});
+document.querySelector('#map-close').addEventListener('click',()=>{const button=document.querySelector('#map-close');window.__bazMapDiag.record({kind:'back-control-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',disabled:button.disabled,ariaDisabled:button.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(button).pointerEvents,selectedLevel:button.dataset.levelIndex});if(button.disabled)return;const selected=Number(button.dataset.levelIndex);if(!Number.isInteger(selected)||selected<0||selected>=LEVEL_COUNT)return;mapAdvancePending=false;mapScreen.classList.add('hidden');startLevel(selected);});
 function requestJump(){if(platformEditor)return;if(level>=24&&level<=27){return;}if(level>=8&&running&&!dead&&!won){jumpBuffer=.2;if(player.onGround){player.vy=-610;player.onGround=false;jumpBuffer=0;}}}
 function tryWorld5Warp(){const warpDx=Math.abs(player.x+player.w/2-world5WarpX()),warpDy=Math.abs(player.y+player.h/2-(GROUND-102));if(level===16&&running&&!dead&&!won&&warpDx<10&&warpDy<100){keys.ArrowUp=keys.Space=keys.KeyW=false;jumpBuffer=0;message.textContent='WARPING TO WORLD 8.1…';startLevel(28);return true;}return false;}
 addEventListener('keydown',e=>{if(platformEditor){if(e.code==='Escape'){closePlatformEditor();e.preventDefault();return;}if(e.code==='ArrowLeft'||e.code==='ArrowRight'){camera=Math.max(0,Math.min(levels[level].length-VIEW_W,camera+(e.code==='ArrowLeft'?-420:420)));e.preventDefault();}return;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=true;if(!e.repeat&&['KeyF','KeyX'].includes(e.code))firePressed=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code)){if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Swim upward in World 7; do not trigger Boost. */}else if(level===22&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Up is intentionally ignored in World 6.3. */}else if(level>=8)requestJump();else jumpBuffer=.2;}if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});

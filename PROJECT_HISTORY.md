@@ -2674,3 +2674,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Files changed: `game.js`, `index.html`, and this history entry. Game commit: `3971978f2b169f1fdd22a4b8ce28e549f1156624`; index commit: `eff0a7b639b50e0ed90cfe34d97f55763c027c58`.
 - Validation: source-level replacement guards confirmed the intended startup block and cache key were present before editing. No browser/mobile runtime test has been performed. GitHub Pages deployment must be verified before reporting the change as live.
 - Reversibility: restore the previous startup block in `game.js` and prior script cache key in `index.html`; no level progression or saved completion data was changed.
+
+
+## 2026-12-25 — Uploaded splash image opens the world map
+
+- User requested the repository image `splash.jpg` as the first screen shown before the game, with a tap/click anywhere opening the existing full-screen world map.
+- Added a full-viewport splash image overlay using the existing uploaded `splash.jpg` asset. The splash accepts touch, mouse, and keyboard activation; the first activation dismisses it and opens the map at the first unfinished world.
+- Kept the game paused behind the splash and retained the existing world-map renderer, progression state, and full-screen layout. No level or save data was changed.
+- Updated the CSS and game script cache keys in `index.html`.
+- Files changed: `index.html`, `style.css`, `game.js`, and this history entry. Browser/mobile runtime testing and deployment verification are pending.

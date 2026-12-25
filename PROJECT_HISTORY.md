@@ -3113,3 +3113,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Increase the numeric progress display to large, bright green digits; it counts upward (`0/10` through `10/10`) as green coins are collected.
 - In phone fullscreen mode, position the counter above the game canvas so it remains visible beneath the HUD instead of being covered by the fullscreen stage.
 - Refresh game and stylesheet cache keys. JavaScript syntax and deployment verification pending.
+
+
+## World 6 bird collision and progress counter visibility — 25 December 2026
+
+- Corrected the World 6.1–6.4 large-crow stomp test to use the bird's upper collision surface, so a descending landing from above defeats the bird and bounces Baz instead of applying contact damage. Side and underside contact remain damaging.
+- Kept the World 6.3 green-coin progress counter (`0/10` through `10/10`) and positioned it above the fullscreen game stage on mobile.
+- Positioned the World 6.4 birds-left counter above the fullscreen game stage on mobile, starting at 10 and decreasing as large hazard birds are stomped or shot.
+- Refreshed game and stylesheet cache keys. Syntax and live gameplay verification pending.

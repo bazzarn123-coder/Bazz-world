@@ -2748,3 +2748,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Made the map joystick controls visually unobtrusive: no visible direction arrows, button faces, or pressed/disabled highlights, with the touch area at 50% opacity. Kept its existing position.
 - Updated the game and stylesheet cache keys. No level completion data, level layouts, or gameplay mechanics were changed.
 - Validation and deployment verification pending.
+
+
+## 2026-12-25 — Refresh map progress and joystick assets
+
+- Investigated the report that completed levels had no stars and Baz could not walk back to completed levels. The map renderer derives both the gold-star markers and backward travel candidates from the same `completedLevels` set; the current source includes the required completion-save calls and the backward-path candidate logic.
+- Found that `index.html` still referenced the `20261225-map-stars1` cache keys even though the map game and stylesheet had been updated in later commits. This could leave the browser using an older cached version of the map code and styling.
+- Bumped both the `game.js` and `style.css` cache keys to `20261225-map-stars2` so the current map implementation is requested. No gameplay, completion records, level data, or joystick logic was changed in this cache-refresh pass.
+- Validation: confirmed both asset references use the new key and the current map source contains completion persistence, gold-star marker text, and backward movement candidates. Live mobile behaviour still requires confirmation. GitHub Pages deployment status pending.

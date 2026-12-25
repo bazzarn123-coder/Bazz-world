@@ -3561,5 +3561,19 @@ addEventListener('keyup',e=>{keys[e.code]=false;if(level>=24&&level<=27&&(e.code
 const joystick=document.querySelector('#move-joystick'),stick=document.querySelector('#joystick-knob');let joystickPointer=null;function releaseJoystick(){joystickPointer=null;keys.ArrowLeft=keys.ArrowRight=keys.ArrowDown=keys.KeyAimUp=false;stick.style.setProperty('--stick-x','0px');stick.style.setProperty('--stick-y','0px');}function moveJoystick(e){if(e.pointerId!==joystickPointer)return;const r=joystick.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/(r.width*.34),dy=(e.clientY-(r.top+r.height/2))/(r.height*.34);let x=Math.max(-1,Math.min(1,dx)),y=Math.max(-1,Math.min(1,dy));const deadZone=.24;if(Math.hypot(x,y)<deadZone){x=0;y=0;}const vertical=Math.abs(y)>.32&&Math.abs(y)>=Math.abs(x)*.8;const aimingUp=vertical&&y<0;const pressingDown=vertical&&y>0;if(aimingUp&&tryWorld5Warp()){releaseJoystick();return;}keys.ArrowLeft=!vertical&&x<-.28;keys.ArrowRight=!vertical&&x>.28;keys.KeyAimUp=aimingUp;keys.ArrowDown=pressingDown;stick.style.setProperty('--stick-x',(x*r.width*.25)+'px');stick.style.setProperty('--stick-y',(y*r.height*.25)+'px');}joystick.addEventListener('pointerdown',e=>{e.preventDefault();joystickPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);moveJoystick(e)});joystick.addEventListener('pointermove',moveJoystick);['pointerup','pointercancel','lostpointercapture'].forEach(type=>joystick.addEventListener(type,releaseJoystick));document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;if(code==='KeyF'||code==='KeyX'){firePressed=true;fireButtonHeld=true;}if(code==='Space'){if(level>=8)requestJump();else jumpBuffer=.2;}btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,()=>{keys[code]=false;if(code==='KeyF'||code==='KeyX')fireButtonHeld=false;}))});
 
 document.querySelector('#loading').remove();
-startLevel(0);running=false;shell.classList.add('phone-fullscreen');startScreen.classList.add('hidden');mapWorld=firstIncompleteWorld();showMap(mapWorld,false);requestAnimationFrame(frame);
+startLevel(0);running=false;shell.classList.add('phone-fullscreen');startScreen.classList.add('hidden');
+const splashScreen=document.querySelector('#splash-screen');
+let splashDismissed=false;
+function dismissSplash(e){
+ if(splashDismissed)return;
+ if(e){e.preventDefault();e.stopPropagation();}
+ splashDismissed=true;
+ enterFullscreen();
+ splashScreen.classList.add('hidden');
+ mapWorld=firstIncompleteWorld();
+ showMap(mapWorld,false);
+}
+splashScreen.addEventListener('pointerdown',dismissSplash);
+splashScreen.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){dismissSplash(e);}});
+requestAnimationFrame(frame);
 })();

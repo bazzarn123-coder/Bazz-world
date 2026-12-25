@@ -3497,7 +3497,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
    updateStartButton();
   })();
  };
- scene.__levelAvailability=markerPoints.map((point,index)=>completedLevels.has(index)||index===targetLevel);
+ scene.__levelAvailability=markerPoints.map(()=>true);
  scene.__levelCompleted=markerPoints.map((point,index)=>completedLevels.has(index));
  scene.addEventListener('click',event=>{
   if(window.__bazMapEditing)return;
@@ -3523,7 +3523,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  if(targetLevel>startIndex&&(advanceOnClose||hasPrevious))requestAnimationFrame(()=>walkToLevel(targetLevel));
  window.dispatchEvent(new CustomEvent("bazworld-map-rendered",{detail:{scene,markerPoints}}));
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';
- const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Select any completed level to travel there, or follow Baz to the next level.';
+ const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='All 32 levels are unlocked. Select any level to travel there.';
 }function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
 const shell=document.querySelector('#game-shell');

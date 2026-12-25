@@ -3142,3 +3142,7 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Hide the green-coin collection counter whenever the world map opens after leaving World 6.3.
 - Coin progress display and collection logic during gameplay are unchanged.
+
+
+## 2026-12-25 — World 8.4 rat boss defeat pose
+- Changed the defeated rat boss animation to hold sprite-sheet frame 10 for the full defeat sequence, instead of alternating frames 10 and 11. Celebration duration and congratulations/map transition are unchanged.

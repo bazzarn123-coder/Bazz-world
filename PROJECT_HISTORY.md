@@ -2795,3 +2795,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added dedicated star styling in `style.css` and updated the game/style asset cache key in `index.html` to `20261225-map-visible-stars1`.
 - Files changed: `map-editor.js`, `style.css`, `index.html`, and this history entry. No gameplay, saved completion records, unlock rules, level layouts, or joystick state was changed.
 - Validation: source-level checks and syntax validation pending. Browser/mobile visual testing pending. Deployment must be verified in GitHub Actions before reporting the fix as live.
+
+
+
+## 2026-12-25 — Keep map hit areas invisible and restore replay selection
+
+- User reported the level hit-area buttons became visible as large markers, and completed levels could not be selected for replay.
+- Root cause: `map-editor.js` disabled every level marker and removed pointer events whenever map editing was off. This overrode the enabled state set by `game.js` for completed levels and the next playable level, preventing taps from reaching the existing replay handler.
+- Changed the map editor to preserve each marker's original disabled/locked state outside editing mode. Completed levels and the current target remain clickable; locked levels remain disabled. Map markers remain invisible and do not display their own text, borders, backgrounds, or pulse effects.
+- Completion stars remain separate visible map elements. The stars are not hit areas and do not interfere with taps.
+- Updated both stylesheet and map-editor script cache keys. No joystick or gameplay logic changed.

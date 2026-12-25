@@ -2935,3 +2935,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Created safety branch `rollback/2026-12-25-before-remove-double-jump-pickups` at source commit `737598cd94592fefeaa848f0983d97c28062d5bd`.
 - Updated the game cache key. JavaScript syntax validation and deployment status must be checked before calling this live.
 - Reversal: restore `game.js` and `index.html` from the safety branch.
+
+
+## 2026-12-25 — Remove the on-map input tester
+
+- User requested removal of the temporary map input tester panel.
+- Removed the on-map tester panel, its event list/copy button/report UI, and its dedicated CSS. Existing movement and map-editor diagnostic logging remains; no map selection, walking, marker, progression, or gameplay behaviour was intentionally changed.
+- Updated the game and stylesheet cache keys to `20261225-remove-map-input-tester1` so mobile browsers request the cleaned files.
+- Created safety branch `rollback/2026-12-25-before-remove-map-input-tester` at pre-change commit `5fefd8f281980b2dea18cf877d73085c8d5ccd05`.
+- Commits: game `0b96ee4477437067e818fff492e4b05d7b53d487`; stylesheet `1f75fde82663504690e974e0a833f3dfbf41be6d`; index/cache keys `c966488637d88e10700f8b5c656af44714d2536c`.
+- Validation: JavaScript syntax compilation passed; tester panel and CSS absence verified; existing movement diagnostic logging remains. GitHub Pages deployment verification pending.
+- Reversal: restore `game.js`, `style.css`, and `index.html` from the safety branch.

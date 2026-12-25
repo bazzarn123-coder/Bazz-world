@@ -2905,3 +2905,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game script cache key to `20261225-map-single-tap-test1`.
 - Created safety branch `rollback/2026-12-25-before-map-single-tap-test` at the pre-change commit `9d949abedd910a5ad699363ebcbd2f90b2b13d65`.
 - Validation and deployment verification pending; user retest is required to compare single-tap behaviour with the successful three-tap test.
+
+
+## 2026-12-25 — Temporary coordinate-based map selection test
+
+- User approved a temporary, undoable test to remove the 32 level-marker buttons from normal map view and use their saved map coordinates as hit-test locations instead.
+- The map now listens for a tap on the map scene, converts the tap to the saved 1193 × 526 coordinate space, and selects the nearest available level only when the tap falls inside that level's coordinate hit area. Locked levels remain unselectable. Existing level coordinates and Baz's walking route are unchanged.
+- Level marker buttons are created only while the map editor is open so the user can still move the saved positions. The editor continues to save the 32 level coordinates and eight world coordinates using its existing storage key.
+- Created safety branch `rollback/2026-12-25-before-coordinate-hit-test` at pre-change commit `7e6aae2e5e48c0faea7cde1a92fcdf0f57d48ff1`.
+- Temporary test only; do not make permanent until the user confirms that single taps work. Reversal: restore `game.js`, `map-editor.js`, `style.css`, and the script/style cache keys from the safety branch.
+- Validation and deployment status to be recorded after checks and Actions run.

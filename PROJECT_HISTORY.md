@@ -2814,3 +2814,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a separate pulsing green ring around the next unlocked level. Completed levels retain their gold stars; the ring is only shown for the current playable level and does not cover or intercept its invisible hit area.
 - No gameplay, level layouts, completion records, unlock rules, or controls were changed.
 - Validation and deployment verification pending. User retest required, especially repeated travel between 1.1, 1.2, and 1.3.
+
+
+## 2026-12-25 — Restore map replay travel and soften the ready-level marker
+
+- User reported that Baz could no longer walk back to completed starred levels after the interrupted-travel adjustment.
+- Removed only the new nearest-marker position-reconciliation block from `walkToLevel`, restoring the previously deployed map travel function from rollback point `rollback/map-navigation-before-repeat-selection-fix`. Completed-level marker selection, stars, the map editor's invisible hit areas, and the existing level progression rules remain unchanged.
+- Replaced the large pulsing green ready-level ring with a smaller, static pastel-yellow ring. It remains separate from the invisible clickable marker.
+- Updated the game and stylesheet cache keys. No level content, saved completion data, or gameplay controls were changed.
+- Validation and GitHub Pages deployment verification pending. User testing is required to confirm replay navigation.

@@ -2775,3 +2775,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Reverted only the circular thumbstick implementation in `game.js` and its CSS in `style.css` to the prior four-direction map control. Restored the prior `20261225-map-stars2` asset keys in `index.html` so the browser requests the restored code and styles.
 - No gameplay, level layouts, saved completion data, stars/progression logic, splash, or fullscreen code was intentionally changed. The reported marker issue still needs separate investigation if it remains after this restoration.
 - User device retest and GitHub Pages deployment verification are pending.
+
+
+## 2026-12-25 — Remove the overworld map joystick
+
+- User requested removal of the map joystick because Baz already walks automatically to the next level after completion. The user wants to tap a level marker to send Baz back to that completed level.
+- Removed the map joystick element and its four-direction movement handlers from the map renderer. Kept automatic walking to the next unfinished level, clickable completed-level markers, Baz's route animation, the level-entry button, and all completion/lock/star logic.
+- Removed only the map-joystick styling. Updated the game and stylesheet cache keys in index.html.
+- No gameplay controls, level content, progress records, or gameplay mechanics were changed.
+- Validation: pending JavaScript syntax check, source checks, and GitHub Pages deployment verification. User device testing is still required.

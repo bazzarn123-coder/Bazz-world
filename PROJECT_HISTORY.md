@@ -2965,3 +2965,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the existing 50-coin heart-restoration mechanic, three-heart limit, and all other gameplay rules unchanged.
 - Validation: JavaScript syntax compilation passed; deployment and mobile playtesting pending.
 - Reversal: restore `game.js` and `index.html` from `rollback/2026-12-25-before-100-coin-oneups`.
+
+## 2026-12-25 — Let shots hit the wasp's body
+
+- Slightly widened the regular wasp projectile hitbox and centred its vertical hit area on the wasp body, so shots no longer need to land near the head.
+- This changes projectile-to-wasp detection only. The wasp's contact/damage collision, movement, flight path, and stomp interaction are unchanged; the Wasp Queen boss and other enemies are unchanged.
+- Created safety branch `rollback/2026-12-25-before-wasp-shot-hitbox` before editing.
+- Validation: `game.js` JavaScript syntax compilation passed; GitHub Pages deployment and playtesting pending.
+- Reversal: restore `game.js` and `index.html` from the safety branch.

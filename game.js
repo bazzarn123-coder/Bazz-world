@@ -835,8 +835,6 @@ function buildLevel(index){
      return {type:'w6Crow',x,y:baseY,baseY,vx:n%2===0?-34:34,phase:n*1.53,alive:true,hazard:false,size:42+(n%3)*7};
     });
     world6Crows=[...largeCrows,...smallCrows];
-    // Blue coin double-jump pickup on the opening cloud platform.
-    gems.push({x:160,y:370,taken:false,blue:true});
     powerups=[];
    }else{
     const crowCount=10;
@@ -1269,10 +1267,6 @@ function buildLevel(index){
    // High ledges carry a large coin on top as a reward for reaching them.
    gems.push({x:x+width/2,y:y-34,taken:false,...(rise>=160?{value:20}:{})});
   });
-  // Place the blue double-jump coin exactly halfway through the stage,
-  // low enough to collect from the ground if BAZ needs to backtrack for it.
-  const midpoint=len/2;
-  gems.push({x:midpoint,y:GROUND-110,taken:false,blue:true});
   // World 5.1: add a raised platform directly above the hidden warp point,
   // with a 20-point mega coin positioned above the platform.
   if(info.stage===0){

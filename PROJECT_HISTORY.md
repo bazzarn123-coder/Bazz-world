@@ -2875,3 +2875,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated game/style cache keys to `20261225-map-copy-diagnostics1`.
 - Validation and GitHub Pages deployment verification pending. User should not retest until deployment succeeds.
 - Reversibility: restore `game.js`, `style.css`, and `index.html` from the rollback branch and remove this entry.
+
+
+## 2026-12-25 — Temporarily require a double-tap to select a map level
+
+- User requested a controlled test: change map level selection to require two taps on the same available level marker, then later change it back to a single tap for comparison. This is a temporary diagnostic behaviour, not a rollback.
+- First tap on an available marker records the pending level and does not move Baz. A second tap on that same marker within 700 ms selects the level and starts the existing walk-to-level behaviour. Tapping a different marker starts a new first-tap sequence.
+- Updated the game script cache key to `20261225-map-double-tap-test1`. No movement logic, marker states, level progression rules, or gameplay controls were changed.
+- Created safety branch `rollback/2026-12-25-before-map-double-tap-test` at the prior deployed source commit `b580a717e3c457cd5b32f424d186d4c6d49f30cd`.
+- Validation: JavaScript syntax check passed. Deployment and user retest pending.
+- Next comparison requested: after the user tests the double-tap version, change the same marker handler back to single-tap selection (do not roll back the rest of the project).

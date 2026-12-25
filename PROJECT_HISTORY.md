@@ -3131,3 +3131,9 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Increased the World 6.4 large hazard birds by a further 40% on top of their previous 30% enlargement (1.3 × 1.4 = 1.82, or 82% above original size), leaving bird sizes in other stages and worlds unchanged.
 - Refreshed the game script cache key.
+
+## World 6.3 compact coin counter — 25 December 2026
+
+- Reduced the green-coin counter and its ten icons on mobile fullscreen.
+- Positioned it centrally just below the HUD so it stays clear of the right-side rise/flame touch button.
+- Refreshed the stylesheet and game script cache keys. No coin-counting or gameplay logic changed.

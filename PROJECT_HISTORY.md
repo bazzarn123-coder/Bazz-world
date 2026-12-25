@@ -3075,3 +3075,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - When level 31 is in the saved completion set, the world map displays a flag rising at the World 8.4 / Windmill City map marker. The flag is only shown after World 8.4 is recorded complete.
 - Updated game and stylesheet cache keys. No other level progression, level layouts, or assets changed.
 - Validation: JavaScript syntax compilation passed. GitHub Pages deployment and in-game visual verification pending.
+
+
+## 2026-12-25 — World 5.1 invisible-wall visibility and crow damage
+
+- Expanded the World 5.1 boundary visibility check to cover Baz's full rendered sprite, including crouching, so no part of Baz is drawn through the invisible wall.
+- Suppressed the separate projectile rendering while Baz is hidden inside a World 5.1 boundary, preventing shots from showing through the tunnel.
+- Added World 5.1 crow contact damage using the existing hurt handler. Other worlds and their crow behaviours are unchanged.
+- Updated the game script cache key. Validation and deployment verification pending.

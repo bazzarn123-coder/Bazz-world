@@ -2895,3 +2895,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Created safety branch `rollback/2026-12-25-before-map-triple-tap-test` at the pre-test main commit `20e35d78ed2c96dc0e618ca724d03ddd2fead84e`.
 - No movement logic, marker state transitions, level progression rules, or gameplay controls were changed.
 - Deployment and user retest pending.
+
+
+## 2026-12-25 — Restore single-tap map level selection for comparison
+
+- User reported that three rapid taps reliably make Baz travel to the selected map area. User suggested that an accidental-touch prevention feature on a phone or tablet might be filtering some taps; this is a hypothesis, not yet confirmed.
+- Replaced the temporary three-tap requirement with the original single-tap behaviour: one click on an available level marker immediately selects that level and calls the existing `walkToLevel(index)` function.
+- Kept the temporary on-screen diagnostics and copy button in place. Added a diagnostic event when a single tap is accepted. No movement timing, route logic, marker state, progression rules, or other controls were changed.
+- Updated the game script cache key to `20261225-map-single-tap-test1`.
+- Created safety branch `rollback/2026-12-25-before-map-single-tap-test` at the pre-change commit `9d949abedd910a5ad699363ebcbd2f90b2b13d65`.
+- Validation and deployment verification pending; user retest is required to compare single-tap behaviour with the successful three-tap test.

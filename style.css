@@ -962,3 +962,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 @media(max-width:700px){#lives{gap:2px;}#lives .heart-icon{font-size:clamp(19px,5.3vw,25px);}#lives .lives-count{font-size:clamp(13px,3.5vw,16px);margin-left:3px;}}
 #game-shell.phone-fullscreen #lives .heart-icon{font-size:clamp(19px,4.8vw,26px);}
 #game-shell.phone-fullscreen #lives .lives-count{font-size:clamp(13px,3.4vw,16px);}
+
+/* Keep the expedition-wide coin total at the far right of the HUD. */
+.hud-total-coins{margin-left:auto;min-width:112px;text-align:center;border-color:#9cf3ce55;background:#142b32;}
+.hud-total-coins strong{color:#9cf3ce;font-size:13px;}
+@media(max-width:700px){.hud-total-coins{margin-left:auto;}}

@@ -2691,3 +2691,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Replaced the static rotate glyph with a simple phone outline that repeatedly rotates from portrait to landscape within the existing rotate prompt. The prompt remains limited to portrait mobile orientation, and reduced-motion preferences receive a static landscape phone icon.
 - Updated the stylesheet cache key. No gameplay, splash, map, or progression behaviour was changed.
 - Files changed: `style.css`, `index.html`, and this history entry. Syntax and deployment verification pending.
+
+
+## 2026-12-25 — Show orientation prompt before the splash
+
+- Corrected the portrait-orientation overlay selector so the existing animated “ROTATE TO PLAY” prompt is displayed above the opening splash image. The prompt appears first on portrait mobile screens and disappears in landscape, revealing the splash image; tapping the splash continues to open the world map as before.
+- Updated the stylesheet cache key in index.html. No splash artwork, map, gameplay, or progression code was changed.
+- Files changed: style.css and index.html. Deployment verification pending.

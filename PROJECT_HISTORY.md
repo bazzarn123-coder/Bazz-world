@@ -2842,3 +2842,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the existing route, marker positions, single Map Baz image, movement speed, and level-selection rules. Added a one-frame final destination check so a request arriving as a journey ends is picked up before the movement handler closes.
 - Updated the game script cache key. No other files or game behaviour were intentionally changed.
 - Validation: exact source replacement and cache-key checks passed. JavaScript syntax, device retest, and deployment verification pending.
+
+
+## 2026-12-25 — Add temporary map input and movement diagnostics
+
+- Created and verified rollback branch `rollback/2026-12-25-before-map-input-diagnostics` at commit `2cbb16a1639fd17e8397c9194a004b83326f7942` before editing.
+- Added capture-phase pointerdown/click diagnostics for the map Back/level-entry control and level markers, using a monotonic tap sequence and recording target, disabled state, aria-disabled, computed pointer-events, and listener source.
+- Added marker creation, decoration, position, state mutation, re-render, and listener-rebinding logs in `game.js` and `map-editor.js`, including marker IDs and call stacks/reasons.
+- Added movement-entry/queued and transition/timer completion diagnostics with move sequence, associated tap sequence, node positions, active timer/transition IDs, and transitionend status.
+- No movement timing, CSS duration, marker state, progression rule, or gameplay logic was intentionally changed. Diagnostics only; no device reproduction or console-log collection has yet been performed.
+- Temporary instrumentation is reversible by restoring `game.js`, `map-editor.js`, and `index.html` from the rollback branch and removing this history entry.

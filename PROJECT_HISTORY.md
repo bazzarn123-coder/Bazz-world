@@ -2915,3 +2915,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Created safety branch `rollback/2026-12-25-before-coordinate-hit-test` at pre-change commit `7e6aae2e5e48c0faea7cde1a92fcdf0f57d48ff1`.
 - Temporary test only; do not make permanent until the user confirms that single taps work. Reversal: restore `game.js`, `map-editor.js`, `style.css`, and the script/style cache keys from the safety branch.
 - Validation: `game.js` and `map-editor.js` passed JavaScript syntax compilation. GitHub Actions deployment run #1988 (ID `51797758368`) completed successfully for source commit `500390fc99937c77ddb577d1505f50722f34f5ca`. User device testing is pending.
+
+
+## Firepower absorbs one hit — 25 December 2026
+
+- User requested that when BAZ has firepower and takes damage, he loses the firepower only, not a heart as well.
+- Updated the shared damage handler so firepower is consumed first and does not also remove double-jump if both abilities are active. When firepower is absent, the existing double-jump protection is consumed as before; when neither protection is active, a heart is lost as before.
+- Routed crow contact through the same damage handler, so crows now respect the firepower shield instead of bypassing it and directly removing a heart.
+- Kept the existing knockback, invulnerability window, firepower replacement pickups in boss arenas, and ordinary heart-loss behaviour unchanged.
+- JavaScript syntax validation and GitHub Pages deployment must be checked before calling this live; user playtesting is still required.
+- Reversible using the safety branch `rollback/2026-12-25-before-firepower-shield-fix` or by reverting the game and index commits.

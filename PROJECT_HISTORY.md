@@ -2991,3 +2991,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - World 4.4's exit now remains locked while any w4RockFloor or w4RockPlatform enemy is alive. Bats are not part of this requirement. Once all rock monsters are defeated, the exit unlocks and the player can complete the level by reaching it.
 - Created rollback branch rollback/2026-12-25-before-world44-rock-monster-objective at pre-change commit 760ea0ece7b0668783f6e1c33c1ace2b5a46a010.
 - Validation: JavaScript syntax compilation passed; generated blue pickup placements reduced from 4 to 0. Deployment and mobile playtesting pending.
+
+
+## 2026-12-25 — Make World 4.4 objective fully reachable and add monster countdown
+
+- User reported that the first ground rock monster could walk off the level, one high platform monster was difficult to reach, and a red ten-point coin was unreachable. Bounded all six ground rock patrols to short patrol ranges so they reverse rather than leaving the level. Added a stepping platform below the high rock-monster route and a separate small shelf beneath the high red coin; positioned Thornroot Hall's red ten-point coins over those reachable shelves.
+- Added a separate counter immediately below the HUD, visible only in World 4.4. It starts at 12 and updates to show the number of live rock monsters remaining after each elimination, down to zero. The existing exit-unlock condition remains based on all 12 rock monsters being defeated.
+- Created rollback branch `rollback/2026-12-25-before-world44-accessibility-countdown` at `40f924d7be6b1b542d679633f858d96102049f16`.
+- Validation: `game.js` passed JavaScript syntax compilation in the editing runtime. Deployment and mobile playtesting pending.
+- Commits: game `8a6dbbe890d3f743f69abc5da611a29ec303a8af`; index `7e99ba71952b75b54e09e81bdb34c1f36f79f6fc`; stylesheet `09593fad8d636eb2195475d54bd1505fc11f8d5b`.

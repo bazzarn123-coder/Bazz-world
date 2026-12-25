@@ -26,8 +26,14 @@ function ensureControls(){
 function status(s){const el=controls?.querySelector('#map-edit-status');if(el)el.textContent=s;}
 function decorate(detail){
  scene=detail.scene;markers=Array.from(scene.querySelectorAll('.map-level-marker'));markers.forEach((m,i)=>{m.dataset.mapIndex=String(i);m.textContent='';m.setAttribute('aria-label','Level marker '+(i+1));m.dataset.mapDisabled=String(m.disabled);setPosition(m,coords.levels[i]);});
- scene.querySelectorAll('.map-completion-star').forEach(s=>s.remove());
- stars=[];markers.forEach((m,i)=>{if(!m.classList.contains('completed'))return;const star=document.createElement('span');star.className='map-completion-star';star.textContent='★';star.setAttribute('aria-label','Level '+(i+1)+' completed');setPosition(star,coords.levels[i]);scene.appendChild(star);stars[i]=star;});
+ scene.querySelectorAll('.map-completion-star,.map-ready-ring').forEach(s=>s.remove());
+ stars=[];markers.forEach((m,i)=>{
+  if(m.classList.contains('completed')){
+   const star=document.createElement('span');star.className='map-completion-star';star.textContent='★';star.setAttribute('aria-label','Level '+(i+1)+' completed');setPosition(star,coords.levels[i]);scene.appendChild(star);stars[i]=star;
+  }else if(m.classList.contains('current')){
+   const ring=document.createElement('span');ring.className='map-ready-ring';ring.setAttribute('aria-label','Level '+(i+1)+' ready to play');setPosition(ring,coords.levels[i]);scene.appendChild(ring);
+  }
+ });
  worldPins.forEach(p=>p.remove());worldPins=[];
  coords.worlds.forEach((p,i)=>{const pin=document.createElement('button');pin.type='button';pin.className='map-world-marker';pin.textContent='WORLD '+(i+1);pin.dataset.worldIndex=String(i);pin.setAttribute('aria-label','World '+(i+1)+' map coordinate');setPosition(pin,p);pin.addEventListener('pointerdown',startDrag);pin.addEventListener('click',()=>select({type:'world',index:i,el:pin}));scene.appendChild(pin);worldPins.push(pin);});
  markers.forEach(m=>{m.addEventListener('pointerdown',startDrag);m.addEventListener('click',()=>{if(editing)select({type:'level',index:Number(m.dataset.mapIndex),el:m});});});

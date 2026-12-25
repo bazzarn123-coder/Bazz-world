@@ -79,6 +79,13 @@
       </div>
       <div id="map-screen" class="overlay hidden">
         <div class="panel map-panel"><div class="eyebrow">BAZWORLD EXPEDITION</div><h2>THE OVERWORLD</h2><p>Follow the winding path. Each raised block is a level; complete all four to reach the next world.</p><div id="level-grid" aria-label="Current world map with four levels"></div><button id="map-close" class="secondary">BACK TO GAME</button></div>
+        <button id="map-controller-button" type="button" aria-label="Open controller button settings">CONTROLLER</button>
+        <div id="controller-settings" class="hidden" role="dialog" aria-modal="true" aria-label="Controller button settings">
+          <h3>CONTROLLER SETUP</h3><p id="controller-status">Left stick / D-pad moves around the map.</p>
+          <button id="controller-bind-jump" type="button">JUMP · A</button><button id="controller-bind-fire" type="button">FIRE · X</button>
+          <button id="controller-bind-select" type="button">MAP SELECT · A</button><button id="controller-bind-back" type="button">BACK · B</button>
+          <button id="controller-reset" type="button" class="secondary">RESET DEFAULTS</button><button id="controller-settings-close" type="button" class="secondary">DONE</button>
+        </div>
       </div>
       <div class="touch-controls" aria-label="Touch controls">
         <div id="move-joystick" class="move-joystick" aria-label="Joystick"><span class="joystick-arrow joystick-up">▲</span><span class="joystick-arrow joystick-left">◀</span><span class="joystick-arrow joystick-right">▶</span><span class="joystick-arrow joystick-down">▼</span><span class="joystick-ring"></span><span id="joystick-knob" class="joystick-center"></span></div>
@@ -89,7 +96,7 @@
   </main>
   <div id="rotate-screen" role="status" aria-live="polite"><img src="./first%20splash.jpg?v=20261225-first-splash1" alt="Rotate your device to landscape to play" draggable="false" /></div>
   <script src="./invisible-boundary-editor.js?v=20261225-world83-boundary-restore1"></script>
-  <script src="./game.js?v=20261225-gamepad-support1"></script>
+  <script src="./game.js?v=20261225-map-controller-settings1"></script>
   <script src="./map-editor.js?v=20261225-coordinate-hit-test1"></script>
   
 </body>

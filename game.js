@@ -2,75 +2,10 @@
 'use strict';
 const __mapDiag=window.__bazMapDiag=window.__bazMapDiag||{tapSeq:0,moveSeq:0,lastTapSeq:0,pointerSeq:new Map(),activeTimerId:null,activeTransitionId:null};
 
-const __mapDiagPanel=(()=>{
- const panel=document.createElement('div');
- panel.id='map-diagnostic-panel';
- panel.setAttribute('role','status');
- panel.setAttribute('aria-live','polite');
- panel.innerHTML='<strong>MAP INPUT TEST</strong><div class="map-diag-instructions">Tap a completed level to walk Baz backwards. Use COPY DIAGNOSTICS to send me the test results.</div><div class="map-diag-summary">Waiting for map input…</div><ol class="map-diag-events"></ol><button type="button" class="map-diag-copy">COPY DIAGNOSTICS</button><div class="map-diag-copy-status" aria-live="polite"></div><textarea class="map-diag-copy-text" rows="5" readonly hidden aria-label="Diagnostic report to copy"></textarea>';
- const mapPanel=document.querySelector('#map-screen .map-panel');
- if(mapPanel)mapPanel.appendChild(panel);
- return panel;
-})();
-const __mapDiagEventList=[];
-const __mapDiagCopyEvents=[];
-const __mapDiagCopyButton=__mapDiagPanel.querySelector('.map-diag-copy');
-const __mapDiagCopyStatus=__mapDiagPanel.querySelector('.map-diag-copy-status');
-const __mapDiagCopyText=__mapDiagPanel.querySelector('.map-diag-copy-text');
-const __mapDiagBuildReport=()=>[
- 'BAZWORLD MAP INPUT DIAGNOSTICS',
- 'TAPS '+(__mapDiag.tapSeq||0)+' · MOVES '+(__mapDiag.moveSeq||0),
- 'EVENTS ('+__mapDiagCopyEvents.length+')',
- ...__mapDiagCopyEvents
-].join('\\n');
-const __mapDiagShowManualCopy=report=>{
- __mapDiagCopyText.hidden=false;
- __mapDiagCopyText.value=report;
- __mapDiagCopyStatus.textContent='Clipboard copy was unavailable. Long-press the report below, choose Select all, then Copy.';
- __mapDiagCopyText.focus();
- __mapDiagCopyText.select();
-};
-__mapDiagCopyButton.addEventListener('click',()=>{
- const report=__mapDiagBuildReport();
- if(navigator.clipboard?.writeText){
-  navigator.clipboard.writeText(report).then(()=>{
-   __mapDiagCopyStatus.textContent='Diagnostics copied. Return to this chat and paste them.';
-  }).catch(()=>__mapDiagShowManualCopy(report));
- }else{
-  __mapDiagShowManualCopy(report);
-  try{if(document.execCommand('copy'))__mapDiagCopyStatus.textContent='Diagnostics copied. Return to this chat and paste them.';}catch(_){}
- }
-});
-window.__bazMapDiag.record=data=>{
- console.log('[BAZ MAP DIAG]',data);
- try{
-  const serialized=JSON.stringify(data,(key,value)=>{
-   if(value instanceof Element)return {tagName:value.tagName,id:value.id||null,className:typeof value.className==='string'?value.className:null};
-   if(value instanceof Map)return Array.from(value.entries());
-   return value;
-  });
-  __mapDiagCopyEvents.push(serialized||String(data));
-  if(__mapDiagCopyEvents.length>150)__mapDiagCopyEvents.shift();
- }catch(error){__mapDiagCopyEvents.push(String(data));}
- const kind=String(data?.kind||'event');
- if(!/^(input-pointerdown|input-click|marker-click-handler|movement-entry|movement-queued|transition-start|transitionend|movement-timeout-complete|movement-node-committed|javascript-error|promise-error)$/.test(kind))return;
- const parts=[];
- for(const key of ['tapSeq','moveSeq','fromNode','toNode','queued','guard','transitionId','transitionEndFired','committedCurrentNode','markerId','levelIndex'])if(data[key]!==undefined&&data[key]!==null)parts.push(key+'='+data[key]);
- if(data.error)parts.push('ERROR: '+data.error);
- __mapDiagEventList.push(kind+(parts.length?' · '+parts.join(' · '):''));
- if(__mapDiagEventList.length>8)__mapDiagEventList.shift();
- __mapDiagPanel.querySelector('.map-diag-summary').textContent='TAPS '+(__mapDiag.tapSeq||0)+' · MOVES '+(__mapDiag.moveSeq||0);
- const list=__mapDiagPanel.querySelector('.map-diag-events');
- list.replaceChildren(...__mapDiagEventList.map(value=>{const li=document.createElement('li');li.textContent=value;return li;}));
- if(kind==='javascript-error'||kind==='promise-error')__mapDiagPanel.classList.add('has-error');
-};
+window.__bazMapDiag.record=data=>{console.log('[BAZ MAP DIAG]',data);};
 window.addEventListener('error',event=>window.__bazMapDiag.record({kind:'javascript-error',error:event.message||'Unknown script error',filename:event.filename||'',line:event.lineno||''}));
 window.addEventListener('unhandledrejection',event=>window.__bazMapDiag.record({kind:'promise-error',error:String(event.reason?.message||event.reason||'Unknown promise rejection')}));
 
-const __mapDiagTarget=e=>e.target?.closest?.('#map-close,.map-level-marker,.map-grand-scene');
-const __mapDiagState=el=>({target:el?{tag:el.tagName,id:el.id||null,className:typeof el.className==='string'?el.className:null}:null,disabled:!!el?.disabled,ariaDisabled:el?.getAttribute?.('aria-disabled'),pointerEvents:el?getComputedStyle(el).pointerEvents:null});
-document.addEventListener('pointerdown',e=>{const el=__mapDiagTarget(e);if(!el)return;const seq=++__mapDiag.tapSeq;__mapDiag.lastTapSeq=seq;__mapDiag.pointerSeq.set(e.pointerId,seq);window.__bazMapDiag.record({kind:'input-pointerdown',tapSeq:seq,listenerSource:'capture',pointerId:e.pointerId,eventTarget:e.target, ...__mapDiagState(el)});},true);
-document.addEventListener('click',e=>{const el=__mapDiagTarget(e);if(!el)return;let seq=__mapDiag.pointerSeq.get(e.pointerId);if(!seq){seq=++__mapDiag.tapSeq;__mapDiag.lastTapSeq=seq;}__mapDiag.pointerSeq.delete(e.pointerId);window.__bazMapDiag.record({kind:'input-click',tapSeq:seq,listenerSource:'capture',eventTarget:e.target,...__mapDiagState(el)});},true);
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=false;
 const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');

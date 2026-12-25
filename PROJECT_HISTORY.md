@@ -2719,3 +2719,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - The portrait flow now displays that artwork; rotating to landscape reveals the existing `splash.jpg`, and tapping it continues into the existing world map flow.
 - Kept the existing orientation gate and splash-tap/fullscreen handling. No gameplay, map, level, or progression code was changed.
 - Files changed: style.css and index.html. Deployment and mobile visual verification pending.
+
+
+## 2026-12-25 — Completed-level indicators and path-constrained map joystick
+
+- User requested a clear visual distinction for completed levels and a joystick to move Baz around the world map, with the Start button following the selected level. The joystick was clarified as four-directional but constrained to the winding level path; directional input follows the connected path rather than allowing free movement.
+- Strengthened completed-level markers with a bright green ring, white/green outer halo, and visible check mark.
+- Added a four-way on-screen map joystick. Each direction moves Baz only to an immediately adjacent completed level when that path segment points in the requested direction. It cannot select locked or unfinished levels. The Start button continues to identify the level Baz reaches; it remains disabled while Baz is travelling.
+- Preserved the existing automatic walk to the next unfinished level after level completion and the existing marker-tap selection behaviour.
+- Files changed: `game.js`, `style.css`, `index.html`, and this history entry. Updated asset cache keys.
+- Validation: JavaScript syntax compilation passed. No live browser/mobile interaction test has been performed yet. Deployment status pending GitHub Actions verification.
+- Reversibility: revert the map joystick and completed-marker CSS additions and restore the previous asset cache keys. No saved progress, level layouts, gameplay controls, or splash/fullscreen code was changed.

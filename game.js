@@ -3564,7 +3564,15 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   if(done||isTarget)marker.addEventListener('click',()=>{
    window.__bazMapDiag.record({kind:'marker-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',markerId:marker.dataset.mapDiagId,levelIndex:index,disabled:marker.disabled,ariaDisabled:marker.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(marker).pointerEvents});
    if(window.__bazMapEditing)return;
-   selectedLevel=index;updateStartButton();walkToLevel(index);
+   const now=performance.now();
+   if(__mapDiag.pendingLevelTap?.levelIndex===index&&now-__mapDiag.pendingLevelTap.time<=700){
+    __mapDiag.pendingLevelTap=null;
+    window.__bazMapDiag.record({kind:'marker-double-tap-accepted',tapSeq:__mapDiag.lastTapSeq,levelIndex:index});
+    selectedLevel=index;updateStartButton();walkToLevel(index);
+   }else{
+    __mapDiag.pendingLevelTap={levelIndex:index,time:now};
+    window.__bazMapDiag.record({kind:'marker-double-tap-first',tapSeq:__mapDiag.lastTapSeq,levelIndex:index});
+   }
   });
   scene.appendChild(marker);
  });

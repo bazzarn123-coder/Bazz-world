@@ -859,11 +859,11 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 
 /* Keep Baz on the first frame whenever he is stationary on the world map. */
 .map-baz-walker{animation:none; background-position-x:0%;}
-.map-baz-walker.is-walking{animation:map-baz-walk-frames .52s steps(4,end) infinite;}
+.map-baz-walker.is-walking{animation:map-baz-walk-frames 1.04s steps(4,end) infinite;}
 
 /* Baz faces the camera while idle; walking frames animate only during map travel. */
 .map-baz-walker{animation:none;background-position:0 14.285714%;}
-.map-baz-walker.is-walking{animation:map-baz-walk-frames .52s steps(4,end) infinite;}
+.map-baz-walker.is-walking{animation:map-baz-walk-frames 1.04s steps(4,end) infinite;}
 
 
 /* Keep the complete illustrated overworld inside the available screen. */

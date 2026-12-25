@@ -2711,3 +2711,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 - Reverted the fullscreen request target to `document.documentElement`, matching the implementation used before the splash screen was introduced and before the recent attempted fix.
 - The splash tap still calls `enterFullscreen()` directly from its pointer event. This restores the original fullscreen request path without changing map or gameplay behaviour.
+
+
+## 2026-12-25 — Replace rotate prompt with First Splash artwork
+
+- User requested the uploaded repository image `first splash.jpg` in place of the animated “ROTATE TO PLAY” prompt.
+- The portrait flow now displays that artwork; rotating to landscape reveals the existing `splash.jpg`, and tapping it continues into the existing world map flow.
+- Kept the existing orientation gate and splash-tap/fullscreen handling. No gameplay, map, level, or progression code was changed.
+- Files changed: style.css and index.html. Deployment and mobile visual verification pending.

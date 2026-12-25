@@ -3008,3 +3008,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed only the crow rendering cutoff so World 6.2 draws its active crows even inside that exit-side region. Collision, crow count, movement, damage, platform layout, and other levels are unchanged. Existing sprite-sheet fallback continues to draw a visible crow if the image has not loaded.
 - Created rollback branch `rollback/2026-12-25-before-world62-crow-visibility-fix` at pre-change main commit `ca5282a74fdb1a1963a03b6683db806f2ef17f50`.
 - Validation: `game.js` passed JavaScript syntax compilation; deployment and device testing pending.
+
+
+## 2026-12-25 — Keep World 6.2 crow hits from dropping Baz to the start
+
+- User clarified that World 6.2 crow contact should cost one heart, not send Baz to the bottom of the vertical climb. The shared damage handler previously moved Baz to a fixed world Y position (`300`) after a hit; on this vertical level that position is unrelated to the current camera height and could trigger the fall/reset behaviour.
+- Added a World 6.2-only damage response: retain Baz's current position, apply a short upward recoil and invulnerability window, and reduce one heart when no damage-absorbing power-up is active. Existing firepower/double-jump hit absorption remains respected. Other levels retain their existing damage response.
+- Created rollback branch `rollback/2026-12-25-before-world62-crow-damage-fix` at the pre-change main commit `77b5a96b009d8a7db016a64c0d15af95224ee266`.
+- Validation: source change is limited to the World 6.2 branch in `hurt()`; syntax check and deployment pending.

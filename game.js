@@ -2408,7 +2408,7 @@ function drawWorld61CrowBridges(){
   if(!c.alive||Boolean(c.hazard)===backgroundOnly)return;
   if(level===22&&c.balloonHazard&&!world6TripBalloon?.crowsActive)return;
   const x=c.x-camera,y=c.baseY+Math.sin(elapsed*1.8+c.phase)*24;
-  if((level!==21&&c.x>=goal.x-450)||x< -130||x>W+130||y-cameraY< -130||y-cameraY>H+130)return;
+  if((level!==21&&level!==23&&c.x>=goal.x-450)||x< -130||x>W+130||y-cameraY< -130||y-cameraY>H+130)return;
   const direction=c.vx>=0?1:-1;
   if(!drawSheetSprite(world5CrowSprite,6,Math.floor(elapsed*9+c.phase),x,y,c.size,c.size*.78,direction)){
    // Always render a visible fallback while the sprite sheet is loading or unavailable.
@@ -3142,6 +3142,11 @@ function update(dt){
   gems.forEach(g=>{if(g.taken||(g.green&&!balloonBoarded))return;const coinHitboxOffset=level===22?80:0;const dx=player.x+player.w/2-g.x,dy=pickupPlayerCenterY-(g.y+coinHitboxOffset),reach=g.basketOffset!==undefined?86:g.green?52:(g.value===20||g.redTen)?55:32;if(dx*dx+dy*dy<reach*reach){g.taken=true;score+=g.value||1;playGameSound(g.blue?'powerup':'coin');const heartRestored=awardCoinHeart(g);scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10'}else if(g.blue){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='BLUE COIN ACQUIRED — DOUBLE JUMP UNLOCKED!'}else if(g.redTen){message.textContent='RED COIN! +10 COINS'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}if(heartRestored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!'}});
  }
  if(player.onGround&&hasDoubleJump)doubleJumpAvailable=true;
+ if(level===23&&player.y+player.h>=cameraY+400){
+  // World 6.4 ends as soon as Baz reaches the water surface.
+  world64Splash={x:player.x+player.w/2,y:cameraY+400,age:0};
+  won=true;saveCompletedLevel(level);playWorld64SplashSound();message.textContent='Level complete!';return;
+ }
  if(level===20&&player.y>cameraY+H+80){
   loseLife('Baz fell off the cloud route.');
  }else if(level===21&&player.y>cameraY+H+80){

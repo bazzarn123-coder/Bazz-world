@@ -3437,66 +3437,31 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   startButton.dataset.levelIndex=String(selectedLevel);
   startButton.disabled=walkerPositionIndex!==selectedLevel;
  };
- const joystick=document.createElement('div');
- joystick.className='map-joystick';
- joystick.setAttribute('role','group');
- joystick.setAttribute('aria-label','Map joystick: press in the direction you want Baz to travel');
- joystick.tabIndex=0;
- const joystickKnob=document.createElement('div');
- joystickKnob.className='map-joystick-knob';
- joystickKnob.setAttribute('aria-hidden','true');
- joystick.appendChild(joystickKnob);
- const moveMapInDirection=(dx,dy)=>{
-  if(window.__bazMapEditing||walkerMoving)return;
-  const magnitude=Math.hypot(dx,dy);
-  if(magnitude<.22)return;
-  dx/=magnitude;dy/=magnitude;
-  const candidates=[walkerPositionIndex-1,walkerPositionIndex+1].filter(index=>index>=0&&(completedLevels.has(index)||index===targetLevel));
-  let chosen=-1,bestScore=.25;
-  candidates.forEach(index=>{
-   const from=markerPoints[walkerPositionIndex],to=markerPoints[index],vx=to[0]-from[0],vy=to[1]-from[1],length=Math.hypot(vx,vy)||1;
-   const score=(vx/length)*dx+(vy/length)*dy;
-   if(score>bestScore){bestScore=score;chosen=index;}
+ const joystick=document.createElement('div');joystick.className='map-joystick';joystick.setAttribute('role','group');joystick.setAttribute('aria-label','Move Baz along completed levels');
+ const joystickDirections=[['up','',0,-1],['left','',-1,0],['right','',1,0],['down','',0,1]];
+ const joystickButtons={};
+ const joystickDirectionsEach=joystickDirections;
+ joystickDirectionsEach.forEach(([name,glyph,dx,dy])=>{
+  const button=document.createElement('button');button.type='button';button.className='map-joystick-'+name;button.textContent=glyph;button.setAttribute('aria-label','Move Baz '+name+' along the completed path');
+  button.addEventListener('click',()=>{
+   if(window.__bazMapEditing||walkerMoving)return;
+   const candidates=[walkerPositionIndex-1,walkerPositionIndex+1].filter(index=>index>=0&&(completedLevels.has(index)||index===targetLevel));
+   let chosen=-1,bestScore=.25;
+   candidates.forEach(index=>{
+    const from=markerPoints[walkerPositionIndex],to=markerPoints[index],vx=to[0]-from[0],vy=to[1]-from[1],length=Math.hypot(vx,vy)||1;
+    const score=(vx/length)*dx+(vy/length)*dy;
+    if(score>bestScore){bestScore=score;chosen=index;}
+   });
+   if(chosen>=0){selectedLevel=chosen;updateStartButton();walkToLevel(chosen);}
   });
-  if(chosen>=0){selectedLevel=chosen;updateStartButton();walkToLevel(chosen);}
- };
- const steerMapJoystick=(event,move)=>{
-  const rect=joystick.getBoundingClientRect();
-  const dx=Math.max(-1,Math.min(1,(event.clientX-rect.left-rect.width/2)/(rect.width/2)));
-  const dy=Math.max(-1,Math.min(1,(event.clientY-rect.top-rect.height/2)/(rect.height/2)));
-  joystickKnob.style.left=(50+dx*28)+'%';
-  joystickKnob.style.top=(50+dy*28)+'%';
-  if(move)moveMapInDirection(dx,dy);
- };
- let joystickPointer=null;
- joystick.addEventListener('pointerdown',event=>{
-  if(window.__bazMapEditing)return;
-  event.preventDefault();
-  joystickPointer=event.pointerId;
-  if(joystick.setPointerCapture)joystick.setPointerCapture(event.pointerId);
-  steerMapJoystick(event,true);
+  joystickButtons[name]=button;joystick.appendChild(button);
  });
- joystick.addEventListener('pointermove',event=>{
-  if(joystickPointer!==event.pointerId)return;
-  event.preventDefault();
-  steerMapJoystick(event,true);
- });
- const resetMapJoystick=event=>{
-  if(joystickPointer!==null&&event.pointerId!==joystickPointer)return;
-  joystickPointer=null;
-  joystickKnob.style.left='50%';
-  joystickKnob.style.top='50%';
+ const updateJoystick=()=>{
+  joystickDirectionsEach.forEach(([name,,dx,dy])=>{
+   const button=joystickButtons[name],candidates=[walkerPositionIndex-1,walkerPositionIndex+1].filter(index=>index>=0&&(completedLevels.has(index)||index===targetLevel));
+   button.disabled=walkerMoving||!candidates.some(index=>{const from=markerPoints[walkerPositionIndex],to=markerPoints[index],vx=to[0]-from[0],vy=to[1]-from[1],length=Math.hypot(vx,vy)||1;return (vx/length)*dx+(vy/length)*dy>.25;});
+  });
  };
- joystick.addEventListener('pointerup',resetMapJoystick);
- joystick.addEventListener('pointercancel',resetMapJoystick);
- joystick.addEventListener('lostpointercapture',resetMapJoystick);
- joystick.addEventListener('keydown',event=>{
-  const directions={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};
-  const direction=directions[event.key];
-  if(!direction)return;
-  event.preventDefault();
-  moveMapInDirection(direction[0],direction[1]);
- });
  const walkToLevel=async destination=>{
   const token=++walkToken;walkerMoving=true;updateJoystick();
   walker.classList.add('is-walking');

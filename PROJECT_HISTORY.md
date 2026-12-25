@@ -2833,3 +2833,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game script cache key to `20261225-lisa-bubble-anchor1`.
 - Validation: source-level replacement checks passed; JavaScript syntax and GitHub Pages deployment verification pending. User device testing is required.
 - Reversibility: restore the prior horizontal clamp and prior game.js cache key. No level layouts, saved progress, enemies, or other dialogue sequences were changed.
+
+
+## 2026-12-25 — Prevent map travel requests being lost as Baz arrives
+
+- Investigated the user's APK recording and the report that completed-level taps sometimes need repeating. The invisible level buttons are receiving touch input; the map click handler updates the selected level and requests travel.
+- Found a narrow end-of-travel race in the movement loop: it could finish its final destination check and begin clearing its moving state just as a new tap changed the destination. That request could be left unapplied until another tap.
+- Kept the existing route, marker positions, single Map Baz image, movement speed, and level-selection rules. Added a one-frame final destination check so a request arriving as a journey ends is picked up before the movement handler closes.
+- Updated the game script cache key. No other files or game behaviour were intentionally changed.
+- Validation: exact source replacement and cache-key checks passed. JavaScript syntax, device retest, and deployment verification pending.

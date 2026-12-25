@@ -67,7 +67,7 @@ window.__bazMapDiag.record=data=>{
 window.addEventListener('error',event=>window.__bazMapDiag.record({kind:'javascript-error',error:event.message||'Unknown script error',filename:event.filename||'',line:event.lineno||''}));
 window.addEventListener('unhandledrejection',event=>window.__bazMapDiag.record({kind:'promise-error',error:String(event.reason?.message||event.reason||'Unknown promise rejection')}));
 
-const __mapDiagTarget=e=>e.target?.closest?.('#map-close,.map-level-marker');
+const __mapDiagTarget=e=>e.target?.closest?.('#map-close,.map-level-marker,.map-grand-scene');
 const __mapDiagState=el=>({target:el?{tag:el.tagName,id:el.id||null,className:typeof el.className==='string'?el.className:null}:null,disabled:!!el?.disabled,ariaDisabled:el?.getAttribute?.('aria-disabled'),pointerEvents:el?getComputedStyle(el).pointerEvents:null});
 document.addEventListener('pointerdown',e=>{const el=__mapDiagTarget(e);if(!el)return;const seq=++__mapDiag.tapSeq;__mapDiag.lastTapSeq=seq;__mapDiag.pointerSeq.set(e.pointerId,seq);window.__bazMapDiag.record({kind:'input-pointerdown',tapSeq:seq,listenerSource:'capture',pointerId:e.pointerId,eventTarget:e.target, ...__mapDiagState(el)});},true);
 document.addEventListener('click',e=>{const el=__mapDiagTarget(e);if(!el)return;let seq=__mapDiag.pointerSeq.get(e.pointerId);if(!seq){seq=++__mapDiag.tapSeq;__mapDiag.lastTapSeq=seq;}__mapDiag.pointerSeq.delete(e.pointerId);window.__bazMapDiag.record({kind:'input-click',tapSeq:seq,listenerSource:'capture',eventTarget:e.target,...__mapDiagState(el)});},true);
@@ -3553,21 +3553,26 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
    updateStartButton();
   })();
  };
- markerPoints.forEach(([x,y],index)=>{
-  const done=completedLevels.has(index),isTarget=index===targetLevel;
-  const marker=document.createElement('button');marker.dataset.mapDiagId='game-level-'+index+'-'+Date.now();window.__bazMapDiag.record({kind:'marker-created',markerId:marker.dataset.mapDiagId,levelIndex:index,listenerSource:'game',reason:'renderMap markerPoints.forEach',stack:new Error().stack});marker.type='button';marker.textContent=done?'★':'';
-  marker.className='map-level-marker '+(done?'completed ':'locked ')+(isTarget?'current':'');
-  marker.style.left=(x/1193*100)+'%';marker.style.top=(y/526*100)+'%';
-  marker.disabled=!(done||isTarget);
-  marker.setAttribute('aria-label','World '+(Math.floor(index/4)+1)+', level '+(index%4+1)+': '+levels[index].name+' — '+(done?'completed, select to replay':isTarget?'next level':'locked'));
-  marker.title=done?'Completed — walk Baz here to replay '+levels[index].name:isTarget?'Next level — '+levelLabel(index):'Locked — complete the previous level first';
-  if(done||isTarget)marker.addEventListener('click',()=>{
-   window.__bazMapDiag.record({kind:'marker-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',markerId:marker.dataset.mapDiagId,levelIndex:index,disabled:marker.disabled,ariaDisabled:marker.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(marker).pointerEvents});
-   if(window.__bazMapEditing)return;
-   window.__bazMapDiag.record({kind:'marker-single-tap-accepted',tapSeq:__mapDiag.lastTapSeq,levelIndex:index});
-   selectedLevel=index;updateStartButton();walkToLevel(index);
+ scene.__levelAvailability=markerPoints.map((point,index)=>completedLevels.has(index)||index===targetLevel);
+ scene.__levelCompleted=markerPoints.map((point,index)=>completedLevels.has(index));
+ scene.addEventListener('click',event=>{
+  if(window.__bazMapEditing)return;
+  const rect=scene.getBoundingClientRect();
+  if(!rect.width||!rect.height)return;
+  const x=(event.clientX-rect.left)/rect.width*1193;
+  const y=(event.clientY-rect.top)/rect.height*526;
+  let nearest=-1,nearestScore=Infinity;
+  const points=scene.__bazMapCoordinates||markerPoints;
+  points.forEach((point,index)=>{
+   if(!scene.__levelAvailability[index])return;
+   const dx=(x-point[0])/(1193*0.043);
+   const dy=(y-point[1])/(526*0.085);
+   const score=dx*dx+dy*dy;
+   if(score<=1&&score<nearestScore){nearest=index;nearestScore=score;}
   });
-  scene.appendChild(marker);
+  if(nearest<0)return;
+  window.__bazMapDiag.record({kind:'coordinate-hit-accepted',tapSeq:__mapDiag.lastTapSeq,levelIndex:nearest,hitScore:Number(nearestScore.toFixed(3))});
+  selectedLevel=nearest;updateStartButton();walkToLevel(nearest);
  });
  setWalkerPosition(startIndex);scene.appendChild(walker);grid.appendChild(scene);
  updateStartButton();

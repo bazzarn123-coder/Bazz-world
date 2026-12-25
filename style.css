@@ -1051,3 +1051,19 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #controller-settings button{display:block;width:100%;margin:5px 0;padding:9px 8px;border:2px solid #fff0a8;border-radius:7px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 10px 'DM Mono',monospace;}
 #controller-settings button.secondary{background:linear-gradient(#4e83b2,#31577f);color:#fff;}
 @media(orientation:landscape) and (max-height:600px){#map-controller-button{top:max(6px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));padding:7px 10px;font-size:9px;}#controller-settings{top:42px;right:8px;width:min(270px,calc(100vw - 16px));padding:9px;}#controller-settings button{padding:6px;margin:3px 0;}}
+
+
+/* Keep controller setup inside the map panel so it remains above the full-screen map artwork. */
+#map-screen .map-panel{position:relative;}
+#map-screen .map-panel>#map-controller-button{position:absolute;z-index:40;top:10px;right:12px;display:block;visibility:visible;opacity:1;pointer-events:auto;}
+#map-screen .map-panel>#controller-settings{position:absolute;z-index:50;top:52px;right:12px;max-height:calc(100% - 64px);overflow:auto;}
+#game-shell.phone-fullscreen #map-screen .map-panel>#map-controller-button,
+#game-shell:fullscreen #map-screen .map-panel>#map-controller-button{position:absolute;z-index:40;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));}
+#game-shell.phone-fullscreen #map-screen .map-panel>#controller-settings,
+#game-shell:fullscreen #map-screen .map-panel>#controller-settings{position:absolute;z-index:50;top:52px;right:max(12px,env(safe-area-inset-right));width:min(310px,calc(100vw - 24px));max-height:calc(100% - 64px);overflow:auto;}
+@media(orientation:landscape) and (max-height:600px){
+ #game-shell.phone-fullscreen #map-screen .map-panel>#map-controller-button,
+ #game-shell:fullscreen #map-screen .map-panel>#map-controller-button{top:max(6px,env(safe-area-inset-top));right:8px;padding:7px 10px;font-size:9px;}
+ #game-shell.phone-fullscreen #map-screen .map-panel>#controller-settings,
+ #game-shell:fullscreen #map-screen .map-panel>#controller-settings{top:40px;right:8px;width:min(270px,calc(100vw - 16px));padding:8px;}
+}

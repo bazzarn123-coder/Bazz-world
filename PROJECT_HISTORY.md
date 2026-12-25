@@ -2805,3 +2805,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Changed the map editor to preserve each marker's original disabled/locked state outside editing mode. Completed levels and the current target remain clickable; locked levels remain disabled. Map markers remain invisible and do not display their own text, borders, backgrounds, or pulse effects.
 - Completion stars remain separate visible map elements. The stars are not hit areas and do not interfere with taps.
 - Updated both stylesheet and map-editor script cache keys. No joystick or gameplay logic changed.
+
+
+## 2026-12-25 — Back up the working map and stabilise repeated level travel
+
+- Created rollback branch `rollback/map-navigation-before-repeat-selection-fix` from the previously deployed map state before making this change. The branch preserves the working stars, invisible markers, and replay selection implementation.
+- Corrected interrupted map travel: when another level is selected while Baz is still moving, the map now estimates Baz's visible position, snaps the internal route position to the nearest level marker, and starts the new journey from that marker. This prevents the route index from becoming out of sync with Baz's displayed position after repeated selections.
+- Added a separate pulsing green ring around the next unlocked level. Completed levels retain their gold stars; the ring is only shown for the current playable level and does not cover or intercept its invisible hit area.
+- No gameplay, level layouts, completion records, unlock rules, or controls were changed.
+- Validation and deployment verification pending. User retest required, especially repeated travel between 1.1, 1.2, and 1.3.

@@ -2781,7 +2781,14 @@ function update(dt){
       document.querySelector('#win-title').textContent='CONGRATULATIONS!';
       document.querySelector('#win-copy').textContent='You saved the world. You defeated the Rat Boss!';
       document.querySelector('.advance-note').style.display='none';
+      saveCompletedLevel(31);
       winScreen.classList.remove('hidden');
+      window.setTimeout(()=>{
+       if(level===31&&completedLevels.has(31)){
+        winScreen.classList.add('hidden');
+        showMap(7,true);
+       }
+      },3000);
      }
     }
     e.v=0;
@@ -3523,6 +3530,16 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   window.__bazMapDiag.record({kind:'coordinate-hit-accepted',tapSeq:__mapDiag.lastTapSeq,levelIndex:nearest,hitScore:Number(nearestScore.toFixed(3))});
   selectedLevel=nearest;updateStartButton();walkToLevel(nearest);
  });
+ if(completedLevels.has(31)){
+  const windmillFlag=document.createElement('div');
+  windmillFlag.className='map-windmill-flag';
+  windmillFlag.setAttribute('role','img');
+  windmillFlag.setAttribute('aria-label','World 8 completed flag raised on the windmill');
+  windmillFlag.innerHTML='<span class="map-windmill-flag-pole"></span><span class="map-windmill-flag-cloth"></span>';
+  windmillFlag.style.left=(markerPoints[31][0]/1193*100)+'%';
+  windmillFlag.style.top=(markerPoints[31][1]/526*100)+'%';
+  scene.appendChild(windmillFlag);
+ }
  setWalkerPosition(startIndex);scene.appendChild(walker);grid.appendChild(scene);
  updateStartButton();
  if(targetLevel>startIndex&&(advanceOnClose||hasPrevious))requestAnimationFrame(()=>walkToLevel(targetLevel));

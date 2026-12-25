@@ -3066,3 +3066,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game script cache key to `20261225-world83-door-to-map1`.
 - Validation: exact transition replacement and JavaScript syntax compilation passed. GitHub Pages deployment and user testing pending.
 - Reversibility: restore the previous World 8.3 boundary branch in `update(dt)` and its prior cache key. No level layouts, assets, or unrelated progression rules were changed.
+
+
+## 2026-12-25 — World 8.4 congratulations screen and Windmill City flag
+
+- After the World 8.4 Rat Boss victory, the congratulations screen remains visible for three seconds, then closes and returns to the world map automatically.
+- World 8.4 (level index 31) is explicitly saved as completed before the congratulations screen appears.
+- When level 31 is in the saved completion set, the world map displays a flag rising at the World 8.4 / Windmill City map marker. The flag is only shown after World 8.4 is recorded complete.
+- Updated game and stylesheet cache keys. No other level progression, level layouts, or assets changed.
+- Validation: JavaScript syntax compilation passed. GitHub Pages deployment and in-game visual verification pending.

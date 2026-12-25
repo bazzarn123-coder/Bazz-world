@@ -972,3 +972,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #world44-intro{z-index:6;background:linear-gradient(135deg,#101b28ef,#203d32ef);}
 #world44-intro .panel{border-color:#9cf3ce88;background:linear-gradient(145deg,#294d3cfa,#101a30fa);}
 #world44-intro .panel p{font-weight:800;line-height:1.6;letter-spacing:.04em;color:#f4ffe9;}
+
+
+/* World 4.4 rock-monster countdown, separate from the gameplay HUD. */
+.world44-rock-counter{width:max-content;max-width:100%;margin:-7px 0 10px auto;padding:7px 14px;border:1px solid #e3c77a99;border-radius:10px;background:#17251fef;color:#ffe49a;font:700 12px 'DM Mono',monospace;letter-spacing:.08em;text-align:center;box-shadow:0 4px 14px #0004;}
+@media(max-width:700px){.world44-rock-counter{margin:-5px 0 8px auto;font-size:11px;padding:6px 10px;}}

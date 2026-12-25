@@ -873,3 +873,46 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .map-baz-walker{width:clamp(38px,6.5%,76px);height:clamp(30px,8%,48px);}
 @media(max-width:700px){.map-panel{width:calc(100vw - 12px);max-width:calc(100vw - 12px);max-height:calc(100dvh - 8px);padding:5px 4px;}#level-grid.overworld-map{max-height:none;}.map-grand-scene{width:min(100%,calc((100dvh - 165px)*1193/526));min-width:0;}.map-baz-walker{width:clamp(34px,7%,62px);height:clamp(28px,8%,40px);}}
 @media(orientation:landscape) and (max-height:600px){.map-panel{max-height:calc(100dvh - 6px);padding:4px 8px;}.map-panel>h2{font-size:20px;margin:1px 0 3px;}.map-panel>p{font-size:9px;margin:0 auto 4px;}#level-grid.overworld-map{max-height:none;}.map-grand-scene{width:min(100%,calc((100dvh - 105px)*1193/526));}.map-panel>#map-close{margin:5px auto 0;padding:6px 12px;}}
+
+
+/* Full-screen illustrated overworld: map only, with the level button overlaid. */
+#game-shell.phone-fullscreen #map-screen,
+#game-shell:fullscreen #map-screen{
+  position:absolute;inset:0;padding:0;background:transparent;backdrop-filter:none;
+  display:block;overflow:hidden;
+}
+#game-shell.phone-fullscreen #map-screen .map-panel,
+#game-shell:fullscreen #map-screen .map-panel{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+  overflow:hidden;
+}
+#game-shell.phone-fullscreen #map-screen .map-panel>.eyebrow,
+#game-shell.phone-fullscreen #map-screen .map-panel>h2,
+#game-shell.phone-fullscreen #map-screen .map-panel>p,
+#game-shell:fullscreen #map-screen .map-panel>.eyebrow,
+#game-shell:fullscreen #map-screen .map-panel>h2,
+#game-shell:fullscreen #map-screen .map-panel>p{display:none;}
+#game-shell.phone-fullscreen #level-grid.overworld-map,
+#game-shell:fullscreen #level-grid.overworld-map{
+  position:absolute;inset:0;width:100%;height:100%;max-height:none;margin:0;padding:0;
+  display:block;overflow:hidden;
+}
+#game-shell.phone-fullscreen .map-grand-scene,
+#game-shell:fullscreen .map-grand-scene{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;min-width:0;
+  aspect-ratio:auto;margin:0;border:0;border-radius:0;
+  background-position:center;background-size:100% 100%;box-shadow:none;
+}
+#game-shell.phone-fullscreen #map-screen .map-panel>#map-close,
+#game-shell:fullscreen #map-screen .map-panel>#map-close{
+  position:absolute;z-index:10;left:50%;bottom:max(14px,env(safe-area-inset-bottom));
+  transform:translateX(-50%);margin:0;padding:13px 24px;border:2px solid #ffe58a;
+  border-radius:12px;background:linear-gradient(180deg,#ffd66a,#f39a32);
+  color:#573016;font:900 12px 'DM Mono',monospace;letter-spacing:.08em;
+  box-shadow:0 5px 0 #a95720,0 8px 18px #172b3c99;
+}
+#game-shell.phone-fullscreen #map-screen .map-panel>#map-close:disabled,
+#game-shell:fullscreen #map-screen .map-panel>#map-close:disabled{
+  opacity:.72;filter:saturate(.8);
+}

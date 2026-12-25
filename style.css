@@ -962,3 +962,7 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #map-diagnostic-panel.has-error{border-color:#ff7777;background:#4b1010f2}
 #map-diagnostic-panel.has-error .map-diag-summary{color:#ffaaaa}
 @media(max-width:700px){#map-diagnostic-panel{width:min(300px,58vw);font-size:9px;padding:6px 8px;max-height:40vh}#map-diagnostic-panel .map-diag-events{max-height:12vh}}
+
+/* Temporary coordinate-based map selection: edit pins exist only while the map editor is open. */
+.map-editor-pin{position:absolute;z-index:9;width:4.1%;height:8.2%;min-width:32px;min-height:26px;transform:translate(-50%,-50%);border:2px solid #ffe18a;border-radius:50%;background:#173d5dcc;box-shadow:0 0 0 2px #fff8;padding:0;touch-action:none;cursor:move;}
+.map-editor-pin.map-editor-selected{background:#f2a52fdd;box-shadow:0 0 0 4px #fff8;}

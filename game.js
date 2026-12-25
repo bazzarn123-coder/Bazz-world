@@ -8,7 +8,7 @@ window.addEventListener('unhandledrejection',event=>window.__bazMapDiag.record({
 
 const canvas=document.querySelector('#game'),ctx=canvas.getContext('2d');
 ctx.imageSmoothingEnabled=false;
-const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),message=document.querySelector('#message');
+const scoreEl=document.querySelector('#score'),livesEl=document.querySelector('#lives'),totalCoinsEl=document.querySelector('#total-coins'),message=document.querySelector('#message');
 const startScreen=document.querySelector('#start-screen'),winScreen=document.querySelector('#win-screen'),gameOver=document.querySelector('#game-over'),mapScreen=document.querySelector('#map-screen');
 // Slightly tighter framing keeps BAZ and nearby hazards readable on phones.
 const W=960,H=540,GROUND=468,FROST_GROUND=468,LEVEL_COUNT=32,ZOOM=1.14,VIEW_W=W/ZOOM,VIEW_H=H/ZOOM;
@@ -2460,6 +2460,7 @@ function updateWorld7DecorFish(dt){
  }
  world7DecorFish=world7DecorFish.filter(f=>!f.fleeing||(f.x>-180&&f.x<levels[level].length+180));
 }
+function updateTotalCoinDisplay(){totalCoinsEl.textContent=String(cumulativeGoldCoins);}
 function updateLifeDisplay(){livesEl.innerHTML=Array.from({length:3},(_,i)=>'<span class="heart-icon '+(i<lives?'heart-full':'heart-empty')+'">'+(i<lives?'♥':'♡')+'</span>').join('')+'<span class="lives-count">'+gameLives+' LIVES</span>';}
 function loseLife(reason){
  gameLives=Math.max(0,gameLives-1);updateLifeDisplay();
@@ -2478,7 +2479,7 @@ function loseHeart(reason){
  if(lives===0){loseLife(reason||'All three hearts lost.');return true;}
  return false;
 }
-function awardCoinHeart(g){if(g.green||g.blue)return false;cumulativeGoldCoins+=g.value||1;while(cumulativeGoldCoins>=nextExtraLifeCoinMilestone){nextExtraLifeCoinMilestone+=100;pendingOneUpPickups++;}let restored=false;while(cumulativeGoldCoins>=nextHeartCoinMilestone){nextHeartCoinMilestone+=50;if(lives<3&&!restored){lives++;updateLifeDisplay();restored=true;}}return restored;}
+function awardCoinHeart(g){if(g.green||g.blue)return false;cumulativeGoldCoins+=g.value||1;updateTotalCoinDisplay();while(cumulativeGoldCoins>=nextExtraLifeCoinMilestone){nextExtraLifeCoinMilestone+=100;pendingOneUpPickups++;}let restored=false;while(cumulativeGoldCoins>=nextHeartCoinMilestone){nextHeartCoinMilestone+=50;if(lives<3&&!restored){lives++;updateLifeDisplay();restored=true;}}return restored;}
 function drawWorld7HeartPickup(p){const x=p.x-camera,y=p.y;ctx.save();ctx.translate(x,y);ctx.shadowColor='#ff6f9c';ctx.shadowBlur=14;ctx.fillStyle='#ff477d';ctx.beginPath();ctx.moveTo(0,13);ctx.bezierCurveTo(-35,-8,-17,-28,0,-12);ctx.bezierCurveTo(17,-28,35,-8,0,13);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#ffe6ef';ctx.lineWidth=2;ctx.stroke();ctx.restore();}
 function drawOneUpPickup(p){const x=p.x-camera,y=p.y+Math.sin(elapsed*4+p.x)*4;ctx.save();ctx.translate(x,y);ctx.shadowColor='#75ff8a';ctx.shadowBlur=13;ctx.fillStyle='#24b84c';ctx.beginPath();ctx.moveTo(-17,0);ctx.bezierCurveTo(-25,-18,-14,-31,0,-30);ctx.bezierCurveTo(17,-31,25,-17,17,0);ctx.closePath();ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#eaffdf';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-8,-17,4,0,Math.PI*2);ctx.arc(8,-17,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5fff1';ctx.fillRect(-11,0,22,17);ctx.strokeStyle='#277a42';ctx.strokeRect(-11,0,22,17);ctx.fillStyle='#176b34';ctx.font='bold 9px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('1UP',0,9);ctx.restore();}
 function handleWorld7CoinCollection(){if(level<24||level>27)return;while(world7HeartPickupsSpawned<3&&score>=50*(world7HeartPickupsSpawned+1)){const len=levels[level].length,x=Math.max(120,Math.min(len-180,player.x+260+Math.random()*350)),y=70+Math.random()*330;world7HeartPickups.push({x,y,taken:false});world7HeartPickupsSpawned++;message.textContent='50 COINS! A HEART REPLACEMENT HAS APPEARED IN THE WATER.';}}
@@ -3558,7 +3559,7 @@ startButton.addEventListener('pointerup',e=>{
  }
 });
 
-document.querySelector('#retry-button').addEventListener('click',()=>{if(gameLives<=0){gameLives=5;lives=3;cumulativeGoldCoins=0;nextHeartCoinMilestone=50;nextExtraLifeCoinMilestone=100;pendingOneUpPickups=0;currentSceneLevel=-1;oneUpPickups=[];document.querySelector('#game-over h2').textContent='TRY AGAIN?';document.querySelector('#game-over p').textContent='This level is still waiting to be conquered.';document.querySelector('#retry-button').textContent='RESTART LEVEL';updateLifeDisplay();startLevel(0);}else resetCurrent();});
+document.querySelector('#retry-button').addEventListener('click',()=>{if(gameLives<=0){gameLives=5;lives=3;cumulativeGoldCoins=0;updateTotalCoinDisplay();nextHeartCoinMilestone=50;nextExtraLifeCoinMilestone=100;pendingOneUpPickups=0;currentSceneLevel=-1;oneUpPickups=[];document.querySelector('#game-over h2').textContent='TRY AGAIN?';document.querySelector('#game-over p').textContent='This level is still waiting to be conquered.';document.querySelector('#retry-button').textContent='RESTART LEVEL';updateLifeDisplay();startLevel(0);}else resetCurrent();});
 const speakTouchButton=document.querySelector('#speak-touch-button');
 speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&level!==28)||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>200)return;lisaScene.count++;
  if(level===28){

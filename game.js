@@ -2618,7 +2618,7 @@ function pollGamepad(){
    if(mapLeft&&!gamepadInput.previousMapLeft)window.__bazMapController?.move(-1);
    if(mapRight&&!gamepadInput.previousMapRight)window.__bazMapController?.move(1);
    if(gamepadInput.select&&!gamepadInput.previousSelect)window.__bazMapController?.confirm();
-   if(gamepadInput.back&&!gamepadInput.previousBack)window.__bazMapController?.confirm();
+   if(gamepadInput.back&&!gamepadInput.previousBack)window.__bazControllerSettings?.open();
   }
  }else{
   if(gamepadInput.jump&&!gamepadInput.previousJump){

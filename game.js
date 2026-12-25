@@ -3416,7 +3416,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  const levelLabel=index=>'START LEVEL '+(Math.floor(index/4)+1)+'.'+(index%4+1);
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz moving across the world map');
  const hasPrevious=completedLevels.has(mapLocation),startIndex=advanceOnClose&&completedLevels.has(level)?level:(hasPrevious?mapLocation:targetLevel);
- let walkerPositionIndex=startIndex,selectedLevel=targetLevel,walkToken=0;
+ let walkerPositionIndex=startIndex,selectedLevel=targetLevel,walkToken=0,walkerMoving=false;
  const setWalkerPosition=index=>{
   walker.style.left=(markerPoints[index][0]/1193*100)+'%';
   walker.style.top=(markerPoints[index][1]/526*100)+'%';
@@ -3428,8 +3428,32 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   startButton.dataset.levelIndex=String(selectedLevel);
   startButton.disabled=walkerPositionIndex!==selectedLevel;
  };
+ const joystick=document.createElement('div');joystick.className='map-joystick';joystick.setAttribute('role','group');joystick.setAttribute('aria-label','Move Baz along completed levels');
+ const joystickDirections=[['up','↑',0,-1],['left','←',-1,0],['right','→',1,0],['down','↓',0,1]];
+ const joystickButtons={};
+ joystickDirections.forEach(([name,glyph,dx,dy])=>{
+  const button=document.createElement('button');button.type='button';button.className='map-joystick-'+name;button.textContent=glyph;button.setAttribute('aria-label','Move Baz '+name+' along the completed path');
+  button.addEventListener('click',()=>{
+   if(window.__bazMapEditing||walkerMoving)return;
+   const candidates=[walkerPositionIndex-1,walkerPositionIndex+1].filter(index=>index>=0&&completedLevels.has(index));
+   let chosen=-1,bestScore=.25;
+   candidates.forEach(index=>{
+    const from=markerPoints[walkerPositionIndex],to=markerPoints[index],vx=to[0]-from[0],vy=to[1]-from[1],length=Math.hypot(vx,vy)||1;
+    const score=(vx/length)*dx+(vy/length)*dy;
+    if(score>bestScore){bestScore=score;chosen=index;}
+   });
+   if(chosen>=0){selectedLevel=chosen;updateStartButton();walkToLevel(chosen);}
+  });
+  joystickButtons[name]=button;joystick.appendChild(button);
+ });
+ const updateJoystick=()=>{
+  joystickDirections.forEach(([name,,dx,dy])=>{
+   const button=joystickButtons[name],candidates=[walkerPositionIndex-1,walkerPositionIndex+1].filter(index=>index>=0&&completedLevels.has(index));
+   button.disabled=walkerMoving||!candidates.some(index=>{const from=markerPoints[walkerPositionIndex],to=markerPoints[index],vx=to[0]-from[0],vy=to[1]-from[1],length=Math.hypot(vx,vy)||1;return (vx/length)*dx+(vy/length)*dy>.25;});
+  });
+ };
  const walkToLevel=async destination=>{
-  const token=++walkToken;
+  const token=++walkToken;walkerMoving=true;updateJoystick();
   walker.classList.add('is-walking');
   const direction=destination>=walkerPositionIndex?1:-1;
   while(walkerPositionIndex!==destination){
@@ -3448,8 +3472,8 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
    walkerPositionIndex=next;
   }
   walker.style.transition='none';
-  walker.classList.remove('is-walking');
-  updateStartButton();
+  walker.classList.remove('is-walking');walkerMoving=false;
+  updateStartButton();updateJoystick();
  };
  markerPoints.forEach(([x,y],index)=>{
   const done=completedLevels.has(index),isTarget=index===targetLevel;
@@ -3466,7 +3490,8 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   scene.appendChild(marker);
  });
  setWalkerPosition(startIndex);scene.appendChild(walker);grid.appendChild(scene);
- updateStartButton();
+ startButton.parentNode.insertBefore(joystick,startButton);
+ updateStartButton();updateJoystick();
  if(targetLevel>startIndex&&(advanceOnClose||hasPrevious))requestAnimationFrame(()=>walkToLevel(targetLevel));
  window.dispatchEvent(new CustomEvent("bazworld-map-rendered",{detail:{scene,markerPoints}}));
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';

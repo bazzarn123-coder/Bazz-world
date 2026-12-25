@@ -2776,7 +2776,7 @@ function update(dt){
      // Once Baz has landed, the player movement block walks him to screen centre.
     }else{
      e.deathTimer=Math.max(0,(e.deathTimer||WORLD8_CELEBRATION_DURATION)-dt);
-     e.frameIndex=10+(Math.floor((WORLD8_CELEBRATION_DURATION-e.deathTimer)*9)%2);
+     e.frameIndex=10;
      if(e.deathTimer<=0){
       e.alive=false;running=false;
       document.querySelector('#win-eyebrow').textContent='BAZWORLD';

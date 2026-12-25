@@ -2235,13 +2235,6 @@ function drawEnemy(e){
    ctx.fillStyle='#756d68';ctx.beginPath();ctx.ellipse(x,y-38,43.5,37.5,0,0,Math.PI*2);ctx.fill();
    ctx.fillStyle='#d6b36d';ctx.fillRect(x-19.5,y-48,10.5,9);ctx.fillRect(x+9,y-48,10.5,9);
   }
-  // TEMP DEBUG: show the exact World 4 rock-monster collision rectangle.
-  ctx.save();
-  ctx.strokeStyle='#ff2bd6';
-  ctx.lineWidth=3;
-  ctx.setLineDash([7,4]);
-  ctx.strokeRect(x-32,y-57,64,e.type==='w4RockFloor'?114:57);
-  ctx.restore();
   return;
  }
  if(e.type==='w4Bat'){
@@ -2519,7 +2512,7 @@ function drawWorld7Bubbles(){
  }
 }
 
-let debugHitboxesEnabled=true;
+let debugHitboxesEnabled=false;
 function drawDebugHitboxes(){
   if(!debugHitboxesEnabled)return;
   const rect=(x,y,w,h,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(x-camera,y,w,h);ctx.restore();};
@@ -3451,7 +3444,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
    setWalkerDirection(from,to);
    const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
    const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
-   const duration=Math.max(650,Math.min(1300,distance*4));
+   const duration=Math.max(800,Math.min(1600,distance*5));
    walker.style.transition='none';
    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
    if(token!==walkToken)return;

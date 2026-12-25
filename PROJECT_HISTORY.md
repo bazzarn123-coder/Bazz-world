@@ -2739,3 +2739,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept enemy positions, movement, collision hitboxes, level layouts, and gameplay behaviour unchanged.
 - Updated the game script cache key so browsers request the revised JavaScript.
 - Validation: repository asset files are present; crow artwork is 998×166 and coyote artwork is 1296×190. Live gameplay testing remains outstanding.
+
+
+## 2026-12-25 — Star completed levels and restore joystick access to the next level
+
+- Replaced the completed-level ring and check mark with a gold star on each completed map marker.
+- Updated the map joystick so Baz can move between completed starred levels and also move forward onto the single next unfinished level. This fixes the dead end after walking backwards from the next level; completion records remain unchanged when moving around the map.
+- Made the map joystick controls visually unobtrusive: no visible direction arrows, button faces, or pressed/disabled highlights, with the touch area at 50% opacity. Kept its existing position.
+- Updated the game and stylesheet cache keys. No level completion data, level layouts, or gameplay mechanics were changed.
+- Validation and deployment verification pending.

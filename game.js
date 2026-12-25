@@ -3438,13 +3438,13 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   startButton.disabled=walkerPositionIndex!==selectedLevel;
  };
  const joystick=document.createElement('div');joystick.className='map-joystick';joystick.setAttribute('role','group');joystick.setAttribute('aria-label','Move Baz along completed levels');
- const joystickDirections=[['up','↑',0,-1],['left','←',-1,0],['right','→',1,0],['down','↓',0,1]];
+ const joystickDirections=[['up','',0,-1],['left','',-1,0],['right','',1,0],['down','',0,1]];
  const joystickButtons={};
  joystickDirections.forEach(([name,glyph,dx,dy])=>{
   const button=document.createElement('button');button.type='button';button.className='map-joystick-'+name;button.textContent=glyph;button.setAttribute('aria-label','Move Baz '+name+' along the completed path');
   button.addEventListener('click',()=>{
    if(window.__bazMapEditing||walkerMoving)return;
-   const candidates=[walkerPositionIndex-1,walkerPositionIndex+1].filter(index=>index>=0&&completedLevels.has(index));
+   const candidates=[walkerPositionIndex-1,walkerPositionIndex+1].filter(index=>index>=0&&(completedLevels.has(index)||index===targetLevel));
    let chosen=-1,bestScore=.25;
    candidates.forEach(index=>{
     const from=markerPoints[walkerPositionIndex],to=markerPoints[index],vx=to[0]-from[0],vy=to[1]-from[1],length=Math.hypot(vx,vy)||1;
@@ -3457,7 +3457,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  });
  const updateJoystick=()=>{
   joystickDirections.forEach(([name,,dx,dy])=>{
-   const button=joystickButtons[name],candidates=[walkerPositionIndex-1,walkerPositionIndex+1].filter(index=>index>=0&&completedLevels.has(index));
+   const button=joystickButtons[name],candidates=[walkerPositionIndex-1,walkerPositionIndex+1].filter(index=>index>=0&&(completedLevels.has(index)||index===targetLevel));
    button.disabled=walkerMoving||!candidates.some(index=>{const from=markerPoints[walkerPositionIndex],to=markerPoints[index],vx=to[0]-from[0],vy=to[1]-from[1],length=Math.hypot(vx,vy)||1;return (vx/length)*dx+(vy/length)*dy>.25;});
   });
  };

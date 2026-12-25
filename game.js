@@ -3486,7 +3486,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  };
  markerPoints.forEach(([x,y],index)=>{
   const done=completedLevels.has(index),isTarget=index===targetLevel;
-  const marker=document.createElement('button');marker.type='button';
+  const marker=document.createElement('button');marker.type='button';marker.textContent=done?'★':'';
   marker.className='map-level-marker '+(done?'completed ':'locked ')+(isTarget?'current':'');
   marker.style.left=(x/1193*100)+'%';marker.style.top=(y/526*100)+'%';
   marker.disabled=!(done||isTarget);

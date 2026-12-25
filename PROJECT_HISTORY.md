@@ -2864,3 +2864,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Rollback branch created before editing: `rollback/2026-12-25-before-onscreen-map-test`, based on `8a85df7783a9c08d434bf110c38e92da4127a1de`.
 - Validation: JavaScript syntax checks passed using `new Function` for `game.js` and `map-editor.js`. GitHub Pages deployment verification pending. User has not yet tested the on-screen panel.
 - Reversibility: remove the temporary diagnostic panel and restore the previous diagnostic logging/cache keys; no map travel or level progression behaviour was intentionally changed.
+
+
+## 2026-12-25 — Make the temporary map diagnostic report copyable
+
+- Created rollback branch `rollback/2026-12-25-before-diagnostics-copy` at the previously deployed commit `727c6d2a3cc9cea10767ba84cedfc54200e190d0` before editing.
+- Added a **COPY DIAGNOSTICS** button to the temporary map panel. It collects the recent diagnostic event records (including map-editor marker lifecycle events) and attempts the browser clipboard API when tapped.
+- If clipboard access is unavailable or rejected, the panel displays the complete report in a selectable text area with instructions to long-press, select all, and copy it manually on mobile.
+- Kept the on-screen recent-event display and existing diagnostic capture. No gameplay rules, marker state transitions, movement logic, or CSS movement durations were changed.
+- Updated game/style cache keys to `20261225-map-copy-diagnostics1`.
+- Validation and GitHub Pages deployment verification pending. User should not retest until deployment succeeds.
+- Reversibility: restore `game.js`, `style.css`, and `index.html` from the rollback branch and remove this entry.

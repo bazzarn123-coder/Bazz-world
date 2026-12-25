@@ -2925,3 +2925,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the existing knockback, invulnerability window, firepower replacement pickups in boss arenas, and ordinary heart-loss behaviour unchanged.
 - JavaScript syntax validation and GitHub Pages deployment must be checked before calling this live; user playtesting is still required.
 - Reversible using the safety branch `rollback/2026-12-25-before-firepower-shield-fix` or by reverting the game and index commits.
+
+
+## Remove double-jump pickups from every level — 25 December 2026
+
+- User requested that no level contain a double-jump power-up.
+- Removed the blue double-jump pickup from the opening level of World 6 and removed the blue double-jump coin generated halfway through the levels that used that shared stage layout.
+- Searched the current game source for all double-jump pickup references; these were the two pickup-generation locations. The double-jump movement code and unrelated pickups remain unchanged; this request removes the pickups, not a broader gameplay mechanic rewrite.
+- Created safety branch `rollback/2026-12-25-before-remove-double-jump-pickups` at source commit `737598cd94592fefeaa848f0983d97c28062d5bd`.
+- Updated the game cache key. JavaScript syntax validation and deployment status must be checked before calling this live.
+- Reversal: restore `game.js` and `index.html` from the safety branch.

@@ -2767,3 +2767,11 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Commits: game `6f7fdc696cb83d745b2f829aff6b8e5119396cdc`; stylesheet `293887d7135cafb8ae1bc495af1f744836df5b51`; HTML/cache key `c1313a0fac7cd347f0d4a2eced5355c86347b04c`.
 - GitHub Pages deployment: pending verification. Do not describe the new joystick as live until the latest Actions run's Deploy site step succeeds.
 - Reversibility: restore the previous four directional button block and its CSS, and revert the two asset query keys. Level data, progress storage, map route, and gameplay remain unchanged.
+
+
+## 2026-12-25 — Undo the failed overworld thumbstick
+
+- User tested the deployed circular thumbstick and reported that it did not move Baz forward and that unwanted extra markers appeared on the map.
+- Reverted only the circular thumbstick implementation in `game.js` and its CSS in `style.css` to the prior four-direction map control. Restored the prior `20261225-map-stars2` asset keys in `index.html` so the browser requests the restored code and styles.
+- No gameplay, level layouts, saved completion data, stars/progression logic, splash, or fullscreen code was intentionally changed. The reported marker issue still needs separate investigation if it remains after this restoration.
+- User device retest and GitHub Pages deployment verification are pending.

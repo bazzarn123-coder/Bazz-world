@@ -967,3 +967,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .hud-total-coins{margin-left:auto;min-width:112px;text-align:center;border-color:#9cf3ce55;background:#142b32;}
 .hud-total-coins strong{color:#9cf3ce;font-size:13px;}
 @media(max-width:700px){.hud-total-coins{margin-left:auto;}}
+
+/* World 4.4 opening instruction splash. */
+#world44-intro{z-index:6;background:linear-gradient(135deg,#101b28ef,#203d32ef);}
+#world44-intro .panel{border-color:#9cf3ce88;background:linear-gradient(145deg,#294d3cfa,#101a30fa);}
+#world44-intro .panel p{font-weight:800;line-height:1.6;letter-spacing:.04em;color:#f4ffe9;}

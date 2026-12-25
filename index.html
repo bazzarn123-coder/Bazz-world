@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10172b" />
   <meta name="description" content="BAZWORLD — an original 32-level platform adventure across eight worlds." />
   <title>BAZWORLD — Eight Worlds, One Adventure</title>
-  <link rel="stylesheet" href="./style.css?v=20261225-total-coin-counter1" />
+  <link rel="stylesheet" href="./style.css?v=20261225-world44-rock-clear1" />
 </head>
 <body>
   <main id="game-shell">
@@ -29,6 +29,7 @@
       <button id="coin-editor-button" class="editor-launch" type="button">COIN EDITOR</button>
       <div id="loading">GETTING THE WORLD READY…</div>
       <div id="splash-screen" role="button" tabindex="0" aria-label="Tap anywhere to enter the world map"><img src="./splash.jpg?v=20261225-splash-screen1" alt="BAZWORLD adventure splash screen" draggable="false" /></div>
+      <div id="world44-intro" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="world44-intro-title"><div class="panel"><div class="eyebrow">WORLD 4 · LEVEL 4</div><h2 id="world44-intro-title">THORNROOT HALL</h2><p>ELIMINATE EVERY ROCK MONSTER TO UNLOCK THE EXIT.</p><button id="world44-intro-start" type="button">START LEVEL</button></div></div>
       <div id="message" class="message">A long adventure across eight worlds awaits.</div>
       <div id="editor-toolbar" class="hidden" aria-label="Level editor controls">
         <div class="editor-toolbar-row"><button id="editor-left" type="button">← VIEW LEFT</button><button id="editor-right" type="button">VIEW RIGHT →</button><span id="editor-status">Drag a platform to move it; drag either end handle sideways to resize it or vertically to adjust its slope.</span></div>
@@ -84,7 +85,7 @@
     <footer><span><i>MOVE</i> JOYSTICK · A / D</span><span><i>JUMP</i> SPACE · W</span><span><i>FIRE</i> F · X</span><span><i>RESTART</i> R</span><span>32 LEVELS · REACH EACH FLAG</span></footer>
   </main>
   <div id="rotate-screen" role="status" aria-live="polite"><img src="./first%20splash.jpg?v=20261225-first-splash1" alt="Rotate your device to landscape to play" draggable="false" /></div>
-  <script src="./game.js?v=20261225-total-coin-counter1"></script>
+  <script src="./game.js?v=20261225-world44-rock-clear1"></script>
   <script src="./map-editor.js?v=20261225-coordinate-hit-test1"></script>
   
 </body>

@@ -2784,3 +2784,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed only the map-joystick styling. Updated the game and stylesheet cache keys in index.html.
 - No gameplay controls, level content, progress records, or gameplay mechanics were changed.
 - Validation: pending JavaScript syntax check, source checks, and GitHub Pages deployment verification. User device testing is still required.
+
+
+
+## 2026-12-25 — Draw completed-level stars independently on the overworld
+
+- User suggested that completion stars may have been attached to invisible level markers rather than drawn visibly on the map. Inspection confirmed that the map editor hid every level-marker button outside edit mode and overwrote each marker's star text with its numeric level label.
+- Changed `map-editor.js` so completed-level stars are separate `.map-completion-star` elements, positioned directly on the map independently of the clickable level markers. Stars remain visible when map editing is off and follow their corresponding level coordinates when a pin is moved in the editor.
+- Kept invisible marker buttons for level selection; they are no longer hidden outside editor mode, but remain visually transparent. Cleared their text so the star artwork is not dependent on them.
+- Added dedicated star styling in `style.css` and updated the game/style asset cache key in `index.html` to `20261225-map-visible-stars1`.
+- Files changed: `map-editor.js`, `style.css`, `index.html`, and this history entry. No gameplay, saved completion records, unlock rules, level layouts, or joystick state was changed.
+- Validation: source-level checks and syntax validation pending. Browser/mobile visual testing pending. Deployment must be verified in GitHub Actions before reporting the fix as live.

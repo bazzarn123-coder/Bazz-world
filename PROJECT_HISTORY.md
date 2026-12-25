@@ -3137,3 +3137,8 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Reduced the green-coin counter and its ten icons on mobile fullscreen.
 - Positioned it centrally just below the HUD so it stays clear of the right-side rise/flame touch button.
 - Refreshed the stylesheet and game script cache keys. No coin-counting or gameplay logic changed.
+
+## World 6.3 coin counter hidden on map — 25 December 2026
+
+- Hide the green-coin collection counter whenever the world map opens after leaving World 6.3.
+- Coin progress display and collection logic during gameplay are unchanged.

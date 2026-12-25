@@ -3161,7 +3161,7 @@ function update(dt){
  const crabBossDefeated=level===27&&!enemies.some(e=>e.type==='world7CrabBoss'&&e.alive);
  const ratBossDefeated=level===31&&!enemies.some(e=>e.type==='world8RatBoss'&&e.alive);
  const world44RockMonstersRemaining=level===15?enemies.filter(e=>(e.type==='w4RockFloor'||e.type==='w4RockPlatform')&&e.alive).length:0;
-  if(rockCounterEl){rockCounterEl.classList.toggle('hidden',level!==15);if(level===15)rockCounterEl.textContent='ROCK MONSTERS REMAINING · '+world44RockMonstersRemaining;}if(greenCoinCounterEl){greenCoinCounterEl.classList.toggle('hidden',level!==22);if(level===22)greenCoinCounterEl.textContent='GREEN COINS: '+greenCoinsCollected+'/10';}
+  if(rockCounterEl){rockCounterEl.classList.toggle('hidden',level!==15);if(level===15)rockCounterEl.textContent='ROCK MONSTERS REMAINING · '+world44RockMonstersRemaining;}if(greenCoinCounterEl){greenCoinCounterEl.classList.toggle('hidden',level!==22);if(level===22){const icons=greenCoinCounterEl.querySelectorAll('.green-coin-icon');icons.forEach((icon,index)=>icon.classList.toggle('collected',index<greenCoinsCollected));greenCoinCounterEl.setAttribute('aria-label',(10-greenCoinsCollected)+' green coins remaining');}}
  const reachedLevelExit=level===23||level===30?false:level===20?world61TopPlatformReached&&player.x+player.w>=goal.x+80:level===31?ratBossDefeated&&player.x+player.w>=goal.x+80:level===27?crabBossDefeated&&player.x+player.w>=goal.x+80:level===22?world6TripBalloon?.mode==='landed'&&greenCoinsCollected>=10&&player.x+player.w>=goal.x+80:level===21?(player.x+player.w>=goal.x+80&&player.y+player.h<=goal.y+110):level===15?world44RockMonstersRemaining===0&&player.x+player.w>=goal.x+80:player.x+player.w>=goal.x+80;
  if(level===15&&world44RockMonstersRemaining===0&&!world4ExitUnlockedNotified){world4ExitUnlockedNotified=true;message.textContent='ALL ROCK MONSTERS DEFEATED — EXIT UNLOCKED!';}
  else if(level===15&&player.x+player.w>=goal.x+80&&world44RockMonstersRemaining>0&&player.onGround){message.textContent='ELIMINATE ALL ROCK MONSTERS TO UNLOCK THE EXIT — '+world44RockMonstersRemaining+' REMAINING.';}
@@ -3497,7 +3497,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
    updateStartButton();
   })();
  };
- scene.__levelAvailability=markerPoints.map(()=>true);
+ scene.__levelAvailability=markerPoints.map((point,index)=>completedLevels.has(index)||index===targetLevel);
  scene.__levelCompleted=markerPoints.map((point,index)=>completedLevels.has(index));
  scene.addEventListener('click',event=>{
   if(window.__bazMapEditing)return;
@@ -3523,7 +3523,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  if(targetLevel>startIndex&&(advanceOnClose||hasPrevious))requestAnimationFrame(()=>walkToLevel(targetLevel));
  window.dispatchEvent(new CustomEvent("bazworld-map-rendered",{detail:{scene,markerPoints}}));
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';
- const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='All 32 levels are unlocked. Select any level to travel there.';
+ const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Select any completed level to travel there, or follow Baz to the next level.';
 }function resetCurrent(){startLevel(level)}
 function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
 const shell=document.querySelector('#game-shell');

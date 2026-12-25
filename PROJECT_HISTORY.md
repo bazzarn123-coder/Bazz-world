@@ -3053,3 +3053,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Created rollback branch `rollback/2026-12-25-before-world63-filled-circles` at pre-change main commit `03345fa1585f5875789e328fe6132f867f52cc3a`.
 - Bumped the stylesheet and game script cache keys to `20261225-world63-filled-circles1`.
 - Validation and deployment pending.
+
+
+## 2026-12-25 — Replace World 6.3 coin icons with a numeric count
+
+- User explicitly requested a plain numeric progress display instead of circles or coin icons.
+- World 6.3 now displays `GREEN COINS: X/10` beneath the HUD, starting at `0/10` and updating as green coins are collected. The counter is hidden outside World 6.3.
+- Removed the ten-circle markup and styling. Green-coin collection, the ten-coin landing restriction, and exit requirement are unchanged.
+- Created rollback branch `rollback/2026-12-25-before-world63-numeric-count` at pre-change commit `8246b451128b950e0e3c6f229f5032814cd7e9f6`.
+- Cache keys updated to `20261225-world63-numeric-count1`.

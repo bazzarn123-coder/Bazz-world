@@ -3438,18 +3438,6 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   startButton.disabled=walkerPositionIndex!==selectedLevel;
  };
  const walkToLevel=async destination=>{
-  // If a new level is selected during travel, first reconcile Baz's visible
-  // position with the nearest route marker before starting the new journey.
-  if(walkerMoving){
-   const bounds=scene.getBoundingClientRect(),rect=walker.getBoundingClientRect();
-   const px=(rect.left+rect.width/2-bounds.left)/bounds.width*1193;
-   const py=(rect.top+rect.height/2-bounds.top)/bounds.height*526;
-   let nearest=walkerPositionIndex,best=Infinity;
-   markerPoints.forEach(([x,y],i)=>{const distance=Math.hypot(x-px,y-py);if(distance<best){best=distance;nearest=i;}});
-   walker.style.transition='none';
-   walkerPositionIndex=nearest;
-   setWalkerPosition(nearest);
-  }
   const token=++walkToken;walkerMoving=true;
   walker.classList.add('is-walking');
   const direction=destination>=walkerPositionIndex?1:-1;

@@ -1004,3 +1004,12 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .map-windmill-flag-cloth{position:absolute;left:7px;top:2px;width:27px;height:17px;background:linear-gradient(135deg,#fff2b8,#e64b4b 65%,#a91f35);clip-path:polygon(0 0,100% 12%,78% 52%,100% 100%,0 88%);filter:drop-shadow(1px 2px 1px #17233b99);transform:scaleY(0);transform-origin:top;animation:windmill-flag-raise .7s .45s cubic-bezier(.2,.8,.25,1) forwards;}
 @keyframes windmill-pole-rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 @keyframes windmill-flag-raise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* Keep the World 6.3 coin progress compact beneath the HUD and clear of touch controls. */
+#game-shell.phone-fullscreen #world63-green-counter{
+  top:44px;left:50%;right:auto;transform:translateX(-50%);
+  gap:2px;padding:3px 6px;border-width:1px;border-radius:7px;
+}
+#game-shell.phone-fullscreen #world63-green-count{min-width:0;font-size:19px;line-height:1;}
+#game-shell.phone-fullscreen #world63-green-counter .world63-green-row{grid-template-columns:repeat(5,12px);gap:3px;}
+#game-shell.phone-fullscreen #world63-green-counter .green-coin-icon{width:12px;height:12px;border-width:1px;}

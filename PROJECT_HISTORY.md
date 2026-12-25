@@ -2956,3 +2956,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Created safety branch `rollback/2026-12-25-before-larger-heart-hud` at pre-change commit `ff5ae4b5ebb81f24b406f896c8ea02c6134d2f4b`.
 - Validation: JavaScript syntax check passed; deployment pending. User visual testing pending.
 - Reversal: restore `game.js`, `style.css`, and `index.html` from the safety branch.
+
+## 2026-12-25 — Add one-up collectibles for every 100 gold coins
+
+- Every 100 cumulative gold coins earns exactly one extra-life collectible for the next level. Coin values are counted at face value, so 10-coin and 20-coin pickups contribute 10 and 20 respectively.
+- Earned one-ups are queued until Baz enters a different level, then placed on a reachable platform or the ground. Multiple 100-coin milestones earned in one level produce the corresponding number of one-ups in the next level.
+- Touching a one-up adds one to the lives counter, capped at five. Collectibles remain in the current scene if Baz loses a life and restarts that same level, so they cannot be duplicated or lost by a same-level restart.
+- Kept the existing 50-coin heart-restoration mechanic, three-heart limit, and all other gameplay rules unchanged.
+- Validation: JavaScript syntax compilation passed; deployment and mobile playtesting pending.
+- Reversal: restore `game.js` and `index.html` from `rollback/2026-12-25-before-100-coin-oneups`.

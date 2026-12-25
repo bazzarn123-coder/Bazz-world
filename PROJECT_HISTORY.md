@@ -2698,3 +2698,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Corrected the portrait-orientation overlay selector so the existing animated “ROTATE TO PLAY” prompt is displayed above the opening splash image. The prompt appears first on portrait mobile screens and disappears in landscape, revealing the splash image; tapping the splash continues to open the world map as before.
 - Updated the stylesheet cache key in index.html. No splash artwork, map, gameplay, or progression code was changed.
 - Files changed: style.css and index.html. Deployment verification pending.
+
+
+## 2026-12-25 — Request native fullscreen on the game surface
+
+- Changed the splash-screen activation to request the browser Fullscreen API on the game shell itself, rather than the document root. This lets compatible mobile browsers hide their address/navigation controls when the user taps the splash.
+- Kept the existing CSS full-viewport fallback for browsers that deny native fullscreen. No splash artwork, rotate prompt, map, gameplay, or progression logic was changed.
+- Updated the game script cache key. Runtime testing on the user's Android browser is still required to confirm the browser grants fullscreen.

@@ -3146,7 +3146,7 @@ function update(dt){
  const ratBossDefeated=level===31&&!enemies.some(e=>e.type==='world8RatBoss'&&e.alive);
  const reachedLevelExit=level===23||level===30?false:level===20?world61TopPlatformReached&&player.x+player.w>=goal.x+80:level===31?ratBossDefeated&&player.x+player.w>=goal.x+80:level===27?crabBossDefeated&&player.x+player.w>=goal.x+80:level===22?world6TripBalloon?.mode==='landed'&&greenCoinsCollected>=10&&player.x+player.w>=goal.x+80:level===21?(player.x+player.w>=goal.x+80&&player.y+player.h<=goal.y+110):player.x+player.w>=goal.x+80;
  if(level===22&&world6TripBalloon?.mode==='landed'&&greenCoinsCollected<10)message.textContent='COLLECT 10 GREEN COINS TO ACTIVATE THE FLAG — '+greenCoinsCollected+'/10';
- if(!(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.alive))&&!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive&&!e.defeated))&&!(level===11&&enemies.some(e=>e.type==='world3Boss'&&e.alive&&!e.defeated))&&!(level===19&&enemies.some(e=>e.type==='w5FinalBoar'&&e.alive))&&reachedLevelExit){won=true;saveCompletedLevel(level);playGameSound('finish');player.vx=420;player.face=1;message.textContent='Level complete!';}
+ if(!(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.alive))&&!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive&&!e.defeated))&&!(level===11&&enemies.some(e=>e.type==='world3Boss'&&e.alive&&!e.defeated))&&!(level===19&&enemies.some(e=>e.type==='w5FinalBoar'&&e.alive))&&reachedLevelExit&&player.onGround){won=true;saveCompletedLevel(level);playGameSound('finish');player.vx=420;player.face=1;message.textContent='Level complete!';}
  const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;if(level===31&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.38){const ratBoss=enemies.find(e=>e.type==='world8RatBoss');if(ratBoss&&!ratBoss.fightStarted){ratBoss.fightStarted=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);hasFirepower=true;message.textContent='RAT BOSS — JUMP ON ITS BACK TEN TIMES TO DEFEAT IT!';}}else if(level===27&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.38){const crabBoss=enemies.find(e=>e.type==='world7CrabBoss');if(crabBoss&&!crabBoss.fightStarted){crabBoss.fightStarted=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);hasFirepower=true;message.textContent='CRAB BOSS — WAIT FOR HIS CLAWS TO RISE, THEN FIRE! 5 HITS TO DEFEAT HIM.';}}else if(level===11&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.34){if(!world3BossSceneLocked){enemies=enemies.filter(e=>e.type==='world3Boss');world3Vultures=[];}world3BossSceneLocked=true;camera=Math.max(0,levels[level].length-VIEW_W);const vulture=enemies.find(e=>e.type==='world3Boss');if(vulture&&!vulture.defeated)player.x=Math.max(camera+20,Math.min(goal.x-player.w-8,player.x));else player.x=Math.max(camera+20,player.x);}else if(level===31&&enemies.some(e=>e.type==='world8RatBoss'&&e.fightStarted)){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,Math.min(goal.x-player.w-8,player.x));}else if(world3BossSceneLocked&&level===11){camera=Math.max(0,levels[level].length-VIEW_W);const vulture=enemies.find(e=>e.type==='world3Boss');if(vulture&&!vulture.defeated)player.x=Math.max(camera+20,Math.min(goal.x-player.w-8,player.x));else player.x=Math.max(camera+20,player.x);}else if(level===19&&world5FinaleSceneLocked){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);}else if(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.fightStarted)){camera=Math.max(0,levels[level].length-VIEW_W);}else camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level===23?Math.max(-12600,Math.min(0,player.y-H*.5)):level===21?Math.max(-13200,Math.min(cameraY,player.y-H*.5)):level===22&&world6TripBalloon?Math.max(-H*4,Math.min(0,world6TripBalloon.y-H*.5)):level>=20&&level<=23?Math.max(-1320,Math.min(0,player.y-H*.5)):0;if(level===22&&world6TripBalloon){camera=Math.max(0,Math.min(levels[level].length-VIEW_W,world6TripBalloon.x-VIEW_W*.38));}
 }
 
@@ -3359,13 +3359,13 @@ function ensureLevelCoinRewards(index){
  // Replace scattered ordinary coins with 50 coins in varied groups of 3, 4, and 5.
  gems=gems.filter(g=>g.green||g.blue||g.redTen||g.value===10||g.value===20);
  const len=levels[index].length,groupSizes=[5,4,3,5,4,4,5,3,4,5,4,4];
- const addGroup=(x,y,size)=>{for(let n=0;n<size;n++)gems.push({x:x+(n-(size-1)/2)*18,y,taken:false,value:1});};
+ const addGroup=(x,y,size,width=120)=>{const spread=Math.max(48,width-28);for(let n=0;n<size;n++){const offset=size===1?0:(n/(size-1)-.5)*spread;gems.push({x:x+offset,y,taken:false,value:1});}};
  if(index===21){
   // World 6.2: groups follow ten separate platforms through the vertical climb.
   const route=world6PlatformStates.map(s=>platforms[s.index]).filter(Boolean);
   for(let n=0;n<groupSizes.length;n++){
    const p=route[Math.round(n*(route.length-1)/(groupSizes.length-1))];
-   if(p)addGroup(p[0]+p[2]/2,p[1]-38,groupSizes[n]);
+   if(p)addGroup(p[0]+p[2]/2,p[1]-38,groupSizes[n],p[2]);
   }
  }else if(index===22){
   // World 6.3: ten grouped clusters at staggered heights through the balloon route.
@@ -3380,8 +3380,9 @@ function ensureLevelCoinRewards(index){
    const x=140+(len-280)*(n+.5)/groupSizes.length;
    const p=platforms.filter(p=>p[0]>0&&x>=p[0]-90&&x<=p[0]+p[2]+90)
     .sort((a,b)=>Math.abs((a[0]+a[2]/2)-x)-Math.abs((b[0]+b[2]/2)-x))[0];
+   const center=p?Math.max(p[0]+p[2]/2,Math.min(p[0]+p[2]/2,x)):x;
    const y=p?p[1]-38:GROUND-38;
-   addGroup(x,y,groupSizes[n]);
+   addGroup(center,y,groupSizes[n],p?p[2]:120);
   }
  }
  // Two optional red 10-point coins. World 6.1 and 6.2 use safe platforms.

@@ -943,3 +943,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 
 /* Four-way map joystick: each press moves Baz by one connected completed marker. */
 
+
+/* Clear indicator for the next unlocked level; independent of its invisible hit area. */
+.map-ready-ring{position:absolute;z-index:7;width:5.4%;height:10.2%;min-width:43px;min-height:35px;transform:translate(-50%,-50%);border:3px solid #35f0a0;border-radius:50%;box-shadow:0 0 0 3px #102d36,0 0 13px 5px #35f0a0aa;pointer-events:none;animation:map-ready-pulse 1.6s ease-in-out infinite;}
+@keyframes map-ready-pulse{50%{box-shadow:0 0 0 5px #ffffffcc,0 0 19px 7px #35f0a0;}}
+@media(prefers-reduced-motion:reduce){.map-ready-ring{animation:none;}}

@@ -2730,3 +2730,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Files changed: `game.js`, `style.css`, `index.html`, and this history entry. Updated asset cache keys.
 - Validation: JavaScript syntax compilation passed. No live browser/mobile interaction test has been performed yet. Deployment status pending GitHub Actions verification.
 - Reversibility: revert the map joystick and completed-marker CSS additions and restore the previous asset cache keys. No saved progress, level layouts, gameplay controls, or splash/fullscreen code was changed.
+
+
+## 2026-12-25 — Improve crow and coyote sprite rendering fallbacks
+
+- Updated the World 6 crow renderer and desert coyote renderer to use the existing enemy artwork as a full-image fallback when sprite-sheet frame cropping is unavailable or invalid.
+- Removed the coyote's small brown oval placeholder; no generic icon or blob is drawn in its place.
+- Kept enemy positions, movement, collision hitboxes, level layouts, and gameplay behaviour unchanged.
+- Updated the game script cache key so browsers request the revised JavaScript.
+- Validation: repository asset files are present; crow artwork is 998×166 and coyote artwork is 1296×190. Live gameplay testing remains outstanding.

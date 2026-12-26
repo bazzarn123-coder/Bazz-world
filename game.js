@@ -28,6 +28,9 @@ const levels=names.map((name,i)=>({index:i,world:Math.floor(i/4),stage:i%4,name,
 const TEST_LEVEL_SELECT=false; // Only completed stages appear as selectable on the map.
 let level=0,world=worlds[0],levelData=null,camera=0,cameraY=0,score=0,lives=3,gameLives=5,cumulativeGoldCoins=0,nextHeartCoinMilestone=50,running=false,won=false,dead=false,last=0,elapsed=0,invuln=0,fireCooldown=0,grabbed=false,grabTimer=0,levelTransitionTimer=0,levelTimeRemaining=120,jumpBuffer=0,world5BoarBounceTimer=0,world5BoarBounceAway=1,world7BoostTimer=0,world7BoostCooldown=0,world7BoostDirection=1;
 const COMPLETED_LEVELS_KEY='bazworld-completed-levels-v1',LAST_MAP_LOCATION_KEY='bazworld-last-map-location-v1',MAP_WORLD_KEY='bazworld-map-world-v1';
+const BONUS_LIFE_LEVELS_KEY='bazworld-bonus-life-levels-v1';
+let bonusLifeLevels=new Set();
+try{const savedBonusLives=JSON.parse(localStorage.getItem(BONUS_LIFE_LEVELS_KEY)||'[]');if(Array.isArray(savedBonusLives))bonusLifeLevels=new Set(savedBonusLives.filter(n=>Number.isInteger(n)&&n>=0&&n<LEVEL_COUNT));}catch(e){}
 let completedLevels=new Set(),mapLocation=0,mapWorld=0,mapAdvancePending=false;
 try{const saved=JSON.parse(localStorage.getItem(COMPLETED_LEVELS_KEY)||'[]');if(Array.isArray(saved))completedLevels=new Set(saved.filter(n=>Number.isInteger(n)&&n>=0&&n<LEVEL_COUNT));}catch(e){}
 mapLocation=completedLevels.size?Math.max(...completedLevels):0;
@@ -2516,7 +2519,7 @@ function updateWorld7DecorFish(dt){
 }
 function updateLevelTimerDisplay(){const seconds=Math.max(0,Math.ceil(levelTimeRemaining));levelTimerEl.textContent=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');levelTimerEl.classList.toggle('timer-warning',seconds<=30);}
  function updateTotalCoinDisplay(){totalCoinsEl.textContent=String(cumulativeGoldCoins);}
-function updateLifeDisplay(){livesEl.innerHTML=Array.from({length:3},(_,i)=>'<span class="heart-icon '+(i<lives?'heart-full':'heart-empty')+'">'+(i<lives?'♥':'♡')+'</span>').join('');document.querySelector('#game-lives').textContent=String(gameLives);}
+function updateLifeDisplay(){livesEl.innerHTML=Array.from({length:3},(_,i)=>'<span class="heart-icon '+(i<lives?'heart-full':'heart-empty')+'">'+(i<lives?'♥':'♡')+'</span>').join('');document.querySelector('#game-lives').textContent='♥ '+String(gameLives);}
 function loseLife(reason){
  gameLives=Math.max(0,gameLives-1);updateLifeDisplay();
  if(gameLives>0){
@@ -2525,9 +2528,22 @@ function loseLife(reason){
  }
  dead=true;running=false;
  document.querySelector('#game-over h2').textContent='GAME OVER';
- document.querySelector('#game-over p').textContent='All five lives have been used. Restart the whole game?';
+ document.querySelector('#game-over p').textContent='All reserve lives have been used. Restart the whole game?';
  document.querySelector('#retry-button').textContent='RESTART WHOLE GAME';
  gameOver.classList.remove('hidden');
+}
+function checkBonusLifeReward(){
+ if(bonusLifeLevels.has(level))return false;
+ const allCoinsCollected=gems.every(g=>g.taken)&&((level!==26)||world73BubbleVents.length>0&&world73BubbleVents.every(v=>v.taken));
+ const allEnemiesDefeated=enemies.every(e=>e.alive===false||e.defeated===true||(Number.isFinite(e.hp)&&e.hp<=0)||e.type==='w5Crow')&&world6Crows.filter(c=>c.hazard).every(c=>!c.alive);
+ if(!allCoinsCollected||!allEnemiesDefeated)return false;
+ bonusLifeLevels.add(level);
+ try{localStorage.setItem(BONUS_LIFE_LEVELS_KEY,JSON.stringify([...bonusLifeLevels].sort((a,b)=>a-b)));}catch(e){}
+ gameLives++;
+ updateLifeDisplay();
+ playGameSound('powerup');
+ message.textContent='ALL COINS COLLECTED AND ALL ENEMIES DEFEATED — EXTRA LIFE EARNED!';
+ return true;
 }
 function loseHeart(reason){
  lives=Math.max(0,lives-1);updateLifeDisplay();
@@ -3243,6 +3259,7 @@ function update(dt){
  if(level===10&&player.x+player.w>=goal.x+80&&sandyCoinsCollected<10)message.textContent='COLLECT ALL 10 BONUS COINS TO OPEN THE EXIT — '+sandyCoinsCollected+'/10';
  if(!(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.alive))&&!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive&&!e.defeated))&&!(level===11&&enemies.some(e=>e.type==='world3Boss'&&e.alive&&!e.defeated))&&!(level===19&&enemies.some(e=>e.type==='w5FinalBoar'&&e.alive))&&reachedLevelExit&&(level>=24&&level<=27||player.onGround)){won=true;saveCompletedLevel(level);playGameSound('finish');player.vx=420;player.face=1;message.textContent='Level complete!';}
  const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;if(level===31&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.38){const ratBoss=enemies.find(e=>e.type==='world8RatBoss');if(ratBoss&&!ratBoss.fightStarted){ratBoss.fightStarted=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);hasFirepower=true;message.textContent='RAT BOSS — JUMP ON ITS BACK TEN TIMES TO DEFEAT IT!';}}else if(level===27&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.38){const crabBoss=enemies.find(e=>e.type==='world7CrabBoss');if(crabBoss&&!crabBoss.fightStarted){crabBoss.fightStarted=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);hasFirepower=true;message.textContent='CRAB BOSS — WAIT FOR HIS CLAWS TO RISE, THEN FIRE! 5 HITS TO DEFEAT HIM.';}}else if(level===11&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.34){if(!world3BossSceneLocked){enemies=enemies.filter(e=>e.type==='world3Boss');world3Vultures=[];}world3BossSceneLocked=true;camera=Math.max(0,levels[level].length-VIEW_W);const vulture=enemies.find(e=>e.type==='world3Boss');if(vulture&&!vulture.defeated)player.x=Math.max(camera+20,Math.min(goal.x-player.w-8,player.x));else player.x=Math.max(camera+20,player.x);}else if(level===31&&enemies.some(e=>e.type==='world8RatBoss'&&e.fightStarted)){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,Math.min(goal.x-player.w-8,player.x));}else if(world3BossSceneLocked&&level===11){camera=Math.max(0,levels[level].length-VIEW_W);const vulture=enemies.find(e=>e.type==='world3Boss');if(vulture&&!vulture.defeated)player.x=Math.max(camera+20,Math.min(goal.x-player.w-8,player.x));else player.x=Math.max(camera+20,player.x);}else if(level===19&&world5FinaleSceneLocked){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);}else if(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.fightStarted)){camera=Math.max(0,levels[level].length-VIEW_W);}else camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level===23?Math.max(-12600,Math.min(0,player.y-H*.5)):level===21?Math.max(-13200,Math.min(cameraY,player.y-H*.5)):level===22&&world6TripBalloon?Math.max(-H*4,Math.min(0,world6TripBalloon.y-H*.5)):level>=20&&level<=23?Math.max(-1320,Math.min(0,player.y-H*.5)):0;if(level===22&&world6TripBalloon){camera=Math.max(0,Math.min(levels[level].length-VIEW_W,world6TripBalloon.x-VIEW_W*.38));}
+ checkBonusLifeReward();
 }
 
 let platformEditor=false,editorSelected=-1,editorDrag=null;
@@ -3743,7 +3760,7 @@ startButton.addEventListener('pointerup',e=>{
  }
 });
 
-document.querySelector('#retry-button').addEventListener('click',()=>{if(gameLives<=0){gameLives=5;lives=3;cumulativeGoldCoins=0;updateTotalCoinDisplay();nextHeartCoinMilestone=50;currentSceneLevel=-1;document.querySelector('#game-over h2').textContent='TRY AGAIN?';document.querySelector('#game-over p').textContent='This level is still waiting to be conquered.';document.querySelector('#retry-button').textContent='RESTART LEVEL';updateLifeDisplay();startLevel(0);}else resetCurrent();});
+document.querySelector('#retry-button').addEventListener('click',()=>{if(gameLives<=0){gameLives=5;lives=3;cumulativeGoldCoins=0;updateTotalCoinDisplay();nextHeartCoinMilestone=50;bonusLifeLevels.clear();try{localStorage.removeItem(BONUS_LIFE_LEVELS_KEY);}catch(e){}currentSceneLevel=-1;document.querySelector('#game-over h2').textContent='TRY AGAIN?';document.querySelector('#game-over p').textContent='This level is still waiting to be conquered.';document.querySelector('#retry-button').textContent='RESTART LEVEL';updateLifeDisplay();startLevel(0);}else resetCurrent();});
 const speakTouchButton=document.querySelector('#speak-touch-button');
 speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&level!==28)||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>200)return;lisaScene.count++;
  if(level===28){

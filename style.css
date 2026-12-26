@@ -250,7 +250,7 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 
 /* Make the three-heart life counter unmistakable in the top HUD, including phone fullscreen. */
 #lives{display:block;color:#ff6678;font-size:16px!important;font-weight:900;letter-spacing:.08em;line-height:1.1;white-space:nowrap;text-shadow:0 2px 0 #672b3c,0 0 8px #ff526655;}
-.hud-item:has(#lives){min-width:100px;}
+ .hud-item:has(#lives){min-width:74px;}
 @media(max-width:700px){#lives{font-size:13px!important;letter-spacing:.04em;}}
 #game-shell.phone-fullscreen #lives{font-size:13px!important;letter-spacing:.04em;}
 
@@ -447,7 +447,7 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .hud-item{flex:1;min-width:0;padding:5px 10px;background:transparent;border:0;border-radius:0;box-shadow:none;}
 .hud-label{font-size:9px;letter-spacing:.16em;margin-bottom:2px;}
 .hud-item strong{font-size:12px;white-space:nowrap;}
-.hud-item:has(#lives){min-width:0;}
+ .hud-item:has(#lives){min-width:0;}
 .message{display:none!important;}
 #game-shell.phone-fullscreen .topbar{left:0;right:0;padding:8px 16px;background:linear-gradient(#10172b88,transparent);}
 #game-shell.phone-fullscreen .hud{width:100%;gap:clamp(6px,2vw,20px);justify-content:space-between;}
@@ -958,10 +958,10 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #lives .heart-icon{display:inline-block;font-family:Arial,sans-serif;font-size:clamp(22px,3vw,30px);font-weight:900;line-height:1;text-shadow:0 2px 0 #5b2030,0 0 7px #ff526655;}
 #lives .heart-full{color:#ff405f;-webkit-text-stroke:1px #ffd4dc;}
 #lives .heart-empty{color:#718095;-webkit-text-stroke:1px #d8e0eb;}
-#lives .lives-count{margin-left:clamp(3px,.7vw,7px);color:#fff;font-size:clamp(14px,1.8vw,19px);font-weight:900;letter-spacing:.025em;text-shadow:0 2px 3px #000;}
-@media(max-width:700px){#lives{gap:2px;}#lives .heart-icon{font-size:clamp(19px,5.3vw,25px);}#lives .lives-count{font-size:clamp(13px,3.5vw,16px);margin-left:3px;}}
+
+@media(max-width:700px){#lives{gap:2px;}#lives .heart-icon{font-size:clamp(19px,5.3vw,25px);}}
 #game-shell.phone-fullscreen #lives .heart-icon{font-size:clamp(19px,4.8vw,26px);}
-#game-shell.phone-fullscreen #lives .lives-count{font-size:clamp(13px,3.4vw,16px);}
+
 
 /* Keep the expedition-wide coin total at the far right of the HUD. */
  .hud-timer{flex:0 0 auto;min-width:56px;text-align:center;}
@@ -1075,3 +1075,10 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #world13-intro .panel h2{color:#315c2a;text-shadow:0 2px #f5ffe8;}
 #world13-intro .panel p{color:#2d4d2b;font-weight:850;line-height:1.65;}
 #world13-intro .panel button{background:linear-gradient(#f6ffe9,#c5e9a1);border:2px solid #fff;color:#315c2a;box-shadow:0 4px 0 #668d4c;}
+
+/* Compact separate counters: three hearts, reserve lives, then the level timer. */
+.hud-hearts{flex:0 0 auto;min-width:72px;text-align:center;}
+.hud-game-lives{flex:0 0 auto;min-width:54px;text-align:center;}
+#game-lives{font-variant-numeric:tabular-nums;color:#fff;font-size:15px!important;font-weight:900;}
+@media(max-width:700px){.hud-hearts{min-width:60px;}.hud-game-lives{min-width:42px;}#game-lives{font-size:12px!important;}}
+#game-shell.phone-fullscreen #game-lives{font-size:13px!important;}

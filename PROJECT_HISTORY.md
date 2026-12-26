@@ -3167,3 +3167,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Added a World 5.3 introductory overlay with a START LEVEL button and instructions to collect all ten red coins. Gameplay pauses until the button is pressed.
 - Other World 5 levels, their existing coin rewards, enemies, platforms, and boss behaviour were not intentionally changed.
 - Validation: JavaScript syntax parsing passed. Device gameplay and GitHub Pages deployment remain to be verified.
+
+
+## 2026-12-26 — Add ten-red-coin challenges to Worlds 2.3 and 7.3; remove 100-coin extra lives
+
+- World 2.3 (Frozen Ruins) and World 7.3 (Coral Reef Run) now each contain ten red 10-point coins distributed across raised platforms. The exit remains locked until all ten are collected.
+- Added an opening instruction overlay to each level, with a snowy ice-themed design for World 2.3 and an underwater reef theme for World 7.3. Both pause gameplay until START LEVEL is pressed.
+- The existing World 5.3 red-coin challenge remains in place. All three levels use the shared red-coin progress counter.
+- Kept the normal 50 ordinary gold coins per level and the existing 50 cumulative gold-coin heart-restoration rule.
+- Removed the 100 cumulative gold-coin extra-life milestone and its queued 1-UP collectibles.
+- Created rollback branch `rollback/2026-12-26-before-world23-world73-red-coins` at the pre-change main commit.
+- Validation: JavaScript syntax parsing passed; live gameplay and GitHub Pages deployment verification pending.

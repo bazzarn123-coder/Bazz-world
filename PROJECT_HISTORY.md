@@ -3146,3 +3146,14 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 
 ## 2026-12-25 — World 8.4 rat boss defeat pose
 - Changed the defeated rat boss animation to hold sprite-sheet frame 10 for the full defeat sequence, instead of alternating frames 10 and 11. Celebration duration and congratulations/map transition are unchanged.
+
+
+## 2026-12-26 — Progressive enemy additions in World 3
+
+- Kept World 3.1 unchanged.
+- Added three additional existing scorpion enemies to World 3.2, six to World 3.3, and nine to World 3.4. These are in addition to the original five scorpions and the existing cactus, coyote, and vulture setup.
+- The original five scorpions retain their existing placement logic. New scorpions use the existing enemy type, artwork, movement, stomp, and damage behaviour; no new enemy assets or types were introduced.
+- World 3.4's existing boss-arena cleanup remains unchanged.
+- Updated the game.js cache key to 20261226-world3-enemy-progression1.
+- Validation: JavaScript syntax parsing passed. Browser/device gameplay testing and GitHub Pages deployment verification remain pending.
+- Scope: World 3 enemy setup and the script cache key only; no other worlds or existing enemy behaviours intentionally changed.

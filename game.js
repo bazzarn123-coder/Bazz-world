@@ -3445,6 +3445,9 @@ function ensureLevelCoinRewards(index){
  }else if(index===21){
   const fixed=world6PlatformStates.filter(s=>!s.moving&&s.index>24&&s.index<105).map(s=>platforms[s.index]).filter(Boolean);
   if(fixed.length)chosen=[fixed[Math.floor(fixed.length*.28)],fixed[Math.floor(fixed.length*.72)]].filter(Boolean).map(p=>({x:p[0]+p[2]/2,y:p[1]-42}));
+ }else if(index===26){
+  // Ten non-overlapping red coins scattered through five underwater height bands, weighted toward the lower water.
+  chosen=[{x:520,y:425},{x:1280,y:350},{x:2040,y:450},{x:2780,y:400},{x:3520,y:425},{x:4280,y:350},{x:5050,y:450},{x:5800,y:400},{x:6540,y:425},{x:7300,y:375}];
  }else if(index===15){
   // Place the red ten-point coins over the reachable Thornroot Hall shelves.
   chosen=[{x:4370,y:124},{x:2220,y:140}];

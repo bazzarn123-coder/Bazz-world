@@ -2536,7 +2536,7 @@ function checkBonusLifeReward(){
  if(bonusLifeLevels.has(level))return false;
  const hasCollectibles=gems.length>0||(level===26&&world73BubbleVents.length>0);
  const allCoinsCollected=hasCollectibles&&gems.every(g=>g.taken)&&((level!==26)||world73BubbleVents.every(v=>v.taken));
- const allEnemiesDefeated=enemies.every(e=>e.type==='hedgehog'||e.alive===false||e.defeated===true||(Number.isFinite(e.hp)&&e.hp<=0)||e.type==='w5Crow')&&world6Crows.filter(c=>c.hazard).every(c=>!c.alive);
+ const allEnemiesDefeated=enemies.every(e=>e.type==='hedgehog'||e.type==='squirrel'||e.type==='world8Squirrel'||e.alive===false||e.defeated===true||(Number.isFinite(e.hp)&&e.hp<=0)||e.type==='w5Crow')&&world6Crows.filter(c=>c.hazard).every(c=>!c.alive);
  if(!allCoinsCollected||!allEnemiesDefeated)return false;
  bonusLifeLevels.add(level);
  try{localStorage.setItem(BONUS_LIFE_LEVELS_KEY,JSON.stringify([...bonusLifeLevels].sort((a,b)=>a-b)));}catch(e){}

@@ -36,7 +36,7 @@ function firstIncompleteLevelInWorld(wi){for(let si=0;si<4;si++)if(!completedLev
 mapWorld=firstIncompleteWorld();
 try{const savedLocation=Number(localStorage.getItem(LAST_MAP_LOCATION_KEY));if(Number.isInteger(savedLocation)&&savedLocation>=0&&savedLocation<LEVEL_COUNT&&completedLevels.has(savedLocation))mapLocation=savedLocation;}catch(e){}
 function saveCompletedLevel(index){completedLevels.add(index);mapLocation=index;mapWorld=firstIncompleteWorld();try{localStorage.setItem(COMPLETED_LEVELS_KEY,JSON.stringify([...completedLevels].sort((a,b)=>a-b)));localStorage.setItem(LAST_MAP_LOCATION_KEY,String(index));localStorage.setItem(MAP_WORLD_KEY,String(mapWorld));}catch(e){}}
-const bullets=[],snowballs=[],world3FallingCacti=[],keys={};let firePressed=false,fireButtonHeld=false;
+const bullets=[],snowballs=[],world3FallingCacti=[],keys={},keyboardKeys={},gamepadKeys={};let firePressed=false,fireButtonHeld=false,controllerMapRepeat=0,controllerMapDirection=0,controllerPrevButtons=[];
 let gameAudioContext=null,audioUnlocked=false,backgroundMusicTimer=null,backgroundMusicActive=false,backgroundMusicStep=0,backgroundMusicBossMode=false,musicEnabled=true,soundEffectsEnabled=true;
 function playGameSound(kind){if(!soundEffectsEnabled)return;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;gameAudioContext=gameAudioContext||new AudioCtx();const ac=gameAudioContext;if(ac.state==='suspended')ac.resume();const presets={jump:[720,1120,.13,'triangle',.0175],doubleJump:[980,1480,.15,'sine',.0175],fire:[1120,720,.1,'triangle',.0175],coin:[980,1540,.17,'sine',.075],powerup:[740,1580,.34,'sine',.085],damage:[440,245,.2,'triangle',.065],stomp:[520,330,.12,'sine',.06],defeat:[620,1480,.36,'triangle',.075],finish:[920,1840,.5,'sine',.08]};const p=presets[kind];if(!p)return;const [start,end,duration,wave,volume]=p,now=ac.currentTime,osc=ac.createOscillator(),gain=ac.createGain();osc.type=wave;osc.frequency.setValueAtTime(start,now);osc.frequency.exponentialRampToValueAtTime(Math.max(1,end),now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain);gain.connect(ac.destination);osc.start(now);osc.stop(now+duration+.01);if(kind==='coin'||kind==='powerup'||kind==='defeat'||kind==='finish'){const second=ac.createOscillator(),g2=ac.createGain();second.type='sine';second.frequency.setValueAtTime(end*1.33,now+duration*.24);g2.gain.setValueAtTime(.0001,now);g2.gain.linearRampToValueAtTime(volume*.48,now+duration*.24+.01);g2.gain.exponentialRampToValueAtTime(.001,now+duration*.88);second.connect(g2);g2.connect(ac.destination);second.start(now+duration*.24);second.stop(now+duration*.92);}}catch(e){}}
 function isBossMusicActive(){
@@ -3580,7 +3580,14 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   const tapTime=performance.now(),doubleTap=tapTime-lastMapTapAt<=450;lastMapTapAt=tapTime;
   selectedLevel=nearest;updateStartButton();walkToLevel(nearest,doubleTap);
  });
- if(completedLevels.has(31)){
+   window.__bazMapControllerActions={
+   move:delta=>{
+    const direction=Math.sign(delta),step=Math.abs(delta)>=4?4:1;let candidate=selectedLevel;
+    for(let n=0;n<LEVEL_COUNT;n++){candidate+=direction*step;if(candidate<0||candidate>=LEVEL_COUNT)break;if(completedLevels.has(candidate)||candidate===targetLevel){selectedLevel=candidate;updateStartButton();walkToLevel(candidate,false);break;}}
+   },
+   confirm:()=>{if(!startButton.disabled)startButton.click();}
+  };
+  if(completedLevels.has(31)){
   const windmillFlag=document.createElement('div');
   windmillFlag.className='map-windmill-flag';
   windmillFlag.setAttribute('role','img');
@@ -3597,7 +3604,33 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';
  const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Select any completed level to travel there, or follow Baz to the next level.';
 }function resetCurrent(){startLevel(level)}
-function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;update(dt);draw();requestAnimationFrame(frame)}
+function pollGamepad(dt){
+ if(!('getGamepads' in navigator))return;
+ const pads=navigator.getGamepads();let pad=null;
+ for(let i=0;i<pads.length;i++){if(pads[i]&&pads[i].connected){pad=pads[i];break;}}
+ const setPadKey=(code,value)=>{gamepadKeys[code]=!!value;keys[code]=!!(gamepadKeys[code]||keyboardKeys[code]);};
+ if(!pad){Object.keys(gamepadKeys).forEach(code=>setPadKey(code,false));controllerPrevButtons=[];controllerMapRepeat=0;controllerMapDirection=0;return;}
+ const pressed=index=>!!(pad.buttons[index]&&pad.buttons[index].pressed);
+ const was=index=>!!controllerPrevButtons[index];
+ const axisX=Math.abs(pad.axes[0]||0)>.28?(pad.axes[0]<0?-1:1):0;
+ const axisY=Math.abs(pad.axes[1]||0)>.28?(pad.axes[1]<0?-1:1):0;
+ const left=axisX<0||pressed(14),right=axisX>0||pressed(15),up=axisY<0||pressed(12),down=axisY>0||pressed(13);
+ const onMap=!mapScreen.classList.contains('hidden');
+ if(onMap){
+  ['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space','KeyF','KeyX'].forEach(code=>setPadKey(code,false));
+  const direction=left?-1:right?1:up?-4:down?4:0;
+  if(direction!==controllerMapDirection){controllerMapDirection=direction;controllerMapRepeat=0;if(direction&&window.__bazMapControllerActions)window.__bazMapControllerActions.move(direction);}
+  else if(direction){controllerMapRepeat+=dt;if(controllerMapRepeat>=.32){controllerMapRepeat=0;if(window.__bazMapControllerActions)window.__bazMapControllerActions.move(direction);}}
+  else controllerMapRepeat=0;
+  if((pressed(0)&&!was(0))||(pressed(9)&&!was(9)))window.__bazMapControllerActions?.confirm();
+ }else{
+  setPadKey('ArrowLeft',left);setPadKey('ArrowRight',right);setPadKey('ArrowUp',up);setPadKey('ArrowDown',down);setPadKey('KeyAimUp',up);
+  const jump=pressed(0);setPadKey('Space',jump);setPadKey('KeyF',pressed(2)||pressed(7));setPadKey('KeyX',pressed(1)||pressed(5));
+  if(jump&&!was(0)){if(level>=8)requestJump();else jumpBuffer=.2;}
+ }
+ controllerPrevButtons=Array.from(pad.buttons,button=>!!button.pressed);
+}
+function frame(now){const dt=Math.min((now-last)/1000||0,.033);last=now;pollGamepad(dt);update(dt);draw();requestAnimationFrame(frame)}
 const shell=document.querySelector('#game-shell');
 async function enterFullscreen(){
  // Preserve the original working startup behaviour: request fullscreen on
@@ -3677,10 +3710,10 @@ mapButton.addEventListener('pointerup',e=>{
   activateMap(e);
  }
 });
-document.querySelector('#map-close').addEventListener('click',()=>{const button=document.querySelector('#map-close');window.__bazMapDiag.record({kind:'back-control-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',disabled:button.disabled,ariaDisabled:button.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(button).pointerEvents,selectedLevel:button.dataset.levelIndex});if(button.disabled)return;const selected=Number(button.dataset.levelIndex);if(!Number.isInteger(selected)||selected<0||selected>=LEVEL_COUNT)return;mapAdvancePending=false;mapScreen.classList.add('hidden');startLevel(selected);});
+document.querySelector('#map-close').addEventListener('click',()=>{const button=document.querySelector('#map-close');window.__bazMapDiag.record({kind:'back-control-click-handler',tapSeq:__mapDiag.lastTapSeq,listenerSource:'game',disabled:button.disabled,ariaDisabled:button.getAttribute('aria-disabled'),pointerEvents:getComputedStyle(button).pointerEvents,selectedLevel:button.dataset.levelIndex});if(button.disabled)return;const selected=Number(button.dataset.levelIndex);if(!Number.isInteger(selected)||selected<0||selected>=LEVEL_COUNT)return;mapAdvancePending=false;window.__bazMapControllerActions=null;mapScreen.classList.add('hidden');startLevel(selected);});
 function requestJump(){if(platformEditor)return;if(level>=24&&level<=27){return;}if(level>=8&&running&&!dead&&!won){jumpBuffer=.2;if(player.onGround){player.vy=-610;player.onGround=false;jumpBuffer=0;}}}
-addEventListener('keydown',e=>{if(platformEditor){if(e.code==='Escape'){closePlatformEditor();e.preventDefault();return;}if(e.code==='ArrowLeft'||e.code==='ArrowRight'){camera=Math.max(0,Math.min(levels[level].length-VIEW_W,camera+(e.code==='ArrowLeft'?-420:420)));e.preventDefault();}return;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keys[e.code]=true;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=true;if(!e.repeat&&['KeyF','KeyX'].includes(e.code))firePressed=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code)){if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Swim upward in World 7; do not trigger Boost. */}else if(level===22&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Up is intentionally ignored in World 6.3. */}else if(level>=8)requestJump();else jumpBuffer=.2;}if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
-addEventListener('keyup',e=>{keys[e.code]=false;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=false;});
+addEventListener('keydown',e=>{if(platformEditor){if(e.code==='Escape'){closePlatformEditor();e.preventDefault();return;}if(e.code==='ArrowLeft'||e.code==='ArrowRight'){camera=Math.max(0,Math.min(levels[level].length-VIEW_W,camera+(e.code==='ArrowLeft'?-420:420)));e.preventDefault();}return;}if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();keyboardKeys[e.code]=true;keys[e.code]=true;if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=true;if(!e.repeat&&['KeyF','KeyX'].includes(e.code))firePressed=true;if(!e.repeat&&['Space','ArrowUp','KeyW'].includes(e.code)){if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Swim upward in World 7; do not trigger Boost. */}else if(level===22&&(e.code==='ArrowUp'||e.code==='KeyW')){/* Up is intentionally ignored in World 6.3. */}else if(level>=8)requestJump();else jumpBuffer=.2;}if(e.code==='KeyR')resetCurrent();if(e.code==='Escape')showMap()});
+addEventListener('keyup',e=>{keyboardKeys[e.code]=false;keys[e.code]=!!gamepadKeys[e.code];if(level>=24&&level<=27&&(e.code==='ArrowUp'||e.code==='KeyW'))keys.KeyAimUp=false;});
 
 const joystick=document.querySelector('#move-joystick'),stick=document.querySelector('#joystick-knob');let joystickPointer=null;function releaseJoystick(){joystickPointer=null;keys.ArrowLeft=keys.ArrowRight=keys.ArrowDown=keys.KeyAimUp=false;stick.style.setProperty('--stick-x','0px');stick.style.setProperty('--stick-y','0px');}function moveJoystick(e){if(e.pointerId!==joystickPointer)return;const r=joystick.getBoundingClientRect(),dx=(e.clientX-(r.left+r.width/2))/(r.width*.34),dy=(e.clientY-(r.top+r.height/2))/(r.height*.34);let x=Math.max(-1,Math.min(1,dx)),y=Math.max(-1,Math.min(1,dy));const deadZone=.24;if(Math.hypot(x,y)<deadZone){x=0;y=0;}const vertical=Math.abs(y)>.32&&Math.abs(y)>=Math.abs(x)*.8;const aimingUp=vertical&&y<0;const pressingDown=vertical&&y>0;keys.ArrowLeft=!vertical&&x<-.28;keys.ArrowRight=!vertical&&x>.28;keys.KeyAimUp=aimingUp;keys.ArrowDown=pressingDown;stick.style.setProperty('--stick-x',(x*r.width*.25)+'px');stick.style.setProperty('--stick-y',(y*r.height*.25)+'px');}joystick.addEventListener('pointerdown',e=>{e.preventDefault();joystickPointer=e.pointerId;joystick.setPointerCapture(e.pointerId);moveJoystick(e)});joystick.addEventListener('pointermove',moveJoystick);['pointerup','pointercancel','lostpointercapture'].forEach(type=>joystick.addEventListener(type,releaseJoystick));document.querySelectorAll('[data-key]').forEach(btn=>{const code=btn.dataset.key;btn.addEventListener('pointerdown',e=>{e.preventDefault();keys[code]=true;if(code==='KeyF'||code==='KeyX'){firePressed=true;fireButtonHeld=true;}if(code==='Space'){if(level>=8)requestJump();else jumpBuffer=.2;}btn.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(type=>btn.addEventListener(type,()=>{keys[code]=false;if(code==='KeyF'||code==='KeyX')fireButtonHeld=false;}))});
 

@@ -1338,7 +1338,8 @@ function buildLevel(index){
    {x:3660,y:315,width:36,height:18,leftHeight:315,rightHeight:315,invisible:true},
    {x:4690,y:265,width:140,height:18,leftHeight:265,rightHeight:270,invisible:true},
    {x:4950,y:340,width:50,height:18,leftHeight:340,rightHeight:355,invisible:true},
-   {x:5760,y:300,width:145,height:18,leftHeight:350,rightHeight:300,invisible:true}
+   {x:5760,y:300,width:145,height:18,leftHeight:350,rightHeight:300,invisible:true},
+   {x:3890,y:180,width:180,height:18,leftHeight:180,rightHeight:180,invisible:false}
   ];
   platforms=[[0,GROUND,len,90]];
   frostPlatforms=[];
@@ -3436,7 +3437,10 @@ function ensureLevelCoinRewards(index){
  const tenCoins=gems.filter(g=>g.redTen||g.value===10);
  const missingTen=Math.max(0,(requiredRedCoinLevel?10:2)-tenCoins.length);
  let chosen=[];
- if(index===20){
+ if(index===18){
+  // Ten distinct red coins on reachable platforms; the new raised shelf at x=3890 provides a step to the highest coin.
+  chosen=[{x:1436,y:222},{x:2058,y:277},{x:2797,y:168},{x:3238,y:217},{x:3673,y:177},{x:3980,y:132},{x:4760,y:217},{x:4975,y:292},{x:5594,y:188},{x:5832,y:252}];
+ }else if(index===20){
   chosen=[platforms[8],platforms[11]].filter(Boolean).map(p=>({x:p[0]+p[2]/2,y:p[1]-42}));
  }else if(index===21){
   const fixed=world6PlatformStates.filter(s=>!s.moving&&s.index>24&&s.index<105).map(s=>platforms[s.index]).filter(Boolean);

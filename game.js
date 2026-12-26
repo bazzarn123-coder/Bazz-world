@@ -2573,13 +2573,13 @@ function drawWorld7Bubbles(){
  }
 }
 
-let debugHitboxesEnabled=false;
+let debugHitboxesEnabled=true;
 function drawDebugHitboxes(){
-  if(!debugHitboxesEnabled)return;
+  if(level!==12||!debugHitboxesEnabled)return;
   const rect=(x,y,w,h,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(x-camera,y,w,h);ctx.restore();};
   const line=(x1,y1,x2,y2,color='#ffb52e')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(x1-camera,y1);ctx.lineTo(x2-camera,y2);ctx.stroke();ctx.restore();};
   const ellipse=(x,y,rx,ry,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.beginPath();ctx.ellipse(x-camera,y,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.restore();};
-  rect(player.x,player.y,player.w,player.h,'#39e6ff');
+  rect(player.x,player.y-39,player.w,player.h,'#39e6ff');
   if(level===20)for(const c of world61CrowBridges)if(c.alive)rect(c.x-c.w/2,c.surfaceY-2,c.w,4,'#39e6ff');
   for(const e of enemies){
    if(!e.alive||e.defeated||e.type==='w5Crow')continue;
@@ -2602,8 +2602,8 @@ function drawDebugHitboxes(){
     rect(x-half,top,half*2,bottom-top);continue;
    }
    const halfW=e.type==='w3Scorpion'?32:e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?32:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:e.type==='world84PatrolRat'?53:e.type==='w5Crow'?56:29;
-   const top=e.type==='w3Scorpion'?y-41:e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-57:e.type==='w4Badger'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w5Boar'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0))-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?(GROUND+(e.editorHitboxOffsetY||0))-56:e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0))-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
-   const bottom=e.type==='w3Scorpion'?y:e.type==='cactus'||e.type==='coyote'?y:e.type==='w4RockFloor'?y+57:e.type==='w4RockPlatform'?y:e.type==='w4Badger'||e.type==='w5Boar'||e.type==='hedgehog'||e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w4Bat'?y+29:e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='snowOwl'?y+44:e.type==='penguin'?y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y+2:e.type==='w5Crow'?y+39:e.type==='w6Crow'?y+23:e.type==='w6Wasp'?y+15:e.type==='wasp'?y+31:y+2;
+   const top=e.type==='w3Scorpion'?y-41:e.type==='cactus'?y-168:e.type==='coyote'?y-87:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?y-77:e.type==='w4Badger'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w5Boar'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w4Bat'?y-29:e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0))-224:e.type==='snowOwl'?y-44:e.type==='penguin'?y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y-94:e.type==='hedgehog'?(GROUND+(e.editorHitboxOffsetY||0))-56:e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0))-83:e.type==='w5Crow'?y-39:e.type==='w6Crow'?y-25:e.type==='w6Wasp'?y-15:e.type==='wasp'?y-31:y-112;
+   const bottom=e.type==='w3Scorpion'?y:e.type==='cactus'||e.type==='coyote'?y:e.type==='w4RockFloor'?y+37:e.type==='w4RockPlatform'?y-20:e.type==='w4Badger'||e.type==='w5Boar'||e.type==='hedgehog'||e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w4Bat'?y+29:e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='snowOwl'?y+44:e.type==='penguin'?y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?y+2:e.type==='w5Crow'?y+39:e.type==='w6Crow'?y+23:e.type==='w6Wasp'?y+15:e.type==='wasp'?y+31:y+2;
    rect(x-halfW,top,halfW*2,bottom-top);
   }
   if(level>=8&&level<=11)for(const v of world3Vultures)if(v.alive)ellipse(v.x,v.y+Math.sin(elapsed*2.3+v.phase)*5,57,40.5);

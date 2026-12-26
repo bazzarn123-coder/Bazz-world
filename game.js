@@ -3577,20 +3577,8 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   startButton.dataset.levelIndex=String(selectedLevel);
   startButton.disabled=walkerPositionIndex!==selectedLevel;
  };
- let walkSpeedMultiplier=1,activeWalkSegment=null,lastMapTapAt=0;
- const speedUpCurrentWalkSegment=()=>{
-  const segment=activeWalkSegment;if(!segment)return;
-  const computed=getComputedStyle(walker),currentLeft=computed.left,currentTop=computed.top;
-  const remaining=Math.max(100,segment.duration-(performance.now()-segment.startedAt));
-  walker.style.transition='none';walker.style.left=currentLeft;walker.style.top=currentTop;walker.offsetWidth;
-  const fasterDuration=Math.max(100,remaining/8);
-  segment.duration=fasterDuration;segment.startedAt=performance.now();
-  walker.style.transition='left '+fasterDuration+'ms linear, top '+fasterDuration+'ms linear';
-  walker.style.left=segment.nextLeft;walker.style.top=segment.nextTop;
-  segment.scheduleCompletion(fasterDuration);
- };
+ let lastMapTapAt=0;
  const walkToLevel=(destination,doubleTap=false)=>{
-  if(doubleTap){walkSpeedMultiplier=8;speedUpCurrentWalkSegment();}
   const moveSeq=++__mapDiag.moveSeq;
   const fromNode=walkerPositionIndex;
   const queued=walkerMoving;
@@ -3602,45 +3590,36 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   (async()=>{
    while(true){
     while(walkerPositionIndex!==walkDestination){
-     const direction=walkDestination>walkerPositionIndex?1:-1;
-     const next=walkerPositionIndex+direction,from=markerPoints[walkerPositionIndex],to=markerPoints[next];
+     const from=markerPoints[walkerPositionIndex],to=markerPoints[walkDestination];
+     const next=walkDestination;
      const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
      const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
-     const duration=Math.max(800,Math.min(1600,distance*5))/walkSpeedMultiplier;
+     const duration=Math.max(650,Math.min(2400,distance*3.5));
      walker.style.transition='none';
      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
      const transitionId=moveSeq+':'+walkerPositionIndex+'>'+next;
      let transitionEndFired=false;
      __mapDiag.activeTransitionId=transitionId;
-     window.__bazMapDiag.record({kind:'transition-start',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,fromNode:walkerPositionIndex,toNode:next,duration});
+     window.__bazMapDiag.record({kind:'transition-start',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,fromNode:walkerPositionIndex,toNode:next,duration,straightLine:true});
      walker.style.transition='left '+duration+'ms linear, top '+duration+'ms linear';
      walker.style.left=nextLeft;walker.style.top=nextTop;
      const onTransitionEnd=event=>{if(event.target!==walker||(event.propertyName!=='left'&&event.propertyName!=='top'))return;transitionEndFired=true;window.__bazMapDiag.record({kind:'transitionend',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,propertyName:event.propertyName,transitionEndFired:true,committedCurrentNode:walkerPositionIndex});};
      walker.addEventListener('transitionend',onTransitionEnd);
-     const segment={duration,startedAt:performance.now(),nextLeft,nextTop,timerId:null,scheduleCompletion:null};
      await new Promise(resolve=>{
-      segment.scheduleCompletion=delay=>{
-       if(segment.timerId!==null)clearTimeout(segment.timerId);
-       segment.timerId=window.setTimeout(()=>{__mapDiag.activeTimerId=null;window.__bazMapDiag.record({kind:'movement-timeout-complete',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,timerId:segment.timerId,transitionEndFired,committedCurrentNode:walkerPositionIndex});resolve();},delay+80);
-       __mapDiag.activeTimerId=segment.timerId;
-      };
-      activeWalkSegment=segment;segment.scheduleCompletion(duration);
+      const timerId=window.setTimeout(()=>{__mapDiag.activeTimerId=null;window.__bazMapDiag.record({kind:'movement-timeout-complete',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,timerId,transitionEndFired,committedCurrentNode:walkerPositionIndex});resolve();},duration+100);
+      __mapDiag.activeTimerId=timerId;
      });
-     if(activeWalkSegment===segment)activeWalkSegment=null;
      walker.removeEventListener('transitionend',onTransitionEnd);
      walkerPositionIndex=next;
      window.__bazMapDiag.record({kind:'movement-node-committed',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,transitionEndFired,committedCurrentNode:walkerPositionIndex});
      if(__mapDiag.activeTransitionId===transitionId)__mapDiag.activeTransitionId=null;
     }
-    // Keep the movement request open for one frame at the destination.
-    // A tap arriving as the previous journey ends can then update the
-    // destination instead of being discarded by the finishing handler.
     await new Promise(resolve=>requestAnimationFrame(resolve));
     if(walkerPositionIndex===walkDestination)break;
    }
    walker.style.transition='none';
    walker.classList.remove('is-walking');
-   walkerMoving=false;walkSpeedMultiplier=1;activeWalkSegment=null;
+   walkerMoving=false;
    updateStartButton();
   })();
  };

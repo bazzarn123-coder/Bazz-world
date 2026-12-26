@@ -1953,7 +1953,7 @@ function drawFirepowerPickup(p){
 function drawGem(g){
  const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob+(level>=16&&level<=19?-30:0)+(level>=12&&level<=15?-39:0),spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
  if(g.redTen||g.sandyTen){
-  const sandy=!!g.sandyTen,lightBlue=[6,26].includes(level),wood=[18,29].includes(level),reduced=[6,18,29].includes(level);
+  const sandy=!!g.sandyTen,lightBlue=[6,26].includes(level),wood=[18,29].includes(level),reduced=[6,18,26,29].includes(level);
   ctx.save();ctx.translate(x,y);if(sandy||reduced)ctx.scale(.7,.7);
   const shadow=sandy?'#b58a54':lightBlue?'#a9d8eb':wood?'#694326':'#ff5364';
   const outer=sandy?'#49301c':lightBlue?'#83b9d0':wood?'#4a2c18':'#641322';

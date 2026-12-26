@@ -1661,7 +1661,26 @@ function buildLevel(index){
   if(bg.complete&&bg.naturalWidth){
    const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale;
    ctx.fillStyle='#173b58';ctx.fillRect(0,0,W,H);
-   for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++){const tileX=tile*drawW-camera;if(Math.abs(tile%2)===1){ctx.save();ctx.translate(tileX+drawW,0);ctx.scale(-1,1);ctx.drawImage(bg,0,0,iw,ih,0,0,drawW+1,H);ctx.restore();}else ctx.drawImage(bg,0,0,iw,ih,tileX,0,drawW+1,H);}
+   if(level===26){
+    // World 7.3: alternate the same background and its mirror. Snap shared tile
+    // boundaries to whole screen pixels so fractional scaling cannot leave seams.
+    const firstTile=Math.floor(camera/drawW),lastTile=Math.ceil((camera+VIEW_W)/drawW);
+    for(let tile=firstTile;tile<=lastTile;tile++){
+     const left=Math.floor(tile*drawW-camera),right=Math.ceil((tile+1)*drawW-camera),tileWidth=right-left;
+     if(Math.abs(tile%2)===1){
+      ctx.save();ctx.translate(left+tileWidth,0);ctx.scale(-1,1);
+      ctx.drawImage(bg,0,0,iw,ih,0,0,tileWidth,H);ctx.restore();
+     }else ctx.drawImage(bg,0,0,iw,ih,left,0,tileWidth,H);
+    }
+   }else{
+    for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++){
+     const tileX=tile*drawW-camera;
+     if(Math.abs(tile%2)===1){
+      ctx.save();ctx.translate(tileX+drawW,0);ctx.scale(-1,1);
+      ctx.drawImage(bg,0,0,iw,ih,0,0,drawW+1,H);ctx.restore();
+     }else ctx.drawImage(bg,0,0,iw,ih,tileX,0,drawW+1,H);
+    }
+   }
    return;
   }
  }

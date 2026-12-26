@@ -3449,7 +3449,7 @@ function ensureLevelCoinRewards(index){
   chosen=[{x:520,y:425},{x:1280,y:350},{x:2040,y:450},{x:2780,y:400},{x:3520,y:425},{x:4280,y:350},{x:5050,y:450},{x:5800,y:400},{x:6540,y:425},{x:7300,y:375}];
  }else if(index===30){
   // Ten distinct red coins spread across five heights, with most placed low in the level.
-  chosen=[{x:Math.round(len*.08),y:420},{x:Math.round(len*.17),y:350},{x:Math.round(len*.26),y:280},{x:Math.round(len*.35),y:210},{x:Math.round(len*.44),y:140},{x:Math.round(len*.53),y:350},{x:Math.round(len*.62),y:420},{x:Math.round(len*.71),y:280},{x:Math.round(len*.80),y:210},{x:Math.round(len*.90),y:140}];
+  chosen=[{x:Math.round(len*.08),y:420},{x:Math.round(len*.17),y:350},{x:Math.round(len*.26),y:280},{x:Math.round(len*.35),y:210},{x:Math.round(len*.44),y:140},{x:Math.round(len*.53),y:350},{x:Math.round(len*.62),y:420},{x:Math.round(len*.71),y:280},{x:Math.round(len*.80),y:210},{x:Math.round(len*.90),y:240}];
  }else if(index===15){
   // Place the red ten-point coins over the reachable Thornroot Hall shelves.
   chosen=[{x:4370,y:124},{x:2220,y:140}];

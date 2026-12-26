@@ -2636,12 +2636,13 @@ function draw1UpPickup(p){
  if(oneUpSprite.complete&&oneUpSprite.naturalWidth>0){
   const frame=Math.floor(elapsed*10)%12;
   const col=frame%6,row=Math.floor(frame/6);
-  const sx=Math.round(col*oneUpSprite.naturalWidth/6);
-  const ex=Math.round((col+1)*oneUpSprite.naturalWidth/6);
+  const frameEdges=[0,158,310,432,507,665,806];
+  const sx=frameEdges[col],sw=frameEdges[col+1]-sx;
   const rowTop=Math.round(row*oneUpSprite.naturalHeight/2);
-  const sy=rowTop+38,sw=ex-sx,sh=150;
+  const sy=rowTop+38,sh=150;
+  const drawW=size*sw/sh;
   ctx.save();ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(oneUpSprite,sx,sy,sw,sh,x-size/2,y-size/2,size,size);
+  ctx.drawImage(oneUpSprite,sx,sy,sw,sh,x-drawW/2,y-size/2,drawW,size);
   ctx.restore();
  }
 }

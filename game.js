@@ -2635,9 +2635,11 @@ function draw1UpPickup(p){
  const x=p.x-camera,y=p.y-cameraY,size=48;
  if(oneUpSprite.complete&&oneUpSprite.naturalWidth>0){
   const frame=Math.floor(elapsed*10)%12;
-  const frameW=oneUpSprite.naturalWidth/6,frameH=oneUpSprite.naturalHeight/2;
   const col=frame%6,row=Math.floor(frame/6);
-  const sx=col*frameW,sy=row*frameH+38,sw=frameW,sh=150;
+  const sx=Math.round(col*oneUpSprite.naturalWidth/6);
+  const ex=Math.round((col+1)*oneUpSprite.naturalWidth/6);
+  const rowTop=Math.round(row*oneUpSprite.naturalHeight/2);
+  const sy=rowTop+38,sw=ex-sx,sh=150;
   ctx.save();ctx.imageSmoothingEnabled=true;
   ctx.drawImage(oneUpSprite,sx,sy,sw,sh,x-size/2,y-size/2,size,size);
   ctx.restore();

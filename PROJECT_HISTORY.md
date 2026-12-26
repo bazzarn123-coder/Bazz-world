@@ -3157,3 +3157,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Updated the game.js cache key to 20261226-world3-enemy-progression1.
 - Validation: JavaScript syntax parsing passed. Browser/device gameplay testing and GitHub Pages deployment verification remain pending.
 - Scope: World 3 enemy setup and the script cache key only; no other worlds or existing enemy behaviours intentionally changed.
+
+
+## 2026-12-26 — World 5 bird stomps and World 5.3 red-coin objective
+
+- World 5 flying crows can now be defeated by a descending top-down jump in all four World 5 levels. A successful stomp bounces Baz upward; side contact remains a hazard. This corrects the prior World 5.1-only bird-contact handling.
+- World 5.3 (internal level index 18, Crystal River) now has ten red ten-point coins at separate positions above its existing platform route, spanning lower and higher ledges. The existing platform layout and other enemies are unchanged.
+- World 5.3 now displays a red-coin counter and the exit remains locked until all ten red coins are collected.
+- Added a World 5.3 introductory overlay with a START LEVEL button and instructions to collect all ten red coins. Gameplay pauses until the button is pressed.
+- Other World 5 levels, their existing coin rewards, enemies, platforms, and boss behaviour were not intentionally changed.
+- Validation: JavaScript syntax parsing passed. Device gameplay and GitHub Pages deployment remain to be verified.

@@ -3196,13 +3196,13 @@ function update(dt){
    const coinTouchRadius=42;
    if(dx*dx+dy*dy<=coinTouchRadius*coinTouchRadius){
     g.taken=true;score+=g.value||1;playGameSound(g.blue?'powerup':'coin');const heartRestored=awardCoinHeart(g);
-    scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);
+    scoreEl.textContent=score+' / '+(gems.reduce((total,coin)=>total+(coin.value||1),0)+(level===26?10:0));
     if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10';}
     else{const collected=gems.filter(coin=>!coin.green&&coin.taken).length;message.textContent='GOLD COINS — '+collected+'/50';}if(heartRestored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!';
    }
   });
  }else{
-  gems.forEach(g=>{if(g.taken||(g.green&&!balloonBoarded))return;const coinHitboxOffset=level===22?80:0;const dx=player.x+player.w/2-g.x,dy=pickupPlayerCenterY-(g.y+coinHitboxOffset),reach=g.basketOffset!==undefined?86:g.green?52:(g.value===20||g.redTen||g.sandyTen)?55:32;if(dx*dx+dy*dy<reach*reach){g.taken=true;score+=g.value||1;playGameSound(g.blue?'powerup':'coin');const heartRestored=awardCoinHeart(g);scoreEl.textContent=score+' / '+gems.reduce((total,coin)=>total+(coin.value||1),0);if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10'}else if(g.blue){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='BLUE COIN ACQUIRED — DOUBLE JUMP UNLOCKED!'}else if(g.sandyTen){message.textContent='BONUS COIN! +10 COINS'}else if(g.redTen){message.textContent=level===14?'BONUS CRYSTAL! +10 COINS':level===2?'SPECIAL LEAF! +10 COINS':'BONUS COIN! +10 COINS'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}if(heartRestored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!'}});
+  gems.forEach(g=>{if(g.taken||(g.green&&!balloonBoarded))return;const coinHitboxOffset=level===22?80:0;const dx=player.x+player.w/2-g.x,dy=pickupPlayerCenterY-(g.y+coinHitboxOffset),reach=g.basketOffset!==undefined?86:g.green?52:(g.value===20||g.redTen||g.sandyTen)?55:32;if(dx*dx+dy*dy<reach*reach){g.taken=true;score+=g.value||1;playGameSound(g.blue?'powerup':'coin');const heartRestored=awardCoinHeart(g);scoreEl.textContent=score+' / '+(gems.reduce((total,coin)=>total+(coin.value||1),0)+(level===26?10:0));if(g.green){const collected=gems.filter(coin=>coin.green&&coin.taken).length;message.textContent='GREEN COINS — '+collected+'/10'}else if(g.blue){hasDoubleJump=true;doubleJumpAvailable=true;message.textContent='BLUE COIN ACQUIRED — DOUBLE JUMP UNLOCKED!'}else if(g.sandyTen){message.textContent='BONUS COIN! +10 COINS'}else if(g.redTen){message.textContent=level===14?'BONUS CRYSTAL! +10 COINS':level===2?'SPECIAL LEAF! +10 COINS':'BONUS COIN! +10 COINS'}else if(g.value===20){message.textContent='MEGA COIN! +20 COINS'}if(heartRestored)message.textContent='50 GOLD COINS COLLECTED — ONE HEART RESTORED!'}});
  }
  if(player.onGround&&hasDoubleJump)doubleJumpAvailable=true;
  if(level===23&&player.y+player.h>=cameraY+400){

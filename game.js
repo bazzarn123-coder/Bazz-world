@@ -2573,7 +2573,7 @@ function drawWorld7Bubbles(){
  }
 }
 
-let debugHitboxesEnabled=true;
+let debugHitboxesEnabled=false;
 function drawDebugHitboxes(){
   if(level!==12||!debugHitboxesEnabled)return;
   const rect=(x,y,w,h,color='#ff2bd6')=>{ctx.save();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.setLineDash([6,4]);ctx.strokeRect(x-camera,y,w,h);ctx.restore();};

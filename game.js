@@ -3447,23 +3447,22 @@ function ensureLevelCoinRewards(index){
   const fixed=world6PlatformStates.filter(s=>!s.moving&&s.index>24&&s.index<105).map(s=>platforms[s.index]).filter(Boolean);
   if(fixed.length)chosen=[fixed[Math.floor(fixed.length*.28)],fixed[Math.floor(fixed.length*.72)]].filter(Boolean).map(p=>({x:p[0]+p[2]/2,y:p[1]-42}));
  }else if(index===29){
-  // Ten separate red coins: one randomly chosen platform in each lengthwise section.
-  // Their centres are widely spaced and sit clearly above the invisible woodland platforms.
+  // Ten separate red coins in fixed positions, selected deterministically
+  // from the platforms in each lengthwise section.
   const sectionWidth=(len-400)/10;
   for(let n=0;n<10;n++){
    const sectionStart=200+n*sectionWidth,sectionEnd=sectionStart+sectionWidth;
    const candidates=platforms.slice(1).filter(p=>{
     const center=p[0]+p[2]/2;
     return center>=sectionStart&&center<sectionEnd&&p[2]>=60&&p[1]>45&&p[1]<GROUND;
-   });
-   const pick=candidates.length?candidates[Math.floor(Math.random()*candidates.length)]:null;
+   }).sort((a,b)=>(a[0]+a[2]/2)-(b[0]+b[2]/2));
+   const pick=candidates.length?candidates[Math.floor((candidates.length-1)/2)]:null;
    const x=pick?pick[0]+pick[2]/2:(sectionStart+sectionEnd)/2;
    const meta=pick?editorPlatformMeta.get(pick):null;
    const surface=meta?Math.min(meta.leftY,meta.rightY):(pick?pick[1]:GROUND);
    const y=Math.max(85,Math.min(GROUND-90,surface-90));
    chosen.push({x,y});
-  }
- }else if(index===26){
+  } }else if(index===26){
   // Ten non-overlapping red coins scattered through five underwater height bands, weighted toward the lower water.
   chosen=[{x:520,y:425},{x:1280,y:350},{x:2040,y:450},{x:2780,y:400},{x:3520,y:425},{x:4280,y:350},{x:5050,y:450},{x:5800,y:400},{x:6540,y:425},{x:7300,y:375}];
  }else if(index===15){

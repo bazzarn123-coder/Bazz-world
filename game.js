@@ -1954,7 +1954,7 @@ function drawGem(g){
  const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob+(level>=16&&level<=19?-30:0)+(level>=12&&level<=15?-39:0),spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
  if(g.redTen||g.sandyTen){
   const sandy=!!g.sandyTen;
-  ctx.save();ctx.translate(x,y);
+  ctx.save();ctx.translate(x,y);if(sandy)ctx.scale(.7,.7);
   ctx.shadowColor=sandy?'#b58a54':'#ff5364';ctx.shadowBlur=30;
   ctx.fillStyle=sandy?'#49301c':'#641322';ctx.beginPath();ctx.arc(0,0,34,0,Math.PI*2);ctx.fill();
   ctx.fillStyle=sandy?'#b58a54':'#f02d49';ctx.beginPath();ctx.arc(0,0,29,0,Math.PI*2);ctx.fill();
@@ -3441,7 +3441,15 @@ function ensureLevelCoinRewards(index){
  const tenCoins=gems.filter(g=>g.redTen||g.value===10);
  const missingTen=Math.max(0,(requiredRedCoinLevel?10:2)-tenCoins.length);
  let chosen=[];
- if(index===18){
+ if(index===10){
+  // World 3.3: six coins sit on the six reachable desert steps; four are at ground level beneath the steps.
+  // The ground coins are deliberately tucked under the platforms, but remain walk-up pickups.
+  chosen=[
+   {x:2991,y:338},{x:3206,y:288},{x:3371,y:238},
+   {x:3586,y:178},{x:3876,y:148},{x:4096,y:208},
+   {x:2991,y:430},{x:3371,y:430},{x:3876,y:430},{x:4096,y:430}
+  ];
+ }else if(index===18){
   // Ten distinct red coins on reachable platforms; the new raised shelf at x=3890 provides a step to the highest coin.
   chosen=[{x:1436,y:222},{x:2058,y:277},{x:2797,y:168},{x:3238,y:217},{x:3673,y:177},{x:3980,y:132},{x:4760,y:217},{x:4975,y:292},{x:5594,y:188},{x:5832,y:252}];
  }else if(index===20){

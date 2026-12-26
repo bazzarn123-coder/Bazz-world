@@ -1953,12 +1953,16 @@ function drawFirepowerPickup(p){
 function drawGem(g){
  const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob+(level>=16&&level<=19?-30:0)+(level>=12&&level<=15?-39:0),spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
  if(g.redTen||g.sandyTen){
-  const sandy=!!g.sandyTen;
-  ctx.save();ctx.translate(x,y);if(sandy)ctx.scale(.7,.7);
-  ctx.shadowColor=sandy?'#b58a54':'#ff5364';ctx.shadowBlur=30;
-  ctx.fillStyle=sandy?'#49301c':'#641322';ctx.beginPath();ctx.arc(0,0,34,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle=sandy?'#b58a54':'#f02d49';ctx.beginPath();ctx.arc(0,0,29,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle=sandy?'#f0d5a7':'#ffd4d8';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,23,0,Math.PI*2);ctx.stroke();
+  const sandy=!!g.sandyTen,lightBlue=[6,26].includes(level),wood=[18,29].includes(level),reduced=[6,18,29].includes(level);
+  ctx.save();ctx.translate(x,y);if(sandy||reduced)ctx.scale(.7,.7);
+  const shadow=sandy?'#b58a54':lightBlue?'#a9d8eb':wood?'#694326':'#ff5364';
+  const outer=sandy?'#49301c':lightBlue?'#83b9d0':wood?'#4a2c18':'#641322';
+  const inner=sandy?'#b58a54':lightBlue?'#c8e8f3':wood?'#98643a':'#f02d49';
+  const outline=sandy?'#f0d5a7':lightBlue?'#f2fbff':wood?'#d8b58a':'#ffd4d8';
+  ctx.shadowColor=shadow;ctx.shadowBlur=30;
+  ctx.fillStyle=outer;ctx.beginPath();ctx.arc(0,0,34,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle=inner;ctx.beginPath();ctx.arc(0,0,29,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle=outline;ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,23,0,Math.PI*2);ctx.stroke();
   ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='bold 21px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('10',0,1);
   ctx.restore();return;
  }

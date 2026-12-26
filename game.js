@@ -2534,7 +2534,8 @@ function loseLife(reason){
 }
 function checkBonusLifeReward(){
  if(bonusLifeLevels.has(level))return false;
- const allCoinsCollected=gems.every(g=>g.taken)&&((level!==26)||world73BubbleVents.length>0&&world73BubbleVents.every(v=>v.taken));
+ const hasCollectibles=gems.length>0||(level===26&&world73BubbleVents.length>0);
+ const allCoinsCollected=hasCollectibles&&gems.every(g=>g.taken)&&((level!==26)||world73BubbleVents.every(v=>v.taken));
  const allEnemiesDefeated=enemies.every(e=>e.alive===false||e.defeated===true||(Number.isFinite(e.hp)&&e.hp<=0)||e.type==='w5Crow')&&world6Crows.filter(c=>c.hazard).every(c=>!c.alive);
  if(!allCoinsCollected||!allEnemiesDefeated)return false;
  bonusLifeLevels.add(level);

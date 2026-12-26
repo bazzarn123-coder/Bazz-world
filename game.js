@@ -92,7 +92,7 @@ function unlockGameAudio(){
 window.addEventListener('pointerdown',unlockGameAudio,{passive:true});
 window.addEventListener('keydown',unlockGameAudio,{passive:true});
 const bazSprite=new Image();bazSprite.src='Bazz3.png?v=20261218-baz-sprite-proportions-temporary1';
-const oneUpSprite=new Image();oneUpSprite.src='one%20up.png?v=20261226-one-up-sprite2';
+const oneUpSprite=new Image();oneUpSprite.src='1%20up.png?v=20261226-static-one-up1';
 const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
 const lisaSprite=new Image();lisaSprite.src='lisa.png?v=20261222-lisa1';
 const lisaScene={x:690,y:GROUND,mode:'idle',count:0,timer:0,talkFrames:[1,2],dialogueText:'',dialogueSpeaker:'',dialogueHidden:false};
@@ -2634,15 +2634,8 @@ function drawDebugHitboxes(){
 function draw1UpPickup(p){
  const x=p.x-camera,y=p.y-cameraY,size=48;
  if(oneUpSprite.complete&&oneUpSprite.naturalWidth>0){
-  const frame=Math.floor(elapsed*10)%12;
-  const col=frame%6,row=Math.floor(frame/6);
-  const frameEdges=[0,158,310,432,507,665,806];
-  const sx=frameEdges[col],sw=frameEdges[col+1]-sx;
-  const rowTop=Math.round(row*oneUpSprite.naturalHeight/2);
-  const sy=rowTop+38,sh=150;
-  const drawW=size*sw/sh;
   ctx.save();ctx.imageSmoothingEnabled=true;
-  ctx.drawImage(oneUpSprite,sx,sy,sw,sh,x-drawW/2,y-size/2,drawW,size);
+  ctx.drawImage(oneUpSprite,x-size/2,y-size/2,size,size);
   ctx.restore();
  }
 }

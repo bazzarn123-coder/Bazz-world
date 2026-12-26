@@ -3583,14 +3583,14 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
   const computed=getComputedStyle(walker),currentLeft=computed.left,currentTop=computed.top;
   const remaining=Math.max(100,segment.duration-(performance.now()-segment.startedAt));
   walker.style.transition='none';walker.style.left=currentLeft;walker.style.top=currentTop;walker.offsetWidth;
-  const fasterDuration=Math.max(100,remaining/4);
+  const fasterDuration=Math.max(100,remaining/8);
   segment.duration=fasterDuration;segment.startedAt=performance.now();
-  walker.style.transition='left '+fasterDuration+'ms ease-in-out, top '+fasterDuration+'ms ease-in-out';
+  walker.style.transition='left '+fasterDuration+'ms linear, top '+fasterDuration+'ms linear';
   walker.style.left=segment.nextLeft;walker.style.top=segment.nextTop;
   segment.scheduleCompletion(fasterDuration);
  };
  const walkToLevel=(destination,doubleTap=false)=>{
-  if(doubleTap){walkSpeedMultiplier=4;speedUpCurrentWalkSegment();}
+  if(doubleTap){walkSpeedMultiplier=8;speedUpCurrentWalkSegment();}
   const moveSeq=++__mapDiag.moveSeq;
   const fromNode=walkerPositionIndex;
   const queued=walkerMoving;
@@ -3613,7 +3613,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
      let transitionEndFired=false;
      __mapDiag.activeTransitionId=transitionId;
      window.__bazMapDiag.record({kind:'transition-start',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,fromNode:walkerPositionIndex,toNode:next,duration});
-     walker.style.transition='left '+duration+'ms ease-in-out, top '+duration+'ms ease-in-out';
+     walker.style.transition='left '+duration+'ms linear, top '+duration+'ms linear';
      walker.style.left=nextLeft;walker.style.top=nextTop;
      const onTransitionEnd=event=>{if(event.target!==walker||(event.propertyName!=='left'&&event.propertyName!=='top'))return;transitionEndFired=true;window.__bazMapDiag.record({kind:'transitionend',moveSeq,tapSeq:__mapDiag.lastTapSeq,transitionId,propertyName:event.propertyName,transitionEndFired:true,committedCurrentNode:walkerPositionIndex});};
      walker.addEventListener('transitionend',onTransitionEnd);

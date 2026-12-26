@@ -13,9 +13,10 @@
     <header class="topbar">
       <div class="brand"><span class="brand-mark">B</span><div><strong>BAZWORLD</strong><small>EIGHT WORLDS · 32 LEVELS</small></div></div>
       <div class="hud" aria-label="Game status">
-        <div class="hud-item"><span class="hud-label">GEMS</span><strong id="score">0 / 0</strong></div>
-        <div class="hud-item"><span class="hud-label">HEARTS</span><strong id="lives">♥ ♥ ♥</strong></div>
-         <div class="hud-item hud-timer"><span class="hud-label">TIME</span><strong id="level-timer">2:00</strong></div>
+        <div class="hud-item hud-hearts"><span class="hud-label">HEARTS</span><strong id="lives">♥ ♥ ♥</strong></div>
+        <div class="hud-item hud-game-lives"><span class="hud-label">LIVES</span><strong id="game-lives">5</strong></div>
+        <div class="hud-item hud-timer"><span class="hud-label">TIME</span><strong id="level-timer">2:00</strong></div>
+        <span id="score" class="hidden" aria-hidden="true">0 / 0</span>
         <div class="hud-item"><span class="hud-label">WORLD</span><strong id="world-label">01 — MEADOW</strong></div>
         <div class="hud-item"><span class="hud-label">LEVEL</span><strong id="level-label">1-1</strong></div>
         <div class="hud-item"><span class="hud-label">STAGE</span><strong id="level-name">The Long Meadow</strong></div>
@@ -99,7 +100,7 @@
   </main>
   <div id="rotate-screen" role="status" aria-live="polite"><img src="./first%20splash.jpg?v=20261225-first-splash1" alt="Rotate your device to landscape to play" draggable="false" /></div>
   <script src="./invisible-boundary-editor.js?v=20261225-world83-boundary-restore1"></script>
-  <script src="./game.js?v=20261226-two-minute-level-timer1"></script>
+  <script src="./game.js?v=20261226-hud-lives-timer-pause1"></script>
   <script src="./map-editor.js?v=20261225-coordinate-hit-test1"></script>
   
 </body>

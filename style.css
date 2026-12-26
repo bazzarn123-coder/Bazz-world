@@ -1063,3 +1063,11 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 /* World 1.3 grassy special-leaf objective HUD. */
 .world53-red-counter.leaf-counter{border-color:#9bd86b;background:#18351aef;color:#e1ffc9;text-shadow:0 0 8px #8bd45a99;box-shadow:0 4px 14px #0005,0 0 14px #8bd45a55;}
 #game-shell.phone-fullscreen #world53-red-counter.leaf-counter{background:#18351af5;border-color:#a7e879;color:#e8ffd7;box-shadow:0 0 0 2px #18351a,0 0 18px #8bd45a99;}
+
+/* World 1.3 leaf-hunt introduction. */
+#world13-intro{z-index:7;background:radial-gradient(ellipse at 50% 15%,#efffdaed 0%,#91c96ff0 38%,#1c4528f5 100%);}
+#world13-intro .panel{border:2px solid #d9f4b5;background:linear-gradient(155deg,#f3ffe7fa,#b9df8efa 48%,#315b35fa);color:#23432a;box-shadow:0 0 34px #b7ed8c99,inset 0 0 28px #fff9;}
+#world13-intro .panel .eyebrow{color:#527d37;}
+#world13-intro .panel h2{color:#315c2a;text-shadow:0 2px #f5ffe8;}
+#world13-intro .panel p{color:#2d4d2b;font-weight:850;line-height:1.65;}
+#world13-intro .panel button{background:linear-gradient(#f6ffe9,#c5e9a1);border:2px solid #fff;color:#315c2a;box-shadow:0 4px 0 #668d4c;}

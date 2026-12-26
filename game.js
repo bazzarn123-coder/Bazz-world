@@ -3117,7 +3117,7 @@ function update(dt){
     const sweptLeft=Math.min(previousBossX,e.x)-halfW,sweptRight=Math.max(previousBossX,e.x)+halfW;
     const overlapsSweepX=player.x+player.w>sweptLeft&&player.x<sweptRight;
     const stompSurface=e.y-176,oldBottom=oldY+player.h,newBottom=player.y+player.h;
-    const crossedBossTop=overlapsSweepX&&player.vy>0&&oldBottom<=e.y-12&&newBottom>=stompSurface-16;
+    const crossedBossTop=overlapsSweepX&&player.vy>0&&oldBottom<=stompSurface+18&&newBottom>=stompSurface-16;
     // Keep the full-height top-landing test, but start side-damage contact lower
     // than the sprite top so BAZ can brush the upper back without taking a heart.
     const sideDamageTop=e.y-148;

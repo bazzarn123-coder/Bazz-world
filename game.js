@@ -3132,6 +3132,10 @@ function update(dt){
    const nearY=Math.max(player.y,Math.min(e.y,player.y+player.h));
    const nx=(nearX-e.x)/32,ny=(nearY-e.y)/23;
    hit=canDamage&&nx*nx+ny*ny<1;
+  }else if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){
+   // Match the World 4 rock-monster collision box to Baz's 39px-raised artwork.
+   const raisedPlayerY=player.y-39;
+   hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&raisedPlayerY<bottom&&raisedPlayerY+player.h>top;
   }else{
    hit=!(e.type==='world7Fish'&&e.fleeing)&&player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
   }
@@ -3141,7 +3145,7 @@ function update(dt){
    e.hp=Math.max(0,e.hp-1);player.y=waspStompSurface-player.h;player.vy=-560;player.onGround=false;doubleJumpAvailable=false;playGameSound('stomp');hit=false;
    if(e.hp<=0){e.alive=false;playGameSound('defeat');message.textContent='WASP QUEEN DEFEATED!';}
    else message.textContent='WASP QUEEN STOMPED! '+e.hp+'/'+e.maxHp+' LEFT';
-  }else if(hit&&e.type!=='world7Fish'&&e.type!=='world7CrabBoss'&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&e.type!=='world3Boss'&&player.vy>80&&oldY+player.h<top+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){playGameSound('stomp');e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false;playGameSound('stomp')}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
+  }else if(hit&&e.type!=='world7Fish'&&e.type!=='world7CrabBoss'&&e.type!=='hedgehog'&&e.type!=='bossWasp'&&e.type!=='frostBoss'&&e.type!=='world3Boss'&&player.vy>80&&(oldY-((e.type==='w4RockFloor'||e.type==='w4RockPlatform')?39:0))+player.h<top+9){if(e.type==='w4RockFloor'||e.type==='w4RockPlatform'){playGameSound('stomp');e.stompHits=(e.stompHits||0)+1;if(e.stompHits>=2){e.alive=false;message.textContent='ROCK MONSTER DEFEATED!'}else{message.textContent='ROCK MONSTER STUNNED — JUMP ON IT AGAIN!'}}else{e.alive=false;playGameSound('stomp')}player.vy=-370}else if(hit&&invuln<=0){if(e.type==='w6Crow')hurtByCrow();else hurt();}
  });
  // World 8 squirrels are hazards only: they cannot be shot or stomped, but contact hurts Baz.
  if(level===28||level===29||level===30){

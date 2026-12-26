@@ -1054,3 +1054,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #world82-intro .panel h2{color:#f1f6d7;text-shadow:0 2px #142b1d;}
 #world82-intro .panel p{color:#e3edcf;font-weight:850;line-height:1.65;}
 #world82-intro .panel button{background:#d6e9a0;color:#20351d;box-shadow:0 5px 0 #718f4b;}
+
+
+/* World 4.3 emerald-crystal objective HUD. */
+.world53-red-counter.emerald-crystal-counter{border-color:#65f2c2;background:#073b35ef;color:#c8fff0;text-shadow:0 0 8px #36e6bbaa;box-shadow:0 4px 14px #0005,0 0 14px #20c99755;}
+#game-shell.phone-fullscreen #world53-red-counter.emerald-crystal-counter{background:#063b35f5;border-color:#75f5d0;color:#d5fff4;box-shadow:0 0 0 2px #063b35,0 0 18px #32e6bd99;}

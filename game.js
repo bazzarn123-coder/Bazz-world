@@ -928,6 +928,15 @@ function buildLevel(index){
  goal={x:info.world===5&&(info.stage===1||info.stage===3)?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===3?420:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
+ if(index===30){
+  // Shift the existing Nightfall Bridge layout onto the original image,
+  // leaving the new mirrored opening section clear for the starting run.
+  const openingOffset=len/3;
+  platforms.slice(1).forEach(p=>p[0]+=openingOffset);
+  gems.forEach(g=>g.x+=openingOffset);
+  enemies.filter(e=>e.type==='hedgehog').forEach(e=>{e.x+=openingOffset;e.min+=openingOffset;e.max+=openingOffset;});
+  world8Squirrels.forEach(e=>{e.x+=openingOffset;if(Number.isFinite(e.minX))e.minX+=openingOffset;if(Number.isFinite(e.maxX))e.maxX+=openingOffset;});
+ }
  camera=0;cameraY=0;score=0;bullets.length=0;
  scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);
  document.querySelector('#world-label').textContent=String(info.world+1).padStart(2,'0')+' — '+world.short;
@@ -1639,7 +1648,7 @@ function buildLevel(index){
   const bg=world8Backgrounds[level-28];
   ctx.fillStyle=level===31?'#6b452e':'#18233d';ctx.fillRect(0,0,W,H);
   if(bg.complete&&bg.naturalWidth){
-   const iw=bg.naturalWidth,ih=bg.naturalHeight,drawW=iw*(H/ih)*(level===30?1.5:1);
+   const iw=bg.naturalWidth,ih=bg.naturalHeight,drawW=iw*(H/ih),world83Extra=level===30?drawW*.5:0,totalDrawW=drawW+world83Extra;
    if(level===28||level===29){
     // Repeat World 8.1 and 8.2 to the end of each level, mirroring every other tile.
     for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++){
@@ -1649,8 +1658,15 @@ function buildLevel(index){
       ctx.drawImage(bg,0,0,iw,ih,0,0,drawW+1,H);ctx.restore();
      }else ctx.drawImage(bg,0,0,iw,ih,tileX,0,drawW+1,H);
     }
+   }else if(level===30){
+    // Add a mirrored copy of the first half of the image before the complete original.
+    // The original windmill and its ending therefore remain single and unchanged.
+    const backgroundCamera=Math.min(Math.max(0,totalDrawW-VIEW_W),camera);
+    const extraX=world83Extra-backgroundCamera;
+    ctx.save();ctx.translate(extraX+world83Extra,0);ctx.scale(-1,1);
+    ctx.drawImage(bg,0,0,iw/2,ih,0,0,world83Extra,H);ctx.restore();
+    ctx.drawImage(bg,world83Extra-backgroundCamera,0,drawW,H);
    }else{
-    // World 8.3 and 8.4 each use one un-repeated image as the complete play area.
     const backgroundCamera=Math.min(Math.max(0,drawW-VIEW_W),camera);
     ctx.drawImage(bg,-backgroundCamera,0,drawW,H);
    }

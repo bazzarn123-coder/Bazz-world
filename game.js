@@ -959,13 +959,23 @@ function buildLevel(index){
   }
   // Four animated vultures cross the desert at varied heights in alternating directions.
   world3Vultures=Array.from({length:4},(_,i)=>({x:len*(i+1)/5,y:[178,238,202,270][i],vx:i%2===0?92:-108,dir:i%2===0?1:-1,phase:i*1.7,alive:true}));
-  // Five ground-patrolling scorpions in every World 3 stage.
+  // Keep the original five scorpions in their existing positions on every stage.
   for(let n=0;n<5;n++){
    const slot=(n+1)/6,baseX=Math.round(len*slot);
    const spread=Math.min(95,len/18),x=Math.max(150,Math.min(len-150,baseX+(Math.random()-.5)*spread));
    const patrol=Math.min(105,Math.max(55,len/35));
    enemies.push({type:'w3Scorpion',x,y:GROUND,v:(n%2===0?1:-1)*(34+Math.random()*20),min:Math.max(120,x-patrol),max:Math.min(len-120,x+patrol),alive:true});
   }
+  // Add three more scorpions at each successive stage after World 3.1.
+  // These are additional enemies; the original scorpions, coyotes, cactuses
+  // and flying vultures retain their existing setup and behaviour.
+  const extraScorpionFractions=info.stage===1?[.083,.417,.75]:
+   info.stage===2?[.083,.25,.417,.583,.75,.917]:
+   info.stage===3?[.04,.083,.25,.38,.417,.583,.71,.75,.917]:[];
+  extraScorpionFractions.forEach((fraction,n)=>{
+   const x=Math.round(len*fraction),patrol=Math.min(85,Math.max(45,len/55));
+   enemies.push({type:'w3Scorpion',x,y:GROUND,v:(n%2===0?1:-1)*(34+Math.random()*20),min:Math.max(120,x-patrol),max:Math.min(len-120,x+patrol),alive:true,animPhase:n*.65});
+  });
   // Five cactuses across World 3: two in the first stage and one in each later stage.
   const cactusCount=info.stage===0?2:1;
   for(let n=0;n<cactusCount;n++){

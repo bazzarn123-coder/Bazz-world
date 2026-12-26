@@ -2534,8 +2534,8 @@ function checkBonusLifeReward(){
  if(bonusLifeAwardedThisRun)return false;
  const hasCollectibles=gems.length>0||(level===26&&world73BubbleVents.length>0);
  const allCoinsCollected=hasCollectibles&&gems.every(g=>g.taken)&&((level!==26)||world73BubbleVents.every(v=>v.taken));
- // Temporary Level 1 diagnostic: hedgehogs must also be defeated; squirrels remain excluded.
- const allEnemiesDefeated=enemies.every(e=>e.type==='squirrel'||e.type==='world8Squirrel'||e.alive===false||e.defeated===true||(Number.isFinite(e.hp)&&e.hp<=0)||e.type==='w5Crow')&&world6Crows.filter(c=>c.hazard).every(c=>!c.alive);
+ // Hedgehogs and squirrels are wildlife/nut enemies, so they do not block the bonus-life reward.
+ const allEnemiesDefeated=enemies.every(e=>e.type==='hedgehog'||e.type==='squirrel'||e.type==='world8Squirrel'||e.alive===false||e.defeated===true||(Number.isFinite(e.hp)&&e.hp<=0)||e.type==='w5Crow')&&world6Crows.filter(c=>c.hazard).every(c=>!c.alive);
  if(!allCoinsCollected||!allEnemiesDefeated)return false;
  bonusLifeAwardedThisRun=true;
  gameLives++;

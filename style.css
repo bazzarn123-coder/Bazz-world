@@ -1021,3 +1021,18 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 @media(max-width:700px){.world53-red-counter{margin:-5px 0 8px auto;padding:6px 11px;font-size:13px;}}
 #game-shell.phone-fullscreen #world53-red-counter{position:absolute;top:104px;right:12px;z-index:6;margin:0;padding:9px 13px;background:#3b1111f2;border:2px solid #ff7373;box-shadow:0 0 0 2px #3b1111,0 0 18px #ff444499;color:#ffd0c8;font-size:17px;}
 @media(max-width:700px){#game-shell.phone-fullscreen #world53-red-counter{top:96px;right:10px;font-size:15px;}}
+
+
+/* Ten-red-coin level introductions: icy ruins and underwater reef themes. */
+#world23-intro{z-index:7;background:radial-gradient(ellipse at 50% 15%,#dff8ffdd 0%,#83c8e8ed 35%,#173b60f2 100%);}
+#world23-intro .panel{border:2px solid #d9f7ff;background:linear-gradient(155deg,#eafafffa,#8fcde6fa 48%,#244d75fa);color:#17344c;box-shadow:0 0 34px #b9f2ff99,inset 0 0 28px #fff9;}
+#world23-intro .panel .eyebrow{color:#356b8a;}
+#world23-intro .panel h2{color:#123b5a;text-shadow:0 2px #fff;}
+#world23-intro .panel p{color:#173c57;font-weight:850;line-height:1.65;}
+#world23-intro .panel button{background:linear-gradient(#f5fdff,#b7eaff);border:2px solid #fff;color:#164361;box-shadow:0 4px 0 #477e9d;}
+#world73-intro{z-index:7;background:radial-gradient(ellipse at 50% 12%,#61e5e0cc 0%,#087e9beF 38%,#062c55f5 100%);}
+#world73-intro .panel{border:2px solid #8ff9ed;background:linear-gradient(155deg,#0d6c82fa,#06445ffb 60%,#09284afa);color:#e5ffff;box-shadow:0 0 34px #48e8df88,inset 0 0 28px #4dd5d522;}
+#world73-intro .panel .eyebrow{color:#9bfff0;}
+#world73-intro .panel h2{color:#fff;text-shadow:0 2px #07506a;}
+#world73-intro .panel p{color:#d8ffff;font-weight:850;line-height:1.65;}
+#world73-intro .panel button{background:linear-gradient(#b6fff3,#36c9c1);border:2px solid #d6fffb;color:#063c52;box-shadow:0 4px 0 #087d88;}

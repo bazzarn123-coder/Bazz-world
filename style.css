@@ -1038,3 +1038,17 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #world73-intro .panel button{background:linear-gradient(#b6fff3,#36c9c1);border:2px solid #d6fffb;color:#063c52;box-shadow:0 4px 0 #087d88;}
 
 .map-controller-row{display:flex;justify-content:center;margin:0 0 8px}#controller-help-button{padding:8px 14px;border:1px solid #ffe28a;background:#263c5d;color:#ffe28a;font:700 11px 'DM Mono',monospace;letter-spacing:.05em}.controller-help{max-width:680px;margin:0 auto 10px;padding:9px 12px;border:1px solid #ffffff35;border-radius:9px;background:#10243ee8;color:#fff;font:700 10px/1.5 'DM Mono',monospace;text-align:center}.controller-help[hidden]{display:none}@media (orientation:landscape) and (max-height:600px){.map-controller-row{margin-bottom:4px}#controller-help-button{padding:6px 10px;font-size:9px}.controller-help{font-size:8px;padding:5px 8px;margin-bottom:5px}}
+
+
+/* World 8.2 woodland coin challenge. */
+.world82-coin-counter{width:max-content;max-width:100%;margin:-7px 0 10px auto;padding:8px 15px;border:2px solid #a8d58a;border-radius:9px;background:#17351fef;color:#efffd8;font:900 16px 'DM Mono',monospace;letter-spacing:.07em;text-align:center;text-shadow:0 0 8px #a8d58a88;box-shadow:0 4px 14px #0005;}
+.world82-coin-counter.hidden{display:none!important;}
+@media(max-width:700px){.world82-coin-counter{margin:-5px 0 8px auto;padding:6px 11px;font-size:13px;}}
+#game-shell.phone-fullscreen #world82-coin-counter{position:absolute;top:48px;right:12px;z-index:6;margin:0;padding:9px 13px;background:#17351ff5;border:2px solid #a8d58a;box-shadow:0 0 0 2px #17351f,0 0 18px #a8d58a66;color:#efffd8;font-size:17px;}
+@media(max-width:700px){#game-shell.phone-fullscreen #world82-coin-counter{top:48px;right:10px;font-size:15px;}}
+#world82-intro{z-index:8;background:linear-gradient(180deg,#10231566,#08180de8),url('./w8.2.jpg?v=20261226-world82-woodland-intro1') center/cover no-repeat;}
+#world82-intro .panel{border:2px solid #b5d58b;background:linear-gradient(155deg,#284d32f5,#142b1df5 58%,#0d1d14f5);color:#f3f5df;box-shadow:0 0 36px #b4d68b55,inset 0 0 28px #d5f0b822;}
+#world82-intro .panel .eyebrow{color:#c5e79b;}
+#world82-intro .panel h2{color:#f1f6d7;text-shadow:0 2px #142b1d;}
+#world82-intro .panel p{color:#e3edcf;font-weight:850;line-height:1.65;}
+#world82-intro .panel button{background:#d6e9a0;color:#20351d;box-shadow:0 5px 0 #718f4b;}

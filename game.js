@@ -1953,12 +1953,12 @@ function drawFirepowerPickup(p){
 function drawGem(g){
  const bob=Math.sin(elapsed*4+g.x)*4,x=g.x-camera,y=g.y+bob+(level>=16&&level<=19?-30:0)+(level>=12&&level<=15?-39:0),spin=.35+Math.abs(Math.sin(elapsed*5+g.x))*.65;
  if(g.redTen){
-  ctx.save();ctx.translate(x,y);ctx.scale(spin,1);
-  ctx.shadowColor='#ff5364';ctx.shadowBlur=22;
-  ctx.fillStyle='#791d2c';ctx.beginPath();ctx.arc(0,0,30,0,Math.PI*2);ctx.fill();
-  ctx.fillStyle='#e52f45';ctx.beginPath();ctx.arc(0,0,26,0,Math.PI*2);ctx.fill();
-  ctx.strokeStyle='#ffb4b9';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,20,0,Math.PI*2);ctx.stroke();
-  ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='bold 19px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('10',0,1);
+  ctx.save();ctx.translate(x,y);
+  ctx.shadowColor='#ff5364';ctx.shadowBlur=30;
+  ctx.fillStyle='#641322';ctx.beginPath();ctx.arc(0,0,34,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#f02d49';ctx.beginPath();ctx.arc(0,0,29,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle='#ffd4d8';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,23,0,Math.PI*2);ctx.stroke();
+  ctx.shadowBlur=0;ctx.fillStyle='#fff';ctx.font='bold 21px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('10',0,1);
   ctx.restore();return;
  }
  if(g.value===20){
@@ -3182,16 +3182,16 @@ function update(dt){
  if(level===27){const crabBoss=enemies.find(e=>e.type==='world7CrabBoss');if(crabBoss&&crabBoss.fightStarted){const arenaLeft=Math.max(0,levels[level].length-VIEW_W);camera=arenaLeft;if(crabBoss.alive)player.x=Math.max(arenaLeft+24,Math.min(goal.x-player.w-8,player.x));}}
  const greenCoinsCollected=level===22?gems.filter(coin=>coin.green&&coin.taken).length:0;
  const redCoinsCollected=[6,18,26].includes(level)?gems.filter(coin=>coin.redTen&&coin.taken).length:0;
- const world82CoinsCollected=level===29?gems.filter(coin=>coin.world82Required&&coin.taken).length:0;
+ const world82CoinsCollected=level===29?gems.filter(coin=>coin.redTen&&coin.taken).length:0;
  const crabBossDefeated=level===27&&!enemies.some(e=>e.type==='world7CrabBoss'&&e.alive);
  const ratBossDefeated=level===31&&!enemies.some(e=>e.type==='world8RatBoss'&&e.alive);
  const world44RockMonstersRemaining=level===15?enemies.filter(e=>(e.type==='w4RockFloor'||e.type==='w4RockPlatform')&&e.alive).length:0;
-  if(rockCounterEl){rockCounterEl.classList.toggle('hidden',level!==15);if(level===15)rockCounterEl.textContent='ROCK MONSTERS REMAINING · '+world44RockMonstersRemaining;}if(world82CoinCounterEl){world82CoinCounterEl.classList.toggle('hidden',level!==29);if(level===29)world82CoinCounterEl.textContent='WOODLAND COINS · '+world82CoinsCollected+'/10';}if(redCoinCounterEl){redCoinCounterEl.classList.toggle('hidden',![6,18,26].includes(level));if([6,18,26,30].includes(level))redCoinCounterEl.textContent='RED COINS · '+redCoinsCollected+'/10';}if(greenCoinCounterEl){greenCoinCounterEl.classList.toggle('hidden',level!==22);if(level===22){const countLabel=greenCoinCounterEl.querySelector('#world63-green-count');if(countLabel)countLabel.textContent=greenCoinsCollected+'/10';const icons=greenCoinCounterEl.querySelectorAll('.green-coin-icon');icons.forEach((icon,index)=>icon.classList.toggle('collected',index<greenCoinsCollected));greenCoinCounterEl.setAttribute('aria-label',greenCoinsCollected+' of 10 green coins collected');}}
+  if(rockCounterEl){rockCounterEl.classList.toggle('hidden',level!==15);if(level===15)rockCounterEl.textContent='ROCK MONSTERS REMAINING · '+world44RockMonstersRemaining;}if(world82CoinCounterEl){world82CoinCounterEl.classList.toggle('hidden',level!==29);if(level===29)world82CoinCounterEl.textContent='RED COINS · '+world82CoinsCollected+'/10';}if(redCoinCounterEl){redCoinCounterEl.classList.toggle('hidden',![6,18,26].includes(level));if([6,18,26,30].includes(level))redCoinCounterEl.textContent='RED COINS · '+redCoinsCollected+'/10';}if(greenCoinCounterEl){greenCoinCounterEl.classList.toggle('hidden',level!==22);if(level===22){const countLabel=greenCoinCounterEl.querySelector('#world63-green-count');if(countLabel)countLabel.textContent=greenCoinsCollected+'/10';const icons=greenCoinCounterEl.querySelectorAll('.green-coin-icon');icons.forEach((icon,index)=>icon.classList.toggle('collected',index<greenCoinsCollected));greenCoinCounterEl.setAttribute('aria-label',greenCoinsCollected+' of 10 green coins collected');}}
  const reachedLevelExit=level===23?false:level===29?(world82CoinsCollected>=10&&player.x+player.w>=goal.x+80):level===30?(player.x+player.w>=goal.x+80):level===20?world61TopPlatformReached&&player.x+player.w>=goal.x+80:level===31?ratBossDefeated&&player.x+player.w>=goal.x+80:level===27?crabBossDefeated&&player.x+player.w>=goal.x+80:level===22?world6TripBalloon?.mode==='landed'&&greenCoinsCollected>=10&&player.x+player.w>=goal.x+80:level===21?(player.x+player.w>=goal.x+80&&player.y+player.h<=goal.y+110):level===15?world44RockMonstersRemaining===0&&player.x+player.w>=goal.x+80:[6,18,26].includes(level)?redCoinsCollected>=10&&player.x+player.w>=goal.x+80:player.x+player.w>=goal.x+80;
  if(level===15&&world44RockMonstersRemaining===0&&!world4ExitUnlockedNotified){world4ExitUnlockedNotified=true;message.textContent='ALL ROCK MONSTERS DEFEATED — EXIT UNLOCKED!';}
  else if(level===15&&player.x+player.w>=goal.x+80&&world44RockMonstersRemaining>0&&player.onGround){message.textContent='ELIMINATE ALL ROCK MONSTERS TO UNLOCK THE EXIT — '+world44RockMonstersRemaining+' REMAINING.';}
  if(level===22&&world6TripBalloon?.mode==='landed'&&greenCoinsCollected<10)message.textContent='COLLECT 10 GREEN COINS TO ACTIVATE THE FLAG — '+greenCoinsCollected+'/10';
- if(level===29&&player.x+player.w>=goal.x+80&&world82CoinsCollected<10)message.textContent='COLLECT ALL 10 WOODLAND COINS TO OPEN THE EXIT — '+world82CoinsCollected+'/10';
+ if(level===29&&player.x+player.w>=goal.x+80&&world82CoinsCollected<10)message.textContent='COLLECT ALL 10 RED COINS TO OPEN THE EXIT — '+world82CoinsCollected+'/10';
  if([6,18,26].includes(level)&&player.x+player.w>=goal.x+80&&redCoinsCollected<10)message.textContent='COLLECT ALL 10 RED COINS TO OPEN THE EXIT — '+redCoinsCollected+'/10';
  if(!(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.alive))&&!(level===3&&enemies.some(e=>e.type==='bossWasp'&&e.alive))&&!(level===7&&enemies.some(e=>e.type==='frostBoss'&&e.alive&&!e.defeated))&&!(level===11&&enemies.some(e=>e.type==='world3Boss'&&e.alive&&!e.defeated))&&!(level===19&&enemies.some(e=>e.type==='w5FinalBoar'&&e.alive))&&reachedLevelExit&&(level>=24&&level<=27||player.onGround)){won=true;saveCompletedLevel(level);playGameSound('finish');player.vx=420;player.face=1;message.textContent='Level complete!';}
  const activeFrostBoss=level===7?enemies.find(e=>e.type==='frostBoss'&&e.alive&&e.fightStarted):null;if(level===31&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.38){const ratBoss=enemies.find(e=>e.type==='world8RatBoss');if(ratBoss&&!ratBoss.fightStarted){ratBoss.fightStarted=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);hasFirepower=true;message.textContent='RAT BOSS — JUMP ON ITS BACK TEN TIMES TO DEFEAT IT!';}}else if(level===27&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.38){const crabBoss=enemies.find(e=>e.type==='world7CrabBoss');if(crabBoss&&!crabBoss.fightStarted){crabBoss.fightStarted=true;camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);hasFirepower=true;message.textContent='CRAB BOSS — WAIT FOR HIS CLAWS TO RISE, THEN FIRE! 5 HITS TO DEFEAT HIM.';}}else if(level===11&&player.x>=Math.max(0,levels[level].length-VIEW_W)+VIEW_W*.34){if(!world3BossSceneLocked){enemies=enemies.filter(e=>e.type==='world3Boss');world3Vultures=[];}world3BossSceneLocked=true;camera=Math.max(0,levels[level].length-VIEW_W);const vulture=enemies.find(e=>e.type==='world3Boss');if(vulture&&!vulture.defeated)player.x=Math.max(camera+20,Math.min(goal.x-player.w-8,player.x));else player.x=Math.max(camera+20,player.x);}else if(level===31&&enemies.some(e=>e.type==='world8RatBoss'&&e.fightStarted)){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,Math.min(goal.x-player.w-8,player.x));}else if(world3BossSceneLocked&&level===11){camera=Math.max(0,levels[level].length-VIEW_W);const vulture=enemies.find(e=>e.type==='world3Boss');if(vulture&&!vulture.defeated)player.x=Math.max(camera+20,Math.min(goal.x-player.w-8,player.x));else player.x=Math.max(camera+20,player.x);}else if(level===19&&world5FinaleSceneLocked){camera=Math.max(0,levels[level].length-VIEW_W);player.x=Math.max(camera+24,player.x);}else if(level===27&&enemies.some(e=>e.type==='world7CrabBoss'&&e.fightStarted)){camera=Math.max(0,levels[level].length-VIEW_W);}else camera=activeFrostBoss?Math.max(0,levels[level].length-VIEW_W):Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));cameraY=level===23?Math.max(-12600,Math.min(0,player.y-H*.5)):level===21?Math.max(-13200,Math.min(cameraY,player.y-H*.5)):level===22&&world6TripBalloon?Math.max(-H*4,Math.min(0,world6TripBalloon.y-H*.5)):level>=20&&level<=23?Math.max(-1320,Math.min(0,player.y-H*.5)):0;if(level===22&&world6TripBalloon){camera=Math.max(0,Math.min(levels[level].length-VIEW_W,world6TripBalloon.x-VIEW_W*.38));}
@@ -3404,7 +3404,7 @@ canvas.addEventListener('pointermove',e=>{
 ['pointerup','pointercancel','lostpointercapture'].forEach(type=>canvas.addEventListener(type,e=>{if(editorDrag&&editorDrag.pointerId===e.pointerId)editorDrag=null;}));
 function ensureLevelCoinRewards(index){
  // Replace scattered ordinary coins with 50 coins in varied groups of 3, 4, and 5.
- gems=gems.filter(g=>g.green||g.blue||g.redTen||g.world82Required||g.value===10||g.value===20);
+ gems=gems.filter(g=>g.green||g.blue||g.redTen||g.value===10||g.value===20);
  const len=levels[index].length,groupSizes=[5,4,3,5,4,4,5,3,4,5,4,4];
  const addGroup=(x,y,size,width=120)=>{const spread=Math.max(48,width-28);for(let n=0;n<size;n++){const offset=size===1?0:(n/(size-1)-.5)*spread;gems.push({x:x+offset,y,taken:false,value:1});}};
  if(index===21){
@@ -3432,25 +3432,8 @@ function ensureLevelCoinRewards(index){
    addGroup(center,y,groupSizes[n],p?p[2]:120);
   }
  }
- // World 8.2: ten ordinary gold coins are randomly placed across the level.
- // Each section gets one coin on a randomly selected existing platform (or ground).
- if(index===29){
-  const sectionWidth=(len-600)/10;
-  for(let n=0;n<10;n++){
-   const sectionStart=300+n*sectionWidth,sectionEnd=sectionStart+sectionWidth;
-   const candidates=platforms.slice(1).filter(p=>{
-    const center=p[0]+p[2]/2;
-    return center>=sectionStart&&center<sectionEnd&&p[2]>=42&&p[1]>45&&p[1]<GROUND;
-   });
-   const pick=candidates.length?candidates[Math.floor(Math.random()*candidates.length)]:null;
-   const x=pick?pick[0]+pick[2]/2:(sectionStart+sectionEnd)/2;
-   const meta=pick?editorPlatformMeta.get(pick):null;
-   const surface=meta?Math.min(meta.leftY,meta.rightY):(pick?pick[1]:GROUND);
-   gems.push({x,y:surface-38,taken:false,value:1,world82Required:true});
-  }
- }
  // Two optional red 10-point coins by default; Worlds 2.3, 5.3 and 7.3 have ten required red coins.
- const requiredRedCoinLevel=[6,18,26].includes(index);
+ const requiredRedCoinLevel=[6,18,26,29].includes(index);
  if(requiredRedCoinLevel)gems=gems.filter(g=>!g.redTen&&g.value!==10);
  const tenCoins=gems.filter(g=>g.redTen||g.value===10);
  const missingTen=Math.max(0,(requiredRedCoinLevel?10:2)-tenCoins.length);
@@ -3463,6 +3446,23 @@ function ensureLevelCoinRewards(index){
  }else if(index===21){
   const fixed=world6PlatformStates.filter(s=>!s.moving&&s.index>24&&s.index<105).map(s=>platforms[s.index]).filter(Boolean);
   if(fixed.length)chosen=[fixed[Math.floor(fixed.length*.28)],fixed[Math.floor(fixed.length*.72)]].filter(Boolean).map(p=>({x:p[0]+p[2]/2,y:p[1]-42}));
+ }else if(index===29){
+  // Ten separate red coins: one randomly chosen platform in each lengthwise section.
+  // Their centres are widely spaced and sit clearly above the invisible woodland platforms.
+  const sectionWidth=(len-400)/10;
+  for(let n=0;n<10;n++){
+   const sectionStart=200+n*sectionWidth,sectionEnd=sectionStart+sectionWidth;
+   const candidates=platforms.slice(1).filter(p=>{
+    const center=p[0]+p[2]/2;
+    return center>=sectionStart&&center<sectionEnd&&p[2]>=60&&p[1]>45&&p[1]<GROUND;
+   });
+   const pick=candidates.length?candidates[Math.floor(Math.random()*candidates.length)]:null;
+   const x=pick?pick[0]+pick[2]/2:(sectionStart+sectionEnd)/2;
+   const meta=pick?editorPlatformMeta.get(pick):null;
+   const surface=meta?Math.min(meta.leftY,meta.rightY):(pick?pick[1]:GROUND);
+   const y=Math.max(85,Math.min(GROUND-90,surface-90));
+   chosen.push({x,y});
+  }
  }else if(index===26){
   // Ten non-overlapping red coins scattered through five underwater height bands, weighted toward the lower water.
   chosen=[{x:520,y:425},{x:1280,y:350},{x:2040,y:450},{x:2780,y:400},{x:3520,y:425},{x:4280,y:350},{x:5050,y:450},{x:5800,y:400},{x:6540,y:425},{x:7300,y:375}];

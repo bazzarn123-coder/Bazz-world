@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#10172b" />
   <meta name="description" content="BAZWORLD — an original 32-level platform adventure across eight worlds." />
   <title>BAZWORLD — Eight Worlds, One Adventure</title>
-  <link rel="stylesheet" href="./style.css?v=20261226-world83-lastcoin-lowered1" />
+  <link rel="stylesheet" href="./style.css?v=20261226-world82-coin-challenge1" />
 </head>
 <body>
   <main id="game-shell">
@@ -27,6 +27,7 @@
     <div id="world63-green-counter" class="world63-green-counter hidden" aria-label="Green coin progress"><div id="world63-green-count" class="world63-green-count" aria-live="polite">0/10</div><div class="world63-green-row" aria-hidden="true"><span class="green-coin-icon"></span><span class="green-coin-icon"></span><span class="green-coin-icon"></span><span class="green-coin-icon"></span><span class="green-coin-icon"></span></div><div class="world63-green-row" aria-hidden="true"><span class="green-coin-icon"></span><span class="green-coin-icon"></span><span class="green-coin-icon"></span><span class="green-coin-icon"></span><span class="green-coin-icon"></span></div></div>
     <div id="world64-bird-counter" class="world64-bird-counter hidden" aria-live="polite">BIRDS LEFT · 10</div>
     <div id="world53-red-counter" class="world53-red-counter hidden" aria-live="polite">RED COINS · 0/10</div>
+    <div id="world82-coin-counter" class="world82-coin-counter hidden" aria-live="polite">WOODLAND COINS · 0/10</div>
     <section id="stage" aria-label="BAZWORLD game">
       <canvas id="game" width="960" height="540" aria-label="2D platform game"></canvas>
       <div id="editor-launchers" aria-label="Editor controls"><button id="edit-level-button" class="editor-launch" type="button">PLATFORM EDITOR</button><button id="foreground-editor-button" class="editor-launch" type="button">FOREGROUND IMAGE</button><button id="boundary-editor-button" class="editor-launch" type="button">INVISIBLE BOUNDARY</button><button id="sprite-editor-button" class="editor-launch" type="button">SPRITE EDITOR</button><button id="hitbox-toggle" class="editor-launch hitbox-toggle" type="button" aria-pressed="false">HITBOXES OFF</button></div>
@@ -37,6 +38,7 @@
       <div id="world53-intro" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="world53-intro-title"><div class="panel"><div class="eyebrow">WORLD 5 · LEVEL 5.3</div><h2 id="world53-intro-title">CRYSTAL RIVER</h2><p>COLLECT ALL TEN RED COINS. THEY ARE SCATTERED THROUGHOUT THE LEVEL — SOME ARE HIGHER AND HARDER TO REACH. FIND EVERY ONE TO OPEN THE EXIT.</p><button id="world53-intro-start" type="button">START LEVEL</button></div></div>
        <div id="world23-intro" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="world23-intro-title"><div class="panel"><div class="eyebrow">WORLD 2 · LEVEL 2.3</div><h2 id="world23-intro-title">FROZEN RUINS</h2><p>COLLECT ALL TEN RED COINS. THEY ARE SCATTERED ACROSS THE FROZEN PLATFORMS — SOME ARE HIGHER AND HARDER TO REACH. FIND EVERY ONE TO OPEN THE EXIT.</p><button id="world23-intro-start" type="button">START LEVEL</button></div></div>
        <div id="world73-intro" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="world73-intro-title"><div class="panel"><div class="eyebrow">WORLD 7 · LEVEL 7.3</div><h2 id="world73-intro-title">CORAL REEF RUN</h2><p>COLLECT ALL TEN RED COINS. SEARCH THE REEF AND ITS HIGHER ROUTES — SOME COINS ARE HARDER TO REACH. FIND EVERY ONE TO OPEN THE EXIT.</p><button id="world73-intro-start" type="button">START LEVEL</button></div></div>
+      <div id="world82-intro" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="world82-intro-title"><div class="panel"><div class="eyebrow">WORLD 8 · LEVEL 8.2</div><h2 id="world82-intro-title">WOODLAND COIN HUNT</h2><p>Ten gold coins are hidden throughout the woodland. Collect all ten to unlock the exit and complete the level.</p><button id="world82-intro-start" type="button">START COIN HUNT</button></div></div>
       <div id="message" class="message">A long adventure across eight worlds awaits.</div>
       <div id="editor-toolbar" class="hidden" aria-label="Level editor controls">
         <div class="editor-toolbar-row"><button id="editor-left" type="button">← VIEW LEFT</button><button id="editor-right" type="button">VIEW RIGHT →</button><span id="editor-status">Drag a platform to move it; drag either end handle sideways to resize it or vertically to adjust its slope.</span></div>
@@ -93,7 +95,7 @@
   </main>
   <div id="rotate-screen" role="status" aria-live="polite"><img src="./first%20splash.jpg?v=20261225-first-splash1" alt="Rotate your device to landscape to play" draggable="false" /></div>
   <script src="./invisible-boundary-editor.js?v=20261225-world83-boundary-restore1"></script>
-  <script src="./game.js?v=20261226-world83-rollback2"></script>
+  <script src="./game.js?v=20261226-world82-coin-challenge1"></script>
   <script src="./map-editor.js?v=20261225-coordinate-hit-test1"></script>
   
 </body>

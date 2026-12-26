@@ -137,7 +137,7 @@ const desert5PlatformSprite=new Image();desert5PlatformSprite.src='w3%205%20bloc
 let world3Platforms=[];
 const frostpeakBackgrounds=['w3.1.jpg','w3.2.jpg','w3.3.jpg','w3.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD3_ASSET_VERSION;return img;});
 const iceBackgrounds=['w2.1.jpg','w2.2.jpg','w2.3.jpg','w2.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD2_ASSET_VERSION;return img;});
-const whisperingWoodsBackgrounds=['w4.1.jpg','w4.2.jpg','w4.3.jpg','w4.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD45_ASSET_VERSION;return img;});
+const world4Background=new Image();world4Background.src='world%204.jpg?v=20261226-world4-background1';
 const crystalCavernsBackgrounds=['w5.1.jpg','w5.2.jpg','w5.3.jpg','w5.4.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD5_ASSET_VERSION;return img;});
 const WORLD7_ASSET_VERSION='20261219-world74-boss-scene-clear-hazards2';
 const world7Backgrounds=['w701.jpg','w702.jpg','w703.jpg','w704.jpg'].map(src=>{const img=new Image();img.src=src+'?v='+WORLD7_ASSET_VERSION;return img;});
@@ -1702,7 +1702,7 @@ function buildLevel(index){
   }
  }
  if(level>=12&&level<=15){
-  const bg=whisperingWoodsBackgrounds[level-12];
+  const bg=world4Background;
   if(bg.complete&&bg.naturalWidth){
    // Fit each World 4 panorama exactly from the top to the bottom of the game view.
    // Repeat horizontally as the camera advances; BAZ's position is independent.

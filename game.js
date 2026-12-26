@@ -3693,6 +3693,7 @@ speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&
  else if(lisaScene.count===5){lisaScene.dialogueSpeaker='lisa';lisaScene.dialogueText='Good luck Baz.';}
  else{lisaScene.dialogueHidden=true;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.mode='departing';lisaScene.timer=0;message.textContent='LISA · 6/6';return;}
  lisaScene.talkFrames=[1,2,3];lisaScene.mode='speaking';lisaScene.timer=0;message.textContent=(lisaScene.dialogueSpeaker==='lisa'?'LISA':'BAZ')+' · '+lisaScene.count+'/6';});
+const controllerHelpButton=document.querySelector('#controller-help-button');controllerHelpButton.addEventListener('click',()=>{const help=document.querySelector('#controller-help');help.hidden=!help.hidden;});
 const mapButton=document.querySelector('#map-button');
 let lastTouchMap=0;
 function activateMap(e){

@@ -2618,7 +2618,7 @@ function drawDebugHitboxes(){
    if(e.type==='world3Boss'){ellipse(x,y-8,48,40);continue;}
    if(e.type==='world8Raven'){ellipse(x,y,48,38);continue;}
    if(e.type==='bossWasp'){if(e.attackState==='patrol'||e.attackState==='dive')ellipse(x,y,32,23);continue;}
-   if(e.type==='frostBoss'){if(!e.defeated){const frontIsLeft=e.face<0;rect(x-75,y-148,75,148,frontIsLeft?'#ff3b30':'#39e66b');rect(x,y-148,75,148,frontIsLeft?'#39e66b':'#ff3b30');line(x-75,y-176,x+75,y-176,'#ffb52e');ctx.save();ctx.fillStyle='#fff';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText(frontIsLeft?'FRONT / DAMAGE':'BACK / SAFE',x-camera,y-190);ctx.restore();}continue;}
+   if(e.type==='frostBoss'){if(!e.defeated&&(e.attackState==='slideLeft'||e.attackState==='slideRight')){const body=[[-70,-42],[-61,-65],[-38,-78],[-7,-82],[24,-75],[52,-58],[72,-37],[68,-15],[48,-5],[18,-8],[-12,-15],[-43,-24],[-64,-30]];const back=[[-18,-78],[-7,-82],[24,-75],[52,-58],[72,-37],[55,-24],[28,-27],[2,-35]];const flip=e.face<0?-1:1;const trace=pts=>{ctx.beginPath();pts.forEach((p,i)=>{const px=x+p[0]*flip,py=y+p[1];if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);});ctx.closePath();};ctx.save();ctx.fillStyle='rgba(57,230,107,.18)';ctx.strokeStyle='#39e66b';ctx.lineWidth=3;ctx.setLineDash([6,4]);trace(body);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(57,230,107,.38)';ctx.strokeStyle='#39e6ff';trace(back);ctx.fill();ctx.stroke();ctx.restore();}continue;}
    if(e.type==='world7Fish'){
     const half=e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55,top=y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3),bottom=y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3);
     rect(x-half,top,half*2,bottom-top);continue;
@@ -2973,168 +2973,23 @@ function update(dt){
   }
   else if(e.type==='penguin'){e.x+=e.v*dt;if(e.x<camera-150)e.alive=false;}
    else if(e.type==='frostBoss'){
-    if(!e.defeated&&e.phase==='shoot'&&e.stompAnim<=0&&e.fightStarted){
-     const playerCenter=player.x+player.w/2,distance=e.x-playerCenter,duration=e.slideDuration||1.7;
-     // Start once BAZ approaches from the left. Then repeat a deliberate
-     // full-arena left slide, two-second pause, right slide, and pause.
-     if(e.attackState==='waiting'&&playerCenter<e.x-30&&distance<270){
-      e.attackState='crouch';e.attackTimer=.16;e.face=-1;
-     }else if(e.attackState==='crouch'){
-      e.attackTimer-=dt;
-      if(e.attackTimer<=0){e.attackState='slideLeft';e.attackTimer=duration;e.slideFrom=e.x;e.slideTo=e.minX;e.face=-1;}
-     }else if(e.attackState==='slideLeft'||e.attackState==='slideRight'){
-      e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/duration;
-      e.x=e.slideFrom+(e.slideTo-e.slideFrom)*p;
-      if(e.attackTimer<=0){
-       e.x=e.slideTo;
-       if(e.attackState==='slideLeft'){e.attackState='pauseLeft';e.attackTimer=2;}
-       else{e.attackState='pauseRight';e.attackTimer=2;}
-      }
-     }else if(e.attackState==='pauseLeft'){
-      e.attackTimer-=dt;
-      if(e.attackTimer<=0){e.attackState='slideRight';e.attackTimer=duration;e.slideFrom=e.x;e.slideTo=e.homeX;e.face=1;}
-     }else if(e.attackState==='pauseRight'){
-      e.attackTimer-=dt;
-      if(e.attackTimer<=0){e.attackState='slideLeft';e.attackTimer=duration;e.slideFrom=e.x;e.slideTo=e.minX;e.face=-1;}
-     }
-     e.x=Math.max(e.minX,Math.min(e.homeX,e.x));
-    }
-    if(e.stompAnim>0){
-     e.stompAnim=Math.max(0,e.stompAnim-dt);
-     if(e.stompAnim<=0){
-      if(e.defeatPending){e.defeated=true;e.defeatPending=false;e.attackState='defeated';message.textContent='FROST KING DEFEATED!';}
-      else{e.attackState=e.x<=(e.minX+e.homeX)/2?'pauseLeft':'pauseRight';e.attackTimer=1.2;}
-     }
-    }
-   }
-   else if(e.type==='hedgehog'||e.type==='snowmanWalker'){e.x+=e.v*dt;if(e.x<e.min||e.x>e.max){e.v*=-1;e.x=Math.max(e.min,Math.min(e.max,e.x))}}
-  else if(e.type==='snowmanThrower'){e.throwCooldown-=dt;if(e.throwCooldown<=0){const dir=Math.sign(player.x+player.w/2-e.x)||1;snowballs.push({x:e.x+dir*24,y:e.y-42,vx:dir*225,vy:-135,life:3.2});e.throwCooldown=2.4;}}
-  else if(e.type==='snowOwl'){
-    if(e.state==='barnPatrol'){
-     e.x+=e.vx*dt;
-     if(e.x>e.maxX)e.x=e.minX;
-     else if(e.x<e.minX)e.x=e.maxX;
-     e.y=e.baseY+Math.sin(elapsed*3.2+(e.phase||0))*5;
-    }else if(e.state==='waiting'){
-     if(e.x>=camera-30&&e.x<=camera+VIEW_W+30){e.state='flying';e.flightClock=0;e.vx=-360;}
-    }else{
-     e.flightClock+=dt;e.x+=e.vx*dt;
-     const swoopDuration=1.55,swoopProgress=Math.min(1,e.flightClock/swoopDuration);
-     const swoop=e.diveOnPass?Math.sin(Math.PI*swoopProgress)*118:0;
-     e.y=e.baseY+swoop+Math.sin(e.flightClock*3.2+e.phase)*5;
-     if(e.x<camera-155)e.alive=false;
-    }
-   }
-  else if(e.type==='bossWasp'){
-   // The Queen is completely paused until her sprite enters BAZ's horizontal viewport.
-   // Attack timers and movement also pause if she moves off-screen, then resume on re-entry.
-   const frameLeft=Math.max(0,Math.min(levels[level].length-VIEW_W,player.x-VIEW_W*.38));
-   const bossInFrame=e.x+58>=frameLeft&&e.x-58<=frameLeft+VIEW_W;
-   if(bossInFrame){
-    e.attackClock+=dt;
-    if(e.attackState==='patrol'){const t=elapsed*.72+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a;e.tilt=Math.sin(t*2)*.05;e.facing=Math.cos(t)>=0?1:-1;if(e.attackClock>2.7){e.attackState='telegraph';e.attackTimer=.72;e.targetX=Math.max(e.cx-135,Math.min(e.cx+135,player.x+player.w/2));e.targetY=player.y+player.h/2;e.aimDir=Math.sign(e.targetX-e.x)||1;e.tilt=e.aimDir*.16;e.attackClock=0;}}
-    else if(e.attackState==='telegraph'){e.attackTimer-=dt;e.tilt=e.aimDir*.16;e.y=Math.max(210,e.y-18*dt);if(e.attackTimer<=0){e.attackState='rise';e.attackTimer=.48;e.riseX=e.x;e.riseY=e.y;e.riseTargetX=Math.max(e.cx-145,Math.min(e.cx+145,e.targetX+e.aimDir*145));e.facing=e.aimDir;}}
-    else if(e.attackState==='rise'){e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.48;e.x=e.riseX+(e.riseTargetX-e.riseX)*p;e.y=e.riseY+(155-e.riseY)*p;e.tilt=e.aimDir*.2;if(e.attackTimer<=0){e.attackState='dive';e.attackTimer=.68;e.diveX=e.x;e.diveY=e.y;e.diveTargetX=Math.max(e.cx-135,Math.min(e.cx+135,e.targetX));e.diveTargetY=Math.min(GROUND-52,Math.max(250,e.targetY+16));}}
-    else if(e.attackState==='dive'){e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.68;e.x=e.diveX+(e.diveTargetX-e.diveX)*p;e.y=e.diveY+(e.diveTargetY-e.diveY)*p;e.tilt=Math.atan2(e.diveTargetY-e.diveY,e.diveTargetX-e.diveX)*.55;e.facing=e.aimDir;if(e.attackTimer<=0){e.attackState='recover';e.attackTimer=.55;e.recoverX=e.x;e.recoverY=e.y;}}
-    else if(e.attackState==='recover'){e.attackTimer-=dt;const p=1-Math.max(0,e.attackTimer)/.55;e.x=e.recoverX+(e.cx-e.recoverX)*p;e.y=e.recoverY+(e.cy-e.recoverY)*p;e.tilt*=.88;if(e.attackTimer<=0){e.attackState='patrol';e.attackClock=0;e.tilt=0;}}
-    // Keep every attack phase inside the Wasp Queen's arena so she cannot chase BAZ across the level.
-    e.x=Math.max(e.cx-150,Math.min(e.cx+150,e.x));
-   }
-  }
-  else if(e.type==='wasp'){const t=elapsed*.95+e.phase;e.x=e.cx+Math.sin(t)*e.r;e.y=e.cy+Math.sin(t*2)*e.a}
-  else{e.x+=e.v*dt;if(e.x<e.min||e.x>e.max)e.v*=-1}
-  if(e.type==='w5Crow'){const crowTop=e.y-39,oldBottom=oldY+player.h,newBottom=player.y+player.h,overlapsX=player.x+player.w>e.x-56&&player.x<e.x+56,overlapsY=player.y<e.y+39&&player.y+player.h>crowTop,stomped=overlapsX&&player.vy>60&&oldBottom<=crowTop+10&&newBottom>=crowTop;if(stomped){e.alive=false;player.y=crowTop-player.h;player.vy=-440;player.onGround=false;doubleJumpAvailable=false;playGameSound('stomp');message.textContent='BIRD STOMPED!';}else if(overlapsX&&overlapsY&&invuln<=0)hurtByCrow();return;}
-  const halfW=e.type==='world8Raven'?48:e.type==='world8RatBoss'?190:e.type==='world7CrabBoss'?160:e.type==='world7Fish'?(e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55):e.type==='w5FinalBoar'?124:e.type==='w6Wasp'?16:e.type==='w6Crow'?30:e.type==='world3Boss'?0:e.type==='cactus'?47:e.type==='coyote'?58.5:e.type==='bossWasp'?54:e.type==='frostBoss'?75:e.type==='wasp'?31:e.type==='hedgehog'?26:e.type==='snowOwl'?50:e.type==='penguin'?29:e.type==='snowmanWalker'||e.type==='snowmanThrower'?30:e.type==='w4RockFloor'||e.type==='w4RockPlatform'?29:e.type==='w4Badger'?46:e.type==='w5Boar'?56:e.type==='w4Bat'?29:29;
-   const top=e.type==='world8Raven'?e.y-38:e.type==='world8RatBoss'?(GROUND+(e.editorHitboxOffsetY||0))-100:e.type==='world7CrabBoss'?e.y-185:e.type==='world7Fish'?e.y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3):e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0))-224:e.type==='w6Wasp'?e.y-15:e.type==='w6Crow'?e.y-25:e.type==='cactus'?e.y-168:e.type==='coyote'?e.y-87:e.type==='bossWasp'?e.y-45:e.type==='frostBoss'?e.y-176:e.type==='wasp'?e.y-31:e.type==='hedgehog'?(GROUND+(e.editorHitboxOffsetY||0))-4-52:e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0))-83:e.type==='snowOwl'?e.y-44:e.type==='penguin'?e.y-84:e.type==='snowmanWalker'||e.type==='snowmanThrower'?e.y-94:e.type==='w4RockFloor'?e.y-57:e.type==='w4RockPlatform'?e.y-57:e.type==='w4Badger'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w5Boar'?(GROUND+(e.editorHitboxOffsetY||0))-48:e.type==='w4Bat'?e.y-29:e.y-112;
-   const bottom=e.type==='world8Raven'?e.y+38:e.type==='world8RatBoss'?(GROUND+(e.editorHitboxOffsetY||0))+80:e.type==='world7CrabBoss'?e.y+8:e.type==='world7Fish'?e.y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3):e.type==='w5FinalBoar'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w6Wasp'?e.y+15:e.type==='w6Crow'?e.y+23:e.type==='cactus'?e.y:e.type==='coyote'?e.y:e.type==='bossWasp'?e.y+43:e.type==='frostBoss'?e.y:e.type==='wasp'?e.y+31:e.type==='hedgehog'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='world84PatrolRat'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='snowOwl'?e.y+44:e.type==='penguin'?e.y+76:e.type==='snowmanWalker'||e.type==='snowmanThrower'?e.y+2:e.type==='w4RockFloor'?e.y+57:e.type==='w4RockPlatform'?e.y:e.type==='w4Badger'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w5Boar'?(GROUND+(e.editorHitboxOffsetY||0)):e.type==='w4Bat'?e.y+29:e.y+2;
-  let hit;
-  if(e.type==='world7CrabBoss'){
-   const attackFrame=WORLD7_CRAB_BOSS_FRAMES[e.frameIndex||0],reach=attackFrame.hitbox==='heavy'?95:65,boxW=attackFrame.hitbox==='heavy'?90:70,boxH=80,boxX=e.facing===1?e.x+reach-boxW:e.x-reach,boxY=e.y-boxH;
-   hit=attackFrame.hitbox!=='none'&&player.x<boxX+boxW&&player.x+player.w>boxX&&player.y<boxY+boxH&&player.y+player.h>boxY;
-  }else if(e.type==='world84PatrolRat'){
-   // Rats can be defeated by landing on top; side contact remains harmful.
-   const ratTop=(GROUND+(e.editorHitboxOffsetY||0))-83,oldBottom=oldY+player.h,newBottom=player.y+player.h;
-   const overlapsRat=player.x<e.x+53&&player.x+player.w>e.x-53;
-   const landedOnRat=overlapsRat&&player.vy>80&&oldBottom<=ratTop+9&&newBottom>=ratTop;
-   hit=overlapsRat&&player.y<(GROUND+(e.editorHitboxOffsetY||0))&&player.y+player.h>ratTop;
-   if(landedOnRat){player.y=ratTop-player.h;hit=true;}
-  }else if(e.type==='w4Bat'&&level===31){
-   // World 8.4 bats are hazards too; use their visible flying body for contact.
-   hit=player.x<e.x+29&&player.x+player.w>e.x-29&&player.y<e.y+29&&player.y+player.h>e.y-29;
-  }else if(e.type==='world8RatBoss'){
-   if(e.defeated){hit=false;}else{
-   const stompSurface=(GROUND+(e.editorHitboxOffsetY||0))-100,oldBottom=oldY+player.h,newBottom=player.y+player.h;
-   const overlapsBack=player.x+player.w>e.x-165&&player.x<e.x+165;
-   const landedOnBack=e.alive&&e.fightStarted&&!e.stompLock&&overlapsBack&&player.vy>80&&oldBottom<=stompSurface+10&&newBottom>=stompSurface;
-   if(landedOnBack){
-    const playerCenter=player.x+player.w/2,side=playerCenter<e.x?-1:1;
-    const bounceDirection=Math.abs(playerCenter-e.x)<28?-e.facing:side;
-    player.x+=bounceDirection*42;player.vx=bounceDirection*780;
-    player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;doubleJumpAvailable=false;
-    e.stompLock=true;e.stompHits=(e.stompHits||0)+1;e.hp=Math.max(0,e.maxHp-e.stompHits);
-    if(e.stompHits>=10){e.defeated=true;e.celebrationStarted=false;e.deathTimer=WORLD8_CELEBRATION_DURATION;e.frameTimer=0;e.frameIndex=10;e.v=0;message.textContent='RAT BOSS DEFEATED — THE EXIT WILL OPEN SOON!';}
-    else message.textContent='RAT STOMPED! '+(10-e.stompHits)+' MORE JUMPS TO DEFEAT IT.';
-    hit=false;
-   }else{
-    if(!overlapsBack)e.stompLock=false;
-    // Only the compact head and rear zones are damaging; the back/top stays safe for stomps.
-    const hitboxWidth=42,hitboxHeight=58,hitboxTop=(GROUND+(e.editorHitboxOffsetY||0))-95;
-    const overlapsSideRim=
-     ((player.x+player.w>e.x-120&&player.x<e.x-120+hitboxWidth)||
-      (player.x+player.w>e.x+78&&player.x<e.x+78+hitboxWidth))&&
-     player.y+player.h>hitboxTop&&player.y<hitboxTop+hitboxHeight;
-    hit=!e.stompLock&&overlapsSideRim;
-   }
-   }
-  }else if(e.type==='w5FinalBoar'){
-   const stompSurface=(GROUND+(e.editorHitboxOffsetY||0))-45,oldBottom=oldY+player.h,newBottom=player.y+player.h;
-   const overlapsBoss=player.x+player.w>e.x-halfW&&player.x<e.x+halfW;
-   const landedOnBoss=overlapsBoss&&player.vy>80&&oldBottom<=stompSurface+8&&newBottom>=stompSurface;
-   if(landedOnBoss){world5BoarBounceAway=player.x+player.w/2<e.x?-1:1;world5BoarBounceTimer=.28;player.vx=(dir||world5BoarBounceAway)*430;player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;doubleJumpAvailable=false;e.stompHits++;if(e.stompHits>=4){e.alive=false;playGameSound('defeat');message.textContent='WILD BOAR DEFEATED — THE FLAG GATE IS OPEN!';}else message.textContent='WILD BOAR HIT! '+e.stompHits+'/4 — steer to bounce away.';hit=false;}
-   else hit=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<bottom&&player.y+player.h>top;
-  }else if(e.type==='world3Boss'){
-   const previousBossX=Number.isFinite(e.prevX)?e.prevX:e.x;
-   const previousBossTop=(Number.isFinite(e.prevY)?e.prevY:e.y)-108;
-   const stompSurface=e.y-108,oldBottom=oldY+player.h,newBottom=player.y+player.h;
-   const sweptLeft=Math.min(previousBossX,e.x)-62,sweptRight=Math.max(previousBossX,e.x)+62;
-   const overlapsBoss=player.x+player.w>sweptLeft&&player.x<sweptRight;
-   const landedOnBoss=overlapsBoss&&player.vy>0&&oldBottom<=previousBossTop+30&&newBottom>=stompSurface-4;
-   if(!e.defeated&&landedOnBoss&&e.stompReady){
-    player.y=stompSurface-player.h;player.vy=-610;player.onGround=false;
-    doubleJumpAvailable=false;e.stompReady=false;e.stompHits++;e.hp=Math.max(0,e.hp-10);
-    e.attackState='recover';e.attackTimer=.82;e.recoverStartX=e.x;e.recoverStartY=e.y;
-    playGameSound('stomp');
-    if(e.hp<=0){e.defeated=true;e.active=false;message.textContent='DESERT VULTURE DEFEATED — THE FLAG IS CLEAR!';}
-    else message.textContent='VULTURE STOMPED! '+Math.ceil(e.hp/e.maxHp*100)+'% ENERGY LEFT — '+(5-e.stompHits)+' more jump'+(5-e.stompHits===1?'':'s')+' to defeat it.';
-    hit=false;
-   }else if(!e.defeated){
-    // Keep the upper back safe to land on; body/side contact remains hazardous.
-    hit=player.x<e.x+48&&player.x+player.w>e.x-48&&player.y<e.y+34&&player.y+player.h>e.y-48&&!(player.vy<0&&player.y+player.h<stompSurface+28);
-   }
-  }
-  else if(e.type==='frostBoss'){
-    const previousBossX=Number.isFinite(e.prevX)?e.prevX:e.x;
-    const sweptLeft=Math.min(previousBossX,e.x)-halfW,sweptRight=Math.max(previousBossX,e.x)+halfW;
-    const overlapsSweepX=player.x+player.w>sweptLeft&&player.x<sweptRight;
-    const stompSurface=e.y-176,oldBottom=oldY+player.h,newBottom=player.y+player.h;
-    const crossedBossTop=overlapsSweepX&&player.vy>0&&oldBottom<=stompSurface+18&&newBottom>=stompSurface-16;
-    // Keep the full-height top-landing test, but start side-damage contact lower
-    // than the sprite top so BAZ can brush the upper back without taking a heart.
-    const sideDamageTop=e.y-148;
-    const bodyOverlap=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<e.y&&player.y+player.h>sideDamageTop;
-    const playerOnBeakSide=e.face<0?player.x+player.w/2<e.x:player.x+player.w/2>e.x;
-    if(e.defeated)hit=false;
-    else if(crossedBossTop&&e.stompReady!==false){
-     const stompSide=player.x+player.w/2<e.x?-1:1;
-     player.x=Math.max(camera+24,Math.min(levels[level].length-player.w-24,e.x+stompSide*116-player.w/2));
-     player.vx=stompSide*220;player.y=stompSurface-player.h;player.vy=-590;player.onGround=false;
-     e.stompReady=false;e.stompHits++;e.stompAnim=.42;e.attackState='stunned';e.attackTimer=.42;
-     if(e.stompHits>=3){e.defeatPending=true;message.textContent='FROST KING DEFEATED!';}
-     else message.textContent='Frost King stomped! '+(3-e.stompHits)+' more stomp'+(3-e.stompHits===1?'':'s')+' — land and jump again.';
-     hit=false;
-    }else if(crossedBossTop)hit=false;
-    else hit=bodyOverlap&&playerOnBeakSide; // Back contact is safe; beak/front contact damages BAZ.
-  }else if(e.type==='world8Raven'){
+     const sliding=e.attackState==='slideLeft'||e.attackState==='slideRight';
+     const oldBottom=oldY+player.h,newBottom=player.y+player.h;
+     const backCenter=e.x+(e.face<0?30:-30);
+     const onBack=player.x+player.w>backCenter-38&&player.x<backCenter+38;
+     const backSurface=e.y-76;
+     const landedOnBack=sliding&&player.vy>0&&onBack&&oldBottom<=backSurface+14&&newBottom>=backSurface-12;
+     if(e.defeated)hit=false;
+     else if(landedOnBack&&e.stompReady!==false){
+      const stompSide=player.x+player.w/2<e.x?-1:1;
+      player.x=Math.max(camera+24,Math.min(levels[level].length-player.w-24,e.x+stompSide*116-player.w/2));
+      player.vx=stompSide*220;player.y=backSurface-player.h;player.vy=-590;player.onGround=false;
+      e.stompReady=false;e.stompHits++;e.stompAnim=.42;e.attackState='stunned';e.attackTimer=.42;
+      if(e.stompHits>=3){e.defeatPending=true;message.textContent='FROST KING DEFEATED!';}
+      else message.textContent='Frost King hit on the back! '+(3-e.stompHits)+' more hit'+(3-e.stompHits===1?'':'s')+' — land and jump again.';
+      hit=false;
+     }else hit=false;
+   }else if(e.type==='world8Raven'){
    if(level===30){
     const ravenTop=e.y-38,oldBottom=oldY+player.h,newBottom=player.y+player.h;
     const overlapsRaven=player.x+player.w>e.x-48&&player.x<e.x+48;

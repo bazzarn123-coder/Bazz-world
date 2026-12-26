@@ -3468,7 +3468,8 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
  if(world64BirdCounterEl)world64BirdCounterEl.classList.add('hidden');
  running=false;mapAdvancePending=advanceOnClose;
  let targetLevel=LEVEL_COUNT-1;
- for(let i=0;i<LEVEL_COUNT;i++){if(!completedLevels.has(i)){targetLevel=i;break;}}
+ if(advanceOnClose&&completedLevels.has(level))targetLevel=Math.min(level+1,LEVEL_COUNT-1);
+ else for(let i=0;i<LEVEL_COUNT;i++){if(!completedLevels.has(i)){targetLevel=i;break;}}
  mapWorld=Math.floor(targetLevel/4);
  try{localStorage.setItem(MAP_WORLD_KEY,String(mapWorld));}catch(e){}
  mapScreen.classList.remove('hidden');

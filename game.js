@@ -146,7 +146,7 @@ const WORLD8_RAT_BOSS_VERSION='20261219-world84-rat-boss1';
 const world8RatBossSprite=new Image();world8RatBossSprite.src='rat%20boss.png?v='+WORLD8_RAT_BOSS_VERSION;
 const world8CelebrateSprite=new Image();world8CelebrateSprite.src='celebrate.png?v=20261219-world84-celebration1';
 const WORLD8_CELEBRATION_DURATION=30/9;
-const world8Backgrounds=['w801.jpg','w8.2.jpg','w803.jpg','w804.jpg'].map((src,i)=>{const img=new Image();img.onload=()=>{if(i>=2)levels[28+i].length=img.naturalWidth*(H/img.naturalHeight)*(i===2?1.5:1);};img.src=src+'?v='+WORLD8_BACKGROUND_VERSION;return img;});
+const world8Backgrounds=['w801.jpg','w8.2.jpg','w803.jpg','w804.jpg'].map((src,i)=>{const img=new Image();img.onload=()=>{if(i>=2)levels[28+i].length=img.naturalWidth*(H/img.naturalHeight);};img.src=src+'?v='+WORLD8_BACKGROUND_VERSION;return img;});
 const swimmingSprite=new Image();swimmingSprite.src='bazz%20swimming.png?v='+WORLD7_ASSET_VERSION;
 const world7LionfishSprite=new Image();world7LionfishSprite.src='lion%20fish1.png?v='+WORLD7_ASSET_VERSION;
 const world7CrabSprite=new Image();world7CrabSprite.src='crab.png?v='+WORLD7_ASSET_VERSION;
@@ -928,15 +928,6 @@ function buildLevel(index){
  goal={x:info.world===5&&(info.stage===1||info.stage===3)?VIEW_W-150:len-105,y:info.world===1?FROST_GROUND-142:info.world===5?(info.stage===1?-12460:info.stage===3?420:info.stage===2?platforms[platforms.length-1][1]-105:-1160):92};
  if(info.world!==1&&info.world!==5){for(let j=0;j<4;j++)gems.push({x:900+j*1050,y:300-(j%2)*55,taken:false});gems.push({x:len-700,y:GROUND-120,taken:false},{x:len-490,y:GROUND-90,taken:false});}
  decor.push({x:len-300,y:GROUND,kind:3});
- if(index===30){
-  // Shift the existing Nightfall Bridge layout onto the original image,
-  // leaving the new mirrored opening section clear for the starting run.
-  const openingOffset=len/3;
-  platforms.slice(1).forEach(p=>p[0]+=openingOffset);
-  gems.forEach(g=>g.x+=openingOffset);
-  enemies.filter(e=>e.type==='hedgehog').forEach(e=>{e.x+=openingOffset;e.min+=openingOffset;e.max+=openingOffset;});
-  world8Squirrels.forEach(e=>{e.x+=openingOffset;if(Number.isFinite(e.minX))e.minX+=openingOffset;if(Number.isFinite(e.maxX))e.maxX+=openingOffset;});
- }
  camera=0;cameraY=0;score=0;bullets.length=0;
  scoreEl.textContent='0 / '+gems.reduce((total,coin)=>total+(coin.value||1),0);
  document.querySelector('#world-label').textContent=String(info.world+1).padStart(2,'0')+' — '+world.short;
@@ -1648,7 +1639,7 @@ function buildLevel(index){
   const bg=world8Backgrounds[level-28];
   ctx.fillStyle=level===31?'#6b452e':'#18233d';ctx.fillRect(0,0,W,H);
   if(bg.complete&&bg.naturalWidth){
-   const iw=bg.naturalWidth,ih=bg.naturalHeight,drawW=iw*(H/ih),world83Extra=level===30?drawW*.5:0,totalDrawW=drawW+world83Extra;
+   const iw=bg.naturalWidth,ih=bg.naturalHeight,drawW=iw*(H/ih);
    if(level===28||level===29){
     // Repeat World 8.1 and 8.2 to the end of each level, mirroring every other tile.
     for(let tile=Math.floor(camera/drawW);tile<=Math.ceil((camera+VIEW_W)/drawW);tile++){
@@ -1658,14 +1649,6 @@ function buildLevel(index){
       ctx.drawImage(bg,0,0,iw,ih,0,0,drawW+1,H);ctx.restore();
      }else ctx.drawImage(bg,0,0,iw,ih,tileX,0,drawW+1,H);
     }
-   }else if(level===30){
-    // Add a mirrored copy of the first half of the image before the complete original.
-    // The original windmill and its ending therefore remain single and unchanged.
-    const backgroundCamera=Math.min(Math.max(0,totalDrawW-VIEW_W),camera);
-    const extraX=world83Extra-backgroundCamera;
-    ctx.save();ctx.translate(extraX+world83Extra,0);ctx.scale(-1,1);
-    ctx.drawImage(bg,0,0,iw/2,ih,0,0,world83Extra,H);ctx.restore();
-    ctx.drawImage(bg,world83Extra-backgroundCamera,0,drawW,H);
    }else{
     const backgroundCamera=Math.min(Math.max(0,drawW-VIEW_W),camera);
     ctx.drawImage(bg,-backgroundCamera,0,drawW,H);

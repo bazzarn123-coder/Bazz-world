@@ -58,9 +58,9 @@ function playWorld8Ending(){
   if(finished)return;
   if(!startedAt)startedAt=now;
   const elapsedMs=now-startedAt;
-  const frame=Math.min(15,Math.floor(elapsedMs/125));
-  const sw=walking.naturalWidth/4,sh=walking.naturalHeight/4;
-  const sourceX=(frame%4)*sw,sourceY=Math.floor(frame/4)*sh;
+  const frame=Math.min(19,Math.floor(elapsedMs/145));
+  const sw=walking.naturalWidth/5,sh=walking.naturalHeight/4;
+  const sourceX=(frame%5)*sw,sourceY=Math.floor(frame/5)*sh;
   const scale=Math.max(960/background.naturalWidth,540/background.naturalHeight);
   const bgW=background.naturalWidth*scale,bgH=background.naturalHeight*scale;
   endCtx.clearRect(0,0,960,540);

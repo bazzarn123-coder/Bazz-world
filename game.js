@@ -3709,6 +3709,7 @@ document.querySelector('#world53-intro-start').addEventListener('click',()=>{wor
 document.querySelector('#world82-intro-start').addEventListener('click',()=>{world82IntroOpen=false;document.querySelector('#world82-intro').classList.add('hidden');running=true;message.textContent='COLLECT ALL 10 BONUS COINS TO OPEN THE EXIT.';});
 const hardModeLabel=document.querySelector('#hard-mode-label');
 function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
+ if(hardModeLabel)hardModeLabel.hidden=!harderMode;
  if(greenCoinCounterEl)greenCoinCounterEl.classList.add('hidden');
  if(redCoinCounterEl)redCoinCounterEl.classList.add('hidden');
  if(world82CoinCounterEl)world82CoinCounterEl.classList.add('hidden');

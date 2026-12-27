@@ -2793,7 +2793,7 @@ function update(dt){
   }
   // World 3 onward has a continuous flat floor: keep its physics body snapped
   // to that floor so the jump-ready state cannot be lost between frames.
-  if(level===23&&player.vy>=0&&player.y+player.h>=400){if(world64BirdsHit>=10){player.y=400-player.h;player.vy=0;player.onGround=true;world64Splash={x:player.x+player.w/2,y:400,age:0};playWorld64SplashSound();won=true;message.textContent='SPLASH!';}else{resetWorld64ToTop();}}
+  if(level===23&&player.vy>=0&&player.y+player.h>=400){if(world64BirdsHit>=10){player.y=400-player.h;player.vy=0;player.onGround=true;world64Splash={x:player.x+player.w/2,y:400,age:0};saveCompletedLevel(level);playWorld64SplashSound();won=true;message.textContent='SPLASH!';}else{resetWorld64ToTop();}}
   if((level>=8&&level<=19||level===31&&ratFloorDropBoss)&&player.y+player.h>=GROUND){player.y=GROUND-player.h;player.vy=0;player.onGround=true;}
   // If BAZ returns to the ground without double jump, ensure one pickup is available.
   

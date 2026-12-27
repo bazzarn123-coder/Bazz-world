@@ -37,49 +37,36 @@ function firstIncompleteLevelInWorld(wi){for(let si=0;si<4;si++)if(!completedLev
 mapWorld=firstIncompleteWorld();
 try{const savedLocation=Number(localStorage.getItem(LAST_MAP_LOCATION_KEY));if(Number.isInteger(savedLocation)&&savedLocation>=0&&savedLocation<LEVEL_COUNT&&completedLevels.has(savedLocation))mapLocation=savedLocation;}catch(e){}
 function saveCompletedLevel(index){completedLevels.add(index);mapLocation=index;mapWorld=firstIncompleteWorld();try{localStorage.setItem(COMPLETED_LEVELS_KEY,JSON.stringify([...completedLevels].sort((a,b)=>a-b)));localStorage.setItem(LAST_MAP_LOCATION_KEY,String(index));localStorage.setItem(MAP_WORLD_KEY,String(mapWorld));}catch(e){}}
+const WORLD8_ENDING_GIF_URL='end.gif?v=20261227-ending-gif1';
+const WORLD8_ENDING_GIF_DURATION=5310;
+let world8EndingGifPreload=null;
+function preloadWorld8EndingGif(){
+ if(world8EndingGifPreload)return;
+ world8EndingGifPreload=new Image();
+ world8EndingGifPreload.src=WORLD8_ENDING_GIF_URL;
+}
 function playWorld8Ending(){
  const stage=document.querySelector('#stage');
- const overlay=document.createElement('canvas');
- overlay.width=960;overlay.height=540;
- overlay.setAttribute('aria-label','Baz and Lisa walk away together');
- Object.assign(overlay.style,{position:'absolute',inset:'0',width:'100%',height:'100%',zIndex:'12',pointerEvents:'none'});
- stage.appendChild(overlay);
- const endCtx=overlay.getContext('2d');
- const background=new Image(),walking=new Image();
- background.src='end%20scene%20walking%20background.jpg?v=20261227-ending1';
- walking.src='end%20scene%20walking%20away.png?v=20261227-ending1';
- let loaded=0,startedAt=0,finished=false;
+ const overlay=document.createElement('img');
+ overlay.alt='Baz and Lisa walking away together';
+ overlay.setAttribute('aria-label','Baz and Lisa walking away together');
+ Object.assign(overlay.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'fill',zIndex:'12',pointerEvents:'none'});
+ let finished=false,timer=null;
  const finish=()=>{
-  if(finished)return;finished=true;
+  if(finished)return;
+  finished=true;
+  if(timer!==null)window.clearTimeout(timer);
   overlay.remove();
   if(level===31&&completedLevels.has(31))showMap(7,true);
  };
- const drawFrame=now=>{
+ overlay.onload=()=>{
   if(finished)return;
-  if(!startedAt)startedAt=now;
-  const elapsedMs=now-startedAt;
-  const frame=Math.min(19,Math.floor(elapsedMs/145));
-  const sw=walking.naturalWidth/5,sh=walking.naturalHeight/4;
-  const sourceX=(frame%5)*sw,sourceY=Math.floor(frame/5)*sh;
-  const scale=Math.max(960/background.naturalWidth,540/background.naturalHeight);
-  const bgW=background.naturalWidth*scale,bgH=background.naturalHeight*scale;
-  endCtx.clearRect(0,0,960,540);
-  endCtx.drawImage(background,(960-bgW)/2,(540-bgH)/2,bgW,bgH);
-  const spriteH=210,spriteW=spriteH*sw/sh;
-  endCtx.imageSmoothingEnabled=true;
-  endCtx.drawImage(walking,sourceX,sourceY,sw,sh,480-spriteW/2,445-spriteH,spriteW,spriteH);
-  if(elapsedMs>=2900){finish();return;}
-  requestAnimationFrame(drawFrame);
+  timer=window.setTimeout(finish,WORLD8_ENDING_GIF_DURATION);
  };
- const onLoaded=()=>{
-  loaded++;
-  if(loaded===2)requestAnimationFrame(drawFrame);
- };
- const onError=()=>finish();
- background.onload=onLoaded;walking.onload=onLoaded;
- background.onerror=onError;walking.onerror=onError;
- if(background.complete&&background.naturalWidth)onLoaded();
- if(walking.complete&&walking.naturalWidth)onLoaded();
+ overlay.onerror=finish;
+ overlay.src=WORLD8_ENDING_GIF_URL;
+ stage.appendChild(overlay);
+ if(overlay.complete&&overlay.naturalWidth)overlay.onload();
 }
 const bullets=[],snowballs=[],world3FallingCacti=[],keys={},keyboardKeys={},gamepadKeys={};let firePressed=false,fireButtonHeld=false,controllerMapRepeat=0,controllerMapDirection=0,controllerPrevButtons=[];
 let gameAudioContext=null,audioUnlocked=false,backgroundMusicTimer=null,backgroundMusicActive=false,backgroundMusicStep=0,backgroundMusicBossMode=false,musicEnabled=true,soundEffectsEnabled=true;
@@ -263,6 +250,7 @@ function addMeadowUpperPlatforms(index){
 }
 function buildLevel(index){
  level=index;
+ if(index===31)preloadWorld8EndingGif();
  if(index===0||index===28){lisaScene.x=index===28?460:690;lisaScene.y=index===28?GROUND-20:GROUND;lisaScene.mode='idle';lisaScene.count=0;lisaScene.timer=0;lisaScene.talkFrames=[1,2];lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.dialogueHidden=false;}
  else{lisaScene.mode='gone';lisaScene.count=0;lisaScene.timer=0;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';}
  if(index===28){player.x=70;player.y=GROUND-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;camera=0;cameraY=0;}

@@ -617,7 +617,6 @@ function buildLevel(index){
     {x:4621,y:299,width:187,height:12,leftHeight:299,rightHeight:299,invisible:false},
     {x:5665,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
     {x:6051,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
-    {x:7080,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},
     {x:7861,y:299,width:187,height:12,leftHeight:299,rightHeight:299,invisible:false},
     {x:8905,y:353,width:187,height:12,leftHeight:353,rightHeight:353,invisible:false},
     {x:9291,y:353,width:129,height:12,leftHeight:353,rightHeight:353,invisible:false},

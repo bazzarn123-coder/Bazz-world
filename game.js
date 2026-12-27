@@ -1719,9 +1719,10 @@ function buildLevel(index){
  }
  if(level>=24&&level<=27){
   const bg=world7Backgrounds[level-24];
+  // Always clear the previous scene first, even while the World 7 image loads.
+  ctx.fillStyle='#173b58';ctx.fillRect(0,0,W,H);
   if(bg.complete&&bg.naturalWidth){
    const iw=bg.naturalWidth,ih=bg.naturalHeight,scale=H/ih,drawW=iw*scale;
-   ctx.fillStyle='#173b58';ctx.fillRect(0,0,W,H);
    if(level===26){
     // World 7.3: repeat the seamless four-tile sequence normal, mirrored,
     // mirrored, normal. Pixel-snap shared boundaries to avoid fractional gaps.

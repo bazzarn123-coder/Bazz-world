@@ -40,6 +40,28 @@ function firstIncompleteLevelInWorld(wi){for(let si=0;si<4;si++)if(!completedLev
 mapWorld=firstIncompleteWorld();
 try{const savedLocation=Number(localStorage.getItem(activeLastMapLocationKey()));if(Number.isInteger(savedLocation)&&savedLocation>=0&&savedLocation<LEVEL_COUNT&&completedLevels.has(savedLocation))mapLocation=savedLocation;}catch(e){}
 function saveCompletedLevel(index){completedLevels.add(index);mapLocation=index;mapWorld=firstIncompleteWorld();try{localStorage.setItem(activeCompletedLevelsKey(),JSON.stringify([...completedLevels].sort((a,b)=>a-b)));localStorage.setItem(activeLastMapLocationKey(),String(index));localStorage.setItem(MAP_WORLD_KEY,String(mapWorld));}catch(e){}}
+function loadProgressForMode(){
+ completedLevels=new Set();
+ try{const saved=JSON.parse(localStorage.getItem(activeCompletedLevelsKey())||'[]');if(Array.isArray(saved))completedLevels=new Set(saved.filter(n=>Number.isInteger(n)&&n>=0&&n<LEVEL_COUNT));}catch(e){}
+ mapLocation=completedLevels.size?Math.max(...completedLevels):0;
+ try{const savedLocation=Number(localStorage.getItem(activeLastMapLocationKey()));if(Number.isInteger(savedLocation)&&savedLocation>=0&&savedLocation<LEVEL_COUNT&&completedLevels.has(savedLocation))mapLocation=savedLocation;}catch(e){}
+ mapWorld=firstIncompleteWorld();
+}
+function resetModeProgress(resetHarder){
+ const completedKey=resetHarder?HARDER_COMPLETED_LEVELS_KEY:COMPLETED_LEVELS_KEY;
+ const locationKey=resetHarder?LAST_MAP_LOCATION_KEY+'-harder':LAST_MAP_LOCATION_KEY;
+ try{localStorage.setItem(completedKey,'[]');localStorage.removeItem(locationKey);}catch(e){}
+ if(harderMode===resetHarder){
+  loadProgressForMode();currentSceneLevel=-1;gameLives=5;lives=3;cumulativeGoldCoins=0;nextHeartCoinMilestone=50;bonusLifeAwardedThisRun=false;bonusLifePickup=null;updateTotalCoinDisplay();updateLifeDisplay();showMap(0);
+ }
+}
+function switchGameMode(nextHarder){
+ if(harderMode===nextHarder){closeMapOptions();return;}
+ harderMode=nextHarder;
+ try{localStorage.setItem('bazworld-harder-mode-v1',harderMode?'1':'0');}catch(e){}
+ loadProgressForMode();currentSceneLevel=-1;gameLives=5;lives=3;cumulativeGoldCoins=0;nextHeartCoinMilestone=50;bonusLifeAwardedThisRun=false;bonusLifePickup=null;updateTotalCoinDisplay();updateLifeDisplay();
+ closeMapOptions();showMap(0);
+}
 const WORLD8_ENDING_GIF_URL='end.gif?v=20261227-ending-gif1';
 const WORLD8_ENDING_GIF_DURATION=9550;
 let world8EndingGifPreload=null;
@@ -3897,6 +3919,32 @@ speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&
  else{lisaScene.dialogueHidden=true;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.mode='departing';lisaScene.timer=0;message.textContent='LISA · 6/6';return;}
  lisaScene.talkFrames=[1,2,3];lisaScene.mode='speaking';lisaScene.timer=0;message.textContent=(lisaScene.dialogueSpeaker==='lisa'?'LISA':'BAZ')+' · '+lisaScene.count+'/6';});
 const controllerHelpButton=document.querySelector('#controller-help-button');controllerHelpButton.addEventListener('click',()=>{const help=document.querySelector('#controller-help');help.hidden=!help.hidden;});
+const mapOptions=document.querySelector('#map-options'),mapOptionsTrigger=document.querySelector('#map-options-button'),mapOptionsBack=document.querySelector('#map-options-back'),resetChoices=document.querySelector('#reset-game-choices');
+function refreshMapModeOptions(){
+ const normal=document.querySelector('#mode-normal'),harder=document.querySelector('#mode-harder');
+ normal.classList.toggle('mode-switch-highlight',harderMode);normal.classList.toggle('mode-current',!harderMode);normal.setAttribute('aria-pressed',String(!harderMode));
+ harder.classList.toggle('mode-switch-highlight',!harderMode);harder.classList.toggle('mode-current',harderMode);harder.setAttribute('aria-pressed',String(harderMode));
+}
+function openMapOptions(){
+ document.querySelector('#map-options-instructions').hidden=false;
+ mapOptions.hidden=false;document.querySelector('#level-grid').hidden=true;document.querySelector('#map-close').hidden=true;
+ document.querySelector('#map-screen .map-panel>p').hidden=true;
+ document.querySelector('#map-screen .map-panel>h2').textContent='OPTIONS';
+ mapOptionsTrigger.hidden=true;resetChoices.hidden=true;refreshMapModeOptions();
+}
+function closeMapOptions(){
+ mapOptions.hidden=true;document.querySelector('#level-grid').hidden=false;document.querySelector('#map-close').hidden=false;
+ document.querySelector('#map-screen .map-panel>p').hidden=false;
+ document.querySelector('#map-screen .map-panel>h2').textContent='THE GREAT BAZWORLD MAP';
+ mapOptionsTrigger.hidden=false;resetChoices.hidden=true;
+}
+mapOptionsTrigger.addEventListener('click',openMapOptions);mapOptionsBack.addEventListener('click',closeMapOptions);
+document.querySelector('#mode-normal').addEventListener('click',()=>switchGameMode(false));
+document.querySelector('#mode-harder').addEventListener('click',()=>switchGameMode(true));
+document.querySelector('#reset-game-button').addEventListener('click',()=>{resetChoices.hidden=!resetChoices.hidden;});
+document.querySelector('#reset-normal-progress').addEventListener('click',()=>{if(window.confirm('Reset all saved progress in the Normal World? Harder World progress will be kept.')){resetModeProgress(false);closeMapOptions();}});
+document.querySelector('#reset-harder-progress').addEventListener('click',()=>{if(window.confirm('Reset all saved progress in the Harder World? Normal World progress will be kept.')){resetModeProgress(true);closeMapOptions();}});
+
 const mapButton=document.querySelector('#map-button');
 let lastTouchMap=0;
 function activateMap(e){

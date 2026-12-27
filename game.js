@@ -51,7 +51,7 @@ function playWorld8Ending(){
  overlay.alt='Baz and Lisa walking away together';
  overlay.setAttribute('aria-label','Baz and Lisa walking away together');
  Object.assign(overlay.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'fill',zIndex:'12',pointerEvents:'none'});
- let finished=false,timer=null;
+ let finished=false,started=false,timer=null;
  const finish=()=>{
   if(finished)return;
   finished=true;
@@ -60,7 +60,8 @@ function playWorld8Ending(){
   if(level===31&&completedLevels.has(31))showMap(7,true);
  };
  overlay.onload=()=>{
-  if(finished)return;
+  if(finished||started)return;
+  started=true;
   timer=window.setTimeout(finish,WORLD8_ENDING_GIF_DURATION);
  };
  overlay.onerror=finish;

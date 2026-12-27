@@ -1105,3 +1105,15 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 /* Keep the map Options control in the normal panel flow so it remains visible on phones. */
 .map-options-trigger{position:relative!important;top:auto!important;right:auto!important;z-index:2;display:block;margin:0 0 10px auto!important;padding:8px 13px!important;border:2px solid #ffe28a!important;background:linear-gradient(#4e83b2,#31577f)!important;color:#fff!important;box-shadow:0 4px 0 #203b5b!important;}
 @media(max-width:700px){.map-options-trigger{font-size:10px!important;padding:7px 11px!important;}}
+/* Keep the Options panel above the illustrated map in immersive mode. */
+#game-shell.phone-fullscreen #map-screen .map-panel>#map-options,
+#game-shell:fullscreen #map-screen .map-panel>#map-options{
+  position:absolute;z-index:30;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:min(620px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 28px);
+  margin:0;padding:14px;overflow:auto;display:block;
+  border:2px solid #ffe28a;border-radius:14px;
+  background:linear-gradient(145deg,#203b5cf5,#101a30f5);
+  box-shadow:0 18px 60px #000c;
+}
+#game-shell.phone-fullscreen #map-screen .map-panel>#map-options[hidden],
+#game-shell:fullscreen #map-screen .map-panel>#map-options[hidden]{display:none!important;}

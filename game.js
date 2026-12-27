@@ -2315,7 +2315,7 @@ function drawEnemy(e){
   return;
  }
  if(e.type==='frostBoss'){
-  let frame=0;if(e.defeated)frame=2;else if(e.stompAnim>0)frame=5;else if(e.phase==='shoot'){if(e.attackState==='crouch')frame=1;else if(e.attackState==='slideLeft'||e.attackState==='slideRight')frame=2;else if(e.attackState==='pauseLeft'||e.attackState==='pauseRight')frame=3;}
+  let frame=0;if(e.defeated)frame=2;else if(e.stompAnim>0)frame=5;else if(e.phase==='shoot'){if(e.attackState==='crouch')frame=1;else if(e.attackState==='slideLeft'||e.attackState==='slideRight')frame=2;else if(e.attackState==='pauseLeft'||e.attackState==='pauseRight')frame=0;}
   const size=176,width=150;
   if(!drawSheetSprite(frostBossSprite,6,frame,x,y-size/2,width,size,e.face||1)){
    ctx.save();ctx.translate(x,y-size/2);ctx.fillStyle='#24394e';ctx.beginPath();ctx.ellipse(0,0,48,65,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f5fbff';ctx.beginPath();ctx.ellipse(0,12,30,43,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#e6a13e';ctx.beginPath();ctx.moveTo(12,-18);ctx.lineTo(48,-8);ctx.lineTo(12,0);ctx.fill();ctx.restore();
@@ -3154,7 +3154,7 @@ function update(dt){
     if(sliding&&player.vy>80){
      for(let n=0;n<=8;n++){
       const sampleX=player.x+6+(player.w-12)*n/8,surface=backTopAtX(sampleX);
-      if(Number.isFinite(surface)&&oldBottom<=surface+14&&newBottom>=surface-12){stompSurface=surface;break;}
+      if(Number.isFinite(surface)&&oldBottom<=surface+4&&newBottom>=surface-4){stompSurface=surface;break;}
      }
     }
     const landedOnBack=stompSurface!==null;

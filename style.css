@@ -1117,3 +1117,9 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 }
 #game-shell.phone-fullscreen #map-screen .map-panel>#map-options[hidden],
 #game-shell:fullscreen #map-screen .map-panel>#map-options[hidden]{display:none!important;}
+
+
+/* Show a clear HARD marker only while the harder world map is active. */
+.hard-mode-label{position:absolute;z-index:40;top:8px;left:50%;transform:translateX(-50%);padding:5px 18px;border:2px solid #ffdf75;border-radius:9px;background:linear-gradient(#a52f35,#701c2c);color:#fff4c5;font:900 18px/1.1 "DM Mono",monospace;letter-spacing:.16em;text-shadow:0 2px 0 #4a1721;box-shadow:0 3px 0 #40131b;pointer-events:none;}
+#game-shell.phone-fullscreen .hard-mode-label,#game-shell:fullscreen .hard-mode-label{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;}
+.hard-mode-label[hidden]{display:none!important;}

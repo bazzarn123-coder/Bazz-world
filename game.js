@@ -68,6 +68,7 @@ function playWorld8Ending(){
  Object.assign(title.style,{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:'min(92%,780px)',boxSizing:'border-box',padding:'12px 18px',color:'#fff',textAlign:'center',textShadow:'0 3px 8px rgba(0,0,0,1)',zIndex:'14',pointerEvents:'none',fontFamily:'Georgia,serif',fontSize:'clamp(28px,5vw,50px)',fontWeight:'bold',lineHeight:'1.2',opacity:'1',transition:'opacity 350ms ease'});
  let finished=false,started=false,timer=null,textTimers=[];
  const harderButton=document.createElement('button');harderButton.type='button';harderButton.textContent='TRY THE HARDER LEVEL';Object.assign(harderButton.style,{position:'absolute',left:'50%',top:'76%',transform:'translateX(-50%)',zIndex:'15',padding:'12px 22px',border:'2px solid #fff',borderRadius:'10px',background:'#f0a52c',color:'#201708',fontWeight:'bold',fontSize:'clamp(14px,2.5vw,22px)',letterSpacing:'.04em',opacity:'0',pointerEvents:'none',transition:'opacity 350ms ease'});
+ const expertFlag=document.createElement('div');expertFlag.textContent='EXPERT';expertFlag.setAttribute('aria-label','Expert');Object.assign(expertFlag.style,{position:'absolute',left:'0',top:'0',width:'100%',height:'100%',boxSizing:'border-box',display:'flex',alignItems:'center',justifyContent:'center',background:'linear-gradient(180deg,#f7f7f2 0%,#fff 100%)',color:'#c51e28',fontFamily:'Georgia,serif',fontSize:'clamp(64px,18vw,190px)',fontWeight:'900',letterSpacing:'.08em',textShadow:'0 5px 0 rgba(0,0,0,.12)',zIndex:'16',transform:'translateY(105%)',transition:'transform 1200ms cubic-bezier(.2,.8,.2,1)',pointerEvents:'none'});
  const finish=()=>{
   if(finished)return;
   finished=true;
@@ -75,7 +76,7 @@ function playWorld8Ending(){
   textTimers.forEach(id=>window.clearTimeout(id));
   overlay.remove();
   fade.remove();
-  title.remove();harderButton.remove();
+  title.remove();harderButton.remove();expertFlag.remove();
   if(level===31&&completedLevels.has(31))showMap(7,true);
  };
  const changeText=(nextText)=>{
@@ -94,10 +95,11 @@ function playWorld8Ending(){
   timer=window.setTimeout(finish,WORLD8_ENDING_GIF_DURATION);
   window.setTimeout(()=>{if(!finished)fade.style.opacity='0.82';},80);
   textTimers.push(window.setTimeout(()=>changeText('Baz and Lisa lived happily ever after.'),1750));
-  textTimers.push(window.setTimeout(()=>changeText('And no big rodents ever entered their town again.'),3550));
-  textTimers.push(window.setTimeout(()=>{if(!finished)harderButton.style.opacity='1',harderButton.style.pointerEvents='auto';},4050));
+  textTimers.push(window.setTimeout(()=>changeText(harderMode?'Well done. That was amazing gameplay!':'And no big rodents ever entered their town again.'),3550));
+  if(harderMode){textTimers.push(window.setTimeout(()=>{if(finished)return;stage.append(expertFlag);requestAnimationFrame(()=>{expertFlag.style.transform='translateY(0)';});},4250));}
+  else textTimers.push(window.setTimeout(()=>{if(!finished)harderButton.style.opacity='1',harderButton.style.pointerEvents='auto';},4050));
  };
- harderButton.addEventListener('click',()=>{if(finished)return;finished=true;if(timer!==null)window.clearTimeout(timer);textTimers.forEach(id=>window.clearTimeout(id));overlay.remove();fade.remove();title.remove();harderButton.remove();startHarderMode();});
+ harderButton.addEventListener('click',()=>{if(finished)return;finished=true;if(timer!==null)window.clearTimeout(timer);textTimers.forEach(id=>window.clearTimeout(id));overlay.remove();fade.remove();title.remove();harderButton.remove();expertFlag.remove();startHarderMode();});
  overlay.onerror=finish;
  overlay.src=WORLD8_ENDING_GIF_URL;
  stage.append(overlay,fade,title,harderButton);

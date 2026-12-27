@@ -50,7 +50,7 @@ function preloadWorld8EndingGif(){
 }
 function startHarderMode(){
  harderMode=true;try{localStorage.setItem('bazworld-harder-mode-v1','1');localStorage.setItem(HARDER_COMPLETED_LEVELS_KEY,'[]');localStorage.removeItem(LAST_MAP_LOCATION_KEY+'-harder');}catch(e){}
- completedLevels=new Set();mapLocation=0;mapWorld=0;currentSceneLevel=-1;gameLives=5;lives=3;cumulativeGoldCoins=0;nextHeartCoinMilestone=50;bonusLifeAwardedThisRun=false;bonusLifePickup=null;bonusLifeLevels.clear();updateTotalCoinDisplay();updateLifeDisplay();
+ completedLevels=new Set();mapLocation=0;mapWorld=0;currentSceneLevel=-1;gameLives=5;lives=3;cumulativeGoldCoins=0;nextHeartCoinMilestone=50;bonusLifeAwardedThisRun=false;bonusLifePickup=null;updateTotalCoinDisplay();updateLifeDisplay();
  startLevel(0);message.textContent='HARDER LEVEL — ENEMIES CANNOT BE DEFEATED. AVOID CONTACT!';
 }
 function playWorld8Ending(){

@@ -1100,3 +1100,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 .map-options .map-controller-row{margin:10px 0;}
 .map-options #map-options-back{margin-top:8px;}
 @media(max-width:700px){.map-options-trigger{top:7px;right:7px;padding:6px 9px!important;font-size:9px!important}.map-options{padding:10px 8px;margin-top:8px}.map-options p{font-size:10px}.map-mode-buttons{gap:6px}.map-mode-buttons button{min-width:130px;padding:10px 8px!important}}
+
+
+/* Keep the map Options control in the normal panel flow so it remains visible on phones. */
+.map-options-trigger{position:relative!important;top:auto!important;right:auto!important;z-index:2;display:block;margin:0 0 10px auto!important;padding:8px 13px!important;border:2px solid #ffe28a!important;background:linear-gradient(#4e83b2,#31577f)!important;color:#fff!important;box-shadow:0 4px 0 #203b5b!important;}
+@media(max-width:700px){.map-options-trigger{font-size:10px!important;padding:7px 11px!important;}}

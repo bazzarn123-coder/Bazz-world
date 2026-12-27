@@ -37,6 +37,50 @@ function firstIncompleteLevelInWorld(wi){for(let si=0;si<4;si++)if(!completedLev
 mapWorld=firstIncompleteWorld();
 try{const savedLocation=Number(localStorage.getItem(LAST_MAP_LOCATION_KEY));if(Number.isInteger(savedLocation)&&savedLocation>=0&&savedLocation<LEVEL_COUNT&&completedLevels.has(savedLocation))mapLocation=savedLocation;}catch(e){}
 function saveCompletedLevel(index){completedLevels.add(index);mapLocation=index;mapWorld=firstIncompleteWorld();try{localStorage.setItem(COMPLETED_LEVELS_KEY,JSON.stringify([...completedLevels].sort((a,b)=>a-b)));localStorage.setItem(LAST_MAP_LOCATION_KEY,String(index));localStorage.setItem(MAP_WORLD_KEY,String(mapWorld));}catch(e){}}
+function playWorld8Ending(){
+ const stage=document.querySelector('#stage');
+ const overlay=document.createElement('canvas');
+ overlay.width=960;overlay.height=540;
+ overlay.setAttribute('aria-label','Baz and Lisa walk away together');
+ Object.assign(overlay.style,{position:'absolute',inset:'0',width:'100%',height:'100%',zIndex:'12',pointerEvents:'none'});
+ stage.appendChild(overlay);
+ const endCtx=overlay.getContext('2d');
+ const background=new Image(),walking=new Image();
+ background.src='end%20scene%20walking%20background.jpg?v=20261227-ending1';
+ walking.src='end%20scene%20walking%20away.png?v=20261227-ending1';
+ let loaded=0,startedAt=0,finished=false;
+ const finish=()=>{
+  if(finished)return;finished=true;
+  overlay.remove();
+  if(level===31&&completedLevels.has(31))showMap(7,true);
+ };
+ const drawFrame=now=>{
+  if(finished)return;
+  if(!startedAt)startedAt=now;
+  const elapsedMs=now-startedAt;
+  const frame=Math.min(19,Math.floor(elapsedMs/125));
+  const sw=walking.naturalWidth/5,sh=walking.naturalHeight/4;
+  const sourceX=(frame%5)*sw,sourceY=Math.floor(frame/5)*sh;
+  const scale=Math.max(960/background.naturalWidth,540/background.naturalHeight);
+  const bgW=background.naturalWidth*scale,bgH=background.naturalHeight*scale;
+  endCtx.clearRect(0,0,960,540);
+  endCtx.drawImage(background,(960-bgW)/2,(540-bgH)/2,bgW,bgH);
+  const spriteH=210,spriteW=spriteH*sw/sh;
+  endCtx.imageSmoothingEnabled=true;
+  endCtx.drawImage(walking,sourceX,sourceY,sw,sh,480-spriteW/2,445-spriteH,spriteW,spriteH);
+  if(elapsedMs>=2900){finish();return;}
+  requestAnimationFrame(drawFrame);
+ };
+ const onLoaded=()=>{
+  loaded++;
+  if(loaded===2)requestAnimationFrame(drawFrame);
+ };
+ const onError=()=>finish();
+ background.onload=onLoaded;walking.onload=onLoaded;
+ background.onerror=onError;walking.onerror=onError;
+ if(background.complete&&background.naturalWidth)onLoaded();
+ if(walking.complete&&walking.naturalWidth)onLoaded();
+}
 const bullets=[],snowballs=[],world3FallingCacti=[],keys={},keyboardKeys={},gamepadKeys={};let firePressed=false,fireButtonHeld=false,controllerMapRepeat=0,controllerMapDirection=0,controllerPrevButtons=[];
 let gameAudioContext=null,audioUnlocked=false,backgroundMusicTimer=null,backgroundMusicActive=false,backgroundMusicStep=0,backgroundMusicBossMode=false,musicEnabled=true,soundEffectsEnabled=true;
 function playGameSound(kind){if(!soundEffectsEnabled)return;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;gameAudioContext=gameAudioContext||new AudioCtx();const ac=gameAudioContext;if(ac.state==='suspended')ac.resume();const presets={jump:[720,1120,.13,'triangle',.0175],doubleJump:[980,1480,.15,'sine',.0175],fire:[1120,720,.1,'triangle',.0175],coin:[980,1540,.17,'sine',.075],powerup:[740,1580,.34,'sine',.085],damage:[440,245,.2,'triangle',.065],stomp:[520,330,.12,'sine',.06],defeat:[620,1480,.36,'triangle',.075],finish:[920,1840,.5,'sine',.08]};const p=presets[kind];if(!p)return;const [start,end,duration,wave,volume]=p,now=ac.currentTime,osc=ac.createOscillator(),gain=ac.createGain();osc.type=wave;osc.frequency.setValueAtTime(start,now);osc.frequency.exponentialRampToValueAtTime(Math.max(1,end),now+duration);gain.gain.setValueAtTime(.0001,now);gain.gain.linearRampToValueAtTime(volume,now+.012);gain.gain.exponentialRampToValueAtTime(.001,now+duration);osc.connect(gain);gain.connect(ac.destination);osc.start(now);osc.stop(now+duration+.01);if(kind==='coin'||kind==='powerup'||kind==='defeat'||kind==='finish'){const second=ac.createOscillator(),g2=ac.createGain();second.type='sine';second.frequency.setValueAtTime(end*1.33,now+duration*.24);g2.gain.setValueAtTime(.0001,now);g2.gain.linearRampToValueAtTime(volume*.48,now+duration*.24+.01);g2.gain.exponentialRampToValueAtTime(.001,now+duration*.88);second.connect(g2);g2.connect(ac.destination);second.start(now+duration*.24);second.stop(now+duration*.92);}}catch(e){}}
@@ -2872,7 +2916,7 @@ function update(dt){
       window.setTimeout(()=>{
        if(level===31&&completedLevels.has(31)){
         winScreen.classList.add('hidden');
-        showMap(7,true);
+        playWorld8Ending();
        }
       },3000);
      }

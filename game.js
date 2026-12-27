@@ -2617,8 +2617,8 @@ function loseLife(reason){
  }
  dead=true;running=false;
  document.querySelector('#game-over h2').textContent='GAME OVER';
- document.querySelector('#game-over p').textContent='All reserve lives have been used. Restart the whole game?';
- document.querySelector('#retry-button').textContent='RESTART WHOLE GAME';
+ document.querySelector('#game-over p').textContent='All reserve lives have been used.';
+ document.querySelector('#retry-button').textContent='BACK TO MAP';
  gameOver.classList.remove('hidden');
 }
 function checkBonusLifeReward(){
@@ -3903,7 +3903,7 @@ startButton.addEventListener('pointerup',e=>{
  }
 });
 
-document.querySelector('#retry-button').addEventListener('click',()=>{if(gameLives<=0){gameLives=5;lives=3;cumulativeGoldCoins=0;updateTotalCoinDisplay();nextHeartCoinMilestone=50;bonusLifeLevels.clear();try{localStorage.removeItem(BONUS_LIFE_LEVELS_KEY);}catch(e){}currentSceneLevel=-1;document.querySelector('#game-over h2').textContent='TRY AGAIN?';document.querySelector('#game-over p').textContent='This level is still waiting to be conquered.';document.querySelector('#retry-button').textContent='RESTART LEVEL';updateLifeDisplay();startLevel(0);}else resetCurrent();});
+document.querySelector('#retry-button').addEventListener('click',()=>{gameOver.classList.add('hidden');dead=false;won=false;running=false;gameLives=5;lives=3;cumulativeGoldCoins=0;nextHeartCoinMilestone=50;bonusLifeAwardedThisRun=false;bonusLifePickup=null;updateTotalCoinDisplay();updateLifeDisplay();currentSceneLevel=-1;showMap(0);});
 const speakTouchButton=document.querySelector('#speak-touch-button');
 speakTouchButton.addEventListener('click',e=>{e.preventDefault();if((level!==0&&level!==28)||lisaScene.mode!=='idle'||Math.abs(player.x+player.w/2-lisaScene.x)>200)return;lisaScene.count++;
  if(level===28){

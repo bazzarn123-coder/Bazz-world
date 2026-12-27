@@ -51,33 +51,45 @@ function playWorld8Ending(){
  overlay.alt='Baz and Lisa walking away together';
  overlay.setAttribute('aria-label','Baz and Lisa walking away together');
  Object.assign(overlay.style,{position:'absolute',inset:'0',width:'100%',height:'100%',objectFit:'fill',zIndex:'12',pointerEvents:'none'});
+ const fade=document.createElement('div');
+ Object.assign(fade.style,{position:'absolute',inset:'0',background:'#000',opacity:'0',transition:'opacity 4.9s linear',zIndex:'13',pointerEvents:'none'});
  const title=document.createElement('div');
- title.setAttribute('aria-label','The End. Baz and Lisa lived happily ever after. And no big rodents ever entered their town again.');
- Object.assign(title.style,{position:'absolute',top:'5%',left:'50%',transform:'translateX(-50%)',width:'min(92%,780px)',boxSizing:'border-box',padding:'12px 18px',borderRadius:'14px',background:'rgba(0,0,0,0.42)',color:'#fff',textAlign:'center',textShadow:'0 2px 5px rgba(0,0,0,0.95)',zIndex:'13',pointerEvents:'none',fontFamily:'Georgia,serif'});
- const heading=document.createElement('div');
- heading.textContent='The End';
- Object.assign(heading.style,{fontSize:'clamp(30px,5.5vw,52px)',fontWeight:'bold',lineHeight:'1.08',marginBottom:'7px'});
- const endingLine=document.createElement('div');
- endingLine.textContent='Baz and Lisa lived happily ever after. And no big rodents ever entered their town again.';
- Object.assign(endingLine.style,{fontSize:'clamp(15px,2.5vw,23px)',lineHeight:'1.25',fontWeight:'bold'});
- title.append(heading,endingLine);
- let finished=false,started=false,timer=null;
+ title.textContent='The End';
+ title.setAttribute('aria-live','polite');
+ title.setAttribute('aria-label','The End');
+ Object.assign(title.style,{position:'absolute',top:'50%',left:'50%',transform:'translate(-50%,-50%)',width:'min(92%,780px)',boxSizing:'border-box',padding:'12px 18px',color:'#fff',textAlign:'center',textShadow:'0 3px 8px rgba(0,0,0,1)',zIndex:'14',pointerEvents:'none',fontFamily:'Georgia,serif',fontSize:'clamp(28px,5vw,50px)',fontWeight:'bold',lineHeight:'1.2',opacity:'1',transition:'opacity 350ms ease'});
+ let finished=false,started=false,timer=null,textTimers=[];
  const finish=()=>{
   if(finished)return;
   finished=true;
   if(timer!==null)window.clearTimeout(timer);
+  textTimers.forEach(id=>window.clearTimeout(id));
   overlay.remove();
+  fade.remove();
   title.remove();
   if(level===31&&completedLevels.has(31))showMap(7,true);
+ };
+ const changeText=(nextText)=>{
+  if(finished)return;
+  title.style.opacity='0';
+  window.setTimeout(()=>{
+   if(finished)return;
+   title.textContent=nextText;
+   title.setAttribute('aria-label',nextText);
+   title.style.opacity='1';
+  },350);
  };
  overlay.onload=()=>{
   if(finished||started)return;
   started=true;
   timer=window.setTimeout(finish,WORLD8_ENDING_GIF_DURATION);
+  window.setTimeout(()=>{if(!finished)fade.style.opacity='0.82';},80);
+  textTimers.push(window.setTimeout(()=>changeText('Baz and Lisa lived happily ever after.'),1750));
+  textTimers.push(window.setTimeout(()=>changeText('And no big rodents ever entered their town again.'),3550));
  };
  overlay.onerror=finish;
  overlay.src=WORLD8_ENDING_GIF_URL;
- stage.append(overlay,title);
+ stage.append(overlay,fade,title);
  if(overlay.complete&&overlay.naturalWidth)overlay.onload();
 }
 const bullets=[],snowballs=[],world3FallingCacti=[],keys={},keyboardKeys={},gamepadKeys={};let firePressed=false,fireButtonHeld=false,controllerMapRepeat=0,controllerMapDirection=0,controllerPrevButtons=[];

@@ -38,7 +38,7 @@ mapWorld=firstIncompleteWorld();
 try{const savedLocation=Number(localStorage.getItem(LAST_MAP_LOCATION_KEY));if(Number.isInteger(savedLocation)&&savedLocation>=0&&savedLocation<LEVEL_COUNT&&completedLevels.has(savedLocation))mapLocation=savedLocation;}catch(e){}
 function saveCompletedLevel(index){completedLevels.add(index);mapLocation=index;mapWorld=firstIncompleteWorld();try{localStorage.setItem(COMPLETED_LEVELS_KEY,JSON.stringify([...completedLevels].sort((a,b)=>a-b)));localStorage.setItem(LAST_MAP_LOCATION_KEY,String(index));localStorage.setItem(MAP_WORLD_KEY,String(mapWorld));}catch(e){}}
 const WORLD8_ENDING_GIF_URL='end.gif?v=20261227-ending-gif1';
-const WORLD8_ENDING_GIF_DURATION=5310;
+const WORLD8_ENDING_GIF_DURATION=9550;
 let world8EndingGifPreload=null;
 function preloadWorld8EndingGif(){
  if(world8EndingGifPreload)return;

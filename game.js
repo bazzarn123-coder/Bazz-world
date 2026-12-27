@@ -282,7 +282,7 @@ function buildLevel(index){
  if(index===0||index===28){lisaScene.x=index===28?460:690;lisaScene.y=index===28?GROUND-20:GROUND;lisaScene.mode='idle';lisaScene.count=0;lisaScene.timer=0;lisaScene.talkFrames=[1,2];lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';lisaScene.dialogueHidden=false;}
  else{lisaScene.mode='gone';lisaScene.count=0;lisaScene.timer=0;lisaScene.dialogueText='';lisaScene.dialogueSpeaker='';}
  if(index===28){player.x=70;player.y=GROUND-player.h;player.vx=0;player.vy=0;player.onGround=true;player.face=1;camera=0;cameraY=0;}
- if(index===20)world61TopPlatformReached=false;if(index===23){world64Splash=null;world64BirdsHit=0;}const info=levels[index];world=worlds[info.world];let len=info.length;world6TripBalloon=null;
+ if(index===20)world61TopPlatformReached=false;world64Splash=null;if(index===23)world64BirdsHit=0;const info=levels[index];world=worlds[info.world];let len=info.length;world6TripBalloon=null;
  platforms=[[0,GROUND,560,90]];gems=[];enemies=[];powerups=[];decor=[];world6Crows=[];world61CrowBridges=[];world8Squirrels=[];world81RunnersStarted=false;world5CrowSpawnTimer=info.world===4?1.5+Math.random()*3.5:0;
  if(index===0){
   // World 1-1 platform layout from the user's latest editor export.

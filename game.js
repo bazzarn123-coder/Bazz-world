@@ -3926,7 +3926,6 @@ function refreshMapModeOptions(){
  harder.classList.toggle('mode-switch-highlight',!harderMode);harder.classList.toggle('mode-current',harderMode);harder.setAttribute('aria-pressed',String(harderMode));
 }
 function openMapOptions(){
- document.querySelector('#map-options-instructions').hidden=false;
  mapOptions.hidden=false;document.querySelector('#level-grid').hidden=true;document.querySelector('#map-close').hidden=true;
  document.querySelector('#map-screen .map-panel>p').hidden=true;
  document.querySelector('#map-screen .map-panel>h2').textContent='OPTIONS';

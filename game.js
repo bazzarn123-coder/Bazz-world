@@ -2618,7 +2618,17 @@ function drawDebugHitboxes(){
    if(e.type==='world3Boss'){ellipse(x,y-8,48,40);continue;}
    if(e.type==='world8Raven'){ellipse(x,y,48,38);continue;}
    if(e.type==='bossWasp'){if(e.attackState==='patrol'||e.attackState==='dive')ellipse(x,y,32,23);continue;}
-   if(e.type==='frostBoss'){if(!e.defeated){rect(x-75,y-148,150,148);line(x-75,y-176,x+75,y-176,'#ffb52e');}continue;}
+   if(e.type==='frostBoss'){
+    const sliding=e.attackState==='slideLeft'||e.attackState==='slideRight';
+    if(!e.defeated&&sliding){
+     const flip=e.face>0?-1:1;
+     const body=[[-70,-42],[-61,-65],[-38,-78],[-7,-82],[24,-75],[52,-58],[72,-37],[68,-15],[48,-5],[18,-8],[-12,-15],[-43,-24],[-64,-30]];
+     const back=[[-18,-78],[-7,-82],[24,-75],[52,-58],[72,-37],[55,-24],[28,-27],[2,-35]];
+     const trace=points=>{ctx.beginPath();points.forEach(([px,py],i)=>{const sx=x+px*flip-camera,sy=y+py;if(i===0)ctx.moveTo(sx,sy);else ctx.lineTo(sx,sy);});ctx.closePath();};
+     ctx.save();ctx.lineWidth=3;ctx.setLineDash([6,4]);trace(body);ctx.fillStyle='rgba(57,230,107,.18)';ctx.strokeStyle='#39e66b';ctx.fill();ctx.stroke();trace(back);ctx.fillStyle='rgba(57,230,255,.30)';ctx.strokeStyle='#39e6ff';ctx.fill();ctx.stroke();ctx.restore();
+    }
+    continue;
+   }
    if(e.type==='world7Fish'){
     const half=e.species==='crab'?(e.size||54)*.7:(e.size||54)*.55,top=y-(e.species==='crab'?(e.size||54)*.58:(e.size||54)*.3),bottom=y+(e.species==='crab'?(e.size||54)*.12:(e.size||54)*.3);
     rect(x-half,top,half*2,bottom-top);continue;
@@ -3113,27 +3123,52 @@ function update(dt){
    }
   }
   else if(e.type==='frostBoss'){
-    const previousBossX=Number.isFinite(e.prevX)?e.prevX:e.x;
-    const sweptLeft=Math.min(previousBossX,e.x)-halfW,sweptRight=Math.max(previousBossX,e.x)+halfW;
-    const overlapsSweepX=player.x+player.w>sweptLeft&&player.x<sweptRight;
-    const stompSurface=e.y-176,oldBottom=oldY+player.h,newBottom=player.y+player.h;
-    const crossedBossTop=overlapsSweepX&&player.vy>0&&oldBottom<=e.y-12&&newBottom>=stompSurface-16;
-    // Keep the full-height top-landing test, but start side-damage contact lower
-    // than the sprite top so BAZ can brush the upper back without taking a heart.
-    const sideDamageTop=e.y-148;
-    const bodyOverlap=player.x<e.x+halfW&&player.x+player.w>e.x-halfW&&player.y<e.y&&player.y+player.h>sideDamageTop;
+    const sliding=e.attackState==='slideLeft'||e.attackState==='slideRight';
+    const oldBottom=oldY+player.h,newBottom=player.y+player.h;
+    const flip=e.face>0?-1:1;
+    const body=[[-70,-42],[-61,-65],[-38,-78],[-7,-82],[24,-75],[52,-58],[72,-37],[68,-15],[48,-5],[18,-8],[-12,-15],[-43,-24],[-64,-30]].map(([px,py])=>[e.x+px*flip,e.y+py]);
+    const back=[[-18,-78],[-7,-82],[24,-75],[52,-58],[72,-37],[55,-24],[28,-27],[2,-35]].map(([px,py])=>[e.x+px*flip,e.y+py]);
+    const pointInPolygon=(px,py,poly)=>{
+     let inside=false;
+     for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+      const [xi,yi]=poly[i],[xj,yj]=poly[j];
+      if((yi>py)!==(yj>py)&&px<(xj-xi)*(py-yi)/(yj-yi)+xi)inside=!inside;
+     }
+     return inside;
+    };
+    const playerPoints=[[player.x,player.y],[player.x+player.w,player.y],[player.x,player.y+player.h],[player.x+player.w,player.y+player.h],[player.x+player.w/2,player.y+player.h/2]];
+    const bodyOverlap=playerPoints.some(([px,py])=>pointInPolygon(px,py,body))||body.some(([px,py])=>px>=player.x&&px<=player.x+player.w&&py>=player.y&&py<=player.y+player.h);
+    const backTopAtX=px=>{
+     let topY=Infinity;
+     for(let i=0;i<back.length;i++){
+      const [x1,y1]=back[i],[x2,y2]=back[(i+1)%back.length];
+      if(Math.abs(x2-x1)<.001){if(Math.abs(px-x1)<.5)topY=Math.min(topY,y1,y2);continue;}
+      if(px>=Math.min(x1,x2)&&px<=Math.max(x1,x2)){
+       const t=(px-x1)/(x2-x1);
+       if(t>=0&&t<=1)topY=Math.min(topY,y1+t*(y2-y1));
+      }
+     }
+     return topY;
+    };
+    let stompSurface=null;
+    if(sliding&&player.vy>80){
+     for(let n=0;n<=8;n++){
+      const sampleX=player.x+6+(player.w-12)*n/8,surface=backTopAtX(sampleX);
+      if(Number.isFinite(surface)&&oldBottom<=surface+14&&newBottom>=surface-12){stompSurface=surface;break;}
+     }
+    }
+    const landedOnBack=stompSurface!==null;
     const playerOnBeakSide=e.face<0?player.x+player.w/2<e.x:player.x+player.w/2>e.x;
-    if(e.defeated)hit=false;
-    else if(crossedBossTop&&e.stompReady!==false){
+    if(e.defeated||!sliding)hit=false;
+    else if(landedOnBack&&e.stompReady!==false){
      const stompSide=player.x+player.w/2<e.x?-1:1;
      player.x=Math.max(camera+24,Math.min(levels[level].length-player.w-24,e.x+stompSide*116-player.w/2));
      player.vx=stompSide*220;player.y=stompSurface-player.h;player.vy=-590;player.onGround=false;
      e.stompReady=false;e.stompHits++;e.stompAnim=.42;e.attackState='stunned';e.attackTimer=.42;
      if(e.stompHits>=3){e.defeatPending=true;message.textContent='FROST KING DEFEATED!';}
-     else message.textContent='Frost King stomped! '+(3-e.stompHits)+' more stomp'+(3-e.stompHits===1?'':'s')+' — land and jump again.';
+     else message.textContent='Frost King hit on the back! '+(3-e.stompHits)+' more hit'+(3-e.stompHits===1?'':'s')+' — land and jump again.';
      hit=false;
-    }else if(crossedBossTop)hit=false;
-    else hit=bodyOverlap&&playerOnBeakSide; // Back contact is safe; beak/front contact damages BAZ.
+    }else hit=bodyOverlap&&playerOnBeakSide;
   }else if(e.type==='world8Raven'){
    if(level===30){
     const ravenTop=e.y-38,oldBottom=oldY+player.h,newBottom=player.y+player.h;

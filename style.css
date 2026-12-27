@@ -1082,3 +1082,21 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-lives{font-variant-numeric:tabular-nums;color:#fff;font-size:15px!important;font-weight:900;}
 @media(max-width:700px){.hud-hearts{min-width:60px;}.hud-game-lives{min-width:42px;}#game-lives{font-size:12px!important;}}
 #game-shell.phone-fullscreen #game-lives{font-size:13px!important;}
+
+/* World-map options menu. */
+.map-panel{position:relative;}
+.map-options-trigger{position:absolute;top:12px;right:14px;padding:8px 13px!important;border:1px solid #ffe28a!important;background:#263c5d!important;color:#ffe28a!important;box-shadow:0 3px 0 #15263f!important;}
+.map-options[hidden],.reset-game-choices[hidden]{display:none!important;}
+.map-options{max-width:620px;margin:12px auto 4px;padding:14px;border:1px solid #ffffff35;border-radius:14px;background:#10243ee8;text-align:center;}
+.map-options h3{margin:0 0 7px;color:#ffe28a;font:900 13px 'DM Mono',monospace;letter-spacing:.1em;}
+.map-options p{margin:0 auto 10px!important;color:#d5e1f2;font-size:12px;}
+.map-mode-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;}
+.map-mode-buttons button{min-width:155px;}
+.map-mode-buttons button.mode-current{background:#344969!important;color:#dce6f3!important;border:1px solid #70809a!important;box-shadow:0 3px 0 #1b2c46!important;filter:none;}
+.map-mode-buttons button.mode-switch-highlight{background:linear-gradient(#fff4a7,#e8a943)!important;color:#56371e!important;border:2px solid #fff0a3!important;box-shadow:0 4px 0 #98602d!important;}
+.map-reset-options{margin:13px 0 8px;}
+.reset-game-choices{margin:9px auto 0;padding:10px;border:1px solid #ffffff2b;border-radius:10px;background:#ffffff0a;}
+.reset-game-choices button{font-size:10px;padding:9px 12px;}
+.map-options .map-controller-row{margin:10px 0;}
+.map-options #map-options-back{margin-top:8px;}
+@media(max-width:700px){.map-options-trigger{top:7px;right:7px;padding:6px 9px!important;font-size:9px!important}.map-options{padding:10px 8px;margin-top:8px}.map-options p{font-size:10px}.map-mode-buttons{gap:6px}.map-mode-buttons button{min-width:130px;padding:10px 8px!important}}

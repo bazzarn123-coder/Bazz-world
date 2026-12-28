@@ -3713,6 +3713,15 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
     while(walkerPositionIndex!==walkDestination){
      const from=markerPoints[walkerPositionIndex],to=markerPoints[walkDestination];
      const next=walkDestination;
+     const dx=to[0]-from[0],dy=to[1]-from[1],adx=Math.abs(dx),ady=Math.abs(dy);
+     let directionRow;
+     if(adx>ady*2)directionRow=dx>=0?3:4;
+     else if(ady>adx*2)directionRow=dy>=0?2:1;
+     else if(dx>=0&&dy<0)directionRow=5;
+     else if(dx<0&&dy<0)directionRow=6;
+     else if(dx>=0&&dy>=0)directionRow=7;
+     else directionRow=8;
+     walker.style.backgroundPositionY=((directionRow-1)/7*100)+'%';
      const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
      const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
      const duration=Math.max(650,Math.min(2400,distance*3.5));
@@ -3740,6 +3749,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
    }
    walker.style.transition='none';
    walker.classList.remove('is-walking');
+   walker.style.backgroundPositionX='0%';walker.style.backgroundPositionY='14.285714%';
    walkerMoving=false;
    updateStartButton();
   })();

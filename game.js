@@ -3720,7 +3720,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
      else if(dy<0)directionRow=3;
      else directionRow=4;
      walker.classList.toggle('is-mirrored',dx<0);
-     walker.style.backgroundPositionY=(directionRow*25)+'%';
+     walker.style.backgroundPositionY=(-directionRow*walker.clientHeight)+'px';
      const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
      const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
      const duration=Math.max(650,Math.min(2400,distance*3.5));
@@ -3748,7 +3748,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
    }
    walker.style.transition='none';
    walker.classList.remove('is-walking');
-   walker.style.backgroundPositionX='0%';walker.style.backgroundPositionY='25%';walker.classList.remove('is-mirrored');
+   walker.style.backgroundPositionX='0%';walker.style.backgroundPositionY=(-walker.clientHeight)+'px';walker.classList.remove('is-mirrored');
    walkerMoving=false;
    updateStartButton();
   })();

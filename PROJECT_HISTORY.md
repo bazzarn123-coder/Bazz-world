@@ -3178,3 +3178,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Removed the 100 cumulative gold-coin extra-life milestone and its queued 1-UP collectibles.
 - Created rollback branch `rollback/2026-12-26-before-world23-world73-red-coins` at the pre-change main commit.
 - Validation: JavaScript syntax parsing passed; live gameplay and GitHub Pages deployment verification pending.
+
+
+## 2026-12-28 — Main-map Bazz3 walking sprite
+
+- Created rollback branch `rollback/2026-12-28-before-baz3-map-walking` at the pre-change main commit `0101d0afc2607a41816a99f21ac6bbf8622262aa`.
+- Switched the main-map walker from the single Map Baz image to `Bazz3.png`.
+- Frame 1 is used when Baz is stationary. Walking cycles only through frames 2–6; the final two frames are excluded.
+- Kept the existing map movement and destination-selection behaviour unchanged.
+- Refreshed the stylesheet cache key. Browser/device gameplay verification remains pending.

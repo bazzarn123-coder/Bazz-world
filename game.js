@@ -3533,6 +3533,44 @@ function editorWorldPoint(e){
  const r=canvas.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width,sy=(e.clientY-r.top)*H/r.height;
  return{x:(sx-W/2)/ZOOM+W/2+camera,y:(sy-H/2)/ZOOM+H/2+cameraY};
 }
+let bazSkipTapTimes=[];
+function skipCurrentLevel(){
+ if(!running||won||dead)return;
+ bazSkipTapTimes=[];
+ saveCompletedLevel(level);
+ playGameSound('finish');
+ if(level===31){
+  running=false;won=false;
+  document.querySelector('#win-eyebrow').textContent='LEVEL COMPLETE';
+  document.querySelector('#win-title').textContent='LEVEL COMPLETE!';
+  document.querySelector('#win-copy').textContent='You saved the world. You defeated the Rat Boss!';
+  document.querySelector('.advance-note').style.display='none';
+  winScreen.classList.remove('hidden');
+  window.setTimeout(()=>{
+   if(level===31&&completedLevels.has(31)){
+    winScreen.classList.add('hidden');
+    playWorld8Ending();
+   }
+  },3000);
+  return;
+ }
+ won=true;levelTransitionTimer=0;winScreen.classList.add('hidden');
+ player.vx=420;player.face=1;
+ message.textContent='LEVEL COMPLETE!';
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(platformEditor||!running||won||dead)return;
+ const rect=canvas.getBoundingClientRect();
+ if(!rect.width||!rect.height)return;
+ const sx=(e.clientX-rect.left)*W/rect.width,sy=(e.clientY-rect.top)*H/rect.height;
+ const bazX=(player.x-camera-W/2)*ZOOM+W/2,bazY=(player.y-cameraY-H/2)*ZOOM+H/2;
+ const bazW=player.w*ZOOM,bazH=player.h*ZOOM,pad=22;
+ if(sx<bazX-pad||sx>bazX+bazW+pad||sy<bazY-pad||sy>bazY+bazH+pad)return;
+ const now=performance.now();
+ bazSkipTapTimes=bazSkipTapTimes.filter(time=>now-time<=1000);
+ bazSkipTapTimes.push(now);
+ if(bazSkipTapTimes.length>=5)skipCurrentLevel();
+});
 canvas.addEventListener('pointerdown',e=>{
  if(!platformEditor)return;e.preventDefault();const q=editorWorldPoint(e),items=editorPlatformList(),tol=24/ZOOM;let hit=-1,mode='move';
  for(let i=items.length-1;i>=0;i--){const p=items[i],lh=Math.hypot(q.x-p.x,q.y-p.leftY)<18/ZOOM,rh=Math.hypot(q.x-(p.x+p.w),q.y-p.rightY)<18/ZOOM;

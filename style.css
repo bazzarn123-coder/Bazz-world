@@ -1094,9 +1094,9 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   animation:none!important;
 }
 .map-baz-walker.is-walking{
-  animation:map-bazz-direction-walk .54s steps(3,end) infinite!important;
+  animation:map-bazz-direction-walk .64s steps(4,end) infinite!important;
 }
 @keyframes map-bazz-direction-walk{
-  from{background-position-x:33.333333%;}
+  from{background-position-x:0%;}
   to{background-position-x:100%;}
 }

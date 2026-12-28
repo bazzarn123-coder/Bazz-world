@@ -1102,3 +1102,23 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   from{background-position-x:0%;}
   to{background-position-x:100%;}
 }
+
+/* Baz_map_sprite_4x8.png is 1024×1024: 4 columns × 8 rows,
+   so each source frame is exactly 256×128 (2:1). Keep the
+   display box at that same ratio so each background cell is isolated. */
+.map-baz-walker{
+  width:clamp(38px,6.5%,76px);
+  height:auto;
+  aspect-ratio:2 / 1;
+  background-image:url('./Baz_map_sprite_4x8.png?v=20261228-frame-256x128');
+  background-repeat:no-repeat;
+  background-size:400% 800%;
+  background-position:0 14.285714%;
+  clip-path:none;
+}
+.map-baz-walker.is-walking{
+  animation:map-bazz-direction-walk .64s steps(4,end) infinite!important;
+}
+@media(max-width:700px){
+  .map-baz-walker{width:clamp(34px,7%,62px);height:auto;aspect-ratio:2 / 1;}
+}

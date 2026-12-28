@@ -3569,7 +3569,7 @@ canvas.addEventListener('pointerdown',e=>{
  const now=performance.now();
  bazSkipTapTimes=bazSkipTapTimes.filter(time=>now-time<=1000);
  bazSkipTapTimes.push(now);
- if(bazSkipTapTimes.length>=5)skipCurrentLevel();
+ if(bazSkipTapTimes.length>=7)skipCurrentLevel();
 });
 canvas.addEventListener('pointerdown',e=>{
  if(!platformEditor)return;e.preventDefault();const q=editorWorldPoint(e),items=editorPlatformList(),tol=24/ZOOM;let hit=-1,mode='move';

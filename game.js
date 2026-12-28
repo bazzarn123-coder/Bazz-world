@@ -3553,7 +3553,7 @@ canvas.addEventListener('pointerup',e=>{
  if(now-bazSkipLastTapAt>3000)bazSkipTapCount=0;
  bazSkipLastTapAt=now;
  bazSkipTapCount++;
- if(bazSkipTapCount===6)skipCurrentLevel();
+ if(bazSkipTapCount===10)skipCurrentLevel();
 });
 canvas.addEventListener('pointerdown',e=>{
  if(!platformEditor)return;e.preventDefault();const q=editorWorldPoint(e),items=editorPlatformList(),tol=24/ZOOM;let hit=-1,mode='move';

@@ -1138,25 +1138,19 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   }
 }
 
-/* Use fox_sprite_map.png on the overworld: 4 columns × 5 directional rows. */
+/* Restore the original single static Map Baz image; keep map movement as a slide. */
 .map-baz-walker{
-  width:clamp(46px,7.8%,91px);
-  background-image:url('./fox_sprite_map.png?v=20261228-fox-map');
-  background-size:400% 500%;
-  background-position:0 25%;
+  width:clamp(76px,13%,152px);
+  height:clamp(60px,16%,96px);
+  aspect-ratio:auto;
+  background-image:url('./map%20baz.png?v=20261228-static-baz');
+  background-size:contain;
+  background-position:center!important;
   background-repeat:no-repeat;
-  aspect-ratio:244 / 209;
-  height:auto;
   animation:none!important;
+  clip-path:none;
 }
-.map-baz-walker.is-walking{
-  animation:map-bazz-direction-walk .64s steps(4,end) infinite!important;
-}
-.map-baz-walker.is-mirrored{transform:translate(-50%,-82%) scaleX(-1);}
-@keyframes map-bazz-direction-walk{
-  from{background-position-x:0%;}
-  to{background-position-x:100%;}
-}
+.map-baz-walker.is-walking{animation:none!important;}
 @media(max-width:700px){
-  .map-baz-walker{width:clamp(30px,5.4%,53px);height:auto;aspect-ratio:244 / 209;}
+  .map-baz-walker{width:clamp(68px,14%,124px);height:clamp(56px,16%,80px);}
 }

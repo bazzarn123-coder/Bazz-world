@@ -3794,7 +3794,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  }
  setWalkerPosition(startIndex);scene.appendChild(walker);grid.appendChild(scene);
  updateStartButton();
- if(!returnToCurrentLevel&&targetLevel>startIndex&&advanceOnClose)requestAnimationFrame(()=>walkToLevel(targetLevel));
+ if(!returnToCurrentLevel&&targetLevel>startIndex&&advanceOnClose){selectedLevel=targetLevel;updateStartButton();requestAnimationFrame(()=>walkToLevel(targetLevel));}
  window.dispatchEvent(new CustomEvent("bazworld-map-rendered",{detail:{scene,markerPoints}}));
  const title=document.querySelector('#map-screen .map-panel>h2');if(title)title.textContent='THE GREAT BAZWORLD MAP';
  const instructions=document.querySelector('#map-screen .map-panel>p');if(instructions)instructions.textContent='Select any completed level to travel there, or follow Baz to the next level.';

@@ -1082,3 +1082,20 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-lives{font-variant-numeric:tabular-nums;color:#fff;font-size:15px!important;font-weight:900;}
 @media(max-width:700px){.hud-hearts{min-width:60px;}.hud-game-lives{min-width:42px;}#game-lives{font-size:12px!important;}}
 #game-shell.phone-fullscreen #game-lives{font-size:13px!important;}
+
+
+/* Main-map Baz: idle on frame 1; walk using only frames 2–6 of Bazz3.png. */
+.map-baz-walker{
+  background-image:url('./Bazz3.png?v=20261228-map-baz3-walk');
+  background-repeat:no-repeat;
+  background-size:800% 100%;
+  background-position:0 0;
+  animation:none!important;
+}
+.map-baz-walker.is-walking{
+  animation:map-baz3-middle-five 1.3s steps(5,end) infinite!important;
+}
+@keyframes map-baz3-middle-five{
+  from{background-position-x:14.285714%;}
+  to{background-position-x:71.428571%;}
+}

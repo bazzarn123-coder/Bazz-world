@@ -3210,3 +3210,13 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Kept the original 4-column × 8-row sprite sheet and its four-frame directional walk cycle.
 - Preserved the source frame scale and clipped the transparent side margins around the centred character area; constrained the walker display to the source cell's 2:1 aspect ratio.
 - Kept the stationary pose, directional row selection, and map movement logic unchanged. Device gameplay verification remains pending.
+
+
+## 2026-12-28 — Add a return-to-map button to every level
+
+- User requested a **RETURN TO MAP** button on every gameplay level.
+- Added one button inside the shared game stage, so it is available across all 32 levels without duplicating level-specific UI.
+- The button uses the existing world-map activation path. It opens the existing map and leaves level completion and unlock rules unchanged.
+- The button is automatically hidden whenever a start, intro, map, win, or game-over overlay is visible, and during the initial splash screen.
+- Updated the stylesheet and game-script cache keys. Created rollback branch `rollback/2026-12-28-before-return-to-map-button` at `c59baa7cbfc9a6e105b57733b5931d137346ad0e`.
+- Validation: game.js syntax parsing passed. GitHub Pages deployment check pending; no in-game device test has been performed.

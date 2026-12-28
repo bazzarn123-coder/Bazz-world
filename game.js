@@ -3533,43 +3533,27 @@ function editorWorldPoint(e){
  const r=canvas.getBoundingClientRect(),sx=(e.clientX-r.left)*W/r.width,sy=(e.clientY-r.top)*H/r.height;
  return{x:(sx-W/2)/ZOOM+W/2+camera,y:(sy-H/2)/ZOOM+H/2+cameraY};
 }
-let bazSkipTapTimes=[];
+let bazSkipTapCount=0,bazSkipLastTapAt=0;
 function skipCurrentLevel(){
  if(!running||won||dead)return;
- bazSkipTapTimes=[];
+ bazSkipTapCount=0;bazSkipLastTapAt=0;
  saveCompletedLevel(level);
  playGameSound('finish');
- if(level===31){
-  running=false;won=false;
-  document.querySelector('#win-eyebrow').textContent='LEVEL COMPLETE';
-  document.querySelector('#win-title').textContent='LEVEL COMPLETE!';
-  document.querySelector('#win-copy').textContent='You saved the world. You defeated the Rat Boss!';
-  document.querySelector('.advance-note').style.display='none';
-  winScreen.classList.remove('hidden');
-  window.setTimeout(()=>{
-   if(level===31&&completedLevels.has(31)){
-    winScreen.classList.add('hidden');
-    playWorld8Ending();
-   }
-  },3000);
-  return;
- }
- won=true;levelTransitionTimer=0;winScreen.classList.add('hidden');
- player.vx=420;player.face=1;
- message.textContent='LEVEL COMPLETE!';
+ running=false;won=false;
+ showMap(Math.floor(Math.min(level+1,LEVEL_COUNT-1)/4),true);
 }
-canvas.addEventListener('pointerdown',e=>{
- if(platformEditor||!running||won||dead)return;
- const rect=canvas.getBoundingClientRect();
- if(!rect.width||!rect.height)return;
- const sx=(e.clientX-rect.left)*W/rect.width,sy=(e.clientY-rect.top)*H/rect.height;
- const bazX=(player.x-camera-W/2)*ZOOM+W/2,bazY=(player.y-cameraY-H/2)*ZOOM+H/2;
- const bazW=player.w*ZOOM,bazH=player.h*ZOOM,pad=22;
- if(sx<bazX-pad||sx>bazX+bazW+pad||sy<bazY-pad||sy>bazY+bazH+pad)return;
+canvas.addEventListener('pointerup',e=>{
+ if(platformEditor||!running||won||dead||e.button!==0)return;
+ const point=editorWorldPoint(e);
+ const pad=48;
+ if(point.x<player.x-pad||point.x>player.x+player.w+pad||point.y<player.y-pad||point.y>player.y+player.h+pad){
+  bazSkipTapCount=0;bazSkipLastTapAt=0;return;
+ }
  const now=performance.now();
- bazSkipTapTimes=bazSkipTapTimes.filter(time=>now-time<=1000);
- bazSkipTapTimes.push(now);
- if(bazSkipTapTimes.length>=7)skipCurrentLevel();
+ if(now-bazSkipLastTapAt>3000)bazSkipTapCount=0;
+ bazSkipLastTapAt=now;
+ bazSkipTapCount++;
+ if(bazSkipTapCount===6)skipCurrentLevel();
 });
 canvas.addEventListener('pointerdown',e=>{
  if(!platformEditor)return;e.preventDefault();const q=editorWorldPoint(e),items=editorPlatformList(),tol=24/ZOOM;let hit=-1,mode='move';

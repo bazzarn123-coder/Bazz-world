@@ -1156,9 +1156,9 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 }
 
 /* Persistent in-level shortcut back to the illustrated world map. */
-.return-map-button{position:absolute;z-index:4;top:8px;left:12px;right:auto;padding:10px 13px;border:2px solid #fff0a8;border-radius:8px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 10px 'DM Mono',monospace;letter-spacing:.04em;box-shadow:0 3px 0 #a85b32;cursor:pointer;touch-action:manipulation;}
+.return-map-button{position:absolute;z-index:4;top:68px;left:12px;right:auto;opacity:.5;padding:10px 13px;border:2px solid #fff0a8;border-radius:8px;background:linear-gradient(#fff17b,#f3ad3f);color:#58351f;font:900 10px 'DM Mono',monospace;letter-spacing:.04em;box-shadow:0 3px 0 #a85b32;cursor:pointer;touch-action:manipulation;}
 .return-map-button:active{transform:translateY(2px);box-shadow:0 1px 0 #a85b32;}
 #stage:has(.overlay:not(.hidden)) .return-map-button,
 #stage:has(#splash-screen:not(.hidden)) .return-map-button{display:none;}
-@media(max-width:700px){.return-map-button{top:8px;left:9px;right:auto;padding:8px 10px;font-size:9px;}}
-@media (orientation:landscape) and (max-height:600px){.return-map-button{top:8px;left:10px;right:auto;padding:7px 9px;font-size:8px;}}
+@media(max-width:700px){.return-map-button{top:68px;left:9px;right:auto;padding:8px 10px;font-size:9px;}}
+@media (orientation:landscape) and (max-height:600px){.return-map-button{top:68px;left:10px;right:auto;padding:7px 9px;font-size:8px;}}

@@ -1084,13 +1084,16 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-shell.phone-fullscreen #game-lives{font-size:13px!important;}
 
 
-/* Main-map Baz: 4 columns × 8 directional rows in map bazz.png.
-   Idle is column 1, row 2; the movement code selects the directional row. */
+/* Main-map Baz: show the centred character area of each 4×8 source cell.
+   Keep the full cell scale, but trim transparent side margins with clipping. */
 .map-baz-walker{
-  background-image:url('./map%20bazz.png?v=20261228-map-bazz-directions');
+  background-image:url('./map%20bazz.png?v=20261228-map-bazz-cropped');
   background-repeat:no-repeat;
   background-size:400% 800%;
   background-position:0 14.285714%;
+  aspect-ratio:2 / 1;
+  height:auto;
+  clip-path:inset(0 20%);
   animation:none!important;
 }
 .map-baz-walker.is-walking{

@@ -1137,3 +1137,20 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
     aspect-ratio:2 / 1;
   }
 }
+
+/* Restore the original single static Map Baz image; keep map movement as a slide. */
+.map-baz-walker{
+  width:clamp(76px,13%,152px);
+  height:clamp(60px,16%,96px);
+  aspect-ratio:auto;
+  background-image:url('./map%20baz.png?v=20261228-static-baz');
+  background-size:contain;
+  background-position:center!important;
+  background-repeat:no-repeat;
+  animation:none!important;
+  clip-path:none;
+}
+.map-baz-walker.is-walking{animation:none!important;}
+@media(max-width:700px){
+  .map-baz-walker{width:clamp(68px,14%,124px);height:clamp(56px,16%,80px);}
+}

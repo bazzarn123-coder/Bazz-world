@@ -1157,5 +1157,5 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
   to{background-position-x:100%;}
 }
 @media(max-width:700px){
-  .map-baz-walker{width:clamp(50px,9%,88px);height:auto;aspect-ratio:976 / 1045;}
+  .map-baz-walker{width:clamp(50px,9%,88px);height:auto;aspect-ratio:244 / 209;}
 }

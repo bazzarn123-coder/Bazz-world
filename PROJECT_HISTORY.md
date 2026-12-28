@@ -3203,3 +3203,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Keep column 1 as the stationary pose and animate only columns 2–4 during map movement.
 - Use three evenly timed walking frames per loop; leave map movement and directional row selection unchanged.
 - Refresh the stylesheet cache key. Device gameplay verification remains pending.
+
+
+## 2026-12-28 — Crop transparent margins around Map Bazz frames
+
+- Kept the original 4-column × 8-row sprite sheet and its four-frame directional walk cycle.
+- Preserved the source frame scale and clipped the transparent side margins around the centred character area; constrained the walker display to the source cell's 2:1 aspect ratio.
+- Kept the stationary pose, directional row selection, and map movement logic unchanged. Device gameplay verification remains pending.

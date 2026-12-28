@@ -1084,10 +1084,9 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-shell.phone-fullscreen #game-lives{font-size:13px!important;}
 
 
-/* Main-map Baz: show the centred character area of each 4×8 source cell.
-   Keep the full cell scale, but trim transparent side margins with clipping. */
+/* Main-map Baz: 4-column × 8-row replacement sheet; each frame is 2:1. */
 .map-baz-walker{
-  background-image:url('./map%20bazz.png?v=20261228-map-bazz-full-frames');
+  background-image:url('./Baz_map_sprite_4x8.png?v=20261228-baz-map-new-sheet');
   background-repeat:no-repeat;
   background-size:400% 800%;
   background-position:0 14.285714%;

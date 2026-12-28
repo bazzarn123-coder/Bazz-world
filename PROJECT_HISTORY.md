@@ -3187,3 +3187,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Frame 1 is used when Baz is stationary. Walking cycles only through frames 2–6; the final two frames are excluded.
 - Kept the existing map movement and destination-selection behaviour unchanged.
 - Refreshed the stylesheet cache key. Browser/device gameplay verification remains pending.
+
+
+## 2026-12-28 — Main-map directional Bazz sprite
+
+- Replaced the interim Bazz3 map-walker artwork with the uploaded `map bazz.png` sprite sheet (4 columns × 8 rows).
+- Set the stationary pose to column 1, row 2, as specified by the user.
+- Select the corresponding directional row from Baz's movement between map nodes; animate across the four columns while walking and return to the stationary pose when he stops.
+- Kept map-node movement, level selection, and destination logic unchanged. The existing rollback branch `rollback/2026-12-28-before-baz3-map-walking` remains the pre-change checkpoint.
+- Refreshed the game and stylesheet cache keys. Syntax and GitHub Pages deployment verification pending.

@@ -3717,8 +3717,8 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false){
      let directionRow;
      if(adx>ady*2)directionRow=2;
      else if(ady>adx*2)directionRow=dy>=0?1:0;
-     else if(dy<0)directionRow=4;
-     else directionRow=3;
+     else if(dy<0)directionRow=3;
+     else directionRow=4;
      walker.classList.toggle('is-mirrored',dx<0);
      walker.style.backgroundPositionY=(directionRow*25)+'%';
      const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';

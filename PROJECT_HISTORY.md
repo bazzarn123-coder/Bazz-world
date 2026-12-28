@@ -3220,3 +3220,12 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - The button is automatically hidden whenever a start, intro, map, win, or game-over overlay is visible, and during the initial splash screen.
 - Updated the stylesheet and game-script cache keys. Created rollback branch `rollback/2026-12-28-before-return-to-map-button` at `c59baa7cbfc9a6e105b57733b5931d137346ad0e`.
 - Validation: game.js syntax parsing passed. GitHub Pages deployment check pending; no in-game device test has been performed.
+
+
+## 2026-12-28 — Keep Baz on the level marker when returning to the map
+
+- Updated the in-level **RETURN TO MAP** action to open the map with Baz placed on the marker matching the level just exited.
+- This return path does not send Baz to the saved map location or next unlocked marker.
+- Kept the existing completion flow separate: after finishing a level, Baz still starts on the completed marker and follows the existing automatic walk to the next unlocked level.
+- Created rollback branch `rollback/2026-12-28-before-map-return-position` at `a0cb0790725a8448a80b160773fd600bcde15115`.
+- Validation: JavaScript syntax parsing passed; deployment and in-game behavior checks pending.

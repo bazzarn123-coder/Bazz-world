@@ -3196,3 +3196,10 @@ Check the latest GitHub Actions run after changes. Do not claim a new version is
 - Select the corresponding directional row from Baz's movement between map nodes; animate across the four columns while walking and return to the stationary pose when he stops.
 - Kept map-node movement, level selection, and destination logic unchanged. The existing rollback branch `rollback/2026-12-28-before-baz3-map-walking` remains the pre-change checkpoint.
 - Refreshed the game and stylesheet cache keys. Syntax and GitHub Pages deployment verification pending.
+
+
+## 2026-12-28 — Refine Map Bazz walking cycle
+
+- Keep column 1 as the stationary pose and animate only columns 2–4 during map movement.
+- Use three evenly timed walking frames per loop; leave map movement and directional row selection unchanged.
+- Refresh the stylesheet cache key. Device gameplay verification remains pending.

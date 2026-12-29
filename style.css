@@ -1168,3 +1168,9 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #level-grid.overworld-map{display:block;width:100%;max-width:100%;max-height:64vh;overflow:auto;}
 #level-grid.overworld-map>.map-grand-scene{margin:0 auto;}
 @media(max-width:700px){.map-panel{width:96%;max-width:96vw;padding:14px 10px;}#level-grid.overworld-map{max-height:62vh;}}
+
+
+/* Small status symbols sit just above map nodes, clear of Baz's sprite. */
+.map-level-status{position:absolute;z-index:4;transform:translate(-50%,-135%);font-family:system-ui,sans-serif;font-size:clamp(17px,2.2vw,25px);line-height:1;pointer-events:none;user-select:none;text-shadow:0 1px 3px #17233bcc,-1px 0 2px #17233bcc,1px 0 2px #17233bcc;}
+.map-level-status.is-completed{color:#ffe36a;}
+.map-level-status.is-locked{font-size:clamp(15px,1.9vw,21px);}

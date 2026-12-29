@@ -3775,6 +3775,18 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
    updateStartButton();
   })();
  };
+ // Show progress directly on each map node: stars for completed levels and
+ // padlocks for levels that are still locked. Keep the active next level clear.
+ markerPoints.forEach((point,index)=>{
+  const status=document.createElement('span');
+  status.className='map-level-status '+(completedLevels.has(index)?'is-completed':index===targetLevel?'is-current':'is-locked');
+  status.setAttribute('aria-hidden','true');
+  status.textContent=completedLevels.has(index)?'★':index===targetLevel?'':'🔒';
+  if(!status.textContent)return;
+  status.style.left=(point[0]/1193*100)+'%';
+  status.style.top=(point[1]/9544*100)+'%';
+  scene.appendChild(status);
+ });
  scene.__levelAvailability=markerPoints.map((point,index)=>completedLevels.has(index)||index===targetLevel);
  scene.__levelCompleted=markerPoints.map((point,index)=>completedLevels.has(index));
  scene.addEventListener('click',event=>{

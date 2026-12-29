@@ -3788,7 +3788,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
   points.forEach((point,index)=>{
    if(!scene.__levelAvailability[index])return;
    const dx=(x-point[0])/(1193*0.043);
-   const dy=(y-point[1])/(9544*0.0085);
+   const dy=(y-point[1])/(9544*0.0047);
    const score=dx*dx+dy*dy;
    if(score<=1&&score<nearestScore){nearest=index;nearestScore=score;}
   });

@@ -3707,7 +3707,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  const markerPoints=[[625.7036837577821,9296.0796875],[835.721373128891,9122.721875],[335.53125,8897.791671407223],[763.644308757782,8685.288560628891],[435.56928031444545,8185.720407938958],[851.2552462577819,7959.5472163200375],[358.521373128891,7740.830530691146],[737.5474337577821,7554.424266469479],[398.90937499999995,7037.457452845574],[631.9171875,6962.894952845574],[822.0515625,6747.90625],[753.08125,6336.569952845573],[435.56928031444545,5846.943030691147],[856.226060628891,5569.819062876701],[356.03593750000005,5342.403125000001],[712.6932481288909,5159.103648203611],[628.1890625000001,4568.195842814445],[833.2359375000001,4374.333335703612],[358.521373128891,4171.150530314446],[730.7125000000001,3990.336460703611],[422.5208428144455,3446.0303031444546],[769.49,3197.24],[347.33699812889097,2976.2865353673697],[733.197935628891,2713.453740644455],[827.022433757782,2198.351046407223],[669.819810628891,1900.1010890722273],[378.4046875,1765.2672301650045],[675.24,1574.76],[430.59843750000005,1135.835435628891],[834.4786837577819,958.1281463325024],[405.7442803144455,743.139621257782],[736.08,591.73]];
  const levelLabel=index=>'START LEVEL '+(Math.floor(index/4)+1)+'.'+(index%4+1);
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz moving across the world map');
- const hasPrevious=mapLocation>=0&&mapLocation<LEVEL_COUNT,startIndex=hasPrevious?mapLocation:targetLevel;
+ const hasPrevious=mapLocation>=0&&mapLocation<LEVEL_COUNT,startIndex=completedLevels.size&&hasPrevious?mapLocation:targetLevel;
  let walkerPositionIndex=startIndex,selectedLevel=startIndex,walkDestination=startIndex,walkerMoving=false;
  const setWalkerPosition=index=>{
   walker.style.left=(markerPoints[index][0]/1193*100)+'%';
@@ -3962,6 +3962,7 @@ function dismissSplash(e){
  showMap(mapWorld,false);
 }
 let lastSplashTouch=0;
+document.querySelector('#splash-play-button').addEventListener('click',dismissSplash);
 splashScreen.addEventListener('pointerup',e=>{
  if(e.pointerType==='touch'){
   lastSplashTouch=performance.now();

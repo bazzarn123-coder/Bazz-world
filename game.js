@@ -3704,14 +3704,14 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
  mapScreen.classList.remove('hidden');
  const grid=document.querySelector('#level-grid');grid.innerHTML='';grid.classList.add('overworld-map');
  const scene=document.createElement('div');scene.className='map-grand-scene';
- const markerPoints=[[217.50577706066562,405.86243386094367],[285.46684542944047,372.8521690839074],[359.9003866237785,399.3898131714591],[419.4472373564537,394.8590320214087],[490.6445273236729,422.691176543485],[560,387],[633.0391665154602,402.6261531454173],[698.4112220510701,424.6329568244871],[794.2039857899834,417.51311554695644],[865.4012757572027,439.51997848445774],[918,394],[826.5663795464741,365.7322981771611],[830.4498691675469,309.4206700280993],[904.8834399905595,292.59189771634226],[868.637556612996,233.69123906901623],[776.081014472527,269.2905343443167],[671.8740627261888,275.76315503380096],[609.0909607663947,251.81451181529755],[534.0101811781027,277.7049353148031],[473.8160920514735,272.52684468905886],[365.72562105538776,278.99943574932735],[296.47004627003054,288.06108693707586],[246.63194921871198,225.27686772774558],[342.4246833289507,195.5028836662358],[428.50869338650733,134.01317970603762],[468.6381256424927,104.23921045913568],[534,126],[605.8547391679504,135.9549748016476],[669.9323179156523,144.36934614291826],[735.3043734512622,155.3727776116689],[805.2071866305735,145.66387620665827],[870.5793014235325,137.2494752361719]];
+ const markerPoints=[[625.7036837577821,9296.0796875],[835.721373128891,9122.721875],[335.53125,8897.791671407223],[763.644308757782,8685.288560628891],[435.56928031444545,8185.720407938958],[851.2552462577819,7959.5472163200375],[358.521373128891,7740.830530691146],[737.5474337577821,7554.424266469479],[398.90937499999995,7037.457452845574],[631.9171875,6962.894952845574],[822.0515625,6747.90625],[753.08125,6336.569952845573],[435.56928031444545,5846.943030691147],[856.226060628891,5569.819062876701],[356.03593750000005,5342.403125000001],[712.6932481288909,5159.103648203611],[628.1890625000001,4568.195842814445],[833.2359375000001,4374.333335703612],[358.521373128891,4171.150530314446],[730.7125000000001,3990.336460703611],[422.5208428144455,3446.0303031444546],[769.49,3197.24],[347.33699812889097,2976.2865353673697],[733.197935628891,2713.453740644455],[827.022433757782,2198.351046407223],[669.819810628891,1900.1010890722273],[378.4046875,1765.2672301650045],[675.24,1574.76],[430.59843750000005,1135.835435628891],[834.4786837577819,958.1281463325024],[405.7442803144455,743.139621257782],[736.08,591.73]];
  const levelLabel=index=>'START LEVEL '+(Math.floor(index/4)+1)+'.'+(index%4+1);
  const walker=document.createElement('div');walker.className='map-baz-walker';walker.setAttribute('role','img');walker.setAttribute('aria-label','Baz moving across the world map');
  const hasPrevious=mapLocation>=0&&mapLocation<LEVEL_COUNT,startIndex=hasPrevious?mapLocation:targetLevel;
  let walkerPositionIndex=startIndex,selectedLevel=startIndex,walkDestination=startIndex,walkerMoving=false;
  const setWalkerPosition=index=>{
   walker.style.left=(markerPoints[index][0]/1193*100)+'%';
-  walker.style.top=(markerPoints[index][1]/526*100)+'%';
+  walker.style.top=(markerPoints[index][1]/9544*100)+'%';
   walkerPositionIndex=index;
  };
  const startButton=document.querySelector('#map-close');
@@ -3743,7 +3743,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
      else directionRow=4;
      walker.classList.toggle('is-mirrored',dx<0);
      walker.style.backgroundPositionY=(-directionRow*walker.clientHeight)+'px';
-     const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/526*100)+'%';
+     const nextLeft=(to[0]/1193*100)+'%',nextTop=(to[1]/9544*100)+'%';
      const distance=Math.hypot(to[0]-from[0],to[1]-from[1]);
      const duration=Math.max(650,Math.min(2400,distance*3.5));
      walker.style.transition='none';
@@ -3782,13 +3782,13 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
   const rect=scene.getBoundingClientRect();
   if(!rect.width||!rect.height)return;
   const x=(event.clientX-rect.left)/rect.width*1193;
-  const y=(event.clientY-rect.top)/rect.height*526;
+  const y=(event.clientY-rect.top)/rect.height*9544;
   let nearest=-1,nearestScore=Infinity;
   const points=scene.__bazMapCoordinates||markerPoints;
   points.forEach((point,index)=>{
    if(!scene.__levelAvailability[index])return;
    const dx=(x-point[0])/(1193*0.043);
-   const dy=(y-point[1])/(526*0.085);
+   const dy=(y-point[1])/(9544*0.0085);
    const score=dx*dx+dy*dy;
    if(score<=1&&score<nearestScore){nearest=index;nearestScore=score;}
   });
@@ -3811,7 +3811,7 @@ function showMap(worldIndex=Math.floor(level/4),advanceOnClose=false,returnToCur
   windmillFlag.setAttribute('aria-label','World 8 completed flag raised on the windmill');
   windmillFlag.innerHTML='<span class="map-windmill-flag-pole"></span><span class="map-windmill-flag-cloth"></span>';
   windmillFlag.style.left=(markerPoints[31][0]/1193*100)+'%';
-  windmillFlag.style.top=(markerPoints[31][1]/526*100)+'%';
+  windmillFlag.style.top=(markerPoints[31][1]/9544*100)+'%';
   scene.appendChild(windmillFlag);
  }
  setWalkerPosition(startIndex);scene.appendChild(walker);grid.appendChild(scene);

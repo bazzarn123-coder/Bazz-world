@@ -1178,3 +1178,10 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 /* Clear, visible play control on the opening splash. */
 #splash-play-button{position:absolute;left:50%;bottom:clamp(18px,7vh,54px);transform:translateX(-50%);z-index:2;padding:14px 30px;border:3px solid #fff4c5;border-radius:999px;background:#f2a52d;color:#26354a;font:900 clamp(16px,2.5vw,24px)/1 system-ui,sans-serif;letter-spacing:.08em;box-shadow:0 5px 0 #9b5d1b,0 8px 18px #0008;cursor:pointer;touch-action:manipulation;white-space:nowrap;}
 #splash-play-button:active{transform:translate(-50%,3px);box-shadow:0 2px 0 #9b5d1b,0 5px 12px #0008;}
+
+/* Keep the player-facing map free of editor controls and make its start action visible. */
+.map-editor-controls{display:none!important;}
+#game-shell.phone-fullscreen #map-screen .map-panel>#map-close,
+#game-shell:fullscreen #map-screen .map-panel>#map-close{
+  display:block!important;visibility:visible!important;opacity:1!important;z-index:100;
+}

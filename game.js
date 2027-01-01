@@ -91,6 +91,7 @@ function unlockGameAudio(){
 window.addEventListener('pointerdown',unlockGameAudio,{passive:true});
 window.addEventListener('keydown',unlockGameAudio,{passive:true});
 const bazSprite=new Image();bazSprite.src='Bazz3.png?v=20261218-baz-sprite-proportions-temporary1';
+const oneUpCoinSprite=new Image();oneUpCoinSprite.src='1%20up.png?v=20270101-baz-one-up-art';
 const hedgehogSprite=new Image();hedgehogSprite.src='hedgehog%20.png';
 const lisaSprite=new Image();lisaSprite.src='lisa.png?v=20261222-lisa1';
 const lisaScene={x:690,y:GROUND,mode:'idle',count:0,timer:0,talkFrames:[1,2],dialogueText:'',dialogueSpeaker:'',dialogueHidden:false};
@@ -2485,7 +2486,7 @@ function loseHeart(reason){
 }
 function awardCoinHeart(g){if(g.green||g.blue)return false;cumulativeGoldCoins+=g.value||1;updateTotalCoinDisplay();let restored=false;while(cumulativeGoldCoins>=nextHeartCoinMilestone){nextHeartCoinMilestone+=50;if(lives<3&&!restored){lives++;updateLifeDisplay();restored=true;}}return restored;}
 function drawWorld7HeartPickup(p){const x=p.x-camera,y=p.y;ctx.save();ctx.translate(x,y);ctx.shadowColor='#ff6f9c';ctx.shadowBlur=14;ctx.fillStyle='#ff477d';ctx.beginPath();ctx.moveTo(0,13);ctx.bezierCurveTo(-35,-8,-17,-28,0,-12);ctx.bezierCurveTo(17,-28,35,-8,0,13);ctx.fill();ctx.shadowBlur=0;ctx.strokeStyle='#ffe6ef';ctx.lineWidth=2;ctx.stroke();ctx.restore();}
-function drawOneUpPickup(p){const x=p.x-camera,y=p.y+Math.sin(elapsed*4+p.x)*4;ctx.save();ctx.translate(x,y);ctx.shadowColor='#ffd84a';ctx.shadowBlur=16;ctx.fillStyle='#f4b900';ctx.beginPath();ctx.arc(0,0,22,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;ctx.lineWidth=3;ctx.strokeStyle='#fff0a0';ctx.stroke();ctx.fillStyle='#a86608';ctx.beginPath();ctx.arc(0,0,16,0,Math.PI*2);ctx.fill();ctx.fillStyle='#f3c48b';ctx.beginPath();ctx.arc(0,-1,11,0,Math.PI*2);ctx.fill();ctx.fillStyle='#55301d';ctx.beginPath();ctx.arc(-4,-3,1.7,0,Math.PI*2);ctx.arc(4,-3,1.7,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#55301d';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,2,5,.18,Math.PI-.18);ctx.stroke();ctx.fillStyle='#6b351c';ctx.beginPath();ctx.arc(0,-9,10,Math.PI,Math.PI*2);ctx.fill();ctx.restore();}
+function drawOneUpPickup(p){const x=p.x-camera,y=p.y+Math.sin(elapsed*4+p.x)*4;ctx.save();ctx.shadowColor='#ffd84a';ctx.shadowBlur=16;if(oneUpCoinSprite.complete&&oneUpCoinSprite.naturalWidth>0){const w=48,h=50;ctx.drawImage(oneUpCoinSprite,x-w/2,y-h/2,w,h);}else{ctx.fillStyle='#f4b900';ctx.beginPath();ctx.arc(x,y,22,0,Math.PI*2);ctx.fill();ctx.lineWidth=3;ctx.strokeStyle='#fff0a0';ctx.stroke();}ctx.restore();}
 function handleWorld7CoinCollection(){if(level<24||level>27)return;while(world7HeartPickupsSpawned<3&&score>=50*(world7HeartPickupsSpawned+1)){const len=levels[level].length,x=Math.max(120,Math.min(len-180,player.x+260+Math.random()*350)),y=70+Math.random()*330;world7HeartPickups.push({x,y,taken:false});world7HeartPickupsSpawned++;message.textContent='50 COINS! A HEART REPLACEMENT HAS APPEARED IN THE WATER.';}}
 function drawWorld7Bubbles(){
  if(level<24||level>27)return;

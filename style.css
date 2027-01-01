@@ -1013,8 +1013,3 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 #game-shell.phone-fullscreen #world63-green-count{min-width:0;font-size:19px;line-height:1;}
 #game-shell.phone-fullscreen #world63-green-counter .world63-green-row{grid-template-columns:repeat(5,12px);gap:3px;}
 #game-shell.phone-fullscreen #world63-green-counter .green-coin-icon{width:12px;height:12px;border-width:1px;}
-
-/* Always show touch controls in short landscape viewports, including phones whose browsers report hover support. */
-@media (orientation: landscape) and (max-height: 600px) {
-  #game-shell .touch-controls { display: flex !important; }
-}

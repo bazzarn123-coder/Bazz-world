@@ -1,0 +1,42 @@
+name: Package BAZWORLD for Web-to-APK
+
+on:
+  push:
+    paths:
+      - '.github/workflows/package-game.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out game
+        uses: actions/checkout@v4
+      - name: Build game ZIP
+        shell: bash
+        run: |
+          mkdir -p BAZWORLD
+          while IFS= read -r file; do
+            case "$file" in
+              *.html|*.css|*.js|*.png|*.jpg|*.jpeg|*.webp|*.gif|*.svg|*.mp3|*.wav|*.ogg|*.json)
+                mkdir -p "BAZWORLD/$(dirname "$file")"
+                cp "$file" "BAZWORLD/$file"
+                ;;
+            esac
+          done < <(git ls-files)
+          test -f BAZWORLD/index.html
+          test -f BAZWORLD/game.js
+          test -f BAZWORLD/style.css
+          cd BAZWORLD
+          zip -qr ../BAZWORLD-Web-to-APK.zip .
+      - name: Upload ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: BAZWORLD-Web-to-APK
+          path: BAZWORLD-Web-to-APK.zip
+          if-no-files-found: error
+          retention-days: 30

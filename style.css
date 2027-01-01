@@ -1018,3 +1018,8 @@ html:has(#game-shell.phone-fullscreen),body:has(#game-shell.phone-fullscreen){wi
 @media (orientation: landscape) and (max-height: 600px) {
   #game-shell .touch-controls { display: flex !important; }
 }
+
+/* Keep the complete opening splash artwork visible on phones in landscape. */
+@media (orientation:landscape) and (max-height:600px){
+ #game-shell.phone-fullscreen #splash-screen img{object-fit:contain;object-position:center center;}
+}

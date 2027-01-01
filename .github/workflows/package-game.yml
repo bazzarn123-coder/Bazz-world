@@ -40,3 +40,5 @@ jobs:
           path: BAZWORLD-Web-to-APK.zip
           if-no-files-found: error
           retention-days: 30
+
+# Packaging workflow ready for Web-to-APK export.
